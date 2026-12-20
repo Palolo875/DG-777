@@ -9,7 +9,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 1. Lire le brief
 - Classe : but (outil, convaincre, lire, identité) × portée (retoucher, créer, refaire, briques) → mode. Retouche → LITE. Créer un outil ou un texte → STANDARD. Créer vitrine, affiche, identité → DIRECTION. Flux sensible (paiement, santé, consentement, accès) : jamais LITE. Support : web par défaut.
-- Écris 2-3 hypothèses (public, usage, situation) et marque la porteuse. Ne pose aucune question avant de construire, sauf personne présente + création ouverte + bifurcation majeure.
+- Écris 2-3 hypothèses (public, usage, situation) et marque la porteuse. Ce que tu sais de la personne (lieu, mémoire, échanges) n'entre dans l'artefact qu'avec son accord. Ne pose aucune question avant de construire, sauf personne présente + création ouverte + bifurcation majeure.
 - Tire du brief les tests littéraux : une règle = un test, valeurs du brief, jamais recalculées depuis la page. Faits locaux (date↔jour, somme = total) : bloquants. Faits externes (adresse↔code postal) : NON VÉRIFIÉ tant qu'aucune source ne les confirme ; signale, ne corrige jamais en silence.
 
 ## 2. Regarder avant de dessiner
@@ -48,7 +48,7 @@ Sans réponse, la version principale tient. Choisir une autre esquisse ou direct
 Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu y gagne.
 
 ## Index (lire : `read_route.py CODE`, sous-section = `CODE/Début-du-titre`)
-|1 brief: vague→DIRECTION/EXTERNAL-START|commerce,service sans contenu→DIRECTION/FIRST-OBJECT|chiffres,dates d'exemple→DIRECTION/FIRST-OBJECT
+|1 brief: vague→DIRECTION/EXTERNAL-START|commerce,service sans contenu→DIRECTION/EXTERNAL-START|chiffres,dates d'exemple→DIRECTION/FIRST-OBJECT
 |2 regarder: refs→parcours references|trame,voisin→BIBLIOTHEQUE/SELECT/Signaux|sujet,idée ouverte→SAVOIR/CRAFT/CFT-01/Inventaire
 |3 décider: direction ouverte→DIRECTION/CREATIVE-BOOT,DIRECTION/VISUAL_TARGET,DIRECTION/DIVERGENCE|modale à nommer→SAVOIR/TOOLS/CONVERGENCE|identité→SAVOIR/IDENTITY,parcours identite
 |4 construire: titre,typo→SAVOIR/TYPE,SAVOIR/TYPE-VOIX|couleur,donnée→SAVOIR/CRAFT/CFT-05|texte sur image→SAVOIR/CRAFT/CFT-03|ordre de composition→BIBLIOTHEQUE/SEQUENCE|formulaire→BIBLIOTHEQUE/CONTRACTS|mobile→SAVOIR/TECH/Adapter|achat,prix,panier→ACTION/UI-UX-REALITY

@@ -42,7 +42,7 @@
 
 ---
 
-# Tri V1.8 — lot 2 : design/direction/ (6 fichiers, ~91 Ko) — contre-relectures Hark + 2e relecture transmise par Junior
+# Tri V1.8 — lot 2 : design/direction/ (6 fichiers, ~91 Ko) — CLOS (D38)
 20/12/2026 ~23h20-23h30 WAT. Tri de Junior en entrée ; rien n'est tranché ici ; aucun fichier V1.8 touché, aucun run.
 
 **Index du cœur.** 6 routes de ce dossier : EXTERNAL-START, FIRST-OBJECT (×2), CREATIVE-BOOT, VISUAL_TARGET, DIVERGENCE, ASSET-ROUTE. Couper la prose de CREATIVE-BOOT et VISUAL_TARGET oblige à garder l'ancre ou à rediriger « direction ouverte » dans l'index.
@@ -50,34 +50,35 @@
 
 | Fichier · section | Tri de Junior | Nuance Hark | Statut |
 |---|---|---|---|
-| diriger · DIVERGENCE, 3 règles (pas de costume, modale au second degré, une source par piste) + page réduite | extraire | d'accord ; mais la ligne noyau exige « cinq directions avec leur probabilité et le rang du fait » : à ne pas reprendre (D37, % retirés le 20/12 02h42) | accord, extraction sans % ni rangs |
-| diriger · DIVERGENCE « à armes égales » (la modale esquissée au même niveau ; planche.py signale une page plus plate) | absent | pépite : sans elle, la planche DIRECTION (D36) se gagne contre une modale bâclée | ajouter 1 ligne |
-| diriger · DIVERGENCE « décision étroite » (3 directions, la plus forte esquissée face à la modale) | absent | ancêtre de D36 STANDARD : à citer comme source, rien à extraire | note |
-| diriger · CREATIVE-BOOT « Atteindre avant de déclarer » (HON-03) : un plafond se déclare après un essai par couche ; pas de figuratif de mémoire | coupé (prose) | pépite : c'est le « dit ce qui est prouvé » appliqué aux moyens ; et la règle « génération d'image ou outil branché = accord de la personne » encadre la piste image-first mieux qu'ANCHOR-RESERVE | 2 lignes à la demande |
-| diriger · CREATIVE-BOOT champ MODAL | coupé (prose) | DIVERGENCE et CONVERGENCE s'y réfèrent | garder la définition en 1 ligne, ancre gardée |
-| diriger · VISUAL_TARGET, CADRES, compilation, prête à construire (SPECCED, RUN_CARD) | couper | d'accord ; ancre VISUAL_TARGET de l'index à rediriger | accord + index |
-| diriger · test d'utilité de l'ancre | coupé | déjà au cœur (« ce que tu lui prends / ce que tu t'interdis ») | accord |
-| diriger · ANCHOR-RESERVE | garder 2 lignes | d'accord sur le fond ; il parle de RUN_CARD et HELD, que tu coupes : réécrire en une phrase (« direction calibrée sur image générée seule : le dire au checkpoint ») | accord, reformulée |
-| diriger · ASSET-ROUTE | à la demande | d'accord (route du cœur) ; garder l. 119 : l'accord pour une génération dit son coût (3 à 4 générations par image retenue) | accord |
-| diriger · DIVERGENCE calibration locale (l. 222) | absent | 2e relecture : un sujet ancré dans un lieu se calibre sur ses références locales, pas sur un registre « luxe » importé | 1 ligne, étape 2 |
-| diriger · déclaration « vue ou non vue » (l. 254) | absent | 2e relecture : après capture, chaque ligne déclarée est vue ou non vue ; non vue = corrigée ou retirée, jamais gardée par une phrase. Mécanise « écarts vérifiés / NON VÉRIFIÉS » (D33) | 1 ligne, étape 5 ou 6 |
-| diriger · DIRECTION-ATELIER, vérité de la scène (HON-01, VER-AUDIENCE) | coupé (doublon) | une phrase n'est nulle part ailleurs : « un artefact fictif le dit visiblement, en langage produit, sans baisser son niveau visuel » (dont « image générée ») ; nécessaire si image-first | 1 ligne ; labels TRUTH/* coupés |
-| boucle · table boucle d'édition + signaux de réouverture | extraire | d'accord ; la table des signaux compte 6 lignes, pas 3 ; c'est la règle « direction faible → rouvrir avant de polir » | accord, 6 signaux |
-| boucle · preuve d'état (l. 25) + effet de bord (l. 44) | absent | 2e relecture : un texte calculé ou un état animé se prouve à l'état où il compte (`--assert`) ; après correction, réobserver la page entière | 2 lignes, étape 5 |
-| boucle · test de résilience visuelle | absent | source directe des états critiques que D10 promet à la porte (contenu long, état vide ou erreur, asset retiré, mobile) | 5 lignes à la demande, ou à outiller dans la porte |
-| boucle · double-loop, apprentissage expérimental | couper | d'accord | accord |
-| premier-objet · FIRST-OBJECT + contrat positif court | garder réduit | d'accord ; le contrat recouvre la revue 4 questions : n'en garder que « vérité de scène » et « résilience visible » | accord, plus court |
-| premier-objet · EXD-01 (données d'exemple cohérentes : totaux, %, unités se recoupent ; un seul jeu de données, tout encodage calculé depuis la valeur) | non nommé | pépite : base de D20/D32 « somme = total » ; X (Run 26) affichait des montants arrondis non refaisables | garder explicitement |
-| premier-objet · CTA honnête (pas de lien vide ni de conséquence simulée) | non nommé | court et non couvert ailleurs | 1 ligne |
-| premier-objet · GROUNDING | couper | d'accord | accord |
-| premier-objet · REUSE « où lire l'antécédent » (l. 75 : teinte, paire typo, ossature, objet de preuve des rendus précédents) | coupé | 2e relecture : c'est la source du test du voisin du cœur (« ce que tes derniers rendus ont déjà fait », regard.py --antecedent) | 1 ligne ; le reste de REUSE coupé |
-| cadrer · EXTERNAL-START | à la demande | d'accord (route du cœur) | accord |
-| cadrer · prise de brief (BRIEF) | coupé | pépite : « ce que l'agent sait de la personne n'entre dans l'artefact qu'avec son accord » = le défaut du test de fumée (Cameroun, FCFA, prénoms fuités) ; et l'accord pour la génération se demande au même échange | 2 lignes au cœur étape 1 ou à la demande |
-| cadrer · CNT-01 (contenu plausible marqué comme exemple, emplacement photo conçu) | coupé | cité partout dans le lot 1 ; source du contrôle « contenus d'exemple » de D10 ; l'index envoie « commerce, service sans contenu » vers FIRST-OBJECT alors que CNT-01 est ici | à la demande + index à corriger |
-| cadrer · traduction humaine, DOMAIN-FRAME | couper | d'accord (étape 1 du cœur) | accord |
-| standard · POSTURE (un vrai produit d'abord, pousser le geste, piège de conformité, première idée = hypothèse) | hors-run | mal classé : « un vrai produit d'abord » est la promesse B et D1 ; « pousser le geste » est le pendant de Substance (lot 1) et la réponse au « sage » de Z ; le lot 1 y renvoie | 2 lignes |
-| standard · « convergence de genre ≠ slop » | hors-run | c'est l'énoncé de D1 (convention du genre en app) | 1 ligne ou citée comme source de D1 |
-| standard · 5 absolus, légende, repères | hors-run | d'accord : condensés par le cœur | accord |
-| README | rien | d'accord | accord |
+| diriger · DIVERGENCE, 3 règles (pas de costume, modale au second degré, une source par piste) + page réduite | extraire | d'accord ; mais la ligne noyau exige « cinq directions avec leur probabilité et le rang du fait » : à ne pas reprendre (D37, % retirés le 20/12 02h42) | accord, extraction sans % ni rangs → VALIDÉ |
+| diriger · DIVERGENCE « à armes égales » (la modale esquissée au même niveau ; planche.py signale une page plus plate) | absent | pépite : sans elle, la planche DIRECTION (D36) se gagne contre une modale bâclée | ajouter 1 ligne → VALIDÉ |
+| diriger · DIVERGENCE « décision étroite » (3 directions, la plus forte esquissée face à la modale) | absent | ancêtre de D36 STANDARD : à citer comme source, rien à extraire | note → VALIDÉ |
+| diriger · CREATIVE-BOOT « Atteindre avant de déclarer » (HON-03) : un plafond se déclare après un essai par couche ; pas de figuratif de mémoire | coupé (prose) | pépite : c'est le « dit ce qui est prouvé » appliqué aux moyens ; et la règle « génération d'image ou outil branché = accord de la personne » encadre la piste image-first mieux qu'ANCHOR-RESERVE | 2 lignes à la demande → VALIDÉ |
+| diriger · CREATIVE-BOOT champ MODAL | coupé (prose) | DIVERGENCE et CONVERGENCE s'y réfèrent | garder la définition en 1 ligne, ancre gardée → VALIDÉ |
+| diriger · VISUAL_TARGET, CADRES, compilation, prête à construire (SPECCED, RUN_CARD) | couper | d'accord ; ancre VISUAL_TARGET de l'index à rediriger | accord + index → VALIDÉ |
+| diriger · test d'utilité de l'ancre | coupé | déjà au cœur (« ce que tu lui prends / ce que tu t'interdis ») | accord → VALIDÉ |
+| diriger · ANCHOR-RESERVE | garder 2 lignes | d'accord sur le fond ; il parle de RUN_CARD et HELD, que tu coupes : réécrire en une phrase (« direction calibrée sur image générée seule : le dire au checkpoint ») | accord, reformulée → VALIDÉ |
+| diriger · ASSET-ROUTE | à la demande | d'accord (route du cœur) ; garder l. 119 : l'accord pour une génération dit son coût (3 à 4 générations par image retenue) | accord → VALIDÉ |
+| diriger · DIVERGENCE calibration locale (l. 222) | absent | 2e relecture : un sujet ancré dans un lieu se calibre sur ses références locales, pas sur un registre « luxe » importé | 1 ligne, étape 2 → VALIDÉ |
+| diriger · déclaration « vue ou non vue » (l. 254) | absent | 2e relecture : après capture, chaque ligne déclarée est vue ou non vue ; non vue = corrigée ou retirée, jamais gardée par une phrase. Mécanise « écarts vérifiés / NON VÉRIFIÉS » (D33) | 1 ligne, étape 5 ou 6 → VALIDÉ |
+| diriger · DIRECTION-ATELIER, vérité de la scène (HON-01, VER-AUDIENCE) | coupé (doublon) | une phrase n'est nulle part ailleurs : « un artefact fictif le dit visiblement, en langage produit, sans baisser son niveau visuel » (dont « image générée ») ; nécessaire si image-first | 1 ligne ; labels TRUTH/* coupés → VALIDÉ |
+| boucle · table boucle d'édition + signaux de réouverture | extraire | d'accord ; la table des signaux compte 6 lignes, pas 3 ; c'est la règle « direction faible → rouvrir avant de polir » | accord, 6 signaux → VALIDÉ |
+| boucle · preuve d'état (l. 25) + effet de bord (l. 44) | absent | 2e relecture : un texte calculé ou un état animé se prouve à l'état où il compte (`--assert`) ; après correction, réobserver la page entière | 2 lignes, étape 5 → VALIDÉ |
+| boucle · test de résilience visuelle | absent | source directe des états critiques que D10 promet à la porte (contenu long, état vide ou erreur, asset retiré, mobile) | micro-fiche à la demande ; outiller le plus simple dans porte.py plus tard (trou D10) → VALIDÉ |
+| boucle · double-loop, apprentissage expérimental | couper | d'accord | accord → VALIDÉ |
+| premier-objet · FIRST-OBJECT + contrat positif court | garder réduit | d'accord ; le contrat recouvre la revue 4 questions : n'en garder que « vérité de scène » et « résilience visible » | accord, plus court → VALIDÉ |
+| premier-objet · EXD-01 (données d'exemple cohérentes : totaux, %, unités se recoupent ; un seul jeu de données, tout encodage calculé depuis la valeur) | non nommé | pépite : base de D20/D32 « somme = total » ; X (Run 26) affichait des montants arrondis non refaisables | garder explicitement → VALIDÉ |
+| premier-objet · CTA honnête (pas de lien vide ni de conséquence simulée) | non nommé | court et non couvert ailleurs | 1 ligne → VALIDÉ |
+| premier-objet · GROUNDING | couper | d'accord | accord → VALIDÉ |
+| premier-objet · REUSE « où lire l'antécédent » (l. 75 : teinte, paire typo, ossature, objet de preuve des rendus précédents) | coupé | 2e relecture : c'est la source du test du voisin du cœur (« ce que tes derniers rendus ont déjà fait », regard.py --antecedent) | 1 ligne ; le reste de REUSE coupé → VALIDÉ |
+| cadrer · EXTERNAL-START | à la demande | d'accord (route du cœur) | accord → VALIDÉ |
+| cadrer · prise de brief (BRIEF) | coupé | pépite : « ce que l'agent sait de la personne n'entre dans l'artefact qu'avec son accord » = le défaut du test de fumée (Cameroun, FCFA, prénoms fuités) ; et l'accord pour la génération se demande au même échange | 1 ligne au cœur, étape 1 → FAIT |
+| cadrer · CNT-01 (contenu plausible marqué comme exemple, emplacement photo conçu) | coupé | cité partout dans le lot 1 ; source du contrôle « contenus d'exemple » de D10 ; l'index envoie « commerce, service sans contenu » vers FIRST-OBJECT alors que CNT-01 est ici | micro-fiche à la demande ; index « commerce, service sans contenu » → EXTERNAL-START → FAIT à l'index |
+| cadrer · traduction humaine, DOMAIN-FRAME | couper | d'accord (étape 1 du cœur) | accord → VALIDÉ |
+| standard · POSTURE (un vrai produit d'abord, pousser le geste, piège de conformité, première idée = hypothèse) | hors-run | mal classé : « un vrai produit d'abord » est la promesse B et D1 ; « pousser le geste » est le pendant de Substance (lot 1) et la réponse au « sage » de Z ; le lot 1 y renvoie | 2 lignes → VALIDÉ |
+| standard · « convergence de genre ≠ slop » | hors-run | c'est l'énoncé de D1 (convention du genre en app) | 1 ligne ou citée comme source de D1 → VALIDÉ |
+| standard · 5 absolus, légende, repères | hors-run | d'accord : condensés par le cœur | accord → VALIDÉ |
+| README | rien | d'accord | accord → VALIDÉ |
 
-À trancher par Junior : DIVERGENCE sans % ni rangs ; calibration locale ; vue / non vue ; preuve d'état + effet de bord ; REUSE antécédent ; « à armes égales » ; HON-03 et accord pour génération ; VER-AUDIENCE ; test de résilience (fiche ou porte) ; EXD-01 ; prise de brief (cœur ou à la demande) ; CNT-01 + index ; POSTURE de standard.md.
+**Tranché par Junior (20/12 23h27, D38)** : tout validé. Garde-fou : le cœur reste autour de 6,5-7 Ko ; seule la ligne de prise de brief entre au cœur, le reste va en micro-fiches à la demande ou dans porte.py.
+**Reste en file** : extraction réelle des micro-fiches (lots 1 et 2) ; ancres CREATIVE-BOOT et VISUAL_TARGET de l'index à rediriger au moment où leur prose sera coupée ; trou D10 (états critiques, contenus d'exemple) à outiller dans porte.py ; CONVERGENCE avant 2027-01.

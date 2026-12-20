@@ -16,7 +16,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ## 1. Lire le brief
 - Classe par but (outil, convaincre, lire, identité) et portée (retoucher, créer, refaire, briques) → mode LITE / STANDARD / DIRECTION ; flux sensible (paiement, santé, consentement, accès) jamais LITE. Support : web par défaut. (D12, D17)
   - Évite : Run 26 mal classé.
-- Écris 2-3 hypothèses public / usage / situation et marque LA porteuse. Pas de question avant build, sauf personne présente + création ouverte + bifurcation. (D18)
+- Écris 2-3 hypothèses public / usage / situation et marque LA porteuse. Pas de question avant build, sauf personne présente + création ouverte + bifurcation. (D18) Contexte connu de la personne (lieu, mémoire, échanges) : dans l'artefact seulement avec son accord. (D38, cadrer.md BRIEF ; fuite Cameroun/FCFA du test de fumée)
   - Évite : brief vague (Run 24) lu d'une seule façon sans le dire.
 - Tire du brief les tests littéraux (une règle = un test, valeurs du brief, jamais recalculées depuis la page). Contrôle de réalité : faits locaux (date↔jour, somme = total) bloquants ; faits externes (adresse↔code postal) marqués NON VÉRIFIÉ. (D20, D32)
   - Évite : Run 22 a livré l'erreur Lyon 1er/9e du brief.
