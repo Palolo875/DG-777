@@ -169,3 +169,7 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 - Leçon : j'avais proposé sans l'étape 4 ; vérifiée, elle réfutait ma proposition (V1.8 nommait déjà crème/serif, Run 26 les a gardés en se jugeant lui-même).
 - DÉCISION Junior : D35. Marqueur absent des réfs (mesuré) → version des réfs = principale, version au marqueur = contre-version ; sans réponse, les réfs l'emportent. D29 aligné sur D33.
 - Suivant : sujet 4, planche de 4 esquisses en app.
+
+## Cœur — sujet 4 : planche (20/12 16h10)
+- DÉCISION Junior : D36. DIRECTION garde la planche de 4. STANDARD : 3 directions écrites (avec charpente), piste rendue = convention du genre tirée des réfs, les 2 autres en 1 ligne au checkpoint.
+- Les 4 sujets du cœur sont tranchés (D33-D36). Suivant : écrire le cœur.
