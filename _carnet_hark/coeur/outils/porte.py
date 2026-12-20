@@ -123,7 +123,8 @@ def main():
     ap.add_argument("page")
     ap.add_argument("--mode", choices=["app", "site"], required=True, help="app : 390 px ; site/dashboard : 390 et 1440 px (D33)")
     ap.add_argument("--assert", dest="asserts", action="append", default=[])
-    ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", "/tmp/v18/scripts"))
+    ici = Path(__file__).resolve().parent  # installé dans scripts/ d'un paquet V1.8 : check_render.py est à côté
+    ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", str(ici) if (ici / "check_render.py").exists() else "/tmp/v18/scripts"))
     ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
     ap.add_argument("--reset", action="store_true", help="remet le compteur de tours à zéro pour cette page")
     a = ap.parse_args()
