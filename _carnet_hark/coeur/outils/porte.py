@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.1, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -9,7 +9,7 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
-  MILLIERS  = montants à devise : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
+  MILLIERS  = montants à devise ou unité (km, kg, m², %, pts, pers ; N°, id, # et années hors devise exclus) : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
               séparateur rendu < 0,12 em (lu « 9375 » alors que le texte dit « 9 375 ») → alerte.
 Couleurs converties par le navigateur (canvas 1×1), quel que soit le format (rgb, oklch, color(display-p3)...) ;
 format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ, jamais un silence.
@@ -95,17 +95,21 @@ JS = r"""() => {
   // milliers (D20/D32) : montants suivis ou précédés d'une devise ; groupés ou non, séparateur et sa largeur rendue
   out.milliers = [];
   const NUM = /\d{1,3}(?:[ \u00a0\u202f.,'\u2019]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;
-  const APRES = /^[ \u00a0\u202f]?(?:FCFA|F[ \u00a0]?CFA|XAF|XOF|€|EUR|\$|USD|£|GBP|CHF|MAD)/, AVANT = /(?:€|\$|£)[ \u00a0\u202f]?$/;
+  // devises et unités (unités reprises de la version de Junior, 20/12 22h25) ; jamais un numéro (N°, id, #)
+  const APRES = /^[ \u00a0\u202f]?(?:€|\$|£|%|(?:FCFA|F[ \u00a0]?CFA|XAF|XOF|EUR|USD|GBP|CHF|CAD|MAD|km|kg|m²|pts|pers\.?)(?![A-Za-zÀ-ÿ]))/i,
+        AVANT = /(?:€|\$|£)[ \u00a0\u202f]?$/, NUMERO = /(?:[nN][°o]|\bid\s*[:#]?|#)\s*$/i;
   const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (w2.nextNode()) {
     const t = w2.currentNode, s = t.textContent, e = t.parentElement;
     if (!s.trim() || !vis(e)) continue;
     for (const m of s.matchAll(NUM)) {
       const i = m.index, j = i + m[0].length;
+      if (NUMERO.test(s.slice(Math.max(0, i - 6), i))) continue;
       if (!(APRES.test(s.slice(j, j + 8)) || AVANT.test(s.slice(Math.max(0, i - 3), i)))) continue;
       const g = m[0].match(/^\d{1,3}([ \u00a0\u202f.,'\u2019])\d{3}/);
       const entier = m[0].replace(/[.,]\d+$/, '');
       if (!g && !(/^\d{4,}$/.test(entier))) continue;
+      if (!g && /^(19|20)\d\d$/.test(entier) && !/[.,]/.test(m[0]) && !/^[ \u00a0\u202f]?(?:€|\$|£|FCFA|F[ \u00a0]?CFA|XAF|XOF|EUR|USD|GBP|CHF|CAD|MAD)/i.test(s.slice(j, j + 8))) continue;  // année (1900-2099) hors devise
       let ratio = null;
       if (g) { const rg = document.createRange(); rg.setStart(t, i + m[0].indexOf(g[1], 1)); rg.setEnd(t, i + m[0].indexOf(g[1], 1) + 1);
         ratio = rg.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) || 16); }

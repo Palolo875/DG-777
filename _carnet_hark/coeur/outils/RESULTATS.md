@@ -115,3 +115,12 @@ Montants suivis ou précédés d'une devise (FCFA, XAF, XOF, €, $, £, CHF, MA
 | piège corrigé, rayons.html | inchangés | inchangées | inchangés |
 - Hétérogène (groupé et non groupé mêlés, ou deux familles de séparateurs) = fait local déterministe → bloquant. Largeur rendue < 0,12 em → alerte (seuil heuristique).
 - Diagnostic corrigé : fr-FR groupe bien 4 chiffres dans Chromium 161 ; le « 9375 » de Z vient de la police, pas de toLocaleString.
+
+# porte.py brouillon 5.1 (20/12 ~22h35) — fusion avec la version de Junior (décision « Oui », 22h29)
+Gardé : brouillon 5 (bloquant si hétérogène, alerte si séparateur < 0,12 em). Repris de la version de Junior : unités km, kg, m², %, pts, pers (+ CAD) ; exclusions N°, id, # et années 1900-2099 hors devise.
+| Page | Résultat |
+|---|---|
+| fixtures/milliers-unites.html (téléphone, N° 1234567, id 8800, « 2026 pts », 12 500 km, 1250 kg) | bloquant sur 1250 kg vs 12 500 km seulement |
+| téléphone + commande + 9375 FCFA seul | rien |
+| milliers.html / corrigé / Z / rayons.html | inchangés (bloquant / rien / 1 alerte / 1 alerte) |
+Écarté de la version de Junior : condition toujours vraie (`length >= 4`) qui comptait tout nombre groupé, téléphone compris ; nombres de 6 chiffres sans unité comptés.
