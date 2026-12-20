@@ -1,0 +1,62 @@
+# Projet : Dépôt GitHub DG-777
+
+## But
+Aider Palolo sur son dépôt public https://github.com/Palolo875/DG-777 (système "Design Governance"). Langue de travail : français.
+
+## Branches connues (vu le 2026-12-20)
+- main et DG-SCRATCH : identiques (README + Design_Governance_V1_GITHUB_R2026-11-15k.zip).
+- carnet-hark : ajoute _carnet_hark (carnet de travail, hors DG).
+- claude/chat-session-bfv0no : la plus riche (zip R2026-11-25k + claude/suivi avec Run9–Run26, archives, V1.8.0).
+Toujours considérer toutes les branches, pas seulement main (demande explicite de l'utilisateur).
+
+## Règles
+- Lecture : git clone public (l'API GitHub non authentifiée est souvent rate-limitée).
+- Écriture (commits/push) : seulement si GitHub est connecté, et après validation de l'utilisateur.
+
+## Carnet Hark
+- Branche carnet-hark, _carnet_hark/carnet.md : carnet de décisions sur l'amélioration de DG (tenu par Hark, hors DG). L'utilisateur y est appelé « Junior ». Lire ce fichier pour reprendre le fil.
+- État au 2026-12-20 04h31 : reste en phase 1 les lignes par étape du cœur, les asserts écrits par l'agent, l'index compressé concret ; banc 3 bras (sans DG / V1.8 / DG amélioré) reporté à la fin.
+
+## Fils ouverts
+- Copie du carnet envoyée le 2026-12-20 ; proposé de reprendre un des sujets restants de la phase 1.
+
+## Méthode convenue (2026-12-20 11h)
+- Discussion sans précipitation, un sujet à la fois, vérifier dans le paquet avant d'affirmer.
+- Carte d'ensemble avant toute nouvelle décision : pour chaque partie de DG → idéal (tiré de la promesse, écrit AVANT de regarder les autres, contre la fixation) / effet observé dans les runs / coût / cible / références (impeccable, taste-skill, ui-ux-pro-max, frontend-design) / recherche / écart. L'innovation vient des écarts non couverts.
+- Étape 1 (idéal I1-I8 + questions I9, ordre juste>coût>désirable) envoyée 2026-12-20 11h10, fichier carte/ideal.md ; en attente des retours. Étape 2 : colonnes effet observé (carnet) / coût / cible / références / recherche (recherche-2026.md) / écart.
+- 2026-12-20 ~11h30 : idéal adopté (« Ça me va », ordre juste > coût > désirable ; I9 ouvert). Carte (étape 2) envoyée, fichier carte/carte.md. 3 écarts ouverts : (1) niveau visé jamais montré (I3) ; (2) poids mort : routes non lues, gouvernance (I6-I7) ; (3) compréhension du brief non mesurée (I1). Proposé de commencer par l'écart 1.
+- Le zip cible (docs/01-03, EX-01..20) n'est PAS dans le dépôt : demander à l'utilisateur s'il faut vérifier un EX.
+- Sources clés du dépôt (branche claude/chat-session-bfv0no) : claude/suivi/Lecture_systeme.md, Cartographie/carte.md, Pistes_innovantes.md, Convergences_observees.md.
+- 2026-12-20 ~11h15 : l'utilisateur a fourni le zip cible (files/cible/design-system-cible : REPRISE.md, docs/01-04, 4 arbitrages « verrouillés », Phase 0, 0 code) et un PDF « First Principles Thinking » (méthode adoptée comme grille). Avis Hark envoyé : faits vs hypothèses ; croyance porteuse « DG bat le modèle seul » jamais testée ; cible solide mais arbitrages = hypothèses gelées, conflits avec décisions du carnet (exemplaires, seuils réduction, contre-versions) ; fusionner carnet + cible en une source ; partir du minimum. Proposé : micro-test maintenant (modèle seul sur brief Run 26 vs Run 26 existant, à l'aveugle). En attente.
+- 11h16 DÉCISION : micro-test (modèle seul vs Run 26) reste À LA FIN.
+- Avis détaillé sur le zip cible envoyé. Fait nouveau : atelier/mini-run-01 (Pic du Midi) et mini-run-02 (Presse Kéro) ont le même squelette (surtitre mono, titre 3 lignes à gauche, 2 boutons, 3 chiffres mono, carte à droite) = nouvelle modale, marqueur mono 2026. Verdict : cible = meilleure analyse, solution encore hypothèse ; réservoir d'exigences. Proposé : fusionner carnet + cible en un seul document de décisions, conflits tranchés un par un. En attente.
+- 11h20 : fusion lancée. Registre unique = carte/decisions.md (D0-D16 + conflits C1-C6 ; base carnet, cible en apport, chaque décision avec son test de réfutation). Conflit 1 (exemplaires) proposé : refs par brief seule source visuelle ; mesures Reverse_2 en indices seulement, recalculées sur les refs du brief ; garder les 6 planches STATE ; pas de dossier privé. En attente.
+- 11h23 DÉCISION C1 (exemplaires) : « Ça me va » → D2 mis à jour. Suivant : C2 checkpoint.
+- 11h25 C2 proposé : checkpoint = livraison non bloquante + 3 arrêts préalables cible ; création ouverte avec personne présente : arrêt court après 1er écran brut + planche ; app/outil : aucun arrêt. En attente.
+- 11h25 DÉCISION C2 (checkpoint) : « Ça me va » → D11 mis à jour. Suivant : C3 classement.
+- 11h27 C3 proposé : questions but + portée (support = web par défaut) ; mode DÉDUIT (retouche → léger ; créer outil/texte → moyen ; créer vitrine/affiche/identité → complet), affiché au checkpoint, corrigeable. En attente.
+- 11h35 Vérif C3 faite (carte/verif-C3.md) : proposition tient + 3 ajouts (système, protection de niveau, hybrides). En attente.
+- 11h31 DÉCISION C3 (classement) : OUI + 3 ajouts → D12. Suivant : C4 seuils de réduction.
+- 11h40 C4 vérifié (carte/verif-C4.md), proposition envoyée. En attente.
+- 11h37 C4 avis : adopter + 2 réglages (refs choisies par l'agent → alerte plafonnée aux seuils 5/4 ; contre-version réduite comptée dans le max 2, premier écran seulement). En attente de validation.
+- 11h35 DÉCISION C4 : OUI avec 2 réglages → D16. Suivant : C5 ampleur du banc.
+- 11h40 C5 proposé : banc en 2 paliers (P1 : briefs app Run 26 + atelier vélo, micro-runs P6, modèle moins cher + 1 paire de confirmation, arrêt anticipé, aveugle avec égalité/les deux mauvais, coût relevé ; règle écrite d'avance. P2 : retouche + refonte B5 + 1 run complet par bras gagnant). Toujours À LA FIN. En attente.
+- 11h38 DÉCISION C5 : « Ça me va » → D6. Suivant : C6 périmètre médiums.
+- 11h42 C6 proposé : cœur garde question support (web défaut) + règle d'honnêteté V1.8 ; garder l'épreuve logo ; aucune règle par support avant palier 1, puis le plus demandé. Question posée : quel support après le web ? En attente.
+- 11h50 Recherche C6 faite (carte/recherche-C6.md). Proposé : ordre après web = écrans d'app mobile, puis slides/visuels réseaux, puis identité/affiche ; CLI en dernier. En attente.
+- 11h55 Vérif C6 dans V1.8 faite : ordre révisé proposé (web + écrans mobiles + pages commerce/prix, aujourd'hui hors périmètre ; puis formats fixes slides/visuels ; identité = outil existant ; natif/CLI plus tard).
+- 11h45 DÉCISION C6 : OUI → D17. Les 6 conflits carnet/cible sont tranchés. Restent : écart 3 (compréhension du brief, I1), écart 2 (poids mort), phase 1 (lignes par étape du cœur, asserts auto-écrits, index compressé), I9.
+- ~12h Écart 3 vérifié + recherche (carte/ecart3-brief.md), proposition « hypothèse porteuse » envoyée. En attente.
+- 11h50 DÉCISION écart 3 : « Ça me va » → D18 (hypothèse porteuse). Suivant proposé : écart 2 (poids mort).
+- ~12h05 Écart 2 mesuré (carte/ecart2-poids.md), proposition 3 paniers envoyée. En attente.
+- 11h55 Junior veut des recherches ciblées et à jour, croisements, comparaisons. Règle convenue : rechercher pour UNE décision précise ; ouvrir la source d'origine et la dater ; faits de nos runs avant avis externes ; chercher des mécanismes, pas copier. Appliqué : hooks Claude Code (additionalContext après outil, hooks dans la skill) → panier 2 mécanisable. Écart 2 (3 paniers) en attente de validation.
+- 11h56 DÉCISION écart 2 : OUI → D19 (3 paniers). Restent phase 1 : asserts écrits par l'agent, lignes par étape du cœur, index compressé ; I9.
+- ~12h15 Asserts vérifiés + recherche (carte/asserts.md), proposition envoyée. En attente.
+- 12h15 Exemple Run 21 (8 graisses, 60 €) vérifié dans protocole.md : correct.
+- 12h00 DÉCISION asserts : « Ça me va » + élargir → D20 avec contrôle de réalité (Run 22 a livré l'erreur d'arrondissement du brief). Junior : penser large, vérifier, rassurer, pas juste affirmer. Restent : lignes par étape du cœur, index compressé, I9.
+- ~12h10 Lignes par étape proposées (carte/etapes.md) : 6 étapes, 1 ligne chacune liée à un échec observé. En attente.
+- 12h06 DÉCISION étapes : « Ça me va » → D21. Suivant : index compressé concret, puis I9.
+- 12h15 Index compressé : brouillon 1,26 Ko (carte/index-brouillon.txt) vs §10 8 k ; source Vercel vérifiée. En attente.
+- 12h33 DÉCISION index : validé → D22. PHASE 1 BOUCLÉE. I9 : Junior dit OUI (apprendre des choix), demande mon avis.
+- 12h40 I9 avis envoyé (carte/I9-apprendre.md) : oui, apprendre corrections + cadre, pas imposer le goût. En attente.
+- 12h40 DÉCISION I9 : OUI → D23 (carnet de goût = juge caché accepté). Junior demande de sauvegarder nos travaux dans le dépôt (choix laissé à Hark) : branche carnet-hark, dossier _carnet_hark/carte/.

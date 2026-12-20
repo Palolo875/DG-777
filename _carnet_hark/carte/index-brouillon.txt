@@ -1,0 +1,9 @@
+[DG|index]|lire: read_route.py ROUTE|IMPORTANT: sur une décision visuelle, lis la route avant de suivre ton habitude
+|1 brief: vague→EXTERNAL-START|commerce,service sans contenu→FIRST-OBJECT|chiffres,dates d'exemple→FIRST-OBJECT
+|2 regarder: refs→parcours references|trame,voisin→BIBLIOTHEQUE/SELECT|sujet,idée ouverte→CRAFT/CFT-01
+|3 décider: direction ouverte→CREATIVE-BOOT,VISUAL_TARGET,DIVERGENCE|modale à nommer→TOOLS/CONVERGENCE|identité→IDENTITY,parcours identite
+|4 construire: titre,typo→TYPE,TYPE-VOIX|couleur,donnée→CRAFT/CFT-05|texte sur image→CRAFT/CFT-03|ordre de composition→BIBLIOTHEQUE/SEQUENCE|formulaire→BIBLIOTHEQUE/CONTRACTS|mobile→TECH (Adapter une interface mobile)|achat,prix,panier→UI-UX-REALITY (flux sensible)
+|4 signaux: photo introuvable,banque refusée→SOURCE|asset manquant→ASSET-ROUTE|état manquant(vide,chargement,erreur,long)→STATE,CONTEXT|interaction,transition→TECH
+|5 regarder: défaut dominant→ATELIER-EDITION|rendu→parcours verifier|œil séparé→parcours critique|finition→STATE
+|6 livrer: checkpoint→cœur §livrer|non-web→TECH (5 responsabilités de preuve)
+|atelier(hors run): RUN_CARD,PIPELINE-DIRECTION,HANDOFF,GATE-B,STATUS,DOUBLE-LOOP,CHARGE,CLOSE-PACKAGE
