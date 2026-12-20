@@ -69,3 +69,15 @@ Règle : fond = conteneur opaque le plus profond couvrant ≥ 80 % du viewport (
 | copilot.money / honeydue.com / tricount.com | #ffffff / #ffffff (visible 38 %) / #ffffff (grille) | #ffffff / #000000 / #ffffff |
 - Verdict D35 de Run 26 contre ses 3 références inchangé aux deux largeurs : fond_creme, rouille_terracotta, serif_titre absents → inversion, code 1.
 - Seuils 80 % / 15 % / 40 % = hypothèses, à caler sur les références du banc.
+
+## medianes.py brouillon 1 — médiane des références (D16, feu vert de Junior 20/12 18h37)
+Enveloppe sans modifier DG : V1.8 parcours.mesures_page (mesure de verifier --refs : tailles, couleurs de texte, page entière) + JS de Reverse_2 decompose.py (axes d'alignement). Page et références mesurées par le même instrument, même largeur. --origine-refs agent → seuil plafonné à 5 tailles / 4 couleurs ; humain → médiane telle quelle. Référence illisible → nommée NON VÉRIFIÉE, médiane PARTIELLE annoncée, code 2 ; aucune lisible → repli 5 / 4, axes non fixés, code 2. Toujours alerte (contre-version réduite), jamais bloquant. porte.py accepte --seuils T,C (défaut 5,4 sans références).
+| Cas | Seuils | Résultat | Code |
+|---|---|---|---|
+| Run 26 (1440) vs copilot / honeydue / tricount, agent | médiane 12 tailles / 5 couleurs → plafonnée 5 / 4 ; axes 17 | 6 tailles, 5 couleurs → 2 alertes | 1 |
+| idem, humain | 12 / 5 / 17 | aucune alerte | 0 |
+| Run 26 vs tricount + honeydue + URL morte, humain | partielle 2/3 : 8 / 4,5 / 10 | 1 alerte (5 couleurs) + NON VÉRIFIÉ | 2 |
+| Run 26 vs 2 références illisibles, agent | repli 5 / 4, axes non fixés | 2 alertes + NON VÉRIFIÉ | 2 |
+| Sans DG (390) vs Run 26, humain | 6 / 5 / 5 | 11 tailles, 13 couleurs, 13 axes → 3 alertes | 1 |
+- Le plafond agent change le verdict sur Run 26 (2 alertes contre 0) : une référence chargée (copilot.money, 18 tailles, 31 couleurs) aurait couvert le bruit du rendu.
+- Limites : (1) axes d'alignement comptés sur la page entière : une longue landing (copilot 53 axes) face à un écran d'app court n'est pas comparable → même biais landing vs app que refs.py, à lire au banc ; (2) deux instruments pour les tailles/couleurs : porte.py compte 6 couleurs sur Run 26 à 390, mesures_page 5 à 1440 ; sans DG 15 tailles (porte) contre 11 (mesures_page, entiers arrondis) → à unifier avant le banc, sinon un seuil médiane est comparé à une autre mesure ; (3) decompose.py n'est pas dans le zip V1.8 : chemin --decompose (branche claude/chat-session-bfv0no, claude/suivi/Reverse_2/decompose.py), sinon axes NON VÉRIFIÉS.

@@ -13,8 +13,8 @@ format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ
 Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas pu s'exécuter.
 Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint.
 
-Usage : porte.py PAGE.html --mode app|site [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
-Non outillé ici : médiane des références (D16), marqueurs dans les références (D35).
+Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
+Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
 """
 import argparse, colorsys, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -121,9 +121,13 @@ def main():
     ap.add_argument("--mode", choices=["app", "site"], required=True, help="app : 390 px ; site/dashboard : 390 et 1440 px (D33)")
     ap.add_argument("--assert", dest="asserts", action="append", default=[])
     ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", "/tmp/v18/scripts"))
+    ap.add_argument("--seuils", help="T,C : seuils tailles,couleurs donnés par medianes.py (D16) ; défaut 5,4 sans références")
     ap.add_argument("--reset", action="store_true", help="remet le compteur de tours à zéro pour cette page")
     a = ap.parse_args()
 
+    global PLAFOND_TAILLES, PLAFOND_COULEURS
+    if a.seuils:
+        PLAFOND_TAILLES, PLAFOND_COULEURS = (int(float(x)) for x in a.seuils.split(","))
     page = Path(a.page).resolve()
     compteur = page.parent / f".porte-{page.stem}.json"
     if a.reset and compteur.exists():
