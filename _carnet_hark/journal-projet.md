@@ -60,3 +60,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 12h33 DÉCISION index : validé → D22. PHASE 1 BOUCLÉE. I9 : Junior dit OUI (apprendre des choix), demande mon avis.
 - 12h40 I9 avis envoyé (carte/I9-apprendre.md) : oui, apprendre corrections + cadre, pas imposer le goût. En attente.
 - 12h40 DÉCISION I9 : OUI → D23 (carnet de goût = juge caché accepté). Junior demande de sauvegarder nos travaux dans le dépôt (choix laissé à Hark) : branche carnet-hark, dossier _carnet_hark/carte/.
+- 12h41 Sauvegarde prête : commit local 9ed7143 dans /tmp/dg branche carnet-hark (_carnet_hark/carte/ + journal-projet.md), non poussé ; carte de connexion GitHub présentée. Après connexion : recopier carte/ (fichiers peut-être modifiés depuis), commit, push origin carnet-hark. /tmp peut être effacé : recloner si besoin.
