@@ -1,0 +1,26 @@
+# REPRISE — DG amélioré (état au 20/12/2026 ~17h00 WAT)
+Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié.
+
+## Où en est-on
+- Registre de décisions : carte/decisions.md, D0 à D36 (D3 et D29 alignés sur D33/D35). Une décision = source + test de réfutation.
+- Journal daté : journal-projet.md ; récit : carnet.md.
+- Cœur écrit (brouillon 1.2 + convention data-accent-role) : coeur/SKILL.md (version agent, ~5,9 Ko, index compris, 25/25 codes vérifiés), coeur/coeur-annote.md (version relecture avec les Dxx), coeur/index.txt.
+- Outils (coeur/outils/, testés, voir RESULTATS.md) :
+  - porte.py : porte de fin, bloquant mécanique / alerte de style, tous les débordements, --mode app (390) | site (390+1440), compteur 3 tours → NON RÉSOLU, code 0/1/2.
+  - refs.py : marqueurs de vague du rendu contre les références (D35), rendu réel (fond opaque, police rendue), référence illisible = NON VÉRIFIÉ.
+  - fixtures/ : piège mini-run-01 (3 débordements) + corrigé, accents.html.
+- Micro-test (14h03) : microtest/ (X = sans DG, Y = Run 26 ; jugé « Y plus propre, X plus de fonctionnalités »).
+
+## Méthode (workflow de Junior)
+Un sujet à la fois ; vérifier dans le paquet, les runs et toutes les branches avant d'affirmer ; recherche ciblée datée ; proposer avec un test de réfutation ; Junior tranche ; consigner (decisions.md + journal + carnet) et pousser sur carnet-hark.
+
+## Pour relancer les outils
+1. V1.8 : dézipper Design_Governance_V1_GITHUB_R2026-11-25k.zip (branche claude/chat-session-bfv0no) dans /tmp/v18 (ou --v18 CHEMIN / DG_V18_SCRIPTS).
+2. pip install playwright ; python3 -m playwright install chromium ; python3 -m playwright install-deps chromium.
+3. Derrière un proxy : refs.py lit HTTPS_PROXY (identifiants compris) et ignore les erreurs de certificat.
+4. Exemples : python3 porte.py fixtures/piege-mini-run-01.html --mode site ; python3 refs.py PAGE.html --ref https://... --ref https://...
+
+## Prochaines étapes
+1. Outillage restant : compteur d'appels (D5), rayons emboîtés, médiane des références (D16) ; déclencheur œil séparé déjà dans porte.py.
+2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28).
+3. Les deux questions que seul le banc tranche : STANDARD tient-il ≤1,5× (D5) avec D34-D36 ? D36 bride-t-il une idée forte hors convention (« la ligne » de Run 26) ?
