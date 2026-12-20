@@ -82,3 +82,33 @@
 
 **Tranché par Junior (20/12 23h27, D38)** : tout validé. Garde-fou : le cœur reste autour de 6,5-7 Ko ; seule la ligne de prise de brief entre au cœur, le reste va en micro-fiches à la demande ou dans porte.py.
 **Reste en file** : extraction réelle des micro-fiches (lots 1 et 2) ; ancres CREATIVE-BOOT et VISUAL_TARGET de l'index à rediriger au moment où leur prose sera coupée ; trou D10 (états critiques, contenus d'exemple) à outiller dans porte.py ; CONVERGENCE avant 2027-01.
+
+---
+
+# Tri V1.8 — lot 3 : design/savoir/ restants (8 fichiers, ~97 Ko) — CLOS (D39)
+20/12/2026 ~23h45 WAT. Tri de Junior en entrée ; aucun fichier V1.8 touché, aucun run. Avec ce lot, design/savoir/ et design/direction/ sont triés en entier.
+
+**Index du cœur.** 6 routes de ce lot : SAVOIR/CONTEXT/Accessibilité, SAVOIR/IDENTITY, SAVOIR/TECH/Adapter, /Mettre, /Traduire, SAVOIR/SOURCE/Routes. Toutes gardées par le tri.
+
+| Fichier · section | Tri de Junior | Nuance Hark | Statut |
+|---|---|---|---|
+| contexte · accessibilité, responsive, performance, motion | micro-fiche à la demande | d'accord ; 2e relecture : charger seulement « ce qui se décide en concevant » (320 px, zoom 400 %, espacement 1.4.12, ordre DOM = visuel, focus 2.4.11, cibles 24/44 px) ; porte.py ne teste ni 320 px, ni l'ordre de lecture, ni l'espacement | accord, file d'outillage → VALIDÉ |
+| contexte · contextes à fort enjeu | (dans la micro-fiche) | source de la liste « flux sensible » de D12 ; à garder nommément, 1 ligne | accord, à nommer → VALIDÉ |
+| identite | micro-fiche, mode identité | d'accord | accord → VALIDÉ |
+| techniques · Adapter, Mettre, Traduire | 3 micro-fiches | d'accord | accord → VALIDÉ |
+| techniques · socle et amélioration progressive (veille 2026-10, échéance 2027-04) | non nommé | 2e relecture : porte.py et check_render n'observent que Chromium ; une propriété récente (corner-shape, animations au défilement) passe la porte sans être vue ailleurs | 1 ligne dans la fiche porte → VALIDÉ |
+| techniques · Chercher une méthode | non nommé | D38 (HON-03) y renvoie : technique non sûre = chercher la méthode avant de coder (source primaire datée, essai isolé) | 1 ligne → VALIDÉ |
+| images-et-sources · Routes par rôle (dont calibration culturelle) | garder | d'accord ; la calibration locale de D38 renvoie ici (l. 96) | accord → VALIDÉ |
+| images-et-sources · provenance d'un asset généré (l. 108) | non nommé | 2e relecture : généré, retouché ou humain, outil et date dans la trace ; jamais présenté comme propriété du client | avec Diriger une génération → VALIDÉ |
+| images-et-sources · Diriger une génération | coupé | pépite pour I3 et l'image-first : le prompt part de la direction déclarée (objet de preuve, cadrage avec zone calme, lumière, à éviter = la modale), 3-4 variantes choisies sur planche, défauts de génération écartés, image marquée générée ; D38 cite déjà son coût | micro-fiche à la demande → VALIDÉ |
+| images-et-sources · DESIGN-ATLAS, test d'utilité de l'ancre, recherche orientée décision, curer | hors-run / coupé | d'accord (test de l'ancre déjà au cœur) | accord → VALIDÉ |
+| systeme-de-design | optionnel | d'accord ; utile seulement en multi-écrans | accord → VALIDÉ |
+| styles · profils, dials, taxonomie | hors-run | d'accord (les dials renvoient aux axes de CFT-02, déjà coupés ; les dimensions du registre sont recopiées dans DIVERGENCE) | accord → VALIDÉ |
+| styles · vocabulaire à rendre observable (« propre », « premium », « élégant », « moderne »… insuffisants seuls) | coupé | pépite pour I3 et le checkpoint en clair : Z a été jugé « propre » ; la table dit par quoi préciser chaque mot faible | 1 ligne + table en micro-fiche → VALIDÉ |
+| fondements · FND-01, compromis, cadrage | hors-run | d'accord (condensés par le cœur) | accord → VALIDÉ |
+| fondements · singularité + « classique et expressif » | hors-run | pépite pour I3 : le genre se reconnaît au premier regard, l'écart porte sur 1 ou 2 dimensions choisies (matière, typo, couleur, échelle) ; c'est la mécanique de D1 dite en geste, et la source du test du concurrent | 2 lignes, fiche I3 → VALIDÉ |
+| fondements · premium perçu | hors-run | gardé via la table du vocabulaire (ligne « premium ») | accord → VALIDÉ |
+| connexions (C01-C09) | couper / archiver | d'accord : carte interne V1.8 | accord → VALIDÉ |
+| README | — | rien | accord → VALIDÉ |
+
+**Tranché par Junior (20/12 23h43, D39)** : les 7 points validés ; rien n'entre au cœur. Singularité + « classique et expressif », vocabulaire observable et Diriger une génération alimentent la fiche I3 (carte/I3-studio.md).
