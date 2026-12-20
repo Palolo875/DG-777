@@ -44,7 +44,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ## 5. Regarder le rendu
 - Rends dans un navigateur, capture, mesure : 390 px pour un écran d'app mobile ; 390 + 1440 px pour site et dashboard. (D33)
   - Évite : défauts desktop invisibles à 390.
-- Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil. (D10, D30, D33, D34)
+- Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
 - Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, nombre d'accents, comparés aux références → contre-version, jamais refus. (D16, D33)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
@@ -52,7 +52,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : critique de son propre rendu sans effet ; coût hors D5.
 
 ## 6. Livrer
-- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût. Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
+- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût et dépassement éventuel du budget du mode (D5, ajout Junior 16h25). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
   - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
 - Budget : coût relatif au modèle seul, LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
   - Évite : Run 26 ≈ 18× les tours du modèle seul.
@@ -66,8 +66,8 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 4. Déclencheur de l'œil séparé (≥2 alertes ou flux sensible). D34.
 5. Compteur de coût (appels) affiché au checkpoint. D5.
 
-## Incohérence à trancher
-- D3 dit encore « modale IA bloquante si ≥2 marqueurs ». D33/D35 en font une alerte → contre-version. D29 a été aligné à 16h00, pas D3. Proposition : amender D3 de la même façon.
+## Incohérence
+- D3 aligné sur D33/D35 le 20/12 16h25 (Junior). Plus de contradiction connue dans le registre.
 
 ## Questions que seul le banc D6 tranchera
 1. STANDARD tient-il ≤1,5× (D5) avec D34 + D35 + D36 ?

@@ -29,7 +29,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 5. Regarder le rendu
 - Rends dans un navigateur et capture : 390 px pour un écran d'app mobile ; 390 et 1440 px pour un site ou un dashboard.
-- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`parcours.py verifier`, sortie 0/1).
+- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`parcours.py verifier`, sortie 0/1). Si un bloquant persiste après trois tours, arrête la boucle et signale-le NON RÉSOLU en tête du checkpoint.
 - Alerte = plus de 5 tailles, plus de 4 couleurs de texte, rayons non emboîtés, accents multiples, comparés aux références. Une alerte appelle une contre-version, jamais un refus.
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit la capture et le brief avant tout journal, nomme 3 défauts localisés, puis rend un verdict fermé en deux tours au plus.
 
@@ -40,7 +40,7 @@ Le checkpoint est la livraison ; n'attends pas de réponse. Dans cet ordre, cour
 - ce qui est vérifié et ce qui ne l'est pas ;
 - œil séparé : déclenché, ou « non déclenché (0-1 alerte) » ;
 - contre-versions (2 au plus) et autres directions, une ligne chacune ;
-- coût (appels).
+- coût (appels), et signale s'il dépasse le budget du mode.
 Sans réponse, la version principale tient. Choisir une autre esquisse ou direction est une retouche, pas un nouveau run.
 Budget par rapport au modèle seul : LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu y gagne.
 
