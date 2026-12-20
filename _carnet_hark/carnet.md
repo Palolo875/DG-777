@@ -173,3 +173,8 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 ## Cœur — sujet 4 : planche (20/12 16h10)
 - DÉCISION Junior : D36. DIRECTION garde la planche de 4. STANDARD : 3 directions écrites (avec charpente), piste rendue = convention du genre tirée des réfs, les 2 autres en 1 ligne au checkpoint.
 - Les 4 sujets du cœur sont tranchés (D33-D36). Suivant : écrire le cœur.
+
+## Cœur — brouillon 1 (20/12 ~16h40)
+- Écrit dans _carnet_hark/coeur/ : SKILL.md (agent, 5,56 Ko), coeur-annote.md (relecture), index.txt. 25/25 codes vérifiés.
+- À trancher : D3 dit encore « modale bloquante si ≥2 marqueurs » (contredit D33/D35).
+- En attente de la relecture de Junior.

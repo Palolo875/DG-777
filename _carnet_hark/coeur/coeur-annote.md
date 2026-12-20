@@ -1,0 +1,74 @@
+# Cœur DG amélioré — version annotée (relecture Junior + Hark)
+Brouillon 1, 2026-12-20 ~16h40. Non validé. Ne touche pas à DG.
+Version agent sans renvois : `SKILL.md` (même dossier). Index : `index.txt` (= carte/index-v2.txt, 33/33 codes vérifiés).
+Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé qu'elle corrige ; une ligne sans échec observé sort du cœur.
+
+---
+
+## 0. Promesse et ordre
+- Livrer un rendu de niveau studio dès la première proposition, dire ce qui est prouvé et ce qui ne l'est pas. Ordre : juste, puis coût, puis désirable. (D0)
+  - Évite : démo ou page déguisée livrée comme produit fini.
+- Le juste se corrige toujours ; le goût ne s'interdit jamais, il se discute par contre-version (max 2). (D3, D33)
+  - Évite : règles de style transformées en refus.
+- Lis la route de l'index avant de suivre ton habitude sur une décision visuelle. (D22, D26)
+  - Évite : savoir présent dans le paquet mais jamais ouvert (Run 26 : 1 recette lue sur 25, cible).
+
+## 1. Lire le brief
+- Classe par but (outil, convaincre, lire, identité) et portée (retoucher, créer, refaire, briques) → mode LITE / STANDARD / DIRECTION ; flux sensible (paiement, santé, consentement, accès) jamais LITE. Support : web par défaut. (D12, D17)
+  - Évite : Run 26 mal classé.
+- Écris 2-3 hypothèses public / usage / situation et marque LA porteuse. Pas de question avant build, sauf personne présente + création ouverte + bifurcation. (D18)
+  - Évite : brief vague (Run 24) lu d'une seule façon sans le dire.
+- Tire du brief les tests littéraux (une règle = un test, valeurs du brief, jamais recalculées depuis la page). Contrôle de réalité : faits locaux (date↔jour, somme = total) bloquants ; faits externes (adresse↔code postal) marqués NON VÉRIFIÉ. (D20, D32)
+  - Évite : Run 22 a livré l'erreur Lyon 1er/9e du brief.
+
+## 2. Regarder avant de dessiner
+- Prends 2-3 références réelles du genre (de la personne, sinon les tiennes) : seule source de style. Note pour chacune ce que tu lui prends et ce que tu t'interdis ; pas la même référence que le brief précédent. (D2, D31)
+  - Évite : style tiré de l'habitude du modèle, pas du genre.
+- Test du voisin, 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici, et ce que tes derniers rendus ont déjà fait. En app, la charpente suit la convention. (D1, D15)
+  - Évite : mini-runs 01 et 02, même squelette ; habitude connue du modèle : fond crème, terracotta, serif, prénoms Léa & Malik (micro-test 14h03, les deux bras).
+
+## 3. Décider
+- DIRECTION : planche de 4 esquisses rendues, dont la modale. STANDARD : 3 directions écrites (palette, typo, objet central, charpente, ce qu'on refuse), modale nommée, charpentes différentes ; rends la convention du genre tirée des références. LITE : une direction. (D1, D36)
+  - Évite : 3 variantes de peau sur un même squelette ; un agent qui choisit seul parmi ses idées (MDPI 2026 : recoupement avec l'humain < hasard).
+- Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Non → revoir. (D24)
+  - Évite : Run 25, ficelle, tampon, étiquettes au premier degré.
+- Marqueur de vague relevé et absent des références (mesuré sur les références capturées) → la version des références devient la principale, la version au marqueur devient la contre-version. (D35, D29)
+  - Évite : Run 26, « crème et serif gardés à l'atelier » par l'agent lui-même, alors que V1.8 les nommait.
+
+## 4. Construire
+- Vrai texte, vraie typo comparée sur le vrai titre, contenus d'exemple marqués comme tels, aucun faux signe de preuve. (D3, D10)
+  - Évite : faux réalisme (montants, badges « vérifié » inventés).
+- Les savoirs rares (photo introuvable, état manquant, formulaire, achat) se lisent quand la situation arrive, via l'index. (D19, D22)
+  - Évite : 33 Ko lus d'office (V1.8), 197 tours.
+
+## 5. Regarder le rendu
+- Rends dans un navigateur, capture, mesure : 390 px pour un écran d'app mobile ; 390 + 1440 px pour site et dashboard. (D33)
+  - Évite : défauts desktop invisibles à 390.
+- Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil. (D10, D30, D33, D34)
+  - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
+- Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, nombre d'accents, comparés aux références → contre-version, jamais refus. (D16, D33)
+  - Évite : style bloqué à tort ; ou alerte sans conséquence.
+- Œil séparé (écran neuf, capture + brief avant tout journal, 3 défauts localisés avant verdict, verdict fermé ≤2 tours) : systématique en DIRECTION ; en STANDARD sur ≥2 alertes ou flux sensible. (D14, D25, D34)
+  - Évite : critique de son propre rendu sans effet ; coût hors D5.
+
+## 6. Livrer
+- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût. Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
+  - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
+- Budget : coût relatif au modèle seul, LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
+  - Évite : Run 26 ≈ 18× les tours du modèle seul.
+
+---
+
+## À outiller (pas encore dans V1.8)
+1. Mesure des références : fond, polices et marqueurs de vague (V1.8 `mesures_contre_refs` ne lit que tailles, couleurs de texte, sections…). Requis par D35.
+2. Largeurs selon le mode dans `verifier` (V1.8 rend 1440/768/390 d'office). D33.
+3. Séparation bloquant / alerte dans la sortie de `verifier` (0/1 seulement sur le mécanique). D30, D33.
+4. Déclencheur de l'œil séparé (≥2 alertes ou flux sensible). D34.
+5. Compteur de coût (appels) affiché au checkpoint. D5.
+
+## Incohérence à trancher
+- D3 dit encore « modale IA bloquante si ≥2 marqueurs ». D33/D35 en font une alerte → contre-version. D29 a été aligné à 16h00, pas D3. Proposition : amender D3 de la même façon.
+
+## Questions que seul le banc D6 tranchera
+1. STANDARD tient-il ≤1,5× (D5) avec D34 + D35 + D36 ?
+2. D36 bride-t-il une idée forte hors convention (type « la ligne » de Run 26) ?
