@@ -35,6 +35,14 @@ Base : carnet Hark (décisions validées par Junior). Apport : cible design-syst
 
 | D23 | I9 : apprendre les corrections (hypothèse corrigée, contre-version choisie, refus), pas le goût en général ; portée projet/marque vs personne (façon de travailler seulement) ; goût appris = au plus 1 des 2 contre-versions ; notes visibles, datées, modifiables, brief prioritaire ; carnet de goût privé = juge caché au banc P2, jamais lu par un agent en run | I9 tranché 20/12 12h40 (carte/I9-apprendre.md) | — | taux de choix non amélioré ou variété réduite au banc |
 
+| D24 | Anti-gadget : test du décor retiré à l'étape 3 (Décider) et dans la critique : sans la métaphore littérale (ficelle, tampon, cadran…), la page reste-t-elle claire et crédible ? Non → le décor porte la page, le revoir | Relecture externe validée 20/12 13h42 ; vérifié Run 25 (étiquette d'atelier au premier degré : ficelle, tampon « Même matin », étiquettes répétées sur la frise ; esquisses A étiquette, B cadran, C pierre) | — | gadget livré malgré le test ; ou test qui fait retirer une métaphore qui portait du contenu |
+
+| D25 | Œil séparé (D14) : nommer 3 défauts ou tics IA visibles avant tout verdict, chacun pointé à un endroit précis de la capture ; « mineur » permis (pas de défaut inventé). Banc D6 : strictement comparatif par paire anonymisée, jamais de note absolue | Relecture externe validée 20/12 13h42 ; D14 avait déjà le verdict fermé, D6 déjà les paires | EX-12 compatible | défauts inventés ou non localisables ; critique toujours « LIVRER » |
+
+| D26 | Index (D22) en codes complets (SAVOIR/, DIRECTION/, ACTION/, BIBLIOTHEQUE/) et en sous-sections (CODE/Début-du-titre) ; chaque ligne vérifiée en exécutant read_route.py avant de figer | Relecture externe validée 20/12 13h42 ; vérifié V1.8 R2026-11-25k : 27 des 30 codes du brouillon échouaient (« locator inconnu »), seuls BIBLIOTHEQUE/ passaient ; routes servies entières jusqu'à 22,7 k (SOURCE). index-v2.txt : 33/33 codes OK, 1,63 Ko, plus grosse route du chemin DIVERGENCE 12,8 k (sans sous-section) | EX index compatible | code qui échoue ; route servie > ~8 k sans raison |
+
+| D27 | mini-run-01 (Presse Kéro, 3 débordements horizontaux à 390 px : sous-ligne d'en-tête, bouton secondaire, bandeau du spécimen) = fixture de régression gratuite pour la porte de fin D10, avant le palier 1 du banc | Relecture externe validée 20/12 13h42 ; vérifié sur capture-390 du zip cible | EX-10 compatible | porte qui laisse passer un des 3 débordements |
+
 ## Conflits à trancher (un par un)
 C1 Exemplaires — TRANCHÉ 11h23 (voir D2) · C2 Checkpoint — TRANCHÉ 11h25 (voir D11) · C3 Classement — TRANCHÉ 11h31 (voir D12) · C4 Seuils — TRANCHÉ 11h35 (voir D16) · C5 Banc — TRANCHÉ 11h38 (voir D6) · C6 Périmètre — TRANCHÉ 11h45 (voir D17). TOUS LES CONFLITS TRANCHÉS.
 
