@@ -53,6 +53,8 @@ Base : carnet Hark (décisions validées par Junior). Apport : cible design-syst
 
 | D32 | Contrôle de réalité (D20) en deux classes : locaux déterministes (date↔jour, somme = total, doublons incohérents) → peuvent bloquer ; faits externes (adresse↔code postal…) → « NON VÉRIFIÉ » tant qu'aucune source ou outil ne les a confirmés, signalés sans bloquer | 2e relecture validée 20/12 13h49 | — | fausse alerte externe présentée comme vérifiée ; erreur locale non bloquée |
 
+| D33 | Étape 5 du cœur (Regarder le rendu) : rendre dans un navigateur, capturer, mesurer. Bloquant = cassé mécanique seulement (débordements, contrastes, tests littéraux D20/D32). Alerte face aux références = tailles, couleurs, rayons emboîtés, nombre d'accents → contre-version, jamais refus (D3, D16). Largeurs : 390 px seul en écran d'app mobile ; 390 + 1440 px en site et dashboard (OPERATE, PERSUADE). Étape 6 : « écarts vérifiés / NON VÉRIFIÉS » | Sujet 1 du cœur tranché 20/12 15h42 (3e relecture externe : style rendu bloquant par erreur de Hark à 15h16) | — | style bloqué au banc ; défaut desktop manqué hors mobile |
+
 | D6 amendé | Un petit brief de retouche (ITER) entre au palier 1, car D7 (choisir une esquisse = retouche bon marché) et la portée « retoucher » de D12 en dépendent ; jamais testé (verif-C3.md) | 2e relecture validée 20/12 13h49 | EX-20 adapté | retouche coûte ≥ un run |
 
 ## Conflits à trancher (un par un)

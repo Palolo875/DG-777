@@ -156,3 +156,7 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 - Proposition : pas de nouvelle passe ; resserrer à 5 tailles / 4 couleurs de texte (signal de goût, pas bloquant) ; « sans correction ni raison » → « sans correction ni contre-version » (cohérent décision signaux). À éprouver au banc. En attente.
 - 04h31 DÉCISION Junior : OUI passe de réduction — pas de nouvelle étape ; seuils resserrés à 5 tailles / 4 couleurs de texte (signal de goût + contre-version) ; « sans correction ni raison » → « sans correction ni contre-version ». À éprouver au banc.
 - Reste Phase 1 : lignes par étape du cœur ; asserts écrits par l'agent ; index compressé concret.
+
+## Cœur — sujet 1 : mesurer le rendu (20/12 15h42)
+- DÉCISION Junior : D33. Étape 5 rend dans un navigateur, capture, mesure. Bloque seulement le cassé mécanique (débordements, contrastes, tests littéraux). Le style (tailles, couleurs, rayons, accents) = alerte face aux réfs → contre-version. 390 px en app mobile ; 390 + 1440 px en site/dashboard. Étape 6 : écarts vérifiés / NON VÉRIFIÉS.
+- Suivant : sujet 2, budget D5 et œil séparé en STANDARD.
