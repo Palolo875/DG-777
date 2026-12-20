@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 2, 2026-12-20 (mono : police inconnue → None ; marqueur du rendu non classé → code 2).
+"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 3, 2026-12-20 (fond de page d'abord, grille en repli ; mono : police inconnue → None ; marqueur du rendu non classé → code 2).
 
 Lit le RENDU, pas le CSS déclaré :
-  - fond : premier fond opaque sous plusieurs points de l'écran (rgba transparent remonté jusqu'au parent) ;
+  - fond : fond opaque du conteneur le plus profond couvrant ≥ 80 % du viewport (html, body, main, .app…) ;
+    ce fond visible sur < 15 % de l'écran (sections opaques empilées) ou absent → vote d'une grille dense 12 × 20 ;
+    visible sur 15-40 % et la grille dit autre chose pour la crème → fond_creme NON VÉRIFIÉ ;
+    la grille de 6 points est affichée si elle voit surtout autre chose ;
   - polices : police réellement rendue (CDP CSS.getPlatformFontsForNode), pas la pile font-family ;
   - couleurs : converties par le navigateur (canvas), tout format.
 Marqueurs mesurés (liste V1.8 CONVERGENCE, partielle) : fond_creme, rouille_terracotta, violet, serif_titre, inter, mono.
@@ -36,9 +39,32 @@ JS = """() => {
   const fondSous = e => { for (let a = e; a; a = a.parentElement) {
       const v = enRgb(getComputedStyle(a).backgroundColor); if (v && v[3] >= 250) return v.slice(0,3); }
     return [255,255,255]; };
-  const fonds = [];
+  // fond de page : 1) conteneur opaque le plus profond couvrant ≥ 80 % du viewport (html/body compris) ;
+  // 2) sinon (sections opaques empilées) vote de la grille de points ; la grille sert aussi de contrôle.
+  const grille = [];
   for (const [x, y] of [[.5,.5],[.2,.3],[.8,.3],[.5,.8],[.1,.9],[.9,.9]]) {
-    const e = document.elementFromPoint(vw*x, vh*y); if (e) fonds.push(fondSous(e)); }
+    const e = document.elementFromPoint(vw*x, vh*y); if (e) grille.push(fondSous(e)); }
+  const couvre = e => { const r = e.getBoundingClientRect();
+    const w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)), h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    return w * h >= vw * vh * .8; };
+  let plein = null, source = 'grille';
+  for (const e of [document.documentElement, document.body, ...document.body.querySelectorAll('*')]) {
+    const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .5 || s.position === 'fixed') continue;
+    const v = enRgb(s.backgroundColor); if (!v || v[3] < 250) continue;
+    if (e === document.documentElement || e === document.body || couvre(e)) {
+      plein = v.slice(0,3); source = e === document.documentElement ? 'html' : e === document.body ? 'body' : 'conteneur ≥ 80 %'; }
+  }
+  // contrôle de recouvrement : part de l'écran (grille dense 12 × 20) où le fond retenu est réellement visible ;
+  // < 25 % → la page est recouverte par des sections opaques → vote de la grille dense
+  const dense = [];
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 20; j++) {
+    const e = document.elementFromPoint(vw*(i+.5)/12, vh*(j+.5)/20); if (e) dense.push(fondSous(e)); }
+  const meme = (a, b) => a && b && a.every((x, k) => Math.abs(x - b[k]) <= 2);
+  const part = plein && dense.length ? dense.filter(c => meme(c, plein)).length / dense.length : 0;
+  let ambigu = false;
+  if (plein && part < .15) { plein = null; source = 'grille (fond de page recouvert à ' + Math.round((1 - part) * 100) + ' %)'; }
+  else if (plein && part < .4) { ambigu = true; source += ', visible sur ' + Math.round(part * 100) + ' % seulement'; }
+  const fonds = plein ? [plein] : dense.length ? dense : grille;
   const accents = [];
   for (const e of document.body.querySelectorAll('*')) {
     const r = e.getBoundingClientRect(); if (r.width === 0 || r.height === 0 || r.top > vh*2) continue;
@@ -66,7 +92,7 @@ JS = """() => {
     if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .5) continue;
     const r = e.getBoundingClientRect(); const b = enRgb(s.backgroundColor);
     if (r.width * r.height > vw * vh * .5 && b && b[3] > 100) voile = true; }
-  return {fonds, accents, texte: document.body.innerText.trim().length, voile};
+  return {fonds, grille, dense, ambigu, source, accents, texte: document.body.innerText.trim().length, voile};
 }"""
 
 
@@ -122,10 +148,14 @@ def mesurer(nav, cible, largeur):
         return {"lisible": False, "raison": type(exc).__name__}
     finally:
         pg.close()
-    fond = max(set(map(tuple, m["fonds"])), key=m["fonds"].count) if m["fonds"] else (255, 255, 255)
+    vote = lambda l: max(set(map(tuple, l)), key=l.count) if l else (255, 255, 255)
+    fond, gr = vote(m["fonds"]), vote(m["grille"])
     h, l, s = hls(fond)
     mk = {}
-    mk["fond_creme"] = 25 <= h <= 60 and l > 0.86 and 0.15 <= s <= 0.9
+    creme = lambda t: (lambda h, l, s: 25 <= h <= 60 and l > 0.86 and 0.15 <= s <= 0.9)(*hls(t))
+    mk["fond_creme"] = creme(fond)
+    if m["ambigu"] and m["dense"] and creme(vote(m["dense"])) != mk["fond_creme"]:
+        mk["fond_creme"] = None  # fond de page peu visible et la grille dit autre chose : on ne tranche pas
     ac = [hls(t) for t in m["accents"]]
     mk["rouille_terracotta"] = any(5 <= a <= 28 and ss > 0.4 and 0.28 < ll < 0.6 for a, ll, ss in ac)
     mk["violet"] = any(255 <= a <= 295 and ss > 0.4 and 0.2 < ll < 0.75 for a, ll, ss in ac)
@@ -135,7 +165,8 @@ def mesurer(nav, cible, largeur):
                       for v in polices.values())
     cp = classe(polices["petit"])
     mk["mono"] = None if cp is None else cp == "mono"
-    return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "polices": polices, "marqueurs": mk}
+    return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "source": m["source"],
+            "grille": None if gr == fond else "#%02x%02x%02x" % gr, "polices": polices, "marqueurs": mk}
 
 
 def proxy():
@@ -167,12 +198,13 @@ def main():
     if not rendu["lisible"]:
         print(f"REFS {Path(a.page).name} : rendu illisible ({rendu['raison']}). NON VÉRIFIÉ.")
         return 2
-    print(f"REFS {Path(a.page).name} · {a.largeur} px · rendu : fond {rendu['fond']}, titre {rendu['polices']['titre']}, corps {rendu['polices']['corps']}")
+    print(f"REFS {Path(a.page).name} · {a.largeur} px · rendu : fond {rendu['fond']} ({rendu['source']}"
+          + (f", la grille de points voit surtout {rendu['grille']}" if rendu.get("grille") else "") + f"), titre {rendu['polices']['titre']}, corps {rendu['polices']['corps']}")
     for u, r in refs.items():
         nom = urllib.parse.urlparse(u).hostname or u
         if r["lisible"]:
             on = [k for k, v in r["marqueurs"].items() if v]
-            print(f"- {nom} : fond {r['fond']}, titre {r['polices']['titre']} ; marqueurs : {', '.join(on) or 'aucun'}")
+            print(f"- {nom} : fond {r['fond']} ({r['source']}), titre {r['polices']['titre']} ; marqueurs : {', '.join(on) or 'aucun'}")
         else:
             print(f"- {nom} : NON VÉRIFIÉE ({r['raison']})")
     illisibles = [u for u, r in refs.items() if not r["lisible"]]
@@ -180,8 +212,11 @@ def main():
     code = 0
     for k, v in rendu["marqueurs"].items():
         if v is None:
-            qui = "petit" if k == "mono" else "titre"
-            print(f"MARQUEUR {k} : NON VÉRIFIÉ (police du {qui} non classée : {rendu['polices'][qui]})")
+            if k == "fond_creme":
+                print(f"MARQUEUR {k} : NON VÉRIFIÉ (fond de page peu visible, {rendu['source']} ; la grille voit {rendu.get('grille') or rendu['fond']})")
+            else:
+                qui = "petit" if k == "mono" else "titre"
+                print(f"MARQUEUR {k} : NON VÉRIFIÉ (police du {qui} non classée : {rendu['polices'][qui]})")
             code = 2 if code != 1 else 1
             continue
         if not v:
@@ -189,7 +224,7 @@ def main():
         dans = [r for r in lues if r["marqueurs"].get(k)]
         inconnus = [r for r in lues if r["marqueurs"].get(k) is None]
         if not dans and inconnus:
-            print(f"MARQUEUR {k} : {len(inconnus)} référence(s) à police non classée → NON VÉRIFIÉ, pas d'inversion")
+            print(f"MARQUEUR {k} : {len(inconnus)} référence(s) où ce marqueur n'est pas mesurable (police non classée ou fond ambigu) → NON VÉRIFIÉ, pas d'inversion")
             code = 2 if code != 1 else 1
             continue
         if dans:

@@ -58,3 +58,14 @@ Lit la trace réelle Claude Code (.jsonl) : tours = réponses distinctes (messag
 | Run 26 déclaré : 197 tours vs 11 (micro-test), 20 vs 3 min, DIRECTION | 17,9× → DÉPASSEMENT | 1 |
 | sans témoin ; fichier non-trace | NON VÉRIFIÉ | 2 |
 - Limites : format Claude Code seulement (Codex, Cursor, chat → chiffres déclarés, marqués « déclaré ») ; le témoin du micro-test a ~11 appels relevés à la main, pas de trace.
+
+## refs.py brouillon 3 — fond de page (tranché par Junior 20/12 18h31)
+Règle : fond = conteneur opaque le plus profond couvrant ≥ 80 % du viewport (html, body, .app…) ; contrôle par grille dense 12 × 20 de la part d'écran où ce fond est visible : < 15 % → vote de la grille dense (sections opaques empilées) ; 15-40 % et la grille dit autre chose pour la crème → fond_creme NON VÉRIFIÉ (pas d'inversion). La grille de 6 points est affichée quand elle voit autre chose.
+| Page | 390 px | 1440 px |
+|---|---|---|
+| Run 26 | #f4f0e8 (.app ≥ 80 %), grille #1f1d1a affichée → fond_creme présent (avant : #1f1d1a, crème ratée) | #e7e0d2 (body, bureau autour de la maquette), crème aussi |
+| fixtures/fond-carte.html (body crème, carte sombre 70vh) | crème visible 20 %, grille sombre → fond_creme NON VÉRIFIÉ, code 2 | idem |
+| fixtures/fond-sections.html (sections sombres empilées sur body crème) | grille, recouvert à 100 % → #101418 | idem |
+| copilot.money / honeydue.com / tricount.com | #ffffff / #ffffff (visible 38 %) / #ffffff (grille) | #ffffff / #000000 / #ffffff |
+- Verdict D35 de Run 26 contre ses 3 références inchangé aux deux largeurs : fond_creme, rouille_terracotta, serif_titre absents → inversion, code 1.
+- Seuils 80 % / 15 % / 40 % = hypothèses, à caler sur les références du banc.
