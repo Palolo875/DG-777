@@ -1,5 +1,15 @@
-# REPRISE — DG amélioré (état au 20/12/2026 ~19h10 WAT)
-Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié.
+# REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
+Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
+
+## Point du 21/12 00h10 (le plus récent ; la suite de ce fichier est l'état du 20/12 19h10)
+- Décisions : carte/decisions.md, D0 à D40. Tri V1.8 terminé : savoir (D37, D39), direction (D38), tableau dans carte/tri-v18.md.
+- Fiche I3 (du « propre » au « niveau studio ») : carte/I3-studio.md v2, validée (D40).
+- Outils : porte.py 5.3 (+ gabarit et typo fine de V1.8 lus, + collisions texte-contrôle) ; oeil.py (œil séparé : parcours critique V1.8 + vignette 390 à 25 % couleur et gris). Prérequis : numpy pillow playwright scipy, V1.8 dézippée (--v18).
+- Cœur : coeur/SKILL.md 6,67 Ko ; garde-fou ~6,5-7 Ko, le nouveau savoir va en micro-fiches ou dans les outils.
+- Suite : trou D10 (états critiques, contenus d'exemple dans la porte) ; extraction réelle des micro-fiches ; revue CONVERGENCE avant 2027-01 ; banc palier 1 (3 bras, ≥ 2 juges, .jsonl), seulement sur demande de Junior.
+- Archive : archive/ (carnet de Hark hors dépôt, notes de recherche, première fusion du lot 1, brief de projet de Hark).
+- Méthode : un lot à la fois ; vérifier dans le paquet avant d'affirmer ; Junior tranche ; consigner (journal-projet + fichier du lot) puis pousser ; pas de run sans demande.
+
 
 ## Où en est-on
 - Registre de décisions : carte/decisions.md, D0 à D36 (D3 et D29 alignés sur D33/D35). Une décision = source + test de réfutation.
