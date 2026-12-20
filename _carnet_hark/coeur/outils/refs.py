@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 1, 2026-12-20.
+
+Lit le RENDU, pas le CSS déclaré :
+  - fond : premier fond opaque sous plusieurs points de l'écran (rgba transparent remonté jusqu'au parent) ;
+  - polices : police réellement rendue (CDP CSS.getPlatformFontsForNode), pas la pile font-family ;
+  - couleurs : converties par le navigateur (canvas), tout format.
+Marqueurs mesurés (liste V1.8 CONVERGENCE, partielle) : fond_creme, rouille_terracotta, violet, serif_titre, inter, mono.
+Règle D35 : un marqueur du rendu absent de TOUTES les références lues → la version des références devient la principale.
+Une référence illisible (erreur, code ≥ 400, page quasi vide, voile > 50 % de l'écran) est NON VÉRIFIÉE :
+tant qu'une référence est illisible, aucun marqueur n'est déclaré absent (pas d'inversion).
+
+Usage : refs.py PAGE.html --ref URL [--ref URL ...] [--largeur 1440]
+Code : 0 rien à inverser ; 1 inversion D35 demandée ; 2 NON VÉRIFIÉ (référence illisible ou mesure impossible).
+"""
+import argparse, colorsys, os, sys, urllib.parse
+from pathlib import Path
+
+SERIFS = ("serif", "garamond", "times", "georgia", "newsreader", "fraunces", "playfair", "literata", "lora",
+          "merriweather", "bodoni", "didot", "tiempos", "sectra", "caslon", "baskerville", "spectral", "crimson",
+          "libre caslon", "cormorant", "ibm plex serif", "pt serif", "noto serif", "source serif", "dm serif",
+          "young serif", "instrument serif", "eb garamond", "charter", "iowan", "palatino", "cambria")
+SANS_SURS = ("sans", "grotesk", "grotesque", "inter", "helvetica", "arial", "roboto", "figtree", "manrope", "geist",
+             "sf pro", "system-ui", "segoe", "work sans", "dm sans", "poppins", "montserrat", "archivo", "hanken", "matter", "proxima",
+             "circular", "graphik", "aeonik", "gt america", "söhne", "sohne", "neue haas", "avenir", "futura", "gotham",
+             "sora", "satoshi", "plus jakarta", "nunito", "open sans", "lato", "outfit", "urbanist", "mona", "hubot")
+MONOS = ("mono", "courier", "consolas", "menlo", "code")
+
+JS = """() => {
+  const vw = innerWidth, vh = innerHeight;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', {willReadFrequently: true});
+  const enRgb = c => { cx.clearRect(0,0,1,1); cx.fillStyle = '#010203'; cx.fillStyle = c;
+    if (cx.fillStyle === '#010203' && !/^#010203$/i.test(c)) return null;
+    cx.fillRect(0,0,1,1); return [...cx.getImageData(0,0,1,1).data]; };
+  const fondSous = e => { for (let a = e; a; a = a.parentElement) {
+      const v = enRgb(getComputedStyle(a).backgroundColor); if (v && v[3] >= 250) return v.slice(0,3); }
+    return [255,255,255]; };
+  const fonds = [];
+  for (const [x, y] of [[.5,.5],[.2,.3],[.8,.3],[.5,.8],[.1,.9],[.9,.9]]) {
+    const e = document.elementFromPoint(vw*x, vh*y); if (e) fonds.push(fondSous(e)); }
+  const accents = [];
+  for (const e of document.body.querySelectorAll('*')) {
+    const r = e.getBoundingClientRect(); if (r.width === 0 || r.height === 0 || r.top > vh*2) continue;
+    const s = getComputedStyle(e); if (s.visibility === 'hidden' || +s.opacity === 0) continue;
+    const texte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    for (const c of [texte ? s.color : null, s.backgroundColor]) { if (!c) continue;
+      const v = enRgb(c); if (v && v[3] > 200) accents.push(v.slice(0,3)); }
+  }
+  // titre : h1 visible, sinon le plus grand texte du premier écran ; libellé : le plus petit texte visible
+  let titre = [...document.querySelectorAll('h1')].find(e => e.getBoundingClientRect().height > 0), petit = null, max = 0, min = 1e9;
+  for (const e of document.body.querySelectorAll('*')) {
+    const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (!t) continue;
+    const r = e.getBoundingClientRect(); if (r.height === 0 || r.top > vh) continue;
+    const fs = parseFloat(getComputedStyle(e).fontSize);
+    if (!titre && fs > max) { max = fs; titre = e; }
+    if (fs < min) { min = fs; petit = e; }
+  }
+  if (titre) titre.setAttribute('data-dg-titre', '');
+  const corps = [...document.querySelectorAll('p, li')].find(e => e.getBoundingClientRect().height > 0 && e.textContent.trim().length > 20);
+  if (corps) corps.setAttribute('data-dg-corps', '');
+  if (petit) petit.setAttribute('data-dg-petit', '');
+  // voile : élément fixe couvrant plus de la moitié de l'écran (cookie, inscription)
+  let voile = false;
+  for (const e of document.body.querySelectorAll('*')) { const s = getComputedStyle(e);
+    if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .5) continue;
+    const r = e.getBoundingClientRect(); const b = enRgb(s.backgroundColor);
+    if (r.width * r.height > vw * vh * .5 && b && b[3] > 100) voile = true; }
+  return {fonds, accents, texte: document.body.innerText.trim().length, voile};
+}"""
+
+
+def hls(t):
+    h, l, s = colorsys.rgb_to_hls(*[x / 255 for x in t])
+    return h * 360, l, s
+
+
+def classe(nom):
+    n = (nom or "").lower()
+    if any(m in n for m in MONOS):
+        return "mono"
+    if "sans" in n or any(m in n for m in SANS_SURS):
+        return "sans"
+    if any(m in n for m in SERIFS):
+        return "serif"
+    return None
+
+
+def police_rendue(pg, cdp, sel):
+    try:
+        doc = cdp.send("DOM.getDocument", {"depth": -1})
+        nid = cdp.send("DOM.querySelector", {"nodeId": doc["root"]["nodeId"], "selector": sel}).get("nodeId")
+        if not nid:
+            return None
+        f = cdp.send("CSS.getPlatformFontsForNode", {"nodeId": nid})["fonts"]
+        return max(f, key=lambda x: x["glyphCount"])["familyName"] if f else None
+    except Exception:
+        return None
+
+
+def mesurer(nav, cible, largeur):
+    pg = nav.new_page(viewport={"width": largeur, "height": 900})
+    try:
+        url = cible if cible.startswith("http") else Path(cible).resolve().as_uri()
+        r = pg.goto(url, wait_until="domcontentloaded", timeout=40000)
+        if r is not None and r.status >= 400:
+            return {"lisible": False, "raison": f"code {r.status}"}
+        try:
+            pg.wait_for_load_state("load", timeout=15000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(1500)
+        m = pg.evaluate(JS)
+        if m["texte"] < 80:
+            return {"lisible": False, "raison": "page quasi vide"}
+        if m["voile"]:
+            return {"lisible": False, "raison": "voile couvrant plus de la moitié de l'écran"}
+        cdp = pg.context.new_cdp_session(pg)
+        cdp.send("DOM.enable"); cdp.send("CSS.enable")
+        polices = {k: police_rendue(pg, cdp, f"[data-dg-{k}]") for k in ("titre", "corps", "petit")}
+    except Exception as exc:
+        return {"lisible": False, "raison": type(exc).__name__}
+    finally:
+        pg.close()
+    fond = max(set(map(tuple, m["fonds"])), key=m["fonds"].count) if m["fonds"] else (255, 255, 255)
+    h, l, s = hls(fond)
+    mk = {}
+    mk["fond_creme"] = 25 <= h <= 60 and l > 0.86 and 0.15 <= s <= 0.9
+    ac = [hls(t) for t in m["accents"]]
+    mk["rouille_terracotta"] = any(5 <= a <= 28 and ss > 0.4 and 0.28 < ll < 0.6 for a, ll, ss in ac)
+    mk["violet"] = any(255 <= a <= 295 and ss > 0.4 and 0.2 < ll < 0.75 for a, ll, ss in ac)
+    ct = classe(polices["titre"])
+    mk["serif_titre"] = None if ct is None else ct == "serif"
+    mk["inter"] = any("inter" == (v or "").lower().split(" var")[0].strip() or (v or "").lower().startswith("inter")
+                      for v in polices.values())
+    mk["mono"] = classe(polices["petit"]) == "mono"
+    return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "polices": polices, "marqueurs": mk}
+
+
+def proxy():
+    p = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not p:
+        return None
+    u = urllib.parse.urlparse(p)
+    d = {"server": f"{u.scheme}://{u.hostname}:{u.port}"}
+    if u.username:
+        d.update(username=urllib.parse.unquote(u.username), password=urllib.parse.unquote(u.password or ""))
+    return d
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("page")
+    ap.add_argument("--ref", action="append", required=True)
+    ap.add_argument("--largeur", type=int, default=1440)
+    a = ap.parse_args()
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        nav = p.chromium.launch(proxy=proxy(), args=["--ignore-certificate-errors"])
+        try:
+            rendu = mesurer(nav, a.page, a.largeur)
+            refs = {u: mesurer(nav, u, a.largeur) for u in a.ref}
+        finally:
+            nav.close()
+
+    if not rendu["lisible"]:
+        print(f"REFS {Path(a.page).name} : rendu illisible ({rendu['raison']}). NON VÉRIFIÉ.")
+        return 2
+    print(f"REFS {Path(a.page).name} · {a.largeur} px · rendu : fond {rendu['fond']}, titre {rendu['polices']['titre']}, corps {rendu['polices']['corps']}")
+    for u, r in refs.items():
+        nom = urllib.parse.urlparse(u).hostname or u
+        if r["lisible"]:
+            on = [k for k, v in r["marqueurs"].items() if v]
+            print(f"- {nom} : fond {r['fond']}, titre {r['polices']['titre']} ; marqueurs : {', '.join(on) or 'aucun'}")
+        else:
+            print(f"- {nom} : NON VÉRIFIÉE ({r['raison']})")
+    illisibles = [u for u, r in refs.items() if not r["lisible"]]
+    lues = [r for r in refs.values() if r["lisible"]]
+    code = 0
+    for k, v in rendu["marqueurs"].items():
+        if v is None:
+            print(f"MARQUEUR {k} : NON VÉRIFIÉ (police du titre non classée : {rendu['polices']['titre']})")
+            continue
+        if not v:
+            continue
+        dans = [r for r in lues if r["marqueurs"].get(k)]
+        inconnus = [r for r in lues if r["marqueurs"].get(k) is None]
+        if not dans and inconnus:
+            print(f"MARQUEUR {k} : {len(inconnus)} référence(s) à police non classée → NON VÉRIFIÉ, pas d'inversion")
+            code = 2 if code != 1 else 1
+            continue
+        if dans:
+            print(f"MARQUEUR {k} : présent dans {len(dans)} référence(s) → passe")
+        elif illisibles or not lues:
+            print(f"MARQUEUR {k} : absent des {len(lues)} référence(s) lues, {len(illisibles)} illisible(s) → NON VÉRIFIÉ, pas d'inversion")
+            code = max(code, 2) if code != 1 else 1
+        else:
+            print(f"MARQUEUR {k} : absent des {len(lues)} références → D35 : version des références principale, celle-ci en contre-version")
+            code = 1
+    if not any(v for v in rendu["marqueurs"].values()):
+        print("Aucun marqueur mesuré sur le rendu.")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

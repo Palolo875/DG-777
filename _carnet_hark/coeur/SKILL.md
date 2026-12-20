@@ -21,7 +21,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - STANDARD : 3 directions écrites, chacune avec palette, typo, objet central, charpente, ce qu'elle refuse ; la modale nommée ; des charpentes différentes, pas seulement des peaux. Rends la convention du genre tirée des références.
 - LITE : une direction.
 - Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Sinon, revois le décor.
-- Marqueur de vague relevé (`regard.py`) et absent des références capturées (mesuré, pas de mémoire) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.
+- Marqueur de vague relevé et absent des références lues (`refs.py PAGE --ref URL`, mesuré, pas de mémoire ; référence illisible = NON VÉRIFIÉ, pas d'inversion) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.

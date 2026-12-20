@@ -62,7 +62,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ---
 
 ## À outiller (pas encore dans V1.8)
-1. Mesure des références : fond, polices et marqueurs de vague (V1.8 `mesures_contre_refs` ne lit que tailles, couleurs de texte, sections…). Requis par D35.
+1. FAIT (20/12 ~17h05) : coeur/outils/refs.py — fond opaque réel, police rendue (CDP), marqueurs fond_creme, rouille_terracotta, violet, serif_titre, inter, mono ; référence illisible ou police non classée → NON VÉRIFIÉ, pas d'inversion. D35.
 2. FAIT dans porte.py (--mode app|site). D33.
 3. FAIT (16h55, brouillon 2 à 16h45) : coeur/outils/porte.py — bloquant / alerte, tous les débordements, largeurs selon le mode, accents par data-accent-role. D30, D33.
 4. Déclencheur de l'œil séparé (≥2 alertes ou flux sensible). D34.

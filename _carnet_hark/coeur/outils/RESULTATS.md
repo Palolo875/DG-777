@@ -19,3 +19,14 @@ Outil : coeur/outils/porte.py, appelle check_render.py de V1.8 (R2026-11-25k) sa
 - Style mesuré à chaque largeur du mode (390 et 1440 en site) ; un seul lancement du navigateur ; fichier temporaire nettoyé.
 - Régression évitée : le filtre « contenu coupé » ne s'applique qu'aux débordements (sinon sans DG passait à 0 alerte).
 - Résultats inchangés sur piège (3/3), piège corrigé (0), Run 26 (0 bloquant, 3 alertes), sans DG (contraste bloquant, 3 alertes).
+
+# refs.py brouillon 1 (20/12 ~17h05) — D35
+Rendu réel : fond = premier fond opaque sous 6 points ; police = police rendue (CDP CSS.getPlatformFontsForNode) ; couleurs par canvas. Proxy du bac à sable passé à Chromium.
+| Rendu | Références | Résultat | Code |
+|---|---|---|---|
+| Run 26 (fond #f4f0e8, titre Newsreader) | copilot.money (fond #437cef, Matter), honeydue.com (#000000, Proxima Nova), tricount.com (#ffffff, Space Grotesk) | fond_creme, rouille_terracotta, serif_titre absents des 3 → D35 : version des réfs principale | 1 |
+| Run 26 | les 3 + une référence inexistante | 3 marqueurs → NON VÉRIFIÉ, pas d'inversion | 2 |
+| Run 26 | Run 26 lui-même (témoin positif) | 3 marqueurs présents → passe | 0 |
+- Faille corrigée en route : une police de référence non classée (Matter, Proxima Nova) comptait comme « pas serif » → aurait inversé à tort. Désormais : non classée → NON VÉRIFIÉ ; liste de sans étendue.
+- Limites : classement des polices par nom (liste) ; fond lu au premier écran seulement ; voile > 50 % détecté par élément fixe opaque, pas par capture ; une seule largeur (1440 par défaut).
+- porte.py chemin d'erreur : page inexistante → « NON VÉRIFIÉ », code 2. Testé.
