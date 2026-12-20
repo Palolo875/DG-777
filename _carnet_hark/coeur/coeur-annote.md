@@ -25,7 +25,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 - Prends 2-3 références réelles du genre (de la personne, sinon les tiennes) : seule source de style. Note pour chacune ce que tu lui prends et ce que tu t'interdis ; pas la même référence que le brief précédent. (D2, D31)
   - Évite : style tiré de l'habitude du modèle, pas du genre.
 - Test du voisin, 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici, et ce que tes derniers rendus ont déjà fait. En app, la charpente suit la convention. (D1, D15)
-  - Évite : mini-runs 01 et 02, même squelette ; habitude connue du modèle : fond crème, terracotta, serif, prénoms Léa & Malik (micro-test 14h03, les deux bras).
+  - Évite : mini-runs 01 et 02, même squelette ; habitude connue du modèle (relevée 12-2026, à réviser) : fond crème, terracotta, serif, prénoms Léa & Malik (micro-test 14h03, les deux bras).
 
 ## 3. Décider
 - DIRECTION : planche de 4 esquisses rendues, dont la modale. STANDARD : 3 directions écrites (palette, typo, objet central, charpente, ce qu'on refuse), modale nommée, charpentes différentes ; rends la convention du genre tirée des références. LITE : une direction. (D1, D36)
@@ -46,7 +46,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : défauts desktop invisibles à 390.
 - Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
-- Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, nombre d'accents, comparés aux références → contre-version, jamais refus. (D16, D33)
+- Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
 - Œil séparé (écran neuf, capture + brief avant tout journal, 3 défauts localisés avant verdict, verdict fermé ≤2 tours) : systématique en DIRECTION ; en STANDARD sur ≥2 alertes ou flux sensible. (D14, D25, D34)
   - Évite : critique de son propre rendu sans effet ; coût hors D5.

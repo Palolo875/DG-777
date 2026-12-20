@@ -178,3 +178,7 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 - Écrit dans _carnet_hark/coeur/ : SKILL.md (agent, 5,56 Ko), coeur-annote.md (relecture), index.txt. 25/25 codes vérifiés.
 - À trancher : D3 dit encore « modale bloquante si ≥2 marqueurs » (contredit D33/D35).
 - En attente de la relecture de Junior.
+
+## Cœur — brouillon 1.2 figé pour test (20/12 16h27)
+- D3 aligné ; NON RÉSOLU après 3 tours ; budget dépassé signalé ; accents sans rôle déclaré ; habitude datée 12-2026.
+- Suivant : outillage 3 → 2 → 1 → 4 → 5, premier test sur mini-run-01.
