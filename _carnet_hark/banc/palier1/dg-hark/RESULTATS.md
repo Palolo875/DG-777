@@ -19,3 +19,14 @@ Demande de Junior : « Peux-tu le faire ici ? ». Même prompt que protocole.md,
 - medianes.py --origine-refs agent à 390 : seuils 5 tailles / 3 couleurs (axes non comparables, médiane 1) ; rendu 5 / 4 → 1 alerte (4 couleurs > 3). Code 1. L'agent n'avait pas medianes.py : la contre-version réduite n'a pas été proposée.
 ## Jugement
 planche-xyz-aveugle.png : 3 captures 390×844 @2x refaites à l'identique (même outil, même fenêtre). Clé gardée hors dépôt jusqu'au verdict de Junior.
+
+## Verdict en aveugle (20/12 19h25, transmis par Junior ; D25 : 3 défauts localisés par écran avant verdict)
+Z > X >> Y. Clé levée après le verdict : X = Run 26 (V1.8), Y = micro-test sans DG, Z = DG amélioré (ce run).
+- Z #1 : juste, lisible, sans tic d'IA, 2 encres sémantiques. Défauts : sage, peu de signature ; « 9375 FCFA » sans espace des milliers ; « Loyer atteint » de la même encre que les autres barres ; « 19 000 FCFA restants » frôle le bouton +.
+- X #2 : idée la plus singulière (phrase-titre + barre 58 / 42), mais marqueurs de vague 2026 (crème, serif, terracotta), bas tassé par le CTA plein.
+- Y #3 : le plus « généré » (carte sombre à halo, barre 7 couleurs sans légende, rayons emboîtés, emojis, « 1930.07 € »).
+Vérifications de Hark sur les défauts cités :
+- « 9375 » : CONFIRMÉ, et la cause est mécanique : toLocaleString("fr-FR") ne groupe pas les nombres à 4 chiffres (règle CLDR, minimumGroupingDigits = 2). Candidat pour un contrôle automatique (D20) : espace des milliers homogène dans une même page.
+- Écart d'arrondi de X (341,09 contre 340,84) : RÉFUTÉ. Données de Run 26 : Léa 1 328,49 €, Malik 373,93 €, total 1 702,42 € ; 1 328,49 − 58 % × 1 702,42 = 341,09 €. L'écart venait des montants arrondis affichés (1 328 €, 374 €), ce qui reste un défaut de lisibilité (le calcul n'est pas refaisable à l'écran sans « Voir le calcul »).
+- Rayons emboîtés de Y : cohérent avec porte.py (4 défauts distincts).
+Limites : 1 juge (relecture IA transmise), D28 demande ≥ 2 juges dont Junior sur le désirable ; aveugle imparfait (FCFA, Léa & Malik connus).
