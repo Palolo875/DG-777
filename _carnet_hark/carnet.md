@@ -160,3 +160,7 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 ## Cœur — sujet 1 : mesurer le rendu (20/12 15h42)
 - DÉCISION Junior : D33. Étape 5 rend dans un navigateur, capture, mesure. Bloque seulement le cassé mécanique (débordements, contrastes, tests littéraux). Le style (tailles, couleurs, rayons, accents) = alerte face aux réfs → contre-version. 390 px en app mobile ; 390 + 1440 px en site/dashboard. Étape 6 : écarts vérifiés / NON VÉRIFIÉS.
 - Suivant : sujet 2, budget D5 et œil séparé en STANDARD.
+
+## Cœur — sujet 2 : budget et œil séparé (20/12 15h45)
+- DÉCISION Junior : D34. Bloquant mécanique corrigé en direct, sans œil. Œil séparé en STANDARD sur ≥2 alertes ou flux sensible ; systématique en DIRECTION. Étape 6 dit « non déclenché » quand c'est le cas. Si le banc montre STANDARD plat face à V1.8 → D5 à 2×.
+- Suivant : sujet 3, palette par défaut (crème + terracotta + serif).
