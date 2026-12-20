@@ -30,3 +30,31 @@ Rendu réel : fond = premier fond opaque sous 6 points ; police = police rendue 
 - Faille corrigée en route : une police de référence non classée (Matter, Proxima Nova) comptait comme « pas serif » → aurait inversé à tort. Désormais : non classée → NON VÉRIFIÉ ; liste de sans étendue.
 - Limites : classement des polices par nom (liste) ; fond lu au premier écran seulement ; voile > 50 % détecté par élément fixe opaque, pas par capture ; une seule largeur (1440 par défaut).
 - porte.py chemin d'erreur : page inexistante → « NON VÉRIFIÉ », code 2. Testé.
+
+# Relecture externe de refs.py (50a5c45) + outillage D5 et rayons (20/12 ~18h30 WAT)
+## refs.py brouillon 2 — deux failles corrigées
+- mono : police du petit texte absente ou non classée → None (plus False), même garde-fou que serif_titre ; évite une fausse inversion D35.
+- Code de sortie : un marqueur du RENDU non classé → NON VÉRIFIÉ et code 2 (avant : message NON VÉRIFIÉ mais code 0).
+- Test (police_rendue forcée à « Zorglub » sur Run 26, rendu = référence, 390 px) : petit inconnu → « MARQUEUR mono : NON VÉRIFIÉ », code 2 ; titre inconnu → serif_titre NON VÉRIFIÉ, code 2 ; témoin sans forçage → code 0.
+- Constat en passant : à 390 px, le fond lu de Run 26 est #1f1d1a (carte sombre au centre), pas la crème #f4f0e8 lue à 1440. Le fond au premier écran dépend de la largeur → à 390, fond_creme peut être manqué. À trancher : vote des 6 points pondéré par surface, ou lecture du fond de body/html.
+- Biais noté pour la lecture du banc : références de Run 26 = landings 1440 px (copilot.money, honeydue.com, tricount.com) face à un écran d'app 390 px ; une landing ne reflète pas toujours l'UI interne (ex. Honeydue fond noir). L'écart crème/Newsreader reste net ici.
+
+## porte.py brouillon 3 — rayons emboîtés (alerte de style, jamais bloquant)
+Règle : enfant arrondi, avec fond/bordure/ombre, à ≤ 24 px du coin d'un conteneur arrondi → rayon intérieur ≈ R extérieur − écart ; tolérance max(4 px, 25 % de R). Exclus : input/button/select/textarea/img/svg/label, éléments < 32 px de haut (badges), pilules. Une seule alerte toutes largeurs confondues.
+| Page | Mode | Résultat rayons | Autres |
+|---|---|---|---|
+| fixtures/rayons.html | site | 1 faux sur 2 contrôlés (24 px dans 24 px, écart 16 → attendu ~8) ; écart 48 hors règle ; bouton et pilule exclus | code 0 |
+| piège corrigé | site | 0 | inchangé, code 0 |
+| Run 26 | app | 0 | inchangé (6 tailles, 6 couleurs, 2 accents sans rôle), code 0 |
+| Micro-test sans DG | app | 9 faux sur 9 (ex. 16 px dans .balance 24 px, écart 19 → ~5) | contraste bloquant inchangé, code 1 |
+- Limite : seul le coin haut-gauche est lu (rayons asymétriques non gérés) ; tolérance et 24 px = hypothèses à caler au banc (alerte trop bavarde si la contre-version « rayons corrigés » ne gagne jamais).
+
+## compteur.py brouillon 1 — compteur d'appels (D5)
+Lit la trace réelle Claude Code (.jsonl) : tours = réponses distinctes (message.id), appels = tool_use, minutes = premier → dernier horodatage, cache lu. Témoin = trace du modèle seul ou chiffres relevés. Plafonds : LITE 1,2× (lecture de « ~1× », à trancher), STANDARD 1,5×, DIRECTION 3×. Bloquant sur tours ou appels, minutes indicatives. Appelable en cours de run (« reste N tours »). Codes 0/1/2.
+| Cas | Résultat | Code |
+|---|---|---|
+| fixtures trace-run (7) vs trace-temoin (4), STANDARD | 1,75× → DÉPASSEMENT | 1 |
+| idem, DIRECTION | dans le budget, reste 5 tours | 0 |
+| Run 26 déclaré : 197 tours vs 11 (micro-test), 20 vs 3 min, DIRECTION | 17,9× → DÉPASSEMENT | 1 |
+| sans témoin ; fichier non-trace | NON VÉRIFIÉ | 2 |
+- Limites : format Claude Code seulement (Codex, Cursor, chat → chiffres déclarés, marqués « déclaré ») ; le témoin du micro-test a ~11 appels relevés à la main, pas de trace.

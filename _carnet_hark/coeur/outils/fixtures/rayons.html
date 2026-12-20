@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Rayons emboîtés</title>
+<style>body{font:16px system-ui;margin:16px;color:#222;background:#fff}
+.carte{background:#eee;border-radius:24px;padding:16px;margin-bottom:16px}
+.faux{background:#fff;border-radius:24px;padding:12px;min-height:60px}
+.juste{background:#fff;border-radius:8px;padding:12px;min-height:60px}
+.loin{background:#ddd;border-radius:24px;padding:48px}
+.loin .in{background:#fff;border-radius:24px;padding:12px;min-height:60px}
+button{border-radius:8px;border:0;background:#333;color:#fff;padding:10px 14px}
+.badge{display:inline-block;background:#fff;border-radius:999px;padding:4px 10px}</style></head><body>
+<h1>Rayons</h1>
+<div class="carte" id="a"><div class="faux">Enfant à 24 px dans un conteneur à 24 px, écart 16 : faux (attendu ~8)</div></div>
+<div class="carte" id="b"><div class="juste">Enfant à 8 px, écart 16 : juste</div><button>Bouton exclu</button> <span class="badge">pilule exclue</span></div>
+<div class="loin" id="c"><div class="in">Écart 48 px : hors règle</div></div>
+</body></html>

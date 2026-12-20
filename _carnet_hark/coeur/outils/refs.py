@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 1, 2026-12-20.
+"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 2, 2026-12-20 (mono : police inconnue → None ; marqueur du rendu non classé → code 2).
 
 Lit le RENDU, pas le CSS déclaré :
   - fond : premier fond opaque sous plusieurs points de l'écran (rgba transparent remonté jusqu'au parent) ;
@@ -133,7 +133,8 @@ def mesurer(nav, cible, largeur):
     mk["serif_titre"] = None if ct is None else ct == "serif"
     mk["inter"] = any("inter" == (v or "").lower().split(" var")[0].strip() or (v or "").lower().startswith("inter")
                       for v in polices.values())
-    mk["mono"] = classe(polices["petit"]) == "mono"
+    cp = classe(polices["petit"])
+    mk["mono"] = None if cp is None else cp == "mono"
     return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "polices": polices, "marqueurs": mk}
 
 
@@ -179,7 +180,9 @@ def main():
     code = 0
     for k, v in rendu["marqueurs"].items():
         if v is None:
-            print(f"MARQUEUR {k} : NON VÉRIFIÉ (police du titre non classée : {rendu['polices']['titre']})")
+            qui = "petit" if k == "mono" else "titre"
+            print(f"MARQUEUR {k} : NON VÉRIFIÉ (police du {qui} non classée : {rendu['polices'][qui]})")
+            code = 2 if code != 1 else 1
             continue
         if not v:
             continue
@@ -197,7 +200,7 @@ def main():
         else:
             print(f"MARQUEUR {k} : absent des {len(lues)} références → D35 : version des références principale, celle-ci en contre-version")
             code = 1
-    if not any(v for v in rendu["marqueurs"].values()):
+    if not any(v or v is None for v in rendu["marqueurs"].values()):
         print("Aucun marqueur mesuré sur le rendu.")
     return code
 

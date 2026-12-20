@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 2, 2026-12-20.
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 3, 2026-12-20 (rayons emboîtés).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
               débordements horizontaux tous listés (V1.8 n'en isole qu'un par tour).
   ALERTES   = style face aux plafonds, à chaque largeur du mode : > 5 tailles de texte, > 4 couleurs de texte,
-              accents sans rôle déclaré. Un élément coloré porte, lui ou un parent,
+              accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
+              rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
 Couleurs converties par le navigateur (canvas 1×1), quel que soit le format (rgb, oklch, color(display-p3)...) ;
 format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ, jamais un silence.
@@ -13,7 +14,7 @@ Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas
 Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint.
 
 Usage : porte.py PAGE.html --mode app|site [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
-Non outillé ici : rayons emboîtés, médiane des références (D16), marqueurs dans les références (D35).
+Non outillé ici : médiane des références (D16), marqueurs dans les références (D35).
 """
 import argparse, colorsys, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -36,7 +37,13 @@ JS = """() => {
   const nom = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].join('.') : '');
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
-  const out = {deborde: [], tailles: {}, couleurs: {}, colores: [], inconnues: []};
+  const out = {deborde: [], tailles: {}, couleurs: {}, colores: [], inconnues: [], rayons: [], rayons_vus: 0};
+  // rayons emboîtés : enfant arrondi collé près du bord d'un conteneur arrondi -> rayon attendu = R - écart
+  const ISOLES = new Set(['input', 'button', 'select', 'textarea', 'img', 'svg', 'video', 'canvas', 'label']);
+  const rayon = (s, r) => Math.min(parseFloat(s.borderTopLeftRadius) || 0, r.height / 2, r.width / 2);
+  const pilule = (s, r) => (parseFloat(s.borderTopLeftRadius) || 0) >= Math.min(r.height, r.width) / 2 - 1;
+  const cadre = s => { const b = c => c && enRgb(c) && enRgb(c)[3] > 0;
+    return b(s.backgroundColor) || (s.borderTopWidth !== '0px' && b(s.borderTopColor)) || (s.boxShadow && s.boxShadow !== 'none'); };
   for (const e of document.body.querySelectorAll('*')) {
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     if (r.width > 0 && r.right > vw + 1 && s.position !== 'fixed' && !coupe(e)) {
@@ -54,6 +61,24 @@ JS = """() => {
       if (v === null) { out.inconnues.push(c); continue; }
       if (v[3] > 0) out.colores.push([v.slice(0, 3), role]);
     }
+  }
+  for (const e of document.body.querySelectorAll('*')) {
+    if (ISOLES.has(e.tagName.toLowerCase()) || !vis(e)) continue;
+    const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (!(parseFloat(s.borderTopLeftRadius) > 0) || !cadre(s) || pilule(s, r) || r.height < 32) continue;
+    let p = e.parentElement, ps, pr;
+    for (; p && p !== document.body; p = p.parentElement) {
+      ps = getComputedStyle(p); pr = p.getBoundingClientRect();
+      if (parseFloat(ps.borderTopLeftRadius) > 0 && cadre(ps) && vis(p)) break; }
+    if (!p || p === document.body || pilule(ps, pr)) continue;
+    // écart au coin le plus proche du conteneur ; au-delà de 24 px les coins ne se lisent plus ensemble
+    const ecart = Math.min(Math.max(r.left - pr.left, r.top - pr.top), Math.max(pr.right - r.right, pr.bottom - r.bottom),
+                           Math.max(r.left - pr.left, pr.bottom - r.bottom), Math.max(pr.right - r.right, r.top - pr.top));
+    if (ecart < 0 || ecart > 24) continue;
+    out.rayons_vus++;
+    const R = rayon(ps, pr), ri = rayon(s, r), attendu = Math.max(R - ecart, 0);
+    if (Math.abs(ri - attendu) > Math.max(4, R * 0.25))
+      out.rayons.push(nom(e) + ' ' + Math.round(ri) + 'px dans ' + nom(p) + ' ' + Math.round(R) + 'px, écart ' + Math.round(ecart) + ' → attendu ~' + Math.round(attendu));
   }
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), vus = new Set();
   while (w.nextNode()) {
@@ -151,6 +176,14 @@ def main():
         for t, role in d["colores"]:
             if chromatique(t):
                 roles_vus.setdefault("#%02x%02x%02x" % tuple(t), set()).add(role)
+    # rayons : une seule alerte toutes largeurs confondues (un même défaut vu à 390 et 1440 compte une fois)
+    rayons = {}
+    for L, d in m.items():
+        for x in d.get("rayons", []):
+            rayons.setdefault(x.split(" → ")[0].rsplit(", écart", 1)[0], f"{x} ({L} px)")
+    if rayons:
+        vus = max(d.get("rayons_vus", 0) for d in m.values())
+        alertes.append(f"{len(rayons)} rayon(s) emboîté(s) faux sur ~{vus} contrôlé(s) (R intérieur ≈ R extérieur − écart) : " + " ; ".join(list(rayons.values())[:3]))
     sans_role = sorted(k for k, r in roles_vus.items() if None in r)
     inconnu = sorted(k for k, r in roles_vus.items() if any(x and x not in ROLES for x in r))
     if sans_role:

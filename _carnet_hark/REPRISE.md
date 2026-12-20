@@ -1,4 +1,4 @@
-# REPRISE — DG amélioré (état au 20/12/2026 ~17h00 WAT)
+# REPRISE — DG amélioré (état au 20/12/2026 ~18h30 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié.
 
 ## Où en est-on
@@ -8,7 +8,10 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Outils (coeur/outils/, testés, voir RESULTATS.md) :
   - porte.py : porte de fin, bloquant mécanique / alerte de style, tous les débordements, --mode app (390) | site (390+1440), compteur 3 tours → NON RÉSOLU, code 0/1/2.
   - refs.py : marqueurs de vague du rendu contre les références (D35), rendu réel (fond opaque, police rendue), référence illisible = NON VÉRIFIÉ.
-  - fixtures/ : piège mini-run-01 (3 débordements) + corrigé, accents.html.
+  - porte.py brouillon 3 : + rayons emboîtés (alerte, R intérieur ≈ R extérieur − écart).
+  - refs.py brouillon 2 : mono inconnu → None ; marqueur du rendu non classé → code 2 (relecture externe de 50a5c45).
+  - compteur.py : coût réel (tours, appels, minutes, cache) face au témoin et au plafond D5 (LITE 1,2× / STANDARD 1,5× / DIRECTION 3×), code 0/1/2.
+  - fixtures/ : piège mini-run-01 (3 débordements) + corrigé, accents.html, rayons.html, trace-run/trace-temoin.jsonl.
 - Micro-test (14h03) : microtest/ (X = sans DG, Y = Run 26 ; jugé « Y plus propre, X plus de fonctionnalités »).
 
 ## Méthode (workflow de Junior)
@@ -21,6 +24,6 @@ Un sujet à la fois ; vérifier dans le paquet, les runs et toutes les branches 
 4. Exemples : python3 porte.py fixtures/piege-mini-run-01.html --mode site ; python3 refs.py PAGE.html --ref https://... --ref https://...
 
 ## Prochaines étapes
-1. Outillage restant : compteur d'appels (D5), rayons emboîtés, médiane des références (D16) ; déclencheur œil séparé déjà dans porte.py.
-2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28).
+1. Outillage restant : médiane des références (D16) ; à trancher : fond lu à 390 px (Run 26 lu #1f1d1a, carte sombre) et lecture de « LITE ~1× » (1,2× retenu provisoirement).
+2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28). Biais à noter : références landing 1440 px face à un écran d'app 390 px.
 3. Les deux questions que seul le banc tranche : STANDARD tient-il ≤1,5× (D5) avec D34-D36 ? D36 bride-t-il une idée forte hors convention (« la ligne » de Run 26) ?

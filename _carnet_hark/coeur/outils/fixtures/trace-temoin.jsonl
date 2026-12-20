@@ -1,0 +1,13 @@
+{"type": "user", "timestamp": "2026-12-20T13:10:00Z", "message": {"role": "user", "content": "Conçois l'écran d'accueil..."}}
+{"type": "assistant", "timestamp": "2026-12-20T13:10:30Z", "message": {"id": "msg_0", "content": [{"type": "text", "text": "…"}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 1000, "output_tokens": 50}}}
+{"type": "assistant", "timestamp": "2026-12-20T13:10:30Z", "message": {"id": "msg_0", "content": [{"type": "tool_use", "id": "t0", "name": "Bash", "input": {}}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 1000, "output_tokens": 50}}}
+{"type": "user", "timestamp": "2026-12-20T13:10:30Z", "message": {"content": [{"type": "tool_result", "tool_use_id": "t0", "content": "ok"}]}}
+{"type": "assistant", "timestamp": "2026-12-20T13:11:30Z", "message": {"id": "msg_1", "content": [{"type": "text", "text": "…"}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 2000, "output_tokens": 50}}}
+{"type": "assistant", "timestamp": "2026-12-20T13:11:30Z", "message": {"id": "msg_1", "content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": {}}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 2000, "output_tokens": 50}}}
+{"type": "user", "timestamp": "2026-12-20T13:11:30Z", "message": {"content": [{"type": "tool_result", "tool_use_id": "t1", "content": "ok"}]}}
+{"type": "assistant", "timestamp": "2026-12-20T13:12:30Z", "message": {"id": "msg_2", "content": [{"type": "text", "text": "…"}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 3000, "output_tokens": 50}}}
+{"type": "assistant", "timestamp": "2026-12-20T13:12:30Z", "message": {"id": "msg_2", "content": [{"type": "tool_use", "id": "t2", "name": "Bash", "input": {}}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 3000, "output_tokens": 50}}}
+{"type": "user", "timestamp": "2026-12-20T13:12:30Z", "message": {"content": [{"type": "tool_result", "tool_use_id": "t2", "content": "ok"}]}}
+{"type": "assistant", "timestamp": "2026-12-20T13:13:30Z", "message": {"id": "msg_3", "content": [{"type": "text", "text": "…"}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 4000, "output_tokens": 50}}}
+{"type": "assistant", "timestamp": "2026-12-20T13:13:30Z", "message": {"id": "msg_3", "content": [{"type": "tool_use", "id": "t3", "name": "Bash", "input": {}}], "usage": {"input_tokens": 10, "cache_read_input_tokens": 4000, "output_tokens": 50}}}
+{"type": "user", "timestamp": "2026-12-20T13:13:30Z", "message": {"content": [{"type": "tool_result", "tool_use_id": "t3", "content": "ok"}]}}
