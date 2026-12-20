@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.2, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.3, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -121,6 +121,29 @@ JS = r"""() => {
   return out;
 }"""
 
+JS_COLLISION = r"""() => {
+  const vw = document.documentElement.clientWidth;
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
+  const fixe = e => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position;
+    if (p === 'fixed' || p === 'sticky') return a; } return null; };
+  const ctl = [...document.querySelectorAll('button,a[href],[role=button],input,select,textarea')].filter(vis);
+  const res = {statique: [], flottant: [], masque: []};
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const t = w.currentNode; if (!t.textContent.trim()) continue;
+    const e = t.parentElement; if (!vis(e) || e.closest('button,a[href],[role=button],label,nav,[role=tablist]')) continue;
+    const tf = fixe(e), rg = document.createRange(); rg.selectNodeContents(t);
+    for (const tr of rg.getClientRects()) { if (!tr.width) continue;
+      for (const c of ctl) { const cr = c.getBoundingClientRect();
+        const dx = Math.max(cr.left - tr.right, tr.left - cr.right, 0), dy = Math.max(cr.top - tr.bottom, tr.top - cr.bottom, 0);
+        const txt = t.textContent.trim().slice(0, 30), nom = c.tagName.toLowerCase() + (c.classList.length ? '.' + c.classList[0] : '');
+        if (!fixe(c) && !tf && Math.hypot(dx, dy) < 2) res.statique.push(txt + ' ↔ ' + nom);
+        else if (fixe(c) && !tf && dx === 0 && dy === 0)  // barre fixe pleine largeur = pli de défilement ; petit bloc fixe = flottant
+          (fixe(c).getBoundingClientRect().width < 0.6 * vw ? res.flottant : res.masque).push(txt + ' sous ' + nom);
+      } } }
+  return res; }"""
+
 
 def chromatique(t):
     h, l, s = colorsys.rgb_to_hls(*[x / 255 for x in t])
@@ -140,6 +163,11 @@ def mesurer(page, largeurs):
                 pg.wait_for_timeout(800)
                 par_largeur[L] = pg.evaluate(JS)
                 par_largeur[L]["ecran"] = mesure.premier_ecran(pg)
+                haut = pg.evaluate(JS_COLLISION)
+                pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(200)
+                bas = pg.evaluate(JS_COLLISION)
+                par_largeur[L]["collision"] = {"statique": haut["statique"], "flottant": haut["flottant"],
+                                               "fin_masquee": bas["masque"] + bas["flottant"]}  # en bas de page, rien ne doit rester dessous
                 pg.close()
         finally:
             nav.close()
@@ -225,6 +253,19 @@ def main():
     alertes, roles_vus, a_corriger = [], {}, []
     if milliers_alerte:
         alertes.append(milliers_alerte)
+    # collisions texte-contrôle (I3, D39) : fin de page masquée sous une barre fixe = bloquant ; texte collé à un contrôle
+    # ou caché au premier écran sous un bouton flottant = alerte
+    fin, stat, flot = [], [], []
+    for L, d in m.items():
+        c = d.get("collision", {})
+        fin += [f"{L} px : {x}" for x in c.get("fin_masquee", [])]
+        stat += [f"{L} px : {x}" for x in c.get("statique", [])]
+        flot += [f"{L} px : {x}" for x in c.get("flottant", [])]
+    if fin:
+        bloquants.append({"check": "Texte masqué en fin de page sous un élément fixe", "detail": " ; ".join(dict.fromkeys(fin))})
+    if stat or flot:
+        alertes.append("texte collé à un contrôle ou caché au premier écran sous un bouton flottant : "
+                       + " ; ".join(list(dict.fromkeys(stat + flot))[:4]))
     # signaux V1.8 branchés (lot 1, 20/12 22h52) : lecture seule ; parcours.py finition, deux gestes seulement
     GESTES_V18 = {"Habillage de gabarit": "garde la marque qui encode une information du contenu, retire les autres",
                   "Typographie fine": "étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)"}

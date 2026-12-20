@@ -53,5 +53,5 @@ Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5
 |3 décider: direction ouverte→DIRECTION/CREATIVE-BOOT,DIRECTION/VISUAL_TARGET,DIRECTION/DIVERGENCE|modale à nommer→SAVOIR/TOOLS/CONVERGENCE|identité→SAVOIR/IDENTITY,parcours identite
 |4 construire: titre,typo→SAVOIR/TYPE,SAVOIR/TYPE-VOIX|couleur,donnée→SAVOIR/CRAFT/CFT-05|texte sur image→SAVOIR/CRAFT/CFT-03|ordre de composition→BIBLIOTHEQUE/SEQUENCE|formulaire→BIBLIOTHEQUE/CONTRACTS|mobile→SAVOIR/TECH/Adapter|achat,prix,panier→ACTION/UI-UX-REALITY
 |4 signaux: photo introuvable→SAVOIR/SOURCE/Routes|asset manquant→DIRECTION/ASSET-ROUTE|état manquant→SAVOIR/STATE/États,SAVOIR/CONTEXT/Accessibilité|interaction→SAVOIR/TECH/Mettre
-|5 regarder: défaut dominant→ACTION/ATELIER-EDITION|rendu→parcours verifier|œil séparé→parcours critique|finition→SAVOIR/STATE/Vocabulaire
+|5 regarder: défaut dominant→ACTION/ATELIER-EDITION|rendu→parcours verifier|œil séparé→outils/oeil.py|finition→SAVOIR/STATE/Vocabulaire
 |6 livrer: non-web→SAVOIR/TECH/Traduire

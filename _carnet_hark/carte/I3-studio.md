@@ -21,18 +21,19 @@ Base : brouillon transmis par Junior (23h38), corrigé par Hark selon D37-D39. H
 (Le volet STANDARD, des captures d'app au lieu de landings, est déjà au cœur : D37, étape 2.)
 
 **B. Vue réduite en app : brancher plutôt qu'inventer.** V1.8 a déjà `parcours.py critique` (sans texte, puis réduite, puis haute définition), jamais lancé en 18 runs. Sa réduite fait 360 px de large : 25 % à 1440, mais 92 % à 390, donc aucune vue réduite en app, et aucune version en gris. Proposé : l'œil séparé passe par `critique`, avec à 390 une réduite à 25 % (~98 × 211 px) et sa version en gris, regardées avant la haute définition, avec deux questions fermées : où tombe la masse n° 1 ? qu'est-ce qui s'écrase ou se confond ? Coût : redimensionnement local, une petite image de plus pour l'œil.
-Collision texte-bouton (« 19 000 FCFA » contre +) : mécanique, mesurée par porte.py (distance entre un texte et une cible tactile), pas par la vignette.
+**Fait (20/12 23h55)** : `coeur/outils/oeil.py` branche `parcours.py critique` sans le modifier ; en app, il retire les vues bureau et ajoute `2-vignette-390.png` (premier écran à 25 %, couleur et gris côte à côte, 98 × 211 px chacune). Sur Z, la vignette se lit : masse n° 1 = le montant principal ; barre « Loyer » de la même encre que les autres. Prérequis sandbox : scipy (regard.py).
+Collisions texte-contrôle, porte.py 5.3 : texte masqué en fin de page sous un élément fixe = bloquant ; texte collé (< 2 px) à un contrôle, ou caché au premier écran sous un bouton flottant isolé = alerte. 0 faux positif sur les 10 autres fixtures. **Correction** : sur Z, « 19 000 FCFA restants » n'est pas une collision. Le + est dans la barre de navigation fixe pleine largeur : la ligne est coupée par le pli, ce qui relève de l'œil (vignette), pas de la porte.
 
 ## 3. Intégration
 - Cœur : au plus une phrase (la thèse), à la place d'une ligne existante ; le cœur reste vers 6,5-7 Ko (6,67 Ko au 20/12).
-- Le reste : une micro-fiche à la demande (coeur/fiches/i3-studio.md, ~2-3 Ko), lue en DIRECTION, ou quand la porte passe à 0 bloquant et que le rendu paraît plat.
+- Le reste : une micro-fiche à la demande (coeur/fiches/i3-studio.md, ~2-3 Ko), lue d'office en DIRECTION ; en STANDARD, ouverte sur signal de l'œil séparé (D34) ou de la personne, jamais parce que l'agent juge seul son rendu « plat » (nuance de Junior, 20/12 23h49).
 
 ## 4. Tests de réfutation (banc D6, D28)
 - T1 : sur 2 briefs (une app, une landing), cœur + I3 bat cœur seul en aveugle, au moins 2 juges dont Junior, sans hausse des marqueurs refs.py ni dépassement de D5 (trace .jsonl contre .jsonl).
 - T2 : en DIRECTION, image-first reconstruit en code bat code-first à coût ≤ 3× et passe porte.py ; sinon, option manuelle seulement.
-- T3 : avec la réduite 25 % + gris à 390, l'œil séparé relève plus de défauts de masse confirmés par Junior qu'avec la seule haute définition, sans bruit.
+- T3 : avec la réduite 25 % + gris à 390, l'œil séparé relève plus de défauts de masse confirmés par Junior qu'avec la seule haute définition, sans bruit. Vérifier que le modèle lit la vignette sans halluciner ; sinon, planche couleur et gris à ~130 px (nuance de Junior).
 
 ## 5. Suite
-1. Outils : brancher `critique` (390 à 25 % + gris) ; collision texte-bouton dans porte.py.
+1. ~~Outils : brancher `critique` (390 à 25 % + gris) ; collision texte-bouton dans porte.py.~~ Fait le 20/12 (oeil.py, porte.py 5.3).
 2. Trou D10 (états critiques, contenus d'exemple) ; extraction des micro-fiches.
 3. Revue de CONVERGENCE avant 2027-01, puis banc palier 1 (sans DG / V1.8 / DG amélioré, + I3 si le quota le permet), références d'app en fixture du banc, jamais dans le paquet (décision du 19/12 : pas de bibliothèque de références).
