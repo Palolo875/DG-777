@@ -48,15 +48,15 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : défauts desktop invisibles à 390.
 - Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil (coeur/outils/porte.py) ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
-- Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
+- Alerte = tailles (plafond 5, ou T,C de medianes.py), couleurs de texte (4), rayons emboîtés faux, séparateur de milliers quasi invisible, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
 - Œil séparé (écran neuf, capture + brief avant tout journal, 3 défauts localisés avant verdict, verdict fermé ≤2 tours) : systématique en DIRECTION ; en STANDARD sur ≥2 alertes ou flux sensible. (D14, D25, D34)
   - Évite : critique de son propre rendu sans effet ; coût hors D5.
 
 ## 6. Livrer
-- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût et dépassement éventuel du budget du mode (D5, ajout Junior 16h25). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
+- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût mesuré par compteur.py contre le témoin, sinon « non mesuré sans témoin », jamais « dans le budget » (D5, ajout Junior 16h25, précisé 20/12 22h, défaut du test de fumée). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
   - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
-- Budget : coût relatif au modèle seul, LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
+- Budget : coût relatif au modèle seul, LITE ≤1,2× provisoire (D5 amendé 18h31), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
   - Évite : Run 26 ≈ 18× les tours du modèle seul.
 
 ---

@@ -104,3 +104,14 @@ Résultats avec l'instrument unique :
 - Garde-fou ajouté : médiane d'axes < 2 (landings centrées au premier écran : copilot 0, honeydue 1, tricount 1) → axes non comparables, NON VÉRIFIÉ, pas d'alerte. Le biais landing vs app reste sur les axes ; il disparaît avec des références d'app (captures d'écran d'app, pas de landing).
 - Run 26 : porte.py et medianes.py donnent maintenant les mêmes chiffres (6 / 6 à 390). Régression : piège mini-run-01 toujours 3 débordements, rayons.html toujours 1 faux.
 - Le premier écran baisse fortement les comptes des landings (copilot 18 → 7 tailles) : la médiane devient plus sévère, d'où des alertes même en références humaines sur Run 26. À lire au banc.
+
+# porte.py brouillon 5 (20/12 ~22h30) — milliers (D20/D32)
+Montants suivis ou précédés d'une devise (FCFA, XAF, XOF, €, $, £, CHF, MAD…) ; années et mesures ignorées.
+| Page | Bloquants | Alertes | Code |
+|---|---|---|---|
+| fixtures/milliers.html (« 9375 » parmi « 120 000 ») | Milliers hétérogènes | 0 | 1 |
+| fixtures/milliers-corrige.html (U+00A0 partout) | 0 | 0 | 0 |
+| Z, palier 1 (dg-hark/ecran-accueil.html) | 0 | séparateur quasi invisible, 2 montants, pire 0,09 em (U+202F, Manrope) | 0 |
+| piège corrigé, rayons.html | inchangés | inchangées | inchangés |
+- Hétérogène (groupé et non groupé mêlés, ou deux familles de séparateurs) = fait local déterministe → bloquant. Largeur rendue < 0,12 em → alerte (seuil heuristique).
+- Diagnostic corrigé : fr-FR groupe bien 4 chiffres dans Chromium 161 ; le « 9375 » de Z vient de la police, pas de toLocaleString.

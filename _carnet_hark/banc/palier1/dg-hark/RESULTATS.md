@@ -30,3 +30,6 @@ Vérifications de Hark sur les défauts cités :
 - Écart d'arrondi de X (341,09 contre 340,84) : RÉFUTÉ. Données de Run 26 : Léa 1 328,49 €, Malik 373,93 €, total 1 702,42 € ; 1 328,49 − 58 % × 1 702,42 = 341,09 €. L'écart venait des montants arrondis affichés (1 328 €, 374 €), ce qui reste un défaut de lisibilité (le calcul n'est pas refaisable à l'écran sans « Voir le calcul »).
 - Rayons emboîtés de Y : cohérent avec porte.py (4 défauts distincts).
 Limites : 1 juge (relecture IA transmise), D28 demande ≥ 2 juges dont Junior sur le désirable ; aveugle imparfait (FCFA, Léa & Malik connus).
+
+## Correction (20/12 ~22h30 WAT)
+- « 9375 » : la cause donnée à 19h25 est FAUSSE. Dans Chromium 161 (et Node, ICU 78 / CLDR 48), toLocaleString("fr-FR") groupe bien 9375 → « 9 375 » ; useGrouping: "always" ne change rien. Le texte de la page contient « 9\u202f375 ». Cause réelle : l'espace fine insécable U+202F de Manrope est rendue à ~0,09 em (1,8 px à 20 px ; 2 px à 14 px), contre 0,2 em pour U+00A0. Le séparateur existe mais ne se voit pas. Contrôle ajouté dans porte.py (brouillon 5) : alerte « séparateur quasi invisible » < 0,12 em ; Z en sort avec 1 alerte (2 montants).

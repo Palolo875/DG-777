@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 4, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -9,6 +9,8 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
+  MILLIERS  = montants à devise : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
+              séparateur rendu < 0,12 em (lu « 9375 » alors que le texte dit « 9 375 ») → alerte.
 Couleurs converties par le navigateur (canvas 1×1), quel que soit le format (rgb, oklch, color(display-p3)...) ;
 format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ, jamais un silence.
 Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas pu s'exécuter.
@@ -25,7 +27,7 @@ import mesure  # instrument partagé avec medianes.py (premier écran, px entier
 PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES = 5, 4, None
 ROLES = ("personne", "statut", "donnee")
 
-JS = """() => {
+JS = r"""() => {
   const vw = document.documentElement.clientWidth;
   const cv = document.createElement('canvas'); cv.width = cv.height = 1;
   const cx = cv.getContext('2d', {willReadFrequently: true});
@@ -89,6 +91,26 @@ JS = """() => {
     const rg = document.createRange(); rg.selectNodeContents(t);
     const right = Math.max(...[...rg.getClientRects()].map(x => x.right), 0);
     if (right > vw + 1 && e.getBoundingClientRect().right <= vw + 1) { vus.add(e); out.deborde.push(nom(e) + ' (texte) ' + Math.round(right) + '>' + vw); }
+  }
+  // milliers (D20/D32) : montants suivis ou précédés d'une devise ; groupés ou non, séparateur et sa largeur rendue
+  out.milliers = [];
+  const NUM = /\d{1,3}(?:[ \u00a0\u202f.,'\u2019]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;
+  const APRES = /^[ \u00a0\u202f]?(?:FCFA|F[ \u00a0]?CFA|XAF|XOF|€|EUR|\$|USD|£|GBP|CHF|MAD)/, AVANT = /(?:€|\$|£)[ \u00a0\u202f]?$/;
+  const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w2.nextNode()) {
+    const t = w2.currentNode, s = t.textContent, e = t.parentElement;
+    if (!s.trim() || !vis(e)) continue;
+    for (const m of s.matchAll(NUM)) {
+      const i = m.index, j = i + m[0].length;
+      if (!(APRES.test(s.slice(j, j + 8)) || AVANT.test(s.slice(Math.max(0, i - 3), i)))) continue;
+      const g = m[0].match(/^\d{1,3}([ \u00a0\u202f.,'\u2019])\d{3}/);
+      const entier = m[0].replace(/[.,]\d+$/, '');
+      if (!g && !(/^\d{4,}$/.test(entier))) continue;
+      let ratio = null;
+      if (g) { const rg = document.createRange(); rg.setStart(t, i + m[0].indexOf(g[1], 1)); rg.setEnd(t, i + m[0].indexOf(g[1], 1) + 1);
+        ratio = rg.getBoundingClientRect().width / (parseFloat(getComputedStyle(e).fontSize) || 16); }
+      out.milliers.push({txt: m[0], sep: g ? g[1] : null, ratio});
+    }
   }
   return out;
 }"""
@@ -174,7 +196,29 @@ def main():
         else:
             bloquants.append({"check": "Débordement horizontal (porte)", "detail": detail})
 
+    # milliers (D20/D32) : format hétérogène dans une même page = fait local déterministe → bloquant ;
+    # séparateur rendu quasi invisible (< 0,12 em, ex. U+202F de Manrope ≈ 0,09 em) → alerte
+    vus_m = {}
+    for L, d in m.items():
+        for x in d.get("milliers", []):
+            vus_m.setdefault(x["txt"], x)
+    fam = lambda c: "espace" if c in " \u00a0\u202f" else {"'": "apostrophe", "\u2019": "apostrophe"}.get(c, c)
+    groupes = [x for x in vus_m.values() if x["sep"]]
+    nus = [x["txt"] for x in vus_m.values() if not x["sep"]]
+    familles = sorted({fam(x["sep"]) for x in groupes})
+    if (groupes and nus) or len(familles) > 1:
+        ex = ([f"non groupé : {nus[0]}"] if nus else []) + [f"groupé ({fam(x['sep'])}) : {x['txt']}" for x in groupes[:2]]
+        bloquants.append({"check": "Milliers hétérogènes (D20/D32)", "detail": f"{len(nus)} montant(s) non groupé(s), séparateurs {', '.join(familles) or 'aucun'} ; " + " ; ".join(ex).replace("\u202f", "\u2009").replace("\u00a0", " ")})
+    fins = [x for x in groupes if x["ratio"] is not None and x["ratio"] < 0.12]
+    milliers_alerte = None
+    if fins:
+        pire = min(fins, key=lambda x: x["ratio"])
+        milliers_alerte = (f"{len(fins)} montant(s) au séparateur de milliers quasi invisible (pire : {pire['ratio']:.2f} em, U+{ord(pire['sep']):04X}) : "
+                           "U+00A0 ou une police dont l'espace fine se voit")
+
     alertes, roles_vus = [], {}
+    if milliers_alerte:
+        alertes.append(milliers_alerte)
     for L, d in m.items():
         ec = d["ecran"]
         nt, nc, na = ec["tailles"], ec["couleurs"], ec["axes"]
