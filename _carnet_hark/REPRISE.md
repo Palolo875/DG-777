@@ -1,4 +1,4 @@
-# REPRISE — DG amélioré (état au 20/12/2026 ~19h00 WAT)
+# REPRISE — DG amélioré (état au 20/12/2026 ~19h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié.
 
 ## Où en est-on
@@ -11,7 +11,8 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
   - porte.py brouillon 3 : + rayons emboîtés (alerte, R intérieur ≈ R extérieur − écart).
   - refs.py brouillon 3 : mono inconnu → None ; marqueur du rendu non classé → code 2 ; fond de page = conteneur ≥ 80 % du viewport, grille dense en repli/contrôle (Run 26 lu crème à 390 et 1440).
   - compteur.py : coût réel (tours, appels, minutes, cache) face au témoin et au plafond D5 (LITE 1,2× / STANDARD 1,5× / DIRECTION 3×), code 0/1/2.
-  - medianes.py : médiane des références (D16) via mesures_page V1.8 + decompose.py Reverse_2, --origine-refs agent (plafond 5/4) | humain, référence illisible → médiane partielle + code 2, repli 5/4 ; porte.py --seuils T,C.
+  - mesure.py : instrument unique au premier écran (tailles px entiers, couleurs converties, axes règle decompose), partagé par porte.py et medianes.py.
+  - medianes.py : médiane des références (D16) au premier écran (mesure.py), axes non comparables si médiane < 2, --origine-refs agent (plafond 5/4) | humain, référence illisible → médiane partielle + code 2, repli 5/4 ; porte.py --seuils T,C.
   - fixtures/ : piège mini-run-01 (3 débordements) + corrigé, accents.html, rayons.html, trace-run/trace-temoin.jsonl.
 - Micro-test (14h03) : microtest/ (X = sans DG, Y = Run 26 ; jugé « Y plus propre, X plus de fonctionnalités »).
 
@@ -22,10 +23,9 @@ Un sujet à la fois ; vérifier dans le paquet, les runs et toutes les branches 
 1. V1.8 : dézipper Design_Governance_V1_GITHUB_R2026-11-25k.zip (branche claude/chat-session-bfv0no) dans /tmp/v18 (ou --v18 CHEMIN / DG_V18_SCRIPTS).
 2. pip install playwright ; python3 -m playwright install chromium ; python3 -m playwright install-deps chromium.
 3. Derrière un proxy : refs.py lit HTTPS_PROXY (identifiants compris) et ignore les erreurs de certificat.
-4. Reverse_2 : extraire claude/suivi/Reverse_2/decompose.py (branche claude/chat-session-bfv0no) vers /tmp/reverse2/ (ou --decompose) ; pip install numpy pillow.
 5. Exemples : python3 porte.py fixtures/piege-mini-run-01.html --mode site ; python3 refs.py PAGE.html --ref https://... --ref https://...
 
 ## Prochaines étapes
-1. Outillage : boucle fermée. Avant le banc, à trancher : unifier l'instrument tailles/couleurs entre porte.py et medianes.py ; axes d'alignement page entière (biais landing vs app). LITE = 1,2× provisoire (D5).
+1. Outillage complet (instrument unique au premier écran). LITE = 1,2× provisoire (D5). Pour les briefs d'app, préférer des références d'app (captures) aux landings : axes non comparables sur landings centrées.
 2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28). Biais à noter : références landing 1440 px face à un écran d'app 390 px. Coût : trace .jsonl contre trace .jsonl pour chaque bras, y compris sans DG.
 3. Les deux questions que seul le banc tranche : STANDARD tient-il ≤1,5× (D5) avec D34-D36 ? D36 bride-t-il une idée forte hors convention (« la ligne » de Run 26) ?

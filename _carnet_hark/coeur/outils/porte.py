@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 3, 2026-12-20 (rayons emboîtés).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 4, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
               débordements horizontaux tous listés (V1.8 n'en isole qu'un par tour).
-  ALERTES   = style face aux plafonds, à chaque largeur du mode : > 5 tailles de texte, > 4 couleurs de texte,
+  ALERTES   = style face aux plafonds, à chaque largeur du mode, PREMIER ÉCRAN, instrument partagé mesure.py :
+              > 5 tailles de texte, > 4 couleurs de texte (ou seuils --seuils de medianes.py, axes compris),
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
@@ -18,8 +19,10 @@ Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marq
 """
 import argparse, colorsys, json, os, subprocess, sys, tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)
 
-PLAFOND_TAILLES, PLAFOND_COULEURS = 5, 4
+PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES = 5, 4, None
 ROLES = ("personne", "statut", "donnee")
 
 JS = """() => {
@@ -37,7 +40,7 @@ JS = """() => {
   const nom = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].join('.') : '');
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
-  const out = {deborde: [], tailles: {}, couleurs: {}, colores: [], inconnues: [], rayons: [], rayons_vus: 0};
+  const out = {deborde: [], colores: [], inconnues: [], rayons: [], rayons_vus: 0};
   // rayons emboîtés : enfant arrondi collé près du bord d'un conteneur arrondi -> rayon attendu = R - écart
   const ISOLES = new Set(['input', 'button', 'select', 'textarea', 'img', 'svg', 'video', 'canvas', 'label']);
   const rayon = (s, r) => Math.min(parseFloat(s.borderTopLeftRadius) || 0, r.height / 2, r.width / 2);
@@ -52,7 +55,6 @@ JS = """() => {
     }
     if (!vis(e)) continue;
     const texte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (texte) { out.tailles[s.fontSize] = 1; out.couleurs[s.color] = 1; }
     const porteur = e.closest('[data-accent-role]');
     const role = porteur ? porteur.getAttribute('data-accent-role') : null;
     for (const c of [texte ? s.color : null, s.backgroundColor, s.borderTopWidth !== '0px' ? s.borderTopColor : null]) {
@@ -105,10 +107,11 @@ def mesurer(page, largeurs):
         nav = p.chromium.launch()
         try:
             for L in largeurs:
-                pg = nav.new_page(viewport={"width": L, "height": 844})
+                pg = nav.new_page(viewport={"width": L, "height": mesure.hauteur(L)})
                 pg.goto(Path(page).resolve().as_uri(), wait_until="load")
                 pg.wait_for_timeout(800)
                 par_largeur[L] = pg.evaluate(JS)
+                par_largeur[L]["ecran"] = mesure.premier_ecran(pg)
                 pg.close()
         finally:
             nav.close()
@@ -121,13 +124,15 @@ def main():
     ap.add_argument("--mode", choices=["app", "site"], required=True, help="app : 390 px ; site/dashboard : 390 et 1440 px (D33)")
     ap.add_argument("--assert", dest="asserts", action="append", default=[])
     ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", "/tmp/v18/scripts"))
-    ap.add_argument("--seuils", help="T,C : seuils tailles,couleurs donnés par medianes.py (D16) ; défaut 5,4 sans références")
+    ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
     ap.add_argument("--reset", action="store_true", help="remet le compteur de tours à zéro pour cette page")
     a = ap.parse_args()
 
-    global PLAFOND_TAILLES, PLAFOND_COULEURS
+    global PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES
     if a.seuils:
-        PLAFOND_TAILLES, PLAFOND_COULEURS = (int(float(x)) for x in a.seuils.split(","))
+        v = [int(float(x)) for x in a.seuils.split(",")]
+        PLAFOND_TAILLES, PLAFOND_COULEURS = v[0], v[1]
+        PLAFOND_AXES = v[2] if len(v) > 2 else None
     page = Path(a.page).resolve()
     compteur = page.parent / f".porte-{page.stem}.json"
     if a.reset and compteur.exists():
@@ -170,11 +175,16 @@ def main():
 
     alertes, roles_vus = [], {}
     for L, d in m.items():
-        nt, nc = len(d["tailles"]), len(d["couleurs"])
+        ec = d["ecran"]
+        nt, nc, na = ec["tailles"], ec["couleurs"], ec["axes"]
         if nt > PLAFOND_TAILLES:
-            alertes.append(f"{L} px : {nt} tailles de texte (plafond {PLAFOND_TAILLES})")
+            alertes.append(f"{L} px, premier écran : {nt} tailles de texte (plafond {PLAFOND_TAILLES})")
         if nc > PLAFOND_COULEURS:
-            alertes.append(f"{L} px : {nc} couleurs de texte (plafond {PLAFOND_COULEURS})")
+            alertes.append(f"{L} px, premier écran : {nc} couleurs de texte (plafond {PLAFOND_COULEURS})")
+        if PLAFOND_AXES is not None and na > PLAFOND_AXES:
+            alertes.append(f"{L} px, premier écran : {na} axes d'alignement (plafond {PLAFOND_AXES})")
+        if ec["inconnues"]:
+            non_verifie.append(f"{L} px : couleur de texte non convertie, ex. {ec['inconnues'][0][:40]}")
         if d["inconnues"]:
             non_verifie.append(f"{L} px : {len(set(d['inconnues']))} format(s) de couleur non converti(s), ex. {d['inconnues'][0][:40]}")
         for t, role in d["colores"]:

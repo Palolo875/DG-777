@@ -46,7 +46,7 @@ Règle : enfant arrondi, avec fond/bordure/ombre, à ≤ 24 px du coin d'un cont
 | fixtures/rayons.html | site | 1 faux sur 2 contrôlés (24 px dans 24 px, écart 16 → attendu ~8) ; écart 48 hors règle ; bouton et pilule exclus | code 0 |
 | piège corrigé | site | 0 | inchangé, code 0 |
 | Run 26 | app | 0 | inchangé (6 tailles, 6 couleurs, 2 accents sans rôle), code 0 |
-| Micro-test sans DG | app | 9 faux sur 9 (ex. 16 px dans .balance 24 px, écart 19 → ~5) | contraste bloquant inchangé, code 1 |
+| Micro-test sans DG | app | 9 éléments faux sur 9 contrôlés, soit 4 défauts distincts une fois dédoublonnés par sélecteur (ex. 16 px dans .balance 24 px, écart 19 → ~5) — correction 20/12 19h10 : le « 9/9 » venait du test d'avant le dédoublonnage | contraste bloquant inchangé, code 1 |
 - Limite : seul le coin haut-gauche est lu (rayons asymétriques non gérés) ; tolérance et 24 px = hypothèses à caler au banc (alerte trop bavarde si la contre-version « rayons corrigés » ne gagne jamais).
 
 ## compteur.py brouillon 1 — compteur d'appels (D5)
@@ -81,3 +81,26 @@ Enveloppe sans modifier DG : V1.8 parcours.mesures_page (mesure de verifier --re
 | Sans DG (390) vs Run 26, humain | 6 / 5 / 5 | 11 tailles, 13 couleurs, 13 axes → 3 alertes | 1 |
 - Le plafond agent change le verdict sur Run 26 (2 alertes contre 0) : une référence chargée (copilot.money, 18 tailles, 31 couleurs) aurait couvert le bruit du rendu.
 - Limites : (1) axes d'alignement comptés sur la page entière : une longue landing (copilot 53 axes) face à un écran d'app court n'est pas comparable → même biais landing vs app que refs.py, à lire au banc ; (2) deux instruments pour les tailles/couleurs : porte.py compte 6 couleurs sur Run 26 à 390, mesures_page 5 à 1440 ; sans DG 15 tailles (porte) contre 11 (mesures_page, entiers arrondis) → à unifier avant le banc, sinon un seuil médiane est comparé à une autre mesure ; (3) decompose.py n'est pas dans le zip V1.8 : chemin --decompose (branche claude/chat-session-bfv0no, claude/suivi/Reverse_2/decompose.py), sinon axes NON VÉRIFIÉS.
+
+## mesure.py — instrument unique au premier écran (tranché par Junior 20/12 18h43)
+porte.py (brouillon 4) et medianes.py (brouillon 2) comptent avec la même fonction mesure.premier_ecran : éléments dont la boîte coupe 0..100vh, page non défilée ; tailles arrondies au px entier ; couleurs de texte converties en #rrggbb par canvas (format non converti → NON VÉRIFIÉ) ; axes = bords gauches groupés à 8 px portant ≥ 3 textes (règle de decompose.py) ; texte masqué pour lecteur d'écran exclu. Fenêtre 844 px (390) / 900 px (1440). DG non modifié ; medianes.py n'appelle plus parcours.mesures_page ni decompose.py.
+Traçabilité — écart avec la mesure V1.8 (parcours.mesures_page, page entière, utilisée par verifier --refs) :
+| Page | Largeur | V1.8 page entière (tailles / couleurs / axes decompose) | mesure.py premier écran |
+|---|---|---|---|
+| Run 26 | 1440 | 6 / 5 / 5 | 6 / 6 / 6 |
+| copilot.money | 1440 | 18 / 31 / 53 | 7 / 4 / 0 |
+| honeydue.com | 1440 | 4 / 4 / 3 | 3 / 1 / 1 |
+| tricount.com | 1440 | 12 / 5 / 17 | 6 / 4 / 1 |
+| Sans DG | 390 | 11 / 13 / 13 (porte.py ancien : 15 tailles / 13 couleurs, valeurs CSS non arrondies) | 9 / 9 / 5 |
+| Run 26 | 390 | — (porte.py ancien : 6 / 6) | 6 / 6 / 6 |
+Résultats avec l'instrument unique :
+| Cas | Seuils | Résultat | Code |
+|---|---|---|---|
+| Run 26 (390) vs copilot / honeydue / tricount, agent | médiane 5 / 4 ; axes non fixés (médiane 1) | 6 tailles, 6 couleurs → 2 alertes ; axes NON VÉRIFIÉS | 1 |
+| Run 26 (1440), humain | 6 / 4 ; axes 1 avant garde-fou | 2 alertes | 1 |
+| Sans DG (390) vs Run 26, humain | 6 / 6 / 6 → --seuils 6,6,6 | 9 tailles, 9 couleurs → 2 alertes ; porte.py --seuils 6,6,6 donne les mêmes chiffres | 1 |
+| Run 26 vs Run 26 + URL morte | partielle 1/2 | aucune alerte + NON VÉRIFIÉ | 2 |
+| Run 26 vs référence illisible | repli 5 / 4 | 2 alertes + NON VÉRIFIÉ | 2 |
+- Garde-fou ajouté : médiane d'axes < 2 (landings centrées au premier écran : copilot 0, honeydue 1, tricount 1) → axes non comparables, NON VÉRIFIÉ, pas d'alerte. Le biais landing vs app reste sur les axes ; il disparaît avec des références d'app (captures d'écran d'app, pas de landing).
+- Run 26 : porte.py et medianes.py donnent maintenant les mêmes chiffres (6 / 6 à 390). Régression : piège mini-run-01 toujours 3 débordements, rayons.html toujours 1 faux.
+- Le premier écran baisse fortement les comptes des landings (copilot 18 → 7 tailles) : la médiane devient plus sévère, d'où des alertes même en références humaines sur Run 26. À lire au banc.
