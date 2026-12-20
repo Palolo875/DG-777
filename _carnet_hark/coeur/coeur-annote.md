@@ -38,13 +38,15 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ## 4. Construire
 - Vrai texte, vraie typo comparée sur le vrai titre, contenus d'exemple marqués comme tels, aucun faux signe de preuve. (D3, D10)
   - Évite : faux réalisme (montants, badges « vérifié » inventés).
+- Chaque accent porte son rôle : data-accent-role="personne|statut|donnee" (liste fermée). (D33 ; convention tranchée 16h39, nom choisi par Junior pour éviter les collisions)
+  - Évite : l'agent qui juge lui-même qu'un accent est « justifié » ; ici l'outil vérifie.
 - Les savoirs rares (photo introuvable, état manquant, formulaire, achat) se lisent quand la situation arrive, via l'index. (D19, D22)
   - Évite : 33 Ko lus d'office (V1.8), 197 tours.
 
 ## 5. Regarder le rendu
 - Rends dans un navigateur, capture, mesure : 390 px pour un écran d'app mobile ; 390 + 1440 px pour site et dashboard. (D33)
   - Évite : défauts desktop invisibles à 390.
-- Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
+- Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil (coeur/outils/porte.py) ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
 - Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
@@ -61,8 +63,8 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 
 ## À outiller (pas encore dans V1.8)
 1. Mesure des références : fond, polices et marqueurs de vague (V1.8 `mesures_contre_refs` ne lit que tailles, couleurs de texte, sections…). Requis par D35.
-2. Largeurs selon le mode dans `verifier` (V1.8 rend 1440/768/390 d'office). D33.
-3. Séparation bloquant / alerte dans la sortie de `verifier` (0/1 seulement sur le mécanique). D30, D33.
+2. FAIT dans porte.py (--mode app|site). D33.
+3. FAIT (16h55, brouillon 2 à 16h45) : coeur/outils/porte.py — bloquant / alerte, tous les débordements, largeurs selon le mode, accents par data-accent-role. D30, D33.
 4. Déclencheur de l'œil séparé (≥2 alertes ou flux sensible). D34.
 5. Compteur de coût (appels) affiché au checkpoint. D5.
 

@@ -25,11 +25,12 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
+- Chaque couleur d'accent porte son rôle : `data-accent-role="personne|statut|donnee"`, rien d'autre.
 - Savoir rare (photo introuvable, état vide ou erreur, formulaire, achat, mobile) : lis la route de l'index au moment où la situation arrive, pas avant.
 
 ## 5. Regarder le rendu
 - Rends dans un navigateur et capture : 390 px pour un écran d'app mobile ; 390 et 1440 px pour un site ou un dashboard.
-- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`parcours.py verifier`, sortie 0/1). Si un bloquant persiste après trois tours, arrête la boucle et signale-le NON RÉSOLU en tête du checkpoint.
+- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`porte.py PAGE --mode app|site`, sortie 0/1). Si un bloquant persiste après trois tours, arrête la boucle et signale-le NON RÉSOLU en tête du checkpoint.
 - Alerte = plus de 5 tailles, plus de 4 couleurs de texte, rayons non emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références. Une alerte appelle une contre-version, jamais un refus.
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit la capture et le brief avant tout journal, nomme 3 défauts localisés, puis rend un verdict fermé en deux tours au plus.
 
