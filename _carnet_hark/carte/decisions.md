@@ -43,6 +43,18 @@ Base : carnet Hark (décisions validées par Junior). Apport : cible design-syst
 
 | D27 | mini-run-01 (Presse Kéro, 3 débordements horizontaux à 390 px : sous-ligne d'en-tête, bouton secondaire, bandeau du spécimen) = fixture de régression gratuite pour la porte de fin D10, avant le palier 1 du banc | Relecture externe validée 20/12 13h42 ; vérifié sur capture-390 du zip cible | EX-10 compatible | porte qui laisse passer un des 3 débordements |
 
+| D28 | Juges : arrêt dès 2 paires concordantes seulement sur les défauts bloquants ; sur le désirable, au moins 2 juges (Junior + 1 autre, non-designer si possible), analysés séparément, jamais moyennés en silence | 2e relecture externe validée 20/12 13h49 ; DesignPref α = 0,25 = accord entre juges (recherche-2026.md l.8, l.10 recommandait déjà plusieurs juges, non repris dans D6) | EX-20 adapté | les 2 juges divergent systématiquement → le banc ne tranche pas le désirable, le dire |
+
+| D29 | Calibration de D3 avant le banc sur nos rendus témoins : Run 26 (fond crème #F4F0E8 + terracotta #B4492A + serif → 2 marqueurs, bloquant), mini-run-02 Pic du Midi (mono + « → » → bloquant), mini-run-01 Presse Kéro (mono seul → signal). Nuance à trancher au vu du résultat : terracotta de Run 26 code une personne (Léa), pas un décor | 2e relecture validée 20/12 13h49 ; vérifié ecran-accueil.html Run 26 et captures cible | — | règle qui bloque un marqueur porteur de sens ; ou qui laisse passer Pic du Midi |
+
+| D30 | Porte de fin portable : la logique de D10 (défaut bloquant, compteur 3 tours, exceptions écrites) vit dans l'outil (parcours.py verifier, déjà sortie 0/1), pas dans le hook ; le hook Claude Code ne fait que l'appeler ; ailleurs (Codex, Cursor, Gemini CLI, chat) l'agent l'appelle en direct ; idem pour le panier 2 de D19 quand c'est possible | 2e relecture validée 20/12 13h49 ; vérifié parcours.py l.1878-1885 | EX-10/EX-11 compatibles | porte contournée hors Claude Code au banc |
+
+| D31 | Références (D2) : chaque réf. notée dans le journal d'antécédents (D15) ; pas la même réf. sur deux briefs consécutifs hors même projet ; une ligne par réf. : ce qu'on lui prend (finition, typo…) / ce qu'on s'interdit (structure) | 2e relecture validée 20/12 13h49 ; D15 surveillait les rendus, pas les réfs | EX-15 compatible | même petit club de réfs sur la série du banc |
+
+| D32 | Contrôle de réalité (D20) en deux classes : locaux déterministes (date↔jour, somme = total, doublons incohérents) → peuvent bloquer ; faits externes (adresse↔code postal…) → « NON VÉRIFIÉ » tant qu'aucune source ou outil ne les a confirmés, signalés sans bloquer | 2e relecture validée 20/12 13h49 | — | fausse alerte externe présentée comme vérifiée ; erreur locale non bloquée |
+
+| D6 amendé | Un petit brief de retouche (ITER) entre au palier 1, car D7 (choisir une esquisse = retouche bon marché) et la portée « retoucher » de D12 en dépendent ; jamais testé (verif-C3.md) | 2e relecture validée 20/12 13h49 | EX-20 adapté | retouche coûte ≥ un run |
+
 ## Conflits à trancher (un par un)
 C1 Exemplaires — TRANCHÉ 11h23 (voir D2) · C2 Checkpoint — TRANCHÉ 11h25 (voir D11) · C3 Classement — TRANCHÉ 11h31 (voir D12) · C4 Seuils — TRANCHÉ 11h35 (voir D16) · C5 Banc — TRANCHÉ 11h38 (voir D6) · C6 Périmètre — TRANCHÉ 11h45 (voir D17). TOUS LES CONFLITS TRANCHÉS.
 
