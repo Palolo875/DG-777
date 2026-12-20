@@ -164,3 +164,8 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 ## Cœur — sujet 2 : budget et œil séparé (20/12 15h45)
 - DÉCISION Junior : D34. Bloquant mécanique corrigé en direct, sans œil. Œil séparé en STANDARD sur ≥2 alertes ou flux sensible ; systématique en DIRECTION. Étape 6 dit « non déclenché » quand c'est le cas. Si le banc montre STANDARD plat face à V1.8 → D5 à 2×.
 - Suivant : sujet 3, palette par défaut (crème + terracotta + serif).
+
+## Cœur — sujet 3 : palette par défaut (20/12 16h00)
+- Leçon : j'avais proposé sans l'étape 4 ; vérifiée, elle réfutait ma proposition (V1.8 nommait déjà crème/serif, Run 26 les a gardés en se jugeant lui-même).
+- DÉCISION Junior : D35. Marqueur absent des réfs (mesuré) → version des réfs = principale, version au marqueur = contre-version ; sans réponse, les réfs l'emportent. D29 aligné sur D33.
+- Suivant : sujet 4, planche de 4 esquisses en app.
