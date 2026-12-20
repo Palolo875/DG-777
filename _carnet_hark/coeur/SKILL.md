@@ -13,7 +13,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - Tire du brief les tests littéraux : une règle = un test, valeurs du brief, jamais recalculées depuis la page. Faits locaux (date↔jour, somme = total) : bloquants. Faits externes (adresse↔code postal) : NON VÉRIFIÉ tant qu'aucune source ne les confirme ; signale, ne corrige jamais en silence.
 
 ## 2. Regarder avant de dessiner
-- Prends 2-3 références réelles du genre (celles de la personne, sinon les tiennes) : seule source de style. Pour chacune, une ligne : ce que tu lui prends / ce que tu t'interdis. Jamais la même référence que le brief précédent.
+- Prends 2-3 références réelles du genre (celles de la personne, sinon les tiennes) : seule source de style. Pour chacune, une ligne : ce que tu lui prends / ce que tu t'interdis. Jamais la même référence que le brief précédent. Une au moins du même type d'objet ; en app, des captures de vrais produits (stores, centres d'aide, Component Gallery), pas des landings.
 - Test du voisin sur 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici et ce que tes derniers rendus ont déjà fait. Habitude connue (relevée 12-2026) : fond crème, terracotta, serif, prénoms Léa & Malik. En app, la charpente suit la convention du genre ; la divergence porte sur le détail.
 
 ## 3. Décider
@@ -25,6 +25,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
+- Texte en français : `parcours.py typo PAGE --corriger` avant la porte.
 - Montants : un seul format de milliers dans la page, séparateur visible à la taille servie (une espace fine trop fine dans la police se lit « 9375 » : prends U+00A0).
 - Chaque couleur d'accent porte son rôle : `data-accent-role="personne|statut|donnee"`, rien d'autre.
 - Savoir rare (photo introuvable, état vide ou erreur, formulaire, achat, mobile) : lis la route de l'index au moment où la situation arrive, pas avant.
@@ -52,5 +53,5 @@ Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5
 |3 décider: direction ouverte→DIRECTION/CREATIVE-BOOT,DIRECTION/VISUAL_TARGET,DIRECTION/DIVERGENCE|modale à nommer→SAVOIR/TOOLS/CONVERGENCE|identité→SAVOIR/IDENTITY,parcours identite
 |4 construire: titre,typo→SAVOIR/TYPE,SAVOIR/TYPE-VOIX|couleur,donnée→SAVOIR/CRAFT/CFT-05|texte sur image→SAVOIR/CRAFT/CFT-03|ordre de composition→BIBLIOTHEQUE/SEQUENCE|formulaire→BIBLIOTHEQUE/CONTRACTS|mobile→SAVOIR/TECH/Adapter|achat,prix,panier→ACTION/UI-UX-REALITY
 |4 signaux: photo introuvable→SAVOIR/SOURCE/Routes|asset manquant→DIRECTION/ASSET-ROUTE|état manquant→SAVOIR/STATE/États,SAVOIR/CONTEXT/Accessibilité|interaction→SAVOIR/TECH/Mettre
-|5 regarder: défaut dominant→ACTION/ATELIER-EDITION|rendu→parcours verifier|œil séparé→parcours critique|finition→SAVOIR/STATE/Jugement
+|5 regarder: défaut dominant→ACTION/ATELIER-EDITION|rendu→parcours verifier|œil séparé→parcours critique|finition→SAVOIR/STATE/Vocabulaire
 |6 livrer: non-web→SAVOIR/TECH/Traduire

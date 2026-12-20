@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.1, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.2, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -11,6 +11,8 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
   MILLIERS  = montants à devise ou unité (km, kg, m², %, pts, pers ; N°, id, # et années hors devise exclus) : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
               séparateur rendu < 0,12 em (lu « 9375 » alors que le texte dit « 9 375 ») → alerte.
+  V1.8      = parcours.py finition (lecture seule) : « Habillage de gabarit » et « Typographie fine » → alertes ;
+              la correction typo (`parcours.py typo --corriger`) se fait à l'étape 4, jamais ici.
 Couleurs converties par le navigateur (canvas 1×1), quel que soit le format (rgb, oklch, color(display-p3)...) ;
 format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ, jamais un silence.
 Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas pu s'exécuter.
@@ -220,9 +222,24 @@ def main():
         milliers_alerte = (f"{len(fins)} montant(s) au séparateur de milliers quasi invisible (pire : {pire['ratio']:.2f} em, U+{ord(pire['sep']):04X}) : "
                            "U+00A0 ou une police dont l'espace fine se voit")
 
-    alertes, roles_vus = [], {}
+    alertes, roles_vus, a_corriger = [], {}, []
     if milliers_alerte:
         alertes.append(milliers_alerte)
+    # signaux V1.8 branchés (lot 1, 20/12 22h52) : lecture seule ; parcours.py finition, deux gestes seulement
+    GESTES_V18 = {"Habillage de gabarit": "garde la marque qui encode une information du contenu, retire les autres",
+                  "Typographie fine": "étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)"}
+    try:
+        sys.path.insert(0, str(Path(a.v18)))
+        import parcours
+        vus_v18 = set()
+        for x in parcours.finition(page, largeurs):
+            if x["geste"] in GESTES_V18 and x["geste"] not in vus_v18:
+                vus_v18.add(x["geste"])
+                ligne = f"{x['geste']} ({x['largeur']} px) : {x['mesure'][:160]} → {GESTES_V18[x['geste']]}"
+                # typo fine = correction mécanique par outil : ni bloquante, ni comptée pour l'œil séparé
+                (a_corriger if x["geste"] == "Typographie fine" else alertes).append(ligne)
+    except Exception as exc:
+        non_verifie.append(f"habillage de gabarit et typographie fine (parcours.py finition : {type(exc).__name__})")
     for L, d in m.items():
         ec = d["ecran"]
         nt, nc, na = ec["tailles"], ec["couleurs"], ec["axes"]
@@ -261,6 +278,8 @@ def main():
     print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus" if alertes else "ALERTES : aucune")
     for x in alertes:
         print(f"- {x}")
+    for x in a_corriger:
+        print(f"À CORRIGER (outil, étape 4, non compté) : {x}")
     declares = {k: sorted(x for x in r if x) for k, r in roles_vus.items() if any(r)}
     if declares:
         print("RÔLES : " + " ; ".join(f"{k} → {'/'.join(v)}" for k, v in sorted(declares.items())))

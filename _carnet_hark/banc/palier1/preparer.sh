@@ -13,6 +13,7 @@ rm -f "$SKILL/SKILL.md" "$BASE/v18.zip"
 # 2. Cœur DG amélioré + outils du carnet dans scripts/
 cp "$RACINE/_carnet_hark/coeur/SKILL.md" "$SKILL/SKILL.md"
 cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur}.py "$SKILL/scripts/"
+python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow  # parcours.py finition, branché dans porte.py
 # 3. Garde-fous
 if find "$SKILL" -iname '*carnet*gout*' | grep -q .; then echo "Carnet_de_gout présent : ARRÊT"; exit 1; fi
 python3 -c "import playwright" 2>/dev/null || { pip install -q playwright && python3 -m playwright install --with-deps chromium; }

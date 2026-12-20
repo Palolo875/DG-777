@@ -124,3 +124,11 @@ Gardé : brouillon 5 (bloquant si hétérogène, alerte si séparateur < 0,12 em
 | téléphone + commande + 9375 FCFA seul | rien |
 | milliers.html / corrigé / Z / rayons.html | inchangés (bloquant / rien / 1 alerte / 1 alerte) |
 Écarté de la version de Junior : condition toujours vraie (`length >= 4`) qui comptait tout nombre groupé, téléphone compris ; nombres de 6 chiffres sans unité comptés.
+
+# porte.py brouillon 5.2 (20/12 ~23h) — signaux V1.8 branchés (D37)
+porte.py appelle `parcours.py finition` (V1.8, lecture seule) et n'en garde que deux gestes. « Habillage de gabarit » donne une alerte. « Typographie fine » sort en « À CORRIGER (outil, étape 4, non compté) ». Il dépend de numpy et pillow (preparer.sh les installe). Échec → NON VÉRIFIÉ.
+| Page | Effet |
+|---|---|
+| fixtures/gabarit.html (3 sur-titres capitales, 01/02/03, 3 flèches, « ... ») | alerte gabarit ; typo à corriger |
+| Z, palier 1 | 2 alertes (milliers fins + 7 points médians) → œil séparé déclenché en STANDARD (avant : 0 alerte au test de fumée) ; typo à corriger (2 ponctuations hautes) |
+| piège corrigé | typo à corriger (1) ; 0 alerte |

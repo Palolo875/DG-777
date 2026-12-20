@@ -22,7 +22,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : Run 22 a livré l'erreur Lyon 1er/9e du brief.
 
 ## 2. Regarder avant de dessiner
-- Prends 2-3 références réelles du genre (de la personne, sinon les tiennes) : seule source de style. Note pour chacune ce que tu lui prends et ce que tu t'interdis ; pas la même référence que le brief précédent. (D2, D31)
+- Prends 2-3 références réelles du genre (de la personne, sinon les tiennes) : seule source de style. Note pour chacune ce que tu lui prends et ce que tu t'interdis ; pas la même référence que le brief précédent. (D2, D31) Une au moins du même type d'objet ; en app, captures de vrais produits (stores, centres d'aide, Component Gallery), pas des landings. (D37, lot 1)
   - Évite : style tiré de l'habitude du modèle, pas du genre.
 - Test du voisin, 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici, et ce que tes derniers rendus ont déjà fait. En app, la charpente suit la convention. (D1, D15)
   - Évite : mini-runs 01 et 02, même squelette ; habitude connue du modèle (relevée 12-2026, à réviser) : fond crème, terracotta, serif, prénoms Léa & Malik (micro-test 14h03, les deux bras).
@@ -37,6 +37,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 
 ## 4. Construire
 - Vrai texte, vraie typo comparée sur le vrai titre, contenus d'exemple marqués comme tels, aucun faux signe de preuve. (D3, D10)
+- Texte en français : `parcours.py typo PAGE --corriger` avant la porte ; la porte reste en lecture seule. Montants : un seul format de milliers, séparateur visible à la taille servie. (D37, D20/D32, défaut « 9375 » de Z)
   - Évite : faux réalisme (montants, badges « vérifié » inventés).
 - Chaque accent porte son rôle : data-accent-role="personne|statut|donnee" (liste fermée). (D33 ; convention tranchée 16h39, nom choisi par Junior pour éviter les collisions)
   - Évite : l'agent qui juge lui-même qu'un accent est « justifié » ; ici l'outil vérifie.

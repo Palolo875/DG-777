@@ -1,30 +1,41 @@
-# Tri V1.8 — lot 1 : design/savoir/ (4 fichiers)
-Contre-relecture de Hark, 20/12/2026 ~22h30 WAT, sur Design_Governance_V1_GITHUB_R2026-11-25k.zip. Tri de Junior en entrée ; rien n'est tranché ici.
+# Tri V1.8 — lot 1 : design/savoir/ (4 fichiers) — CLOS (D37)
+20/12/2026, sur Design_Governance_V1_GITHUB_R2026-11-25k.zip. Fusion des relectures de Junior et de Hark, arbitrée par Junior à 22h51-22h52. Suivant : design/direction/.
 
-**Constat transversal.** Le cœur actuel (coeur/SKILL.md, index) renvoie à 8 routes de ces 4 fichiers : CFT-01/Inventaire, CFT-03 (texte sur image), CFT-05, SAVOIR/TYPE, TYPE-VOIX, STATE/États, STATE/Jugement, TOOLS/CONVERGENCE. Le test de fumée en a lu 3 (CFT-05, TYPE-VOIX, STATE/Jugement). Le tri tel quel en coupe 7 sur 8 : chaque coupe doit soit garder la route, soit corriger l'index.
+**Index du cœur.** coeur/SKILL.md renvoie à 8 routes de ce lot : CFT-01/Inventaire, CFT-03 (texte sur image), CFT-05, SAVOIR/TYPE, TYPE-VOIX, STATE/États, STATE/Jugement, TOOLS/CONVERGENCE. Toute coupe garde l'ancre ou corrige l'index.
 
-| Fichier · section | Tri de Junior | Nuance Hark | Proposition |
+| Fichier · section | Décision proposée | Raison | Statut |
 |---|---|---|---|
-| qualite-creative · CFT-00 revue sur capture (4 questions) | extraire | d'accord | la brancher sur l'œil séparé (D34) plutôt que dans le cœur |
-| qualite-creative · CFT-00 « Substance » (retenue ≠ vide) | coupé | pépite : contrepoids de la passe de réduction (5 tailles / 4 couleurs) et réponse au 1er défaut de Z (« sage, peu de signature ») | 1 ligne, à la demande, avec Élément de caractère |
-| qualite-creative · table 8 dimensions, rattachement 6 grilles, prose AI slop, composant authored, matrice CFT-01 | coupé | d'accord (le test de retrait du cœur fait le travail de la matrice) | couper |
-| qualite-creative · CFT-01 inventaire du sujet + test du concurrent | coupé | trop vite : route du cœur (« sujet, idée ouverte ») et entrée d'Élément de caractère, que tu gardes | réduit, DIRECTION seulement ; retirer le classement par rangs (même famille que les % retirés le 20/12 à 02h42) ; test du concurrent = test du voisin, déjà au cœur |
-| qualite-creative · CFT-02 axes d'expression | coupé | utile pour D36 : 3 directions à charpentes différentes, pas des peaux | 4 axes (structure, densité, texte/image, convention ↔ écart) + « un changement de couleur seul ne teste pas la structure » |
-| qualite-creative · CFT-03 cohérence ≠ harmonie, échelle et champ calme | extraire | d'accord | extraire |
-| qualite-creative · CFT-03 texte sur image (TXI-01) | coupé | mal classé : route du cœur | à la demande (zone calme, voile local, contraste aux points défavorables) |
-| qualite-creative · CFT-04 émotion / CFT-04a premier contact | coupé | d'accord pour CFT-04 ; CFT-04a sert en DIRECTION et sur flux sensible (D12) | 1 ligne : objet de preuve ou promesse d'abord ; ne pas exposer une personne ou une donnée intime comme argument |
-| qualite-creative · CFT-05 couleur | absent du tri | pépite : « Variable visuelle et nature de la donnée » (polarité, grandeur, ordre) nomme le défaut de Z « Loyer atteint de la même encre » ; « La valeur d'abord » (L OKLCH ↔ contraste, deux valeurs d'accent) | ces 2 blocs à la demande (route du cœur) ; couper roue chromatique et question de convergence (doublon de refs.py / D35) |
-| qualite-creative · CFT-06 écriture | absent du tri | utile : budget d'un titre, formules du genre, « la page ne commente pas son design », micro-typo française | à la demande ; micro-typo fusionnée avec Typographie fine ; couper le long passage sur le tiret cadratin |
-| composition · Jugement visuel situé | coupé | d'accord sur le fond, mais route du cœur (« finition → STATE/Jugement »), lue au test de fumée | couper et faire pointer « finition » vers les lignes gardées du vocabulaire |
-| composition · 4 lignes extraites | extraire | d'accord ; la valeur de Typographie fine est la commande `parcours.py typo --corriger` | la citer dans la ligne |
-| composition · Accent, Retenue du système, Cohérence de rayon | déjà outillé | d'accord pour le signal ; le geste manque à l'outil (Accent : « ne pas réduire à un accent unique par réflexe ») | une demi-ligne de geste dans le message de l'alerte de porte.py |
-| composition · Marques de démonstration | coupé | trop vite : marqueur fréquent non mesuré (mono décoratif, tampons, « N° 0412 »), complète le contrôle des contenus d'exemple | 1 ligne |
-| composition · États pertinents + récupération après erreur (RCV-01) | coupé | mal classé : la porte doit vérifier les états critiques (correction 2 du 20/12 02h42) et l'index y renvoie (« état manquant ») | liste d'états + RCV-01 à la demande (formulaire, flux sensible) |
-| typographie · Preuve typographique | micro-fiche | à inverser : taxonomie de preuve, ne change aucun geste | couper |
-| typographie · TYPE-VOIX | absent du tri | pépite : c'est la méthode de « typo comparée sur le vrai titre » (cœur étape 4) ; route du cœur, lue au test de fumée | étapes 2, 5, 6 en micro-fiche |
-| typographie · échelle restreinte, texte de lecture, grand texte | absent du tri | l'échelle restreinte (3-5 tailles) fonde le plafond de 5 tailles | 3 lignes à la demande |
-| gout-et-tendances · CONVERGENCE (marqueurs datés) | hors-run | mal classé : donnée de refs.py et de « habitude connue » au cœur ; la décision du 20/12 02h42 la veut datée et versionnée | fichier de données sans prose, servi à « modale à nommer » |
-| gout-et-tendances · MOYENS, « références à observer » | hors-run | pépite pour l'étape 2 : une réf au moins du même type d'objet, d'une source éditée | 2 lignes à l'étape 2 ; le reste des moyens (polices, icônes, licences) à la demande |
-| gout-et-tendances · claims, sourcing 3 rôles, tenue d'un marqueur | hors-run | d'accord, sauf « tenue d'un marqueur gardé » (dose, limite, lien, exécution), utile pour juger la contre-version D35 | 1 ligne |
+| qualite-creative · CFT-00 revue sur capture (4 questions) | extraire, branchée sur l'œil séparé (D34) | grille de regard déjà validée | accord |
+| qualite-creative · table 8 dimensions, rattachement 6 grilles, prose AI slop, composant authored, Mouvement | couper | redondant ou sans geste | accord |
+| qualite-creative · CFT-00 Substance (retenue ≠ vide) | 1 ligne à la demande (« la retenue n'est pas le vide »), avec Élément de caractère | contrepoids de la passe 5/4, réponse au « sage, peu de signature » de Z | TRANCHÉ |
+| qualite-creative · CFT-01 inventaire du sujet + test du concurrent | à la demande, DIRECTION seulement | route du cœur ; entrée d'Élément de caractère ; test du concurrent = test du voisin | accord |
+| qualite-creative · CFT-01 classement par rangs (2e rang) | retirer | Convergences_observees : « le rang déclaré se trompe », même famille que les % retirés le 20/12 02h42 | TRANCHÉ |
+| qualite-creative · CFT-01 matrice motivation × construction | couper | doublon du test du décor retiré (D24) et du test du concurrent | TRANCHÉ |
+| qualite-creative · CFT-02 axes | couper, sauf 1 phrase : « un changement de couleur seul ne teste pas la structure » (D36) | table absorbée par les 3 directions | accord |
+| qualite-creative · CFT-03 cohérence ≠ harmonie, échelle et champ calme | extraire | | accord |
+| qualite-creative · CFT-03 texte sur image (TXI-01) | à la demande, 3 lignes | route du cœur | accord |
+| qualite-creative · CFT-04 émotion | couper | généralités | accord |
+| qualite-creative · CFT-04a premier contact | 1-2 lignes, DIRECTION et flux sensible (D12) | objet de preuve ou promesse ; ne pas exposer une personne ou une donnée intime | CONFIRMÉ |
+| qualite-creative · CFT-05 variable visuelle (polarité, grandeur, ordre) | à la demande, 8 lignes | non outillé ; nomme le défaut « Loyer atteint » de Z ; route du cœur | accord |
+| qualite-creative · CFT-05 valeur d'abord, fonds voisins, accent de marque / de foyer | à la demande, ~5 lignes | contraste par L OKLCH, deux valeurs d'accent, un accent partout ne désigne rien | accord |
+| qualite-creative · CFT-05 roue chromatique, question de convergence | couper | doublon de refs.py / D35 | accord |
+| qualite-creative · CFT-06 écriture | micro-fiche : « un concurrent pourrait-il imprimer cette phrase ? » + « la page ne commente pas son design » ; + budget d'un titre (2 lignes au plus à 390 px), 3 lignes au plus | | CONFIRMÉ |
+| composition · Jugement visuel situé | couper ; « finition » de l'index redirigé vers SAVOIR/STATE/Vocabulaire | lu au test de fumée, mais sans geste | FAIT à l'index |
+| composition · Silhouette, Élément de caractère, Partie ordinaire, Chiffres, Typographie fine | extraire (5 lignes) ; `typo --corriger` à l'étape 4 du cœur (il réécrit la page), jamais dans la porte | | FAIT au cœur |
+| composition · Surface | 1 ligne | liseré 1 px contre halo | accord |
+| composition · Marques de démonstration | 1 ligne | non mesuré ; complète le contrôle des contenus d'exemple | accord |
+| composition · Habillage de gabarit | branché : porte.py lit `parcours.py finition` (lecture seule) → alerte ; le geste est porté par porte.py | déjà mesuré en V1.8 | FAIT (porte.py 5.2) |
+| composition · Cohérence de rayon, Retenue du système, Accent | outillés (porte.py, medianes.py) ; ½ ligne de geste dans le message d'alerte (« ne pas réduire à un accent unique par réflexe ») | | accord |
+| composition · Masse visuelle, Gestion du vide, Texte secondaire | couper | absorbés par la revue 4 questions | accord |
+| composition · États pertinents + RCV-01 | micro-fiche à la demande, jamais au cœur permanent | la porte doit vérifier les états critiques (02h42) ; route du cœur | accord |
+| typographie · Preuve typographique | couper | taxonomie, ne change aucun geste | accord |
+| typographie · TYPE-VOIX (étapes 2, 5, 6) | micro-fiche à la demande | méthode de « typo comparée sur le vrai titre » ; route du cœur | accord |
+| typographie · garde-fou tnum | 1 ligne, avec Chiffres | tabulaires en colonne ou compteur, pas sur un prix dans une phrase | accord |
+| typographie · grand texte + équilibre d'un titre, texte de lecture, échelle restreinte | micro-fiche condensée | l'échelle restreinte (3-5 tailles) fonde le plafond 5 | accord |
+| gout-et-tendances · claims externes, sourcing 3 rôles | hors-run | | accord |
+| gout-et-tendances · CONVERGENCE | fichier de données sans prose, servi à « modale à nommer » ; **revue due avant 2027-01** | source de refs.py et de « habitude connue » ; route du cœur | accord |
+| gout-et-tendances · tenue d'un marqueur gardé | 1 ligne hors cœur, pour juger la contre-version D35 | dose, limite, lien, exécution exacte | accord |
+| gout-et-tendances · MOYENS | 2 lignes à l'étape 2 : une réf au moins du même type d'objet ; en app, captures de vrais produits (stores, centres d'aide, Component Gallery), pas des landings ni bandeaux promo ; le reste hors-run | Siteinspire / Godly = surtout des landings marketing | TRANCHÉ, au cœur |
 
-Limites : lecture de Hark seule, sans run ; « pépite » = lien direct à une décision D, à une route du cœur ou à un défaut observé sur Z, pas un gain mesuré.
+**Reste à faire (hors lot)** : extraire réellement le savoir gardé en micro-fiches (aucun fichier V1.8 n'est encore modifié) ; revoir la liste CONVERGENCE avant 2027-01.
+**Effet relevé au branchement** : avec le gabarit, l'écran Z passe à 2 alertes (milliers fins + 7 points médians) → œil séparé déclenché en STANDARD (D34). Typographie fine sort en « à corriger », non comptée.
