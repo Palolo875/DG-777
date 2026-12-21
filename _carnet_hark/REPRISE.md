@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 14h40
+- D47 : micro-run Z + I3 jugé B > A (gain I3 sur la mécanique produit, pas encore niveau studio) ; T3 = radar, jamais juge seul ; porte.py refuse le 4e tour (code 3) ; cœur 6 952 o avec « modale » et « marqueur de vague » définis. Suivant : 9 fiches (charpente d'abord), pépites clavier/mouvement/optique gardées pour etats-formulaire, techniques, atelier-finition ; revue CONVERGENCE avant 2027-01.
+
 ## Point du 21/12 14h00
 - D46 (direction.md v2 validée ; cœur l. 17/21 alignés, 6,9 Ko). i3-studio.md v2 bouclée (2 tests, carte/test-agent-neuf-i3-studio.md). Suivant : micro-run unique Z vs Z + I3 (option B) avant les 9 fiches restantes. Relevé 2 fois : « modale » et « marqueur de vague » non définis dans le cœur pour un agent neuf.
 

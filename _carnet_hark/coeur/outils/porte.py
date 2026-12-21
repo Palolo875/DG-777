@@ -16,7 +16,7 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
 Couleurs converties par le navigateur (canvas 1×1), quel que soit le format (rgb, oklch, color(display-p3)...) ;
 format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ, jamais un silence.
 Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas pu s'exécuter.
-Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint.
+Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint ; un 4e appel est refusé (code 3), jamais exécuté.
 
 Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
 Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
@@ -194,7 +194,14 @@ def main():
     compteur = page.parent / f".porte-{page.stem}.json"
     if a.reset and compteur.exists():
         compteur.unlink()
-    tour = (json.loads(compteur.read_text())["tour"] if compteur.exists() else 0) + 1
+    deja = json.loads(compteur.read_text())["tour"] if compteur.exists() else 0
+    if deja >= 3:
+        # D10 / D46 : jamais de 4e tour, même de contrôle (bogue du micro-run Z + I3, « tour 4/3 »).
+        print(f"PORTE {page.name} · REFUSÉE : 3 tours déjà faits pour cette page (tour 4/3 interdit).")
+        print("Ne relance pas la porte. Au checkpoint : ce qui a changé après le tour 3 est NON VÉRIFIÉ par la porte ;"
+              " un bloquant présent au tour 3 reste NON RÉSOLU. --reset seulement pour une nouvelle page ou un nouveau run.")
+        return 3
+    tour = deja + 1
     compteur.write_text(json.dumps({"tour": tour}))
     largeurs = [390] if a.mode == "app" else [390, 1440]
 

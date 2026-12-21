@@ -14,14 +14,14 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 2. Regarder avant de dessiner
 - Prends 2-3 références réelles du genre (celles de la personne, sinon les tiennes) : seule source de style. Pour chacune, une ligne : ce que tu lui prends / ce que tu t'interdis. Jamais la même référence que le brief précédent. Une au moins du même type d'objet ; en app, des captures de vrais produits (stores, centres d'aide, Component Gallery), pas des landings.
-- Test du voisin sur 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici et ce que tes derniers rendus ont déjà fait. Habitude connue (relevée 12-2026) : fond crème, terracotta, serif, prénoms Léa & Malik. En app, la direction rendue suit la convention du genre.
+- Test du voisin sur 4 axes (charpente, palette, typo, détail) : écris la modale (ce que toute IA ferait ici) et ce que tes derniers rendus ont déjà fait. Habitude connue (relevée 12-2026) : fond crème, terracotta, serif, prénoms Léa & Malik. En app, la direction rendue suit la convention du genre.
 
 ## 3. Décider
 - DIRECTION : planche de 4 esquisses rendues, dont la modale.
 - STANDARD : 3 directions écrites, chacune avec palette, typo, objet central, charpente, ce qu'elle refuse ; la modale nommée à part. Rends la convention du genre tirée des références ; les 2 autres peuvent changer de charpente (principale seulement si choisie au checkpoint). Sans 3e vraiment différente : 2, et dis pourquoi.
 - LITE : une direction.
 - Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Sinon, revois le décor.
-- Marqueur de vague relevé et absent des références lues (`refs.py PAGE --ref URL`, mesuré, pas de mémoire ; référence illisible = NON VÉRIFIÉ, pas d'inversion) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.
+- Marqueur de vague (trait daté d'une mode d'IA, liste dans `refs.py`) relevé et absent des références lues (`refs.py PAGE --ref URL`, mesuré ; référence illisible = NON VÉRIFIÉ, pas d'inversion) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
@@ -32,7 +32,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 5. Regarder le rendu
 - Rends dans un navigateur et capture : 390 px pour un écran d'app mobile ; 390 et 1440 px pour un site ou un dashboard.
-- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`porte.py PAGE --mode app|site [--seuils T,C]`, sortie 0/1). Si un bloquant persiste après trois tours, arrête la boucle et signale-le NON RÉSOLU en tête du checkpoint.
+- Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`porte.py PAGE --mode app|site [--seuils T,C]`, sortie 0/1, 4e appel refusé). Bloquant après trois tours : NON RÉSOLU en tête du checkpoint.
 - Alerte = plus de 5 tailles, plus de 4 couleurs de texte, rayons emboîtés faux (rayon intérieur ≠ extérieur − écart), accents sans rôle déclaré (personne, statut, donnée), comparés aux références (`medianes.py PAGE --ref URL --origine-refs agent` donne T,C). Une alerte appelle une contre-version, jamais un refus.
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit la capture et le brief avant tout journal, nomme 3 défauts localisés, puis rend un verdict fermé en deux tours au plus.
 

@@ -27,3 +27,9 @@ Demande de Junior (14h05) : un seul run Z + I3, même brief que Z, avec brief.md
 
 ## Jugement
 planche-AB-ecran-390.png et planche-AB-page-390.png envoyées à Junior ; verdict en attente (D25 : 3 défauts localisés par écran avant verdict ; D28 : ≥ 2 juges).
+
+## Verdict en aveugle (21/12 14h30, Junior ; D25) : B > A — clé levée : A = Z, B = Z + I3
+- A (Z) : « 9375 FCFA » ; en-tête sans jour du mois (« sur 12 jours » invérifiable) ; jauges de rythme muettes (ni repère temporel ni seuil 50/50 ; Loyer à 100 % noir uni).
+- B (Z + I3) : ligne Courses coupée par la barre fixe au premier écran ; barre fixe à deux étages trop haute à 390 ; magenta N / bleu S trop proches en luminance (gris, daltonisme) — les deux derniers aussi relevés par la vignette T3.
+- Retenu : gain I3 réel sur la mécanique produit ; aucun des deux au niveau studio. Artefact commun : la barre fixe au milieu des captures page entière (position: fixed), non compté.
+- Suite (D47) : porte.py refuse le 4e tour ; « modale » et « marqueur de vague » définis au cœur ; puis les 9 fiches.
