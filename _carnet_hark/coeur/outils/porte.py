@@ -9,7 +9,7 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee|marque" (liste fermée ; une autre valeur = rôle inconnu ;
-              marque : une seule teinte par page, deux valeurs de cette teinte admises, D48).
+              marque : une seule famille de teinte OKLCH (±15°) par page, ses valeurs claires et foncées admises, D48).
   MILLIERS  = montants à devise ou unité (km, kg, m², %, pts, pers ; N°, id, # et années hors devise exclus) : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
               séparateur rendu < 0,12 em (lu « 9375 » alors que le texte dit « 9 375 ») → alerte.
   V1.8      = parcours.py finition (lecture seule) : « Habillage de gabarit » et « Typographie fine » → alertes ;
@@ -144,6 +144,21 @@ JS_COLLISION = r"""() => {
           (fixe(c).getBoundingClientRect().width < 0.6 * vw ? res.flottant : res.masque).push(txt + ' sous ' + nom);
       } } }
   return res; }"""
+
+
+def teinte_oklch(hexa):
+    """Angle de teinte OKLCH (degrés) d'une couleur #rrggbb (OKLab, Björn Ottosson 2020)."""
+    import math
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(hexa[i:i + 2], 16)) for i in (1, 3, 5))
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s_ = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s_
+    B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s_
+    return math.degrees(math.atan2(B, A)) % 360
 
 
 def chromatique(t):
@@ -319,12 +334,13 @@ def main():
         alertes.append(f"{len(sans_role)} accent(s) sans rôle déclaré : {', '.join(sans_role[:5])}")
     if inconnu:
         alertes.append(f"{len(inconnu)} accent(s) au rôle hors liste (personne, statut, donnee, marque) : {', '.join(inconnu[:5])}")
-    # D48 : une seule teinte « marque » par page (écart de teinte > 20° = autre teinte)
+    # D48 : une seule teinte « marque » par page, regroupée par famille de teinte OKLCH (±15°), jamais par code hex :
+    # un accent assombri ou éclairci pour tenir 4,5:1 reste la même teinte (21/12, contre-relecture de Junior)
     teintes = []
     for k, r in roles_vus.items():
         if "marque" in r:
-            h = colorsys.rgb_to_hls(*[int(k[i:i + 2], 16) / 255 for i in (1, 3, 5)])[0] * 360
-            if not any(min(abs(h - t), 360 - abs(h - t)) <= 20 for t in teintes):
+            h = teinte_oklch(k)
+            if not any(min(abs(h - t), 360 - abs(h - t)) <= 15 for t in teintes):
                 teintes.append(h)
     if len(teintes) > 1:
         marques = sorted(k for k, r in roles_vus.items() if "marque" in r)
