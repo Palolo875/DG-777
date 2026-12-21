@@ -8,7 +8,8 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               > 5 tailles de texte, > 4 couleurs de texte (ou seuils --seuils de medianes.py, axes compris),
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
-              data-accent-role="personne|statut|donnee" (liste fermée ; une autre valeur = rôle inconnu).
+              data-accent-role="personne|statut|donnee|marque" (liste fermée ; une autre valeur = rôle inconnu ;
+              marque : une seule teinte par page, deux valeurs de cette teinte admises, D48).
   MILLIERS  = montants à devise ou unité (km, kg, m², %, pts, pers ; N°, id, # et années hors devise exclus) : groupés et non groupés mêlés, ou deux familles de séparateurs → bloquant (D20/D32) ;
               séparateur rendu < 0,12 em (lu « 9375 » alors que le texte dit « 9 375 ») → alerte.
   V1.8      = parcours.py finition (lecture seule) : « Habillage de gabarit » et « Typographie fine » → alertes ;
@@ -27,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)
 
 PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES = 5, 4, None
-ROLES = ("personne", "statut", "donnee")
+ROLES = ("personne", "statut", "donnee", "marque")  # marque : D48, une seule teinte par page
 
 JS = r"""() => {
   const vw = document.documentElement.clientWidth;
@@ -317,7 +318,17 @@ def main():
     if sans_role:
         alertes.append(f"{len(sans_role)} accent(s) sans rôle déclaré : {', '.join(sans_role[:5])}")
     if inconnu:
-        alertes.append(f"{len(inconnu)} accent(s) au rôle hors liste (personne, statut, donnee) : {', '.join(inconnu[:5])}")
+        alertes.append(f"{len(inconnu)} accent(s) au rôle hors liste (personne, statut, donnee, marque) : {', '.join(inconnu[:5])}")
+    # D48 : une seule teinte « marque » par page (écart de teinte > 20° = autre teinte)
+    teintes = []
+    for k, r in roles_vus.items():
+        if "marque" in r:
+            h = colorsys.rgb_to_hls(*[int(k[i:i + 2], 16) / 255 for i in (1, 3, 5)])[0] * 360
+            if not any(min(abs(h - t), 360 - abs(h - t)) <= 20 for t in teintes):
+                teintes.append(h)
+    if len(teintes) > 1:
+        marques = sorted(k for k, r in roles_vus.items() if "marque" in r)
+        alertes.append(f"{len(teintes)} teintes déclarées marque (une seule par page, D48) : {', '.join(marques[:5])}")
 
     print(f"PORTE {page.name} · mode {a.mode} · {', '.join(map(str, largeurs))} px · tour {tour}/3")
     print(f"BLOQUANTS ({len(bloquants)})" + ("" if bloquants else " : aucun"))

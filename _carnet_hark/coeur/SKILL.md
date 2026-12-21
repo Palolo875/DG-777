@@ -27,7 +27,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
 - Texte en français : `parcours.py typo PAGE --corriger` avant la porte.
 - Montants : un seul format de milliers dans la page, séparateur visible à la taille servie (une espace fine trop fine dans la police se lit « 9375 » : prends U+00A0).
-- Chaque couleur d'accent porte son rôle : `data-accent-role="personne|statut|donnee"`, rien d'autre.
+- Chaque couleur d'accent porte son rôle : `data-accent-role="personne|statut|donnee|marque"`, rien d'autre ; une seule teinte marque par page.
 - Savoir rare (photo introuvable, état vide ou erreur, formulaire, achat, mobile) : lis la route de l'index au moment où la situation arrive, pas avant.
 
 ## 5. Regarder le rendu

@@ -6,6 +6,8 @@ soit 25 % à 1440 mais 92 % à 390). En mode app, les vues bureau sont retirées
 La consigne suit le cœur : questions fermées sur la vignette, 3 défauts localisés, vocabulaire observable, verdict fermé.
 
 Usage : python3 oeil.py PAGE.html --brief "demande telle quelle" [--mode app|site] [--refs DOSSIER] [--v18 /tmp/v18z/scripts]
+        python3 oeil.py PAGE.html --vignette-seule   (21/12 : vignette 390 à 25 %, couleur et gris, seule ; ni parcours.py,
+        ni consigne, ni œil séparé : test en gris de donnees-micro.md, utilisable en STANDARD sans sortir de D34)
 Aucun appel de modèle ici : le script prépare des images et une consigne pour un agent neuf.
 """
 import argparse, shutil, subprocess, sys
@@ -66,12 +68,20 @@ def vignette(page: Path, dest: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("page"); ap.add_argument("--brief", required=True)
+    ap.add_argument("page"); ap.add_argument("--brief")
+    ap.add_argument("--vignette-seule", action="store_true", help="vignette 390 couleur + gris seule, sans œil séparé")
     ap.add_argument("--mode", choices=["app", "site"], default="site")
     ap.add_argument("--refs"); ap.add_argument("--sortie")
     ap.add_argument("--v18", default="/tmp/v18z/scripts")
     a = ap.parse_args()
     page = Path(a.page)
+    if a.vignette_seule:
+        dest = Path(a.sortie) if a.sortie else page.parent / f"vignette-{page.stem}.png"
+        vignette(page, dest)
+        print(f"Vignette (couleur | gris) : {dest} — à regarder soi-même ; ce n'est pas l'œil séparé.")
+        return 0
+    if not a.brief:
+        ap.error("--brief est requis hors --vignette-seule")
     sortie = Path(a.sortie) if a.sortie else page.parent / f"oeil-{page.stem}"
     v18 = Path(a.v18)
     cmd = [sys.executable, str(v18 / "parcours.py"), "critique", str(page), "--brief", a.brief, "--sortie", str(sortie)]

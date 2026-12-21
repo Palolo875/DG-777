@@ -5,4 +5,5 @@
 palette, valeur, encodage, donnees-exemple AUTONOME (léger) ; accent BLOQUANT : `data-accent-role="marque"` contredit le cœur (liste fermée personne|statut|donnee).
 Corrigé en v2 (sans retest, D45) : « tient » = reste principal après comparaison écrite ; police convergente → autre voix sur le vrai titre ; « sans lueur » → sans halo ni ombre lumineuse ; vignette grise ≠ œil séparé ; teintes de catégories déclarées donnee, part désignée par surface ou contour ; prévision calculée marquée exemple, conséquence d'un tiers NON VÉRIFIÉ, jauge = ce que la phrase principale nomme ; bouton foncé neutre.
 Non corrigé, à trancher par Junior (D48 proposé) : rôle de la couleur de marque. A = ajouter « marque » à la liste fermée (cœur étape 4 + porte.py ROLES) ; B = pas de rôle marque, la marque reste au logo, l'alerte « accent sans rôle » attendue se note au checkpoint.
-**donnees-micro.md v2 bouclée, sauf D48.**
+D48 tranché par Junior (option A, 19h12). v3 : rôle marque actif (une teinte par page), catégories doublées d'un libellé ou d'un écart lisible en gris, vignette grise par `oeil.py --vignette-seule` (aucun œil séparé, D34).
+**donnees-micro.md v3 close.**
