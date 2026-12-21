@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés, 320 px, en alertes ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés en alertes ; 320 px sur contenu réel en bloquant ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -277,7 +277,8 @@ def main():
     if m and r320 is None:
         non_verifie.append("320 px (reflow, zoom 400 %)")
     elif r320:
-        resil_alertes.append(f"320 px (reflow, zoom 400 %) : {len(r320)} débordement(s), ex. {' ; '.join(r320[:3])}")
+        # 22/12 (Junior) : contenu réel, donc bloquant ; un conteneur en overflow-x auto/scroll (tableau comparatif) est exclu par coupe()
+        bloquants.append({"check": "Débordement à 320 px (reflow, zoom 400 %, WCAG 1.4.10)", "detail": f"{len(r320)} élément(s) : " + " ; ".join(r320[:6]) + " → etats-formulaire#mobile"})
     for L, d in m.items():
         rs = d.get("resil")
         if rs is None:

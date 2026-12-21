@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 00h20
+- 320 px passe bloquant (Junior) : contenu réel ; conteneur en overflow-x auto/scroll exclu (coupe()), fixture reflow-tableau.html à 0 ; resilience.html devient code 1 (attendu). etats-formulaire#mobile aligné.
+
 ## Point du 22/12 00h15
 - 6 trous comblés : porte.py 5.4 (résilience D10 en alertes : texte doublé + images retirées, 320 px ; ligne NON SIMULÉ ; portée HON-07 ; fixture resilience.html ; 14 fixtures sans régression) ; oeil.py (non-généricité, silhouette au flou, support et scène dans les étapes 1-2) ; etats-formulaire (aide cohérente, authentification, zoom 400 %, 1.4.12). Deux « trous » étaient des erreurs de ma vérif (déjà présents). Critère de réussite validé (+ coût non mesuré sans .jsonl) ; grille unique 5 axes fusionnée. Suivant : relire les 129 phrases hors D44, puis test de routage.
 
