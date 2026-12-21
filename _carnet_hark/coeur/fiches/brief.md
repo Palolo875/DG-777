@@ -1,5 +1,5 @@
 # brief — étape 1 (lire le brief)
-Fiche v0, test de l'agent neuf"' NON PASSÉ (carte/test-agent-neuf-brief.md). (D42) Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v0, test de l'agent neuf NON PASSÉ (carte/test-agent-neuf-brief.md). (D42) Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
 
 ## external-start
 **Signal.** Brief vague : la première scène, l'ancrage ou le réemploi peuvent changer la décision. (D22)
