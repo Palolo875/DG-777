@@ -15,7 +15,7 @@ Source : design/direction/diriger.md · ASSET-ROUTE (l. 119) ; design/savoir/ima
 
 ## texte-sur-image
 **Signal.** Un texte posé sur une photo, une illustration ou une texture (D44).
-**Geste.** Place-le dans la zone calme de l'image (une zone peu détaillée, d'une valeur proche) ou recadre pour en créer une ; sinon, ajoute un voile ou un dégradé localisé, ou sors le texte de l'image. Mesure le contraste aux points les plus défavorables, à chaque largeur où le recadrage change : 4,5:1 au moins, 3:1 pour un texte de 24 px et plus ; échantillonne sous la boîte du texte et garde le pire (D45).
+**Geste.** Place-le dans la zone calme de l'image (une zone peu détaillée, d'une valeur proche) ou recadre pour en créer une ; sinon, ajoute un voile ou un dégradé localisé, ou sors le texte de l'image (D45). Mesure le contraste aux points les plus défavorables, à chaque largeur où le recadrage change : 4,5:1 au moins, 3:1 pour un texte de 24 px et plus ; échantillonne sous la boîte du texte et garde le pire (D45).
 **Condition.** Une image sans zone calme demande un autre recadrage, un voile localisé ou un autre placement (D44). Le mot peut aussi partager le plan de l'image, si le contraste tient (D44).
 Source : design/savoir/qualite-creative.md · TXI-01 (l. 198-200).
 
