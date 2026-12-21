@@ -36,8 +36,8 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : Run 26, « crème et serif gardés à l'atelier » par l'agent lui-même, alors que V1.8 les nommait.
 
 ## 4. Construire
-- Vrai texte, vraie typo comparée sur le vrai titre, contenus d'exemple marqués comme tels, aucun faux signe de preuve. (D3, D10)
-  - Évite : faux réalisme (montants, badges « vérifié » inventés).
+- Vrai texte, vraie typo comparée sur le vrai titre, contenus d'exemple marqués comme tels, aucun faux signe de preuve. Nombres : séparateurs de milliers homogènes (`useGrouping: 'always'` ; fr-FR ne groupe pas 4 chiffres : « 9 375 », pas « 9375 »). (D3, D10, D20 Phase 0 21/12)
+  - Évite : faux réalisme (montants, badges « vérifié » inventés) ; « 9375 » à côté de « 112 500 ».
 - Chaque accent porte son rôle : data-accent-role="personne|statut|donnee" (liste fermée). (D33 ; convention tranchée 16h39, nom choisi par Junior pour éviter les collisions)
   - Évite : l'agent qui juge lui-même qu'un accent est « justifié » ; ici l'outil vérifie.
 - Les savoirs rares (photo introuvable, état manquant, formulaire, achat) se lisent quand la situation arrive, via l'index. (D19, D22)
@@ -48,15 +48,16 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : défauts desktop invisibles à 390.
 - Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil (coeur/outils/porte.py) ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
+- Seuils de style : `medianes.py` (médiane des références) puis `porte.py --seuils T,C` ; sans références, 5 tailles / 4 couleurs. (D16, Phase 0 21/12)
 - Alerte = tailles (plafond 5), couleurs de texte (4), rayons emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
 - Œil séparé (écran neuf, capture + brief avant tout journal, 3 défauts localisés avant verdict, verdict fermé ≤2 tours) : systématique en DIRECTION ; en STANDARD sur ≥2 alertes ou flux sensible. (D14, D25, D34)
   - Évite : critique de son propre rendu sans effet ; coût hors D5.
 
 ## 6. Livrer
-- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût et dépassement éventuel du budget du mode (D5, ajout Junior 16h25). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
+- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût (appels ; `compteur.py` si trace .jsonl, sinon déclaré ; sans témoin : « non mesuré sans témoin », jamais « dans le budget ») et dépassement éventuel du budget du mode (D5, ajout Junior 16h25, Phase 0 21/12). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
   - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
-- Budget : coût relatif au modèle seul, LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
+- Budget : coût relatif au modèle seul, LITE ≤1,2× (provisoire), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5, amendé 20/12 18h31)
   - Évite : Run 26 ≈ 18× les tours du modèle seul.
 
 ---

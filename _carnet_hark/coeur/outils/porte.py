@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 4, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; finition des nombres).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -99,6 +99,30 @@ def chromatique(t):
     return s > 0.35 and 0.15 < l < 0.85
 
 
+ESP = "[ \u00a0\u202f]"
+
+
+def nombres(texte):
+    """Finition (proposition 20/12, à trancher) : format des nombres homogène dans la page.
+    Signale : nombres de 4 chiffres et plus non groupés quand d'autres sont groupés par espace
+    (ex. 9375 à côté de 112 500 ; piège : toLocaleString('fr-FR') ne groupe pas 4 chiffres,
+    corriger par useGrouping: 'always') ; décimales au point et à la virgule mêlées (1930.07 / 469,93).
+    Années (1900-2099) ignorées. Retourne une liste de constats."""
+    import re
+    t = re.sub(r"\b\d{1,2}[:h]\d{2}\b", " ", texte)  # heures
+    groupes = re.findall(r"(?<![\d.,])\d{1,3}(?:" + ESP + r"\d{3})+(?![\d])", t)
+    reste = re.sub(r"(?<![\d.,])\d{1,3}(?:" + ESP + r"\d{3})+(?![\d])", " ", t)
+    nus = [n for n in re.findall(r"(?<![\d.,])\d{4,}(?![\d])", reste) if not (len(n) == 4 and 1900 <= int(n) <= 2099)]
+    out = []
+    if groupes and nus:
+        out.append(f"milliers : {len(set(nus))} nombre(s) non groupé(s) ({', '.join(sorted(set(nus))[:4])}) alors que d'autres le sont ({groupes[0]}) → useGrouping: 'always' ou espace fine")
+    pts = re.findall(r"(?<![\d.])\d+\.\d{2}(?![\d.])", t)
+    vgs = re.findall(r"(?<![\d,])\d+,\d{1,2}(?![\d,])", t)
+    if pts and vgs:
+        out.append(f"décimales mêlées : {pts[0]} (point) et {vgs[0]} (virgule)")
+    return out
+
+
 def mesurer(page, largeurs):
     """Une seule ouverture du navigateur pour toutes les largeurs du mode."""
     from playwright.sync_api import sync_playwright
@@ -112,6 +136,7 @@ def mesurer(page, largeurs):
                 pg.wait_for_timeout(800)
                 par_largeur[L] = pg.evaluate(JS)
                 par_largeur[L]["ecran"] = mesure.premier_ecran(pg)
+                par_largeur[L]["texte"] = pg.evaluate("() => document.body.innerText")
                 pg.close()
         finally:
             nav.close()
@@ -206,12 +231,21 @@ def main():
     if inconnu:
         alertes.append(f"{len(inconnu)} accent(s) au rôle hors liste (personne, statut, donnee) : {', '.join(inconnu[:5])}")
 
+    finition = []
+    for d in m.values():
+        for x in nombres(d.get("texte", "")):
+            if x not in finition:
+                finition.append(x)
+
     print(f"PORTE {page.name} · mode {a.mode} · {', '.join(map(str, largeurs))} px · tour {tour}/3")
     print(f"BLOQUANTS ({len(bloquants)})" + ("" if bloquants else " : aucun"))
     for c in bloquants:
         print(f"- {c['check']} : {c['detail'][:300]}")
     print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus" if alertes else "ALERTES : aucune")
     for x in alertes:
+        print(f"- {x}")
+    print(f"FINITION ({len(finition)}) → corrige en direct ; ne compte pas pour l'œil séparé" if finition else "FINITION : aucune")
+    for x in finition:
         print(f"- {x}")
     declares = {k: sorted(x for x in r if x) for k, r in roles_vus.items() if any(r)}
     if declares:

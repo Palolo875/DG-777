@@ -104,3 +104,13 @@ Résultats avec l'instrument unique :
 - Garde-fou ajouté : médiane d'axes < 2 (landings centrées au premier écran : copilot 0, honeydue 1, tricount 1) → axes non comparables, NON VÉRIFIÉ, pas d'alerte. Le biais landing vs app reste sur les axes ; il disparaît avec des références d'app (captures d'écran d'app, pas de landing).
 - Run 26 : porte.py et medianes.py donnent maintenant les mêmes chiffres (6 / 6 à 390). Régression : piège mini-run-01 toujours 3 débordements, rayons.html toujours 1 faux.
 - Le premier écran baisse fortement les comptes des landings (copilot 18 → 7 tailles) : la médiane devient plus sévère, d'où des alertes même en références humaines sur Run 26. À lire au banc.
+
+# porte.py brouillon 5 — finition des nombres (Phase 0, 21/12/2026)
+Contrôle d'homogénéité des séparateurs de milliers et des décimales (D20, Phase 0). Constat **FINITION** : il ne bloque pas et ne compte pas pour l'œil séparé ; il se corrige en direct.
+| Page | Mode | Finition | Sortie |
+|---|---|---|---|
+| fixtures/nombres.html (112 500 + 9375 + 1930.07/469,93) | site 390+1440 | 2 constats : 9375 non groupé à côté de 112 500 ; décimales point et virgule mêlées | 0 |
+| Run 26 (V1.8, microtest) | app 390 | aucune | 1 (contraste bloquant inchangé) |
+| DG amélioré (banc/palier1/dg-hark) | app 390 | aucune (le rendu écrit « 9 375 » avec U+202F) | 0 |
+| piège corrigé | site | aucune | 0 |
+- Règle : nombres de 4 chiffres et plus non groupés quand d'autres sont groupés par espace (U+00A0/U+202F) → `useGrouping: 'always'` ; décimales au point et à la virgule mêlées. Années 1900-2099 et heures ignorées. Limite : lecture du texte rendu (`innerText`), pas des nombres calculés invisibles.

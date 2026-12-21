@@ -25,13 +25,15 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre. Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
+- Nombres : séparateurs de milliers homogènes (`useGrouping: 'always'` ; le format fr-FR ne groupe pas 4 chiffres : « 9 375 », pas « 9375 »).
 - Chaque couleur d'accent porte son rôle : `data-accent-role="personne|statut|donnee"`, rien d'autre.
 - Savoir rare (photo introuvable, état vide ou erreur, formulaire, achat, mobile) : lis la route de l'index au moment où la situation arrive, pas avant.
 
 ## 5. Regarder le rendu
 - Rends dans un navigateur et capture : 390 px pour un écran d'app mobile ; 390 et 1440 px pour un site ou un dashboard.
 - Bloquant = cassé mécanique : débordement, contraste insuffisant, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`porte.py PAGE --mode app|site`, sortie 0/1). Si un bloquant persiste après trois tours, arrête la boucle et signale-le NON RÉSOLU en tête du checkpoint.
-- Alerte = plus de 5 tailles, plus de 4 couleurs de texte, rayons non emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références. Une alerte appelle une contre-version, jamais un refus.
+- Seuils de style : `medianes.py` (médiane des références) puis `porte.py --seuils T,C` ; sans références, 5 tailles / 4 couleurs.
+- Alerte = plus de 5 tailles, plus de 4 couleurs de texte, rayons emboîtés, accents sans rôle déclaré (personne, statut, donnée), comparés aux références. Une alerte appelle une contre-version, jamais un refus.
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit la capture et le brief avant tout journal, nomme 3 défauts localisés, puis rend un verdict fermé en deux tours au plus.
 
 ## 6. Livrer
@@ -41,9 +43,9 @@ Le checkpoint est la livraison ; n'attends pas de réponse. Dans cet ordre, cour
 - ce qui est vérifié et ce qui ne l'est pas ;
 - œil séparé : déclenché, ou « non déclenché (0-1 alerte) » ;
 - contre-versions (2 au plus) et autres directions, une ligne chacune ;
-- coût (appels), et signale s'il dépasse le budget du mode.
+- coût (appels ; `compteur.py` si trace .jsonl, sinon déclaré) ; sans témoin, dis « non mesuré sans témoin », jamais « dans le budget ».
 Sans réponse, la version principale tient. Choisir une autre esquisse ou direction est une retouche, pas un nouveau run.
-Budget par rapport au modèle seul : LITE ~1×, STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu y gagne.
+Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu y gagne.
 
 ## Index (lire : `read_route.py CODE`, sous-section = `CODE/Début-du-titre`)
 |1 brief: vague→DIRECTION/EXTERNAL-START|commerce,service sans contenu→DIRECTION/FIRST-OBJECT|chiffres,dates d'exemple→DIRECTION/FIRST-OBJECT
