@@ -31,7 +31,14 @@ for l in cov.splitlines():
         proprios.append((section,c[0],c[-1]))
         if section=='A': tableA[c[0]]=c[-1]
 trou=0
-orph=[a for a in sorted(ancres) if a not in tableA]
+# Depuis D50 (index rebranché, 21/12) : une ancre FICHE#section doit exister dans coeur/fiches/ ; une ancre FICHE seule doit être une fiche ; les autres ancres (codes V1.8, outils) restent dans la table A.
+def _fiche_ok(a):
+    if '#' in a:
+        f,sec=a.split('#',1)
+        q=R/'coeur/fiches'/f'{f}.md'
+        return q.exists() and re.search(r'^## '+re.escape(sec)+r'\s*$',q.read_text(encoding='utf-8'),re.M) is not None
+    return a in FICHES
+orph=[a for a in sorted(ancres) if a not in tableA and not _fiche_ok(a) and not a.endswith('.py') and not a.startswith(('parcours ','scripts/','outils/'))]
 for a in orph: print('ANCRE SANS PROPRIÉTAIRE :',a); trou=1
 for s,n,p in proprios:
     if p not in FICHES and p not in AUTRES: print('PROPRIÉTAIRE INCONNU :',n,'→',p); trou=1

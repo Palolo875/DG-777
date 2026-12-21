@@ -1,0 +1,433 @@
+# Phrases (Dxx) des 12 fiches — à relire pour le sens (21/12)
+Phrases qui portent une décision au lieu d'être tirées mot pour mot de V1.8 R2026-11-25k (fiches.py les saute). Une ligne par phrase : fiche#section · décisions · phrase.
+Total : 429 phrases. Par fiche : atelier-finition 46, brief 21, charpente 27, direction 27, donnees-micro 44, etats-formulaire 51, i3-studio 21, identite 35, media-image 41, sequence-sections 21, techniques 53, typo 42.
+
+- atelier-finition#tour · D44 · La première capture existe et la page n'est pas encore livrée (D44).
+- atelier-finition#tour · D43 · En DIRECTION, fais un tour d'atelier complet : lecture sans le texte (section lecture), test de retrait (section retrait), défaut dominant corrigé et recapturé, puis passe de finition (D43).
+- atelier-finition#tour · D3, D43 · Une variante qui intensifie compte dans le maximum de deux contre-versions (D3, D43).
+- atelier-finition#tour · D24, D43 · En STANDARD, fais la lecture sans texte au premier écran, corrige le défaut dominant et recapture, sans passe de finition complète ; le test de retrait y reste une question que tu te poses sur la capture, pas une variante codée (D24, D43).
+- atelier-finition#tour · D44 · Ce que tu gardes, modifies ou retires se dit en une ligne ; garder l'original quand il résout mieux la décision est un résultat valide (D44).
+- atelier-finition#tour · D44 · Le défaut dominant est celui que la lecture sans texte nomme en premier ; à défaut, celui qui gêne le plus l'action principale ; les autres attendent la recapture suivante (D44).
+- atelier-finition#tour · D44 · Sans capture réelle, rien de cette fiche ne se juge de mémoire (D44).
+- atelier-finition#tour · D44 · La correction revient à la direction, à la spec ou au code ; elle n'ajoute jamais un effet décoratif de fin (D44).
+- atelier-finition#lecture · D34, D40 · Regarde l'image sans lire le texte : au premier écran sur téléphone, et au bureau pour un site (`python3 scripts/oeil.py PAGE.html` produit les vues pour l'œil séparé et la vignette 390 en couleur et en gris ; en STANDARD sans œil séparé, `oeil.py PAGE.html --vignette-seule`) (D34, D40).
+- atelier-finition#lecture · D44 · Nomme en une phrase la catégorie, la marque et le niveau de preuve (ce que la page montre vraiment de sa promesse) que la surface semble raconter, puis l'idée qui se lit en une seconde (D44).
+- atelier-finition#lecture · D44 · Compare ce nom à la direction déclarée : s'ils ne concordent pas, c'est l'idée qui se reprend, pas le nom (D44).
+- atelier-finition#lecture · D44 · Reprends la page pour qu'elle raconte la direction déclarée ; ne renomme jamais la direction pour coller à l'image (D44).
+- atelier-finition#lecture · D44 · Sur téléphone, l'idée doit survivre à la recomposition ; sinon, la version mobile se reprend (D44).
+- atelier-finition#lecture · D44 · Une idée qui a besoin d'une consigne ou d'une légende pour se comprendre est un diagramme : c'est la décision à éprouver (D44).
+- atelier-finition#lecture · D44 · La vignette ne remplace pas la porte : une collision ou un débordement se lit dans `porte.py` (D44).
+- atelier-finition#retrait · D44 · Un accessoire, un marqueur relevé (`refs.py`) ou une marque de démonstration est sur la page : grain, ombre, motif, tampon, papier simulé, libellé en chasse fixe, numéro de pièce, mention d'exemple répétée (D44).
+- atelier-finition#retrait · D24, D44 · En DIRECTION, retire ensemble, dans une seule variante au même niveau de finition, tout ce qui n'est pas l'idée, et compare-la à la version actuelle, côte à côte à la même largeur : ce qui ne manque pas part (D24, D44).
+- atelier-finition#retrait · D43 · En STANDARD, pose-toi la même question sur la capture, sans coder de variante (D43).
+- atelier-finition#retrait · D44 · L'élément qui porte l'idée ne part pas (D44).
+- atelier-finition#retrait · D44 · Un marqueur gardé tient s'il a une dose (une occurrence qui porte), une limite (un bord, un passage, un objet), un lien (il dit quelque chose du produit) et une exécution exacte ; s'il en manque une, il se lit comme une tendance appliquée (D44).
+- atelier-finition#retrait · D44 · Des marques de démonstration, garde-en une seule, sur l'idée, si elle vient du vrai monde du client ; rends le reste au produit (D44).
+- atelier-finition#retrait · D43 · Une variante qui intensifie (échelle, contraste, position, fond perdu) ne se construit, en DIRECTION, que si la capture montre l'idée timide : elle ne se lit pas en une seconde, ou l'objet de preuve ne domine pas (D43).
+- atelier-finition#retrait · D44 · Chaque élément de la liste des marqueurs compte pour un : fond crème et serif italique font deux (D44).
+- atelier-finition#retrait · D35 · Dès deux marqueurs gardés, palette et typographie s'éprouvent ensemble ; un marqueur absent des références du brief sort de la version principale et ne vit que dans une contre-version (D35).
+- atelier-finition#retrait · D3, D35, D43 · La variante de retrait est une comparaison d'atelier, jamais montrée à la personne ; la personne voit au plus deux contre-versions : si un marqueur en prend une, l'intensification prend l'autre, sinon elle ne se construit pas (D3, D35, D43).
+- atelier-finition#defaut-geste · D44 · La capture montre un défaut de craft ; nomme l'élément concret observé, la largeur d'écran de la capture et l'état montré (D44).
+- atelier-finition#defaut-geste · D44 · Surface par défaut, sans relation au produit : choisis-la d'après ce que le produit montre, retire le traitement sans rôle (D44).
+- atelier-finition#defaut-geste · D44 · Police non interrogée : choisis-la pour la voix et la donnée (typo.md, voix) (D44).
+- atelier-finition#defaut-geste · D44 · Empilement uniforme : recompose dans l'ordre intention, point d'entrée de l'œil, masse, rythme, et nomme ce point (charpente.md) (D44).
+- atelier-finition#defaut-geste · D44 · Espacement uniforme qui masque les relations : regroupe par proximité, redistribue vides et masses selon la priorité (D44).
+- atelier-finition#defaut-geste · D44 · Ombres, bordures ou flous sans logique : tiens une seule logique (lumière, élévation ou planéité) sur toute la surface (D44).
+- atelier-finition#defaut-geste · D44 · Composants assemblés sans adaptation : trouve la difficulté réelle (attente, erreur, donnée, choix) et résous-la par un mot, un état, une donnée ou une interaction (etats-formulaire.md) (D44).
+- atelier-finition#defaut-geste · D52, Etalons Design.md §6 · Un surtitre ou un badge posé par réflexe au-dessus de chaque titre se retire, sauf s'il porte une information que le titre n'a pas, en DIRECTION comme en STANDARD (D52, Etalons Design.md §6).
+- atelier-finition#defaut-geste · D43 · Pas de verdict ni de statut : un défaut appelle son geste, puis une nouvelle capture au même périmètre (D43).
+- atelier-finition#defaut-geste · D44 · Une cohérence déclarée ou un geste seulement prévu ne prouve pas la correction (D44).
+- atelier-finition#defaut-geste · D44 · Une couleur de marque ou un code soigné n'immunisent pas un choix (D44).
+- atelier-finition#passe · D43 · En DIRECTION, la version gardée est prête à livrer, même sans symptôme visible (D43).
+- atelier-finition#passe · D44 · Passe sur le premier écran, l'objet de preuve, puis chaque section, et corrige ce que la capture agrandie montre, par lots, du plus visible au plus fin : premier écran à la vue, mobile, états et contraste, détail ; recapture entre deux lots (`python3 scripts/parcours.py captures PAGE.html --version v2`, paquet V1.8) (D44).
+- atelier-finition#passe · D44; `data-accent-role` personne, statut, donnee ou marque ; une seule teinte de marque par page, D48; D44 · Parcours les gestes de finition : rayons emboîtés (rayon intérieur ≈ rayon extérieur − écart), gris hiérarchisés au-dessus du seuil de lecture (texte 4,5:1, 3:1 au-delà de 24 px) (D44), un accent par rôle (`data-accent-role` personne, statut, donnee ou marque ; une seule teinte de marque par page, D48), chiffres alignés, états vrais, alignement optique, icônes d'une seule famille, recadrage, texte final (D44).
+- atelier-finition#passe · D44 · Un bloc qui semble collé ou un bord perdu : essaie un liseré clair de 1 px sur le bord haut d'une matière éclairée, ou un écart de valeur pour une surface plane, sans halo (D44).
+- atelier-finition#passe · D44 · La passe n'ajoute aucune décision (D44).
+- atelier-finition#passe · D44 · Un relevé vide (`porte.py`, `refs.py`) ne prouve pas la réussite : la passe finit quand aucun signal ne reste sans correction ni raison gardée (D44).
+- atelier-finition#parties-ordinaires · D44 · Navigation, bouton, onglets, champ ou pied de page semblent venir d'un gabarit, ou au contraire crient plus fort que l'objet de preuve (D44).
+- atelier-finition#parties-ordinaires · D44 · Chaque partie ordinaire garde son comportement conventionnel et emprunte à la direction une seule propriété : la voix typographique, le bord, la couleur par rôle, l'alignement sur la grille ou les mots du sujet (D44).
+- atelier-finition#parties-ordinaires · D44 · Non : emprunte une propriété (D44).
+- atelier-finition#parties-ordinaires · D44 · Le contrôle ne devient jamais une tache plus forte que l'objet de preuve (D44).
+- brief#external-start · D22, D44 · Brief vague sur une surface `DIRECTION` (D22, D44).
+- brief#external-start · D18, D44 · À l'étape Décider (planche de 4 esquisses), arbitre dans cet ordre de priorité, puis reporte ces choix sous l'hypothèse porteuse au checkpoint (D18, D44) :
+- brief#external-start · D44 · Pas pour une retouche (LITE) ; aucun style imposé ; pas un questionnaire : seule la règle de question du cœur s'applique (D44).
+- brief#premier-objet · D22, D44 · (D22, D44)
+- brief#premier-objet · D44 · Pars de la chaîne promesse → objet de preuve (ce qui rend la promesse visible) → geste (l'action de la personne) (D44).
+- brief#premier-objet · D44 · Il est de préférence codé (composant, donnée, état ou interaction du produit), ou porté par une image fournie, photographiée ou trouvée quand elle rend le mécanisme plus crédible, avec ses droits et son rôle déclarés dans la réponse (D44).
+- brief#premier-objet · D44 · Une illustration seulement si elle est fournie, choisie ou générée sur une direction écrite (D44).
+- brief#premier-objet · D44 · Preuve : `python3 scripts/check_render.py page.html --widths 390,1440 --in-frame SÉLECTEUR` (paquet V1.8, ce seul test ; porte.py reste la porte) échoue si l'action sort de l'écran (D44).
+- brief#premier-objet · D44 · Bouton sans vraie destination : visible, il déclare sa limite (D44).
+- brief#premier-objet · D44 · Examine ensemble l'objet montré, l'action voisine et la conséquence annoncée (D44).
+- brief#premier-objet · D44 · Une composition qui repousse l'action se justifie par la tâche, jamais par l'originalité (D44).
+- brief#contenu-exemple · D44 · Aussi : produit fictif ou démo (D44).
+- brief#contenu-exemple · D44 · Une photo manquante devient un emplacement conçu pour elle (ratio, cadrage voulu, légende, ton attendu, « photo à fournir » ; `python3 scripts/parcours.py recette emplacement-photo`), jamais un objet codé qui la remplace (D44).
+- brief#contenu-exemple · D44 · Valeurs cohérentes avec le métier (unités, ordres de grandeur) (D44).
+- brief#contenu-exemple · D44 · L'action principale (commander, écrire, appeler, venir) reste visible, sans lien, avec sa valeur « à fournir » ; une valeur inconnue ne la retire pas (D44).
+- brief#contenu-exemple · D44 · Produit fictif ou démo : numéro, courriel ou lien visiblement factices, marqués « exemple », sans tel:, mailto: ni paiement actif ; photos : emplacement, ou image générée marquée (media-image) (D44).
+- brief#fort-enjeu · D22 · (D22)
+- brief#fort-enjeu · D12 · Lorsque expression et sécurité, clarté, conformité ou récupération entrent en tension, la protection critique prévaut (D12).
+- brief#fort-enjeu · D12 · Un flux sensible (paiement, santé, consentement, accès) n'est jamais traité en LITE (D12).
+- brief#fort-enjeu · D44 · Demande de spectaculaire sur un flux critique : le dire au checkpoint, et mettre l'audace dans la hiérarchie et la typographie ; un mouvement court qui confirme un état est permis, un effet qui retarde ou masque le statut ne l'est pas (D44).
+- brief#fort-enjeu · D45 · Statut réel inconnu : l'état le plus prudent, non confirmé (« en traitement », « en attente »), jamais un succès confirmé (D45).
+- charpente#filtre · D41, D44 · Avant de nommer la charpente d'une direction, ou de lire une des tables de cette fiche (D41, D44).
+- charpente#filtre · D44 · Avant de lire une table, réponds : quelle décision la charpente doit changer ; quel plus petit changement suffit (une section, l'ordre, toute la page) ; quel premier objet la rendra visible ; quel résultat te ferait revenir à la convention (D44).
+- charpente#filtre · D44 · Sans réponse, ne lis pas les tables : garde la convention du genre tirée des références (D44).
+- charpente#filtre · D41, D44 · Les tables viennent surtout du produit logiciel et du B2B, outils pour artisans compris (D41, D44).
+- charpente#filtre · D44 · Pour un lieu qui vend ou sert sur place, une boutique, une lecture ou un événement, pars de l'objet du métier (coeur/fiches/i3-studio.md, section « idee ») et des sections ordinaires (coeur/fiches/sequence-sections.md) (D44).
+- charpente#filtre · D41, D44 · Dérivation locale (adapter une route qui ne colle pas tout à fait, en retouche ou en réouverture ; pas pour écrire les 3 directions) : un seul élément changé à la fois (ordre, point d'attention, objet qui organise, rythme) ; aucune route nommée d'après une mode ou un habillage (« BENTO », « GLASS_HERO ») (D41, D44).
+- charpente#signaux · D44 · Charpente écrite ou premier rendu : la composition ressemble à ce que toute IA produirait (D44).
+- charpente#signaux · D44 · Ces compositions sont des signaux d'enquête, pas des interdits stylistiques (D44) :
+- charpente#signaux · D44 · Un signal déclenche une reprise de l'objet ou de la charpente ; il ne justifie pas l'ajout mécanique d'une nouvelle section (D44).
+- charpente#signaux · D44 · Une ligne vaut aussi en partie (double bouton sans image) (D44).
+- charpente#signaux · D44 · Garde la composition quand la question de reprise reçoit une réponse tirée du produit (D44).
+- charpente#signaux · D44 · Table pensée pour les pages de présentation ; en app ou tableau de bord, les signaux sont plutôt des cartes blanches identiques empilées, une barre fixe trop haute, des jauges sans repère (coeur/fiches/i3-studio.md) (D44).
+- charpente#supports · D44 · Écrire où la page vit : le champ qui précède les composants (air, limites, navigation) (D44).
+- charpente#supports · D44 · Choisis le champ par la tâche (D44) :
+- charpente#supports · D44 · Écris d'abord la charpente en mots simples depuis le brief ; les codes servent à la contrôler, pas à l'assembler (D44).
+- charpente#supports · D1, D46 · En `DIRECTION`, chaque esquisse diffère de la modale et des autres par l'ordre ou l'objet qui organise la page ; changer seulement le nom du champ, de la grille ou de la route ne suffit pas (D1, D46).
+- charpente#supports · D44 · La modale prend le champ que le genre attend (D44).
+- charpente#supports · D44 · Test, sur la capture sans texte d'`oeil.py` après le rendu : si texte, données et images sont masqués, cadre, vide, axes et point d'attention indiquent encore un choix de composition (D44).
+- charpente#grilles · D44 · Écrire comment le regard circule dans la page (D44).
+- charpente#grilles · D44 · Schéma, proportions et mobile : `python3 scripts/parcours.py recette NOM` (paquet V1.8) (D44).
+- charpente#grilles · D44 · Une grille principale par direction ; `GRID/BASELINE` n'est jamais seule pour ranger les zones : c'est la cadence du texte, ajoutée à une grille spatiale (D44).
+- charpente#grilles · D44 · NOM = colonne Recette (D44).
+- charpente#scenes · D44 · Écrire comment la promesse devient une page : relation entre promesse, contenu, média, preuve et action (D44).
+- charpente#scenes · D44 · Écris d'abord la charpente en mots simples depuis le brief ; les codes servent à la contrôler, pas à l'assembler (D44).
+- charpente#scenes · D44 · Quelle que soit la route, l'action principale reste au premier écran (coeur/fiches/brief.md, premier-objet) (D44).
+- charpente#scenes · D44 · Une route se choisit pour ce qu'elle rend possible qu'une autre ne rend pas (D44).
+- charpente#scenes · D46 · Deux directions qui ne diffèrent que par la route nommée, sans autre ordre ni autre objet, ne sont pas deux charpentes (D46).
+- direction#modale · D36, D44 · Décision visuelle ouverte (`DIRECTION`, ou `STANDARD` à 3 directions écrites), avant le premier rendu (D36, D44).
+- direction#modale · D44 · Avant tout rendu, nomme la modale en une ligne : ce que n'importe quelle IA produirait ici (structure, palette, typo, assets), habitude relevée du cœur comprise (étape 2) (D44).
+- direction#modale · D36, D44 · En `DIRECTION`, elle est l'une des 4 esquisses ; en `STANDARD`, elle est nommée à côté des 3 directions et n'en fait pas partie (D36, D44).
+- direction#modale · D35, D44 · Après le rendu, `python3 refs.py PAGE --ref URL` mesure ses marqueurs (D35, D44).
+- direction#modale · D44 · Pas pour une retouche (LITE) (D44).
+- direction#diverger · D36, D44 · Premier écran, identité ou page d'une surface dont la décision visuelle est ouverte ; pas pour un correctif local (D36, D44).
+- direction#diverger · D36 · `DIRECTION` : 4 esquisses rendues, la modale comprise (D36).
+- direction#diverger · D7, D11, D36, D44 · `STANDARD` : 3 directions écrites hors modale (palette, typo, objet central, charpente, ce qu'elle refuse) ; en app, la direction rendue suit la convention du genre et les 2 autres peuvent changer de charpente ; l'une d'elles ne devient principale que si la personne la choisit au checkpoint (D7, D11, D36, D44).
+- direction#diverger · D44 · Pour chaque direction autre que la modale (D44) :
+- direction#diverger · D44 · Une direction sans différence de structure nommable n'est pas une nouvelle direction : remplace-la ; à défaut, livre-en 2 et dis pourquoi (D44).
+- direction#diverger · D37 · Ni pourcentage ni rang pour une idée (D37).
+- direction#diverger · D44 · La suite de la page se construit dans la direction gardée (coeur/fiches/sequence-sections.md) et se vérifie sur la vignette de la page entière de `parcours.py verifier` (D44).
+- direction#armes-egales · D36, D44 · Avant de choisir : planche `DIRECTION`, ou contre-version rendue en `STANDARD` (D36, D44).
+- direction#armes-egales · D44 · Chaque esquisse, la modale comprise, reçoit ce que reçoit la plus aboutie : sa source, l'élément qui porte son idée poussé au niveau d'expression visé (sobre, affirmé ou expressif, déduit du sujet, du public et de la destination), sa voix typographique, sa matière (grain, papier, lumière) si elle en a une (D44).
+- direction#armes-egales · D44 · Chaque esquisse tient le niveau d'un produit fini au premier écran bureau ; la gardée le tient à toutes ses largeurs (D44).
+- direction#armes-egales · D44; D7 · Le choix est celui de l'agent (D44) ; en choisir une autre au checkpoint est une retouche (D7).
+- direction#vue-non-vue · D33, D36, D44 · Direction gardée écrite (palette, typo, objet central, charpente, ce qu'elle refuse), puis première capture (D33, D36, D44).
+- direction#vue-non-vue · D36, D44 · Écris ces lignes avant de construire, comme pour un autre designer, avec des mots qui se vérifient sur la capture (« calendrier visible au premier écran », pas « chaleureux ») ; l'objet central se lit toujours au premier écran (D36, D44).
+- direction#vue-non-vue · D44 · Une ligne vague se rend vérifiable avant de juger, en gardant son sens (D44).
+- direction#vue-non-vue · D33, D44 · Après la capture, marque chaque ligne vue ou non vue ; vue = vue à chaque largeur de la porte (D33, D44).
+- direction#vue-non-vue · D44 · Une ligne non vue se corrige, recapturée ; elle se retire seulement si elle ne porte pas la direction, jamais l'objet central (D44).
+- direction#vue-non-vue · D44 · Ne la réécris jamais pour coller au résultat (D44).
+- direction#vue-non-vue · D33 · Au checkpoint, une ligne restée non vue va sous « NON VÉRIFIÉS » (D33).
+- direction#vue-non-vue · D44 · La déclaration est une intention, non un verdict : la capture dit si la direction tient (D44).
+- direction#reouvrir · D44 · Rendu observé sur capture, avant tout polish (D44).
+- direction#reouvrir · D44 · La modification change ce qu'on voit à l'écran, une tâche, une preuve ou la robustesse ; une variante décorative ou une reformulation n'est pas une correction (D44).
+- direction#reouvrir · D5, D10, D44 · Une réouverture par run, hors des 3 tours de la porte (bloquants) ; ensuite la limite est dite au checkpoint (D5, D10, D44).
+- donnees-micro#palette · D47 · Choisir ou critiquer une palette ; rendu « propre mais sage » relevé par l'œil séparé (D47).
+- donnees-micro#palette · D44 · Conçois la palette par rôles : surfaces, textes, actions, états et frontières (D44).
+- donnees-micro#palette · D44 · La part des neutres et des couleurs est une décision de direction, pas un défaut (D44).
+- donnees-micro#palette · D44 · Pose la question de convergence : cette palette et cette police de titre sont-elles celles que le modèle prendrait sans brief (neutres et un seul accent, sombre et doré, dégradé froid ; grotesque large ou serif de caractère prise par réflexe) (D44) ?
+- donnees-micro#palette · D44 · Si oui, nomme ce qui les justifie dans le produit ; si rien ne les justifie, prélève la palette sur le sujet ou sur l'image principale quand il y en a une (sa lumière, sa matière, ses objets) et donne un rôle à chaque teinte (D44).
+- donnees-micro#palette · D44 · Le fond aussi est une décision : blanc chaud, froid ou neutre ; nomme sa température et sa raison (D44).
+- donnees-micro#palette · D46 · En app, la direction rendue garde la convention du genre (cœur, étape 3) : la palette prélevée porte alors sur le détail (température du fond, neutres teintés, accents de rôle), pas sur la charpente (D46).
+- donnees-micro#palette · D44 · Un choix convergent reste valide s'il reste le principal après comparaison écrite avec les deux autres directions ; une police de titre convergente sans raison se compare à une autre voix sur le vrai titre (cœur, étape 4) (D44).
+- donnees-micro#palette · D44 · Palette ou marque fournie : garde ses teintes et note les écarts (D44).
+- donnees-micro#palette · D44 · Une impression (chaleur, sérieux, premium) reste une hypothèse (D44).
+- donnees-micro#valeur · D44 · Régler des contrastes, des fonds de section voisins, des neutres ou un mode sombre (D44).
+- donnees-micro#valeur · D44 · Décide la luminosité de chaque rôle avant sa teinte : en OKLCH (luminosité L, intensité de couleur C, teinte H), fixe L d'abord (D44).
+- donnees-micro#valeur · D44 · Repères pour du texte neutre sur fond clair : écart de L d'environ 0,30 à 0,33 pour 3:1, 0,37 à 0,43 pour 4,5:1 (D44).
+- donnees-micro#valeur · D44 · Nomme ce sur quoi la palette repose : écart de valeur, de teinte, de chaleur, de saturation, ou de surface (une couleur étendue, une autre rare) (D44).
+- donnees-micro#valeur · D44 · Deux fonds voisins diffèrent par la luminosité, pas par la seule teinte : leur frontière reste visible sur la capture réduite en gris (D44).
+- donnees-micro#valeur · D44 · Teinte les neutres (fond, surface, texte atténué) d'une intensité C de 0,005 à 0,02 vers la teinte dominante ; noir et blanc purs restent possibles si la direction les veut (D44).
+- donnees-micro#valeur · D44 · Mode sombre : recomposé, jamais inversé ; plus une surface est élevée, plus elle est claire, sans halo ni ombre lumineuse ; l'accent remonte en luminosité et baisse un peu en intensité (D44).
+- donnees-micro#valeur · D33 · Repères approchés : une teinte saturée (bleus, jaunes) s'en écarte, et le contraste calculé par `porte.py` tranche toujours (D33).
+- donnees-micro#valeur · D40 · Capture réduite en gris, sans déclencher l'œil séparé : `python3 scripts/oeil.py PAGE --vignette-seule` ; si les rôles ou les fonds se confondent en gris, la palette ne tenait que par la teinte (D40).
+- donnees-micro#accent · D44 · Une couleur d'accent apparaît, ou la couleur de marque est partout (D44).
+- donnees-micro#accent · D44 · La couleur de marque n'est pas forcément celle qui désigne le point d'attention d'un écran : si la marque est partout, ce point prend un autre écart (plus foncé ou plus clair, une surface pleine, une matière), ou la marque se raréfie ailleurs (D44).
+- donnees-micro#accent · D44 · Règle chaque accent sur ses trois usages : texte sur le fond, fond portant son texte, contour de focus à 3:1 ; d'où souvent deux valeurs d'accent (D44).
+- donnees-micro#accent · D48 · Un accent de rôle déclare `data-accent-role` : personne (qui a fait ou doit), statut (état d'un élément), donnee (une valeur ou une catégorie), marque (la couleur de la marque) (D48).
+- donnees-micro#accent · D48 · Une seule teinte marque par page, deux valeurs de cette teinte admises ; elle garde sa teinte mais pas forcément tous ses emplois (logo et un point d'attention suffisent) ; jamais un passe-droit pour d'autres accents décoratifs (D48).
+- donnees-micro#accent · D48 · L'action principale se désigne par la valeur ou la surface (un bouton plein d'un foncé neutre), pas par une couleur de plus (D48).
+- donnees-micro#accent · D44 · Code couleur imposé par le métier : conservé, doublé d'un indice non chromatique (D44).
+- donnees-micro#encodage · D44 · Barre, jauge, part, graphique, montant ou statut à afficher (D44).
+- donnees-micro#encodage · D44 · La variable visuelle dit la même chose que la donnée (D44).
+- donnees-micro#encodage · D44 · Polarité : écris le sens de chaque mesure avant sa couleur ; une dépense ou un retard ne se remplit pas dans la couleur de marque comme une réussite, une baisse qui est une bonne nouvelle ne prend pas la couleur d'alerte (D44).
+- donnees-micro#encodage · D44 · Grandeur : l'accent va à la plus grande part, ou à celle que la phrase principale désigne, et cette raison se dit (D44).
+- donnees-micro#encodage · D44 · Ordre : catégories sans ordre → teintes distinctes, doublées d'un libellé direct sur chaque part ou d'un écart de luminosité lisible en gris, jamais la teinte seule, déclarées `donnee` ; la part désignée se marque alors par une surface ou un contour, pas par une teinte de plus ; grandeur ordonnée → dégradé d'une seule teinte ; écart autour d'une référence → deux teintes qui s'éloignent d'un point neutre (D44).
+- donnees-micro#encodage · D44 · Un graphique écrit sa conclusion et montre son repère (objectif, seuil, plafond, période) ; le statut est aussi écrit (D44).
+- donnees-micro#encodage · D44 · Aucun état porté par la couleur seule (D44).
+- donnees-micro#encodage · D44 · Seuil d'alerte : celui du brief, sinon écrit comme hypothèse au checkpoint (D44).
+- donnees-micro#encodage · D44 · Chiffres de même largeur (`font-variant-numeric: tabular-nums`) dans les colonnes et les compteurs, pas dans un prix ou une heure posés dans une phrase ou un titre (D44).
+- donnees-micro#donnees-exemple · D44 · L'écran affiche des chiffres d'exemple, un budget, un solde, un quota ou un statut (D44).
+- donnees-micro#donnees-exemple · D44 · Tire tous les blocs d'un seul jeu de données : totaux, pourcentages, unités, dates et prix se recoupent, date du jour comprise (D44).
+- donnees-micro#donnees-exemple · D44 · Tout encodage (barre, jauge, part, rang) se calcule depuis la valeur, jamais dessiné à côté ; une somme affichée se prouve par un test littéral (`porte.py --assert`) (D44).
+- donnees-micro#donnees-exemple · D44 · Un bloc dense se lit dans l'ordre : qui ou quoi → état → mesure ou choix → conséquence → action (D44).
+- donnees-micro#donnees-exemple · D44 · Budget, crédits ou quota : valeur, unité, plafond, période, prévision et conséquence du dépassement ; absentes du brief, la prévision se calcule et se marque exemple, la conséquence (règle d'un tiers) reste NON VÉRIFIÉ ; la jauge montre ce que la phrase principale nomme (restant ou consommé) (D44).
+- donnees-micro#donnees-exemple · D44 · Un graphique n'agrandit pas l'écart (axe tronqué non signalé, surface non proportionnelle) (D44).
+- donnees-micro#donnees-exemple · D44 · Données observées : avec leur source ; sinon une mention discrète, en pied d'écran, dit ce qui est exemple (D44).
+- donnees-micro#donnees-exemple · D44 · Un montant, sa limite et l'action qui le change restent dans le même bloc (D44).
+- donnees-micro#donnees-exemple · D20 · Format des nombres homogène dans la page, contrôlé par `porte.py` (D20).
+- etats-formulaire#etats · D44 · Une liste, un formulaire, une action ou une donnée qui peut manquer, échouer ou attendre (D44).
+- etats-formulaire#etats · D44 · Un composant ne possède pas tous les états imaginables, mais aucun état nécessaire ne peut être implicite (D44).
+- etats-formulaire#etats · D10 · Passe en revue huit états et garde ceux qui comptent ici : chargement, vide, erreur, indisponible, désactivé, succès, contenu long, données sensibles (D10).
+- etats-formulaire#etats · D44 · Chacun dit l'événement, la conséquence et l'action suivante, jamais par la couleur seule (D44).
+- etats-formulaire#etats · D44 · Un texte calculé ou une conséquence affichée se prouve à l'état où il compte, pas à l'état initial : `check_render.py --click … --wait-after-ms … --assert …`, l'outil de rendu que `porte.py` appelle (paquet V1.8) (D44).
+- etats-formulaire#etats · D44 · Avant de conclure, choisis une transformation qui peut révéler une faiblesse réelle : contenu long, état vide ou erreur, image retirée, zoom, recadrage mobile ; ce n'est pas un quota (D44).
+- etats-formulaire#etats · D45 · Flux sensible au statut réel inconnu : l'état le plus prudent, non confirmé (« en traitement »), jamais un succès ; l'action suivante n'est jamais de repayer : vérifier le statut, avec un délai annoncé (D45).
+- etats-formulaire#accueil-vide · D44 · Premier usage d'un produit, liste sans données, ou écran d'accueil à présenter (D44).
+- etats-formulaire#accueil-vide · D44 · Lorsque la première utilisation réelle commence sans données, l'état vide conçu est l'accueil du produit : il dit ce qui apparaîtra ici et propose le premier geste ; l'état rempli de démonstration se montre à côté dans la livraison, marqué comme tel, sans le remplacer dans le produit (D44).
+- etats-formulaire#accueil-vide · D44 · Premier contact : mets au premier plan un objet concret quand la personne doit comprendre tout de suite un mécanisme ; un geste ou une promesse quand le contexte demande d'abord de la retenue ou de la confiance (D44).
+- etats-formulaire#accueil-vide · D44 · Entre objet concret et promesse, aucun ne gagne par défaut (D44).
+- etats-formulaire#accueil-vide · D44 · Une personne, une histoire ou une donnée sensible ne sert pas d'argument avant que le contexte l'autorise (D44).
+- etats-formulaire#troncature · D49 · Un texte peut dépasser sa place : nom long, montant, adresse, libellé de bouton, autre langue (D49).
+- etats-formulaire#troncature · D49 · Une information critique (montant, date, statut, nom d'une personne (client, patient, payeur), conséquence d'une action) ne se tronque jamais : elle passe à la ligne, ou son conteneur s'agrandit (D49).
+- etats-formulaire#troncature · D49 · Le libellé d'une transaction ou d'un élément est secondaire, sauf s'il est seul à l'identifier (D49).
+- etats-formulaire#troncature · D49 · Une troncature (`text-overflow: ellipsis`, `line-clamp`) se réserve au texte secondaire, et le texte entier reste atteignable (titre de l'élément, détail, page suivante) (D49).
+- etats-formulaire#troncature · D44 · Essaie le contenu long : le nom le plus long plausible, un montant à 7 chiffres, la langue la plus longue du produit (D44).
+- etats-formulaire#troncature · D33 · `check_render.py` (paquet V1.8, appelé par `porte.py`) relève les textes tronqués et coupés par un conteneur qui rogne ; ils sont une alerte à juger : critique → corrige, secondaire → garde (D33).
+- etats-formulaire#troncature · D33 · Les textes qui se recouvrent sont bloquants (D33).
+- etats-formulaire#saisie-erreur · D44 · Un formulaire, un champ, une recherche ou une étape d'identification (D44).
+- etats-formulaire#saisie-erreur · D49 · Une étiquette visible accompagne chaque champ, liée par `<label for>` ; un texte d'exemple n'est pas une étiquette (D49).
+- etats-formulaire#saisie-erreur · D49 · Une information déjà donnée ne se redemande pas ; `autocomplete` renseigné (D49).
+- etats-formulaire#saisie-erreur · D49 · Accepte les formats courants (espaces, virgule, « k » pour un montant) et montre la valeur comprise ; refuse l'ambigu et l'incomplet, vérifiés à la sortie du champ ; un format externe (numéro national, code postal) reste NON VÉRIFIÉ sans source (D49).
+- etats-formulaire#saisie-erreur · D49 · Un message d'erreur dit ce qui s'est passé, pourquoi si c'est utile, et comment reprendre ; il apparaît près de l'élément concerné, relié par `aria-describedby` (D49).
+- etats-formulaire#saisie-erreur · D49 · Sauf un champ secret (mot de passe, code) : jamais réaffiché en clair, `autocomplete` adapté (`current-password`, `one-time-code`) (D49).
+- etats-formulaire#saisie-erreur · D44 · Après une soumission bloquée, le focus va à l'erreur ou au résumé ; pendant la saisie, l'erreur s'annonce aux lecteurs d'écran (`aria-live`) sans déplacer le focus (D44).
+- etats-formulaire#saisie-erreur · D44 · Une capture montre le message ; seule une interaction montre la reprise : parcours l'erreur, la correction, jusqu'au succès ou à une issue claire (D44).
+- etats-formulaire#saisie-erreur · D44 · Glisser : une alternative existe si le geste n'est pas essentiel (D44).
+- etats-formulaire#clavier-focus · D49 · Une boîte de dialogue, un menu, des onglets, une bascule de vues, ou une action révélée au survol (D49).
+- etats-formulaire#clavier-focus · D44 · L'ordre de lecture et de tabulation suit l'ordre visuel (D44).
+- etats-formulaire#clavier-focus · D44; D49 · Le focus se dessine comme les autres états, contraste d'au moins 3:1, jamais recouvert par un en-tête collant (D44) ; jamais `outline: none` sans style `:focus-visible` de remplacement (D49).
+- etats-formulaire#clavier-focus · D49 · Boîte de dialogue : `aria-modal="true"`, focus piégé dedans (Tab et Maj+Tab), focus initial sur l'action sûre (Annuler) si elle détruit, fermeture par Échap, focus rendu à l'élément d'origine, sans attendre la fin d'une animation sous `prefers-reduced-motion` (D49).
+- etats-formulaire#clavier-focus · D49 · Bascule de 2 à 6 vues aux flèches : `tablist` si elle change le contenu affiché, `radiogroup` si c'est un filtre ; graisse constante entre l'état actif et inactif (D49).
+- etats-formulaire#clavier-focus · D49 · Menu : `aria-expanded` sur son bouton, flèches entre les items, Échap ferme et rend le focus au bouton (D49).
+- etats-formulaire#clavier-focus · D49 · Aucun `<div onClick>` : un bouton ou un lien (D49).
+- etats-formulaire#clavier-focus · D49 · Une action révélée au survol l'est aussi au focus (`:focus-within`) et visible d'office sur mobile (D49).
+- etats-formulaire#clavier-focus · D44 · `check_render.py` (paquet V1.8, appelé par `porte.py`) mesure le clavier et le focus ; il ne juge pas l'ordre de lecture, qui se regarde sur capture (D44).
+- etats-formulaire#engagement · D44 · Inscription, abonnement, paiement, consentement, résiliation, ou action irréversible (D44).
+- etats-formulaire#engagement · D44 · Refuser, annuler ou se désabonner reste aussi visible et aussi court qu'accepter (D44).
+- etats-formulaire#engagement · D44 · Exclus : formule culpabilisante sur le refus (« Non merci, je préfère payer plus »), option présélectionnée en faveur de l'offre, prix ou frais révélés à la fin, résiliation par un parcours plus long que l'inscription (D44).
+- etats-formulaire#engagement · D44 · Un bouton déclenche une action réellement en place, mène à une action réellement disponible, ou dit sa limite (D44).
+- etats-formulaire#engagement · D49 · Action irréversible : une confirmation qui nomme la conséquence, ou une annulation possible juste après (D49).
+- etats-formulaire#engagement · D49 · Essai gratuit : date de fin et passage payant dits avant l'accord (D49).
+- etats-formulaire#engagement · D49 · Chaque bouton se nomme par son effet (« Garder le rendez-vous », « Annuler et payer 5 000 FCFA »), jamais « Annuler » seul quand annuler coûte (D49).
+- etats-formulaire#engagement · D44 · Une démo ne simule pas une conséquence externe (paiement, envoi) comme réelle (D44).
+- etats-formulaire#mobile · D44 · Écran à 390 px, tableau, ou contenu qui charge (D44).
+- etats-formulaire#mobile · D49 · Cibles : 24 px est le plancher (WCAG 2.2, 2.5.8) ; à 390 px, vise 40 à 44 px pour les contrôles tactiles (boutons, onglets, fermer), 44 px pour l'action principale (D49).
+- etats-formulaire#mobile · D49 · Chargement sans saut : place réservée aux images et aux données (dimensions, squelette à la taille finale) (D49).
+- etats-formulaire#mobile · D49 · Sous 720 px, un tableau devient des cartes, sauf comparaison directe : première colonne figée, ou défilement horizontal du seul tableau, annoncé (D49).
+- etats-formulaire#mobile · D44 · La page elle-même tient à 320 px de large sans défilement horizontal, et quand l'espacement du texte est agrandi (interligne 1,5 ; paragraphes 2 fois la taille ; lettres 0,12 em ; mots 0,16 em) (D44).
+- etats-formulaire#mobile · D44 · Pas de hauteur fixe sur un bloc de texte, pas de texte rendu en image (D44).
+- i3-studio#idee · D44 · Le sujet est un client, un lieu ou un objet réel et l'idée est ouverte, avant de choisir la forme (D44).
+- i3-studio#idee · D44 · Dresse l'inventaire de ce qui appartient à ce sujet et à aucun voisin : son nom et ce qu'il veut dire ; son adresse, sa rue, son quartier et ce que le lieu donne à voir ; les nombres du brief ; la contrainte avec laquelle il vit (une seule fournée par mois, fermé l'hiver, sur rendez-vous) ; ses matières et ses couleurs ; ses rituels et ses horaires ; les objets imprimés de son monde (carte, ticket, étiquette, horaire, enseigne) (D44).
+- i3-studio#idee · D44 · Brief pauvre : travaille avec les éléments connus, et le checkpoint demande ceux qui manquent (D44).
+- i3-studio#idee · D37 · Ni rang ni pourcentage pour classer l'inventaire (D37).
+- i3-studio#idee · D44 · Objet du métier (ticket, carnet, relevé, cadran, menu, billet) : choisis-le s'il rend le mécanisme plus clair ; écarte-le s'il n'est qu'un décor ou s'il imite un document officiel au point de tromper (D44).
+- i3-studio#pousser · D40, D44 · Rendu juste et lisible, mais « sage, peu de signature » (œil séparé ou personne) ; ou esquisse `DIRECTION` à porter au niveau (D40, D44).
+- i3-studio#pousser · D44 · Le rendu doit pouvoir passer pour celui qu'un bon studio livrerait à ce client, dans son médium : le genre se reconnaît et ses conventions sont tenues parfaitement ; l'idée vit dans la marque, le contenu et le détail (D44).
+- i3-studio#pousser · D44 · Garde la structure que le genre fait attendre quand elle sert la lecture et l'usage, et porte l'écart sur une ou deux dimensions choisies (matière, typographie, couleur, échelle) (D44).
+- i3-studio#pousser · D44 · Le geste qui porte l'idée, un détail, un composant, une donnée ou un cadrage, se pousse jusqu'au bout ; la retenue porte sur le reste, pas sur lui (D44).
+- i3-studio#pousser · D44 · La retenue n'est pas le vide : écran presque vide sans repos voulu, section livrée en quelques mots, texte courant petit ou grisé partout → agrandis ce qui compte, livre le contenu complet à taille lisible, ou coupe la section ; ne comble pas par un ornement (D44).
+- i3-studio#pousser · D12, D44 · Flux sensible (paiement, santé, consentement, accès ; cœur, étape 1) : statut, confirmation et lisibilité passent avant l'écart ; un budget qui ne paie rien n'en est pas un (D12, D44).
+- i3-studio#pousser · D44 · Sans idée nommée : section idee de cette fiche (D44).
+- i3-studio#caractere · D44 · Le caractère visé est nommé (dans la direction ou par la personne) et doit devenir des réglages (D44).
+- i3-studio#caractere · D44; D44 · Points de départ, non des mesures (D44) : choisis un pôle par paire utile (deux paires au plus : Calme/Tension, Intimité/Monumentalité, Précision/Spontanéité, Instrument/Collection, Retenue/Intensité) (D44), applique deux ou trois leviers de sa ligne, puis juge sur capture avec le vrai contenu.
+- i3-studio#caractere · D44 · Rendu proche du piège : justifie-le par le produit ou change de levier (D44).
+- i3-studio#critiquer · D40, D44 · Jugement sur capture : œil séparé ou mot de la personne ; en `DIRECTION`, aussi ta propre revue (D40, D44).
+- i3-studio#critiquer · D40, D44 · Regarde d'abord la vignette 390 à 25 %, couleur et gris (`python3 scripts/oeil.py PAGE --brief "demande telle quelle" --mode app`), avec deux questions fermées (D40, D44) : où tombe la masse principale ?
+- i3-studio#critiquer · D40; D44 · (D40) Puis regarde à taille réelle (D44).
+- i3-studio#critiquer · D44 · Inspecte sur capture : typographie ↔ espace, image ou matière ↔ hiérarchie, densité ↔ usage, détail ↔ ambition (D44).
+- i3-studio#critiquer · D44 · Une observation d'harmonie n'est pas une preuve d'usage (D44).
+- i3-studio#critiquer · D14, D25 · Verdict de l'œil séparé : 3 défauts localisés, puis verdict fermé, en deux tours au plus (cœur, étape 5) (D14, D25).
+- identite#livrables · D44 · La demande est une identité de marque : un signe, une marque verbale ou le système qui les porte (D44).
+- identite#livrables · D44 · Livre, à la mesure de la demande : le signe en vectoriel maître ; les déclinaisons dessinées et non réduites (version complète, version compacte pour un carré, symbole seul pour l'avatar et l'icône, version simplifiée pour 16 à 32 px si le symbole ne tient pas tel quel) ; le noir et l'inversé (une couleur pleine, sans dégradé ni transparence, et une version réglée pour les fonds sombres, pas seulement passée en blanc) ; peu de couleurs, chacune avec son rôle, prélevées sur le sujet, et une voix comparée sur le vrai nom (typo.md, voix) ; un ou deux éléments graphiques tirés du signe, pas un motif ajouté ; les règles d'usage ; une application qui prouve le système (en-tête de page, avatar, document ou emballage) au niveau de finition d'une page (D44).
+- identite#livrables · D44 · Zone de protection mesurée par un élément du signe (la hauteur d'une lettre, le diamètre d'une forme), jamais en pixels ; taille minimale de chaque déclinaison ; deux ou trois usages à éviter, montrés (D44).
+- identite#livrables · D44 · Pour une démonstration ou une proposition, le signe et le nom se marquent « proposition d'identité » ; ils ne sont jamais présentés comme la marque existante d'un client (D44).
+- identite#livrables · D53 · Pour un vrai client, tant que la personne n'a pas validé le signe, il se présente aussi comme proposition, dans la présentation et la livraison, jamais dans le SVG maître (D53).
+- identite#signe · D44 · Le brief est lu ; il faut trouver l'idée du signe et son type (D44).
+- identite#signe · D44 · Pars du sujet : ce qu'il produit, son deuxième attribut qui le signe (le plus saillant est déjà pris par tous), son nom et ses lettres, son lieu, son rituel, l'objet imprimé de son monde (D44).
+- identite#signe · D44 · Choisis le type par l'usage : marque verbale quand le nom est court et porte la différence ; monogramme ou symbole quand la marque vivra souvent en petit (application, avatar, tampon) ; la combinaison quand les deux usages coexistent ; nom long : le symbole ou le monogramme porte les petites tailles, la marque verbale les grandes (D44).
+- identite#signe · D44 · Dessine en noir d'abord, en formes simples, sur une grille et des proportions nommées (module, épaisseur de trait, rayon) (D44).
+- identite#signe · D44 · Compose la marque verbale dans une police ouverte choisie pour la voix, puis règle à la main l'approche des paires et les alignements optiques (D44).
+- identite#signe · D44 · Un signe géométrique, typographique ou construit se code en SVG et s'éprouve sur rendu ; un signe figuratif complexe ne se dessine pas de mémoire : génération marquée avec l'accord de la personne, sinon emplacement marqué, avec la limite dite (media-image.md, generation) et les réserves de propriété et d'antériorité (voir limites) (D44).
+- identite#signe · D44 · Une image générée ne passe pas la planche d'épreuve : éprouve un tracé SVG simplifié du signe, sinon les épreuves restent non vérifiées (D44).
+- identite#diverger · D44 · Plusieurs pistes de signe existent, ou une seule s'impose trop vite (D44).
+- identite#diverger · D44 · Pose les esquisses en noir, au même niveau, sur une même planche, à côté de la version que tout agent ferait pour ce brief : l'initiale dans un cercle, le pictogramme littéral, le dégradé à la mode (D44).
+- identite#diverger · D44 · Compare-les à taille réelle, en grand puis à 32 px (D44).
+- identite#diverger · D3, D44 · La planche d'atelier compare toutes les pistes au repère attendu ; la personne, au checkpoint, ne voit que la version principale et au plus deux contre-versions (D3, D44).
+- identite#diverger · D44 · Une esquisse ne l'emporte qu'en battant la version attendue à la vue, et à 32 px comme en grand (D44).
+- identite#diverger · D44 · La version attendue sert de repère ; une piste littérale, même préférée, affronte les autres repères attendus (initiale dans un cercle, dégradé à la mode) et des pistes non littérales et ne reste que si elle bat les autres sur la planche, pas par une phrase (D44).
+- identite#diverger · D11, D44 · Personne absente : choisis sur la planche et dis pourquoi (D11, D44).
+- identite#epreuves · D44 · Un signe candidat existe en SVG (D44).
+- identite#epreuves · D44 · Produis la planche d'épreuve : `python3 scripts/parcours.py identite signe.svg [--marque-verbale verbale.svg] [--photo image.jpg]` (paquet V1.8) (D44).
+- identite#epreuves · D44 · Juge sur la planche, à taille réelle, pas en zoom (D44).
+- identite#epreuves · D44 · Regarde : noir puis gris (des formes se confondent ?) ; 16, 24 et 32 px (un trait disparaît, une contreforme se bouche ?) ; inversé sur la couleur la plus sombre et sur du noir (les traits s'amincissent, les lettres bavent ?) ; sur une photo claire et une sombre (le signe s'y perd ?) ; dans un cercle en vignette ; à l'envers et en miroir (une silhouette accidentelle ?) ; décrit en une phrase comme au téléphone ; à côté des signes de deux ou trois acteurs du même secteur, observés et non de mémoire (D44).
+- identite#epreuves · D44 · Chaque signal relevé par la planche est une question, pas un verdict (D44).
+- identite#epreuves · D44 · Une épreuve ratée se corrige sur la déclinaison si un changement de couleur ou d'épaisseur suffit, ou par une version 16 px dessinée exprès ; s'il faut redessiner les formes, c'est le maître qui se simplifie (seuils) ; puis la planche se refait (D44).
+- identite#epreuves · D44 · Une lecture involontaire (silhouette accidentelle) se juge à la taille et dans le sens d'usage ; retenue, elle se corrige en retouchant la forme du maître, sans forcément le simplifier (D44).
+- identite#epreuves · D44 · Cherche d'abord les signes réels de deux ou trois acteurs du secteur ; sans source trouvée, l'épreuve « à côté des autres » reste non vérifiée et se dit (D44).
+- identite#seuils · D44 · Une déclinaison oblige à redessiner, ou il faut fixer tailles et zone de protection (D44).
+- identite#seuils · D44 · Simplifie le maître, ne réduis pas : si une déclinaison oblige à redessiner les formes, au-delà d'un changement de couleur ou d'épaisseur, le maître est trop détaillé et c'est lui qui se simplifie (D44).
+- identite#seuils · D44 · Points de départ : le symbole seul se lit à 24 px et se reconnaît à 16 ; une marque verbale reste lisible à environ 80 à 120 px de large, et en dessous de 80 px la version compacte ou le symbole la remplace ; la zone de protection vaut au moins la hauteur d'une capitale du nom (D44).
+- identite#limites · D44 · Il faut livrer ou présenter l'identité (D44).
+- identite#limites · D44 · Dis dans la réponse ce qui manque pour la vraie version : la disponibilité juridique du nom ou du signe (recherche d'antériorité, dépôt) est hors de portée (D44).
+- identite#limites · D44 · La ressemblance avec une marque existante s'écarte à l'œil, sans garantie, et se dit ainsi (D44).
+- identite#limites · D44 · La reproduction physique (broderie, gravure, impression d'une couleur) n'est pas vérifiée par une capture : elle reste non vérifiée, avec sa prochaine preuve : la version une couleur pleine, livrée à la taille d'impression, puis un échantillon ou une épreuve du brodeur, du graveur ou de l'imprimeur, à la taille réelle (D44).
+- identite#limites · D44 · Jamais « libre de droits » ni « disponible » sans source (D44).
+- media-image#routes · D44 · Une image manque ou se cherche : photo du client, lieu, objet, personne, ambiance, texture, illustration (D44).
+- media-image#routes · D44 · Pars de la relation qui manque à la promesse, à la preuve ou à l'action, pas de la question « quelle image produire » (D44).
+- media-image#routes · D44 · Ce que l'image montre (le vrai du client, le monde du sujet, une personne, une donnée) décide des routes et de leur ordre (D44).
+- media-image#routes · D44; D44 · Le vrai du client (produit, lieu, plat, équipe) : fourni par la personne, sinon construit en code s'il est numérique, sinon emplacement marqué ; jamais une image trouvée ou générée à sa place, même étiquetée (D44) ; sur un produit fictif ou une démo, avec accord, une image générée marquée reste possible (brief.md, contenu-exemple) (D44).
+- media-image#routes · D44 · Le monde du sujet : fourni, puis image libre de droits recadrée sur un détail, puis générée avec accord, sans personne reconnaissable (D44).
+- media-image#routes · D44 · Une personne : fournie avec son consentement, puis image créditée, puis un geste, des mains, une silhouette ; jamais en faire un patient, un acheteur ou un témoignage du commanditaire (D44).
+- media-image#routes · D44 · Donnée, état, identité : en code, jamais une image (D44).
+- media-image#routes · D44 · Passe à la route suivante quand rien de juste ne sort après deux ou trois recherches, quand l'image attendue du genre revient, quand la définition reste sous 2× la taille affichée, quand les droits manquent ou qu'une personne ou un logo réel est reconnaissable, ou quand l'accord manque (D44).
+- media-image#routes · D44 · Photo du client manquante : emplacement marqué, conçu à la taille de la future photo, avec ce qu'elle montrera (« photo du plat à venir ») (D44).
+- media-image#generation · D40 · La route « générée » est retenue, ou une image doit précéder le code (D40).
+- media-image#generation · D45; D44 · Toute génération attend l'accord de la personne, même pour une démonstration : demande-le au brief si elle est présente ; personne absente ou accord refusé : pas de génération, prends la route précédente (photo libre de droits), sinon du code ou un emplacement marqué (D45) ; l'accord dit le coût : trois ou quatre générations par image retenue (D44).
+- media-image#generation · D44 · Le prompt part de la direction déclarée : ce qui doit se voir (objet de preuve concret), cadrage avec une zone calme réservée au texte et le recadrage mobile, lumière et matière, lieu et gestes justes, à éviter (la modale, les clichés, tout texte dans l'image), format au double de la largeur d'affichage (D44).
+- media-image#generation · D44 · Choisis sur une planche ; écarte une image aux défauts de génération (mains, texte, objets impossibles, culture approximative), même séduisante (D44).
+- media-image#generation · D40 · Partir d'une image générée avant le code (image d'abord) : en DIRECTION seulement, comme une esquisse de plus à comparer aux autres sur la planche ; le code n'en recopie ni la palette ni la charpente sans raison écrite (D40).
+- media-image#generation · D44 · L'image retenue est marquée générée dans la page et dans la trace, avec outil et date ; jamais présentée comme exclusive ou propriété du client (D44).
+- media-image#generation · D44 · Destination publique : signale qu'un étiquetage des contenus générés peut être exigé (AI Act, article 50, depuis le 2 août 2026 ; ce n'est pas un avis juridique) (D44).
+- media-image#generation · D44 · Aucune variante à la hauteur : code, sans image, ou emplacement marqué (D44).
+- media-image#texte-sur-image · D44 · Un texte posé sur une photo, une illustration ou une texture (D44).
+- media-image#texte-sur-image · D45 · Place-le dans la zone calme de l'image (une zone peu détaillée, d'une valeur proche) ou recadre pour en créer une ; sinon, ajoute un voile ou un dégradé localisé, ou sors le texte de l'image (D45).
+- media-image#texte-sur-image · D45 · Mesure le contraste aux points les plus défavorables, à chaque largeur où le recadrage change : 4,5:1 au moins, 3:1 pour un texte de 24 px et plus ; échantillonne sous la boîte du texte et garde le pire (D45).
+- media-image#texte-sur-image · D44 · Une image sans zone calme demande un autre recadrage, un voile localisé ou un autre placement (D44).
+- media-image#texte-sur-image · D44 · Le mot peut aussi partager le plan de l'image, si le contraste tient (D44).
+- media-image#lot · D44 · Plusieurs images sur une même page, ou des images moyennes (photos de téléphone, banque d'images) (D44).
+- media-image#lot · D44 · Chaque image dit quelque chose du produit, de son usage ou de son public ; une image qui échoue à ce test est retirée, pas compensée (D44).
+- media-image#lot · D44 · Une image moyenne reçoit le traitement que justifie l'hypothèse porteuse du brief, plutôt que d'être posée brute ou remplacée par un dessin (D44).
+- media-image#lot · D44 · Une culture se calibre par des références nommées et locales (un lettrage, une archive, un lieu), jamais par un registre régional générique ; un motif n'est employé que si son sens est connu (D44).
+- media-image#lot · D44; D45 · Le traitement ne masque ni un droit inconnu, ni une image hors sujet (D44), et garde fidèle ce que le client vend : couleur et matière d'un tissu, d'un plat, d'un produit (D45).
+- media-image#lot · D44 · Un registre d'illustration se choisit pour la personne qui décide, souvent un adulte (D44).
+- media-image#matiere · D44 · Seulement si la direction déclare une matière du sujet : émail, papier, bois, tissu, verre, métal (D44).
+- media-image#matiere · D44 · Avant de la coder, regarde deux photos réelles de cette matière (`parcours.py references --polyhaven "texture: …"` ou `--commons`, paquet V1.8) et suis la recette `matiere` (`parcours.py recette matiere`, paquet V1.8) (D44).
+- media-image#matiere · D44 · Au moment de finir, pose la photo et un carré de la matière codée côte à côte, à la même échelle, et demande-toi si elle paraît observée ou dessinée (D44).
+- media-image#matiere · D44 · Dessinée, elle se reprend d'après la photo, ou part au test du décor retiré (D44).
+- media-image#matiere · D44 · Pas de matière déclarée : cette section ne s'applique pas (D44).
+- media-image#matiere · D45 · Sans accès aux photos (pas de réseau) : recette seule, matière marquée NON VÉRIFIÉE au checkpoint, ou retirée (test du décor retiré, cœur étape 3) (D45).
+- media-image#matiere · D45 · Recette introuvable : code d'après les deux photos, « recette absente » dit au checkpoint (D45).
+- media-image#matiere · D44 · Un grain posé partout sans rôle n'est pas une matière (D44).
+- media-image#verite · D44 · Une image, une donnée ou une marque fictive figure le produit, un lieu, une personne ou un résultat (D44).
+- media-image#verite · D44 · Un artefact fictif le dit visiblement, en langage produit (« données d'exemple », « image générée », « marque fictive »), près de l'objet, sans baisser son niveau visuel (D44).
+- media-image#verite · D44 · En produit réel, un asset manquant devient du code, l'absence d'image ou un emplacement marqué, jamais un faux asset (D44).
+- media-image#verite · D45 · Une note, un nombre d'avis, de clients ou un logo de client ne se fabrique pas, même étiqueté : emplacement marqué (cœur, étape 4 : aucun faux signe de preuve) (D45).
+- media-image#verite · D44 · Direction calibrée seulement sur des images générées, sans référence observée ni contrainte réelle : le checkpoint le dit comme une limite (D44).
+- sequence-sections#sequence · D44 · Page de plusieurs sections, direction gardée, avant de construire la suite (D44).
+- sequence-sections#sequence · D44 · Écris la séquence en une ligne avant le build, puis vérifie-la sur l'image réduite de la page entière (`python3 scripts/parcours.py verifier PAGE`, paquet V1.8) (D44).
+- sequence-sections#sequence · D44 · Le produit = ce que la page vend ou rend (un cours, un plat, un service) (D44).
+- sequence-sections#sequence · D44 · Opérations possibles (D44) :
+- sequence-sections#sequence · D44 · Le test de trame (l'ordre de sections que toute IA produirait, rompu ou gardé pour une raison) vaut aussi au milieu et en bas de la page : rompre en haut puis empiler des sections de même poids, des cartes, des tarifs et des questions y retombe (D44).
+- sequence-sections#sequence · D44 · Fil et transition sont facultatifs : sans objet ou forme tirés du produit, n'en mets pas (D44).
+- sequence-sections#sequence · D44 · L'image réduite passe si chaque section a un point d'attention et un moment domine (D44).
+- sequence-sections#cartes-mobile · D44 · Choisir des cartes, ou recomposer la page à 390 px (D44).
+- sequence-sections#cartes-mobile · D44 · Des bandes successives pour une collection restent permises ; une bande qui ne porte ni contenu ni idée est un trou (D44).
+- sequence-sections#cartes-mobile · D44 · Sur une page longue, l'action principale reste atteignable sans remonter (bouton fixe, ou répété après les grandes sections) (D44).
+- sequence-sections#cartes-mobile · D47 · Bouton fixe : un dégagement bas laisse défiler la dernière ligne sans la couper, et la barre fixe reste d'un seul étage à 390 px (D47).
+- sequence-sections#cartes-mobile · D44 · Un texte posé sur une image ou un élément qui chevauche deux sections se vérifie sur capture mobile : ni texte ni objet coupé (D44).
+- sequence-sections#sections-montrer · D44 · Section Fonctionnalités, ou section de preuve (avis, chiffres, logos) (D44).
+- sequence-sections#sections-montrer · D44 · Sans capture fournie, la vraie vue est construite en code et marquée exemple (D44).
+- sequence-sections#sections-montrer · D44 · Une forme réflexe se garde si elle sert mieux la tâche, décidée par comparaison, pas par une phrase (D44).
+- sequence-sections#sections-montrer · D36 · En `STANDARD`, une ligne au checkpoint suffit : garder une forme réflexe n'oblige pas à rendre une contre-version (D36).
+- sequence-sections#sections-choisir · D44 · Section Tarifs, ou Questions fréquentes (D44).
+- sequence-sections#sections-choisir · D44 · Prix inconnu : exemple plausible marqué (coeur/fiches/brief.md, contenu-exemple) ; frais annexes inconnus : « à fournir », jamais omis ; chiffre de réponse inconnu : « à confirmer » (D44).
+- sequence-sections#sections-agir · D44 · Section Contact et accès, Inscription ou demande, ou pied de page (D44).
+- sequence-sections#sections-agir · D44 · Adresse ou numéro inconnus d'un lieu réel : « à fournir », jamais inventés, et pas de lien d'itinéraire ; délai inconnu : « à confirmer » ; offre, prix et horaires inconnus : exemple plausible marqué ; un lieu qui prend des commandes suit les deux lignes de Contact ; mentions légales : celles que la personne fournit, sinon « à fournir » (coeur/fiches/brief.md, contenu-exemple) (D44).
+- sequence-sections#sections-agir · D44 · Formulaire : étiquettes et erreurs → coeur/fiches/etats-formulaire.md (D44).
+- techniques#methode · D44 · Le build demande une technique que tu ne réalises pas sûrement de mémoire : grain, texte évidé sur image, graphique, animation interruptible, API récente (D44).
+- techniques#methode · D44 · Cherche la méthode avant de la coder, dans cet ordre : le savoir du système (`python3 scripts/read_route.py --trouver "terme"`, recherche plein texte du savoir V1.8 installé avec le cœur ; texte sur image : route `SAVOIR/CRAFT/CFT-03`) ; la source primaire à jour (spécification, MDN, documentation officielle, statut de support), datée ; un exemple ouvert et expliqué, licence relue, dont tu adaptes le mécanisme sans recopier le composant ; un essai isolé sur une page de test, capturé à 390 px, et 1440 px pour un site (D44).
+- techniques#methode · D44 · Une décision qui porte la proposition repose sur ce que tous les navigateurs courants savent faire ; un levier récent s'ajoute sous `@supports`, avec un repli qui garde la direction lisible (D44).
+- techniques#methode · D44 · Une nouvelle dépendance dans le livrable demande l'accord de la personne : sans cet accord, livre la version sans dépendance et propose la dépendance au checkpoint (D44).
+- techniques#methode · D50 · Pas de moteur 3D ou de bibliothèque lourde pour un effet simple (D50).
+- techniques#methode · D44 · `check_render.py` observe Chromium seul : un levier d'un autre moteur reste NON VÉRIFIÉ (D44).
+- techniques#methode · D44 · Sans réseau, ou si l'essai échoue, dis-le (D44).
+- techniques#mouvement · D44 · Une animation, une transition ou un effet au défilement est envisagé (D44).
+- techniques#mouvement · D44 · Le mouvement explique, confirme, oriente ou rend une relation compréhensible ; il ne retarde pas la tâche (D44).
+- techniques#mouvement · D44 · Plus un mouvement revient souvent, plus il est court et discret : une action répétée sans cesse ne s'anime pas (D44).
+- techniques#mouvement · D50 · Durées de départ : 120 à 250 ms dans une app, 400 ms au plus en vitrine ; une sortie est plus brève que l'entrée (D50).
+- techniques#mouvement · D50 · N'anime que `transform` et `opacity` ; jamais `transition: all`, jamais `letter-spacing` animé ; un étirement de lettres passe par l'axe `wdth` d'une police variable, jamais `scaleX()` (D50).
+- techniques#mouvement · D50 · Deux effets expressifs au plus par page, aucun sur un outil ou une lecture longue ; un effet = un motif, quel que soit le nombre d'occurrences (D50).
+- techniques#mouvement · D50 · Sans script, le contenu reste visible (D50).
+- techniques#mouvement · D50 · Apparitions en cascade : 30 à 60 ms d'écart, 3 à 5 éléments au plus ; au-delà, le reste arrive en un bloc avec le dernier (D50).
+- techniques#mouvement · D50 · Un écran ouvert à chaque session ne s'anime qu'au premier affichage (D50).
+- techniques#mouvement · D44 · `prefers-reduced-motion` : l'état, la conséquence et l'accès à l'action restent ; seule la transition se réduit (D44).
+- techniques#mouvement · D44 · Si le mouvement ne donne ni retour, ni information, ni relation, supprime-le (D44).
+- techniques#transition · D44 · Un état qui change sous les yeux : valeur, panneau, vue, objet déplacé ou geste direct (D44).
+- techniques#transition · D44 · Objet déplacé : mesure sa place avant et après, puis anime la différence de l'une à l'autre (méthode FLIP) (D44).
+- techniques#transition · D50 · Changement de vue (navigation vers un autre écran) : `document.startViewTransition()` interruptible, focus posé sur le nouveau `<h1>` ; un filtre ou une bascule garde le focus sur son contrôle ; un panneau prend le focus à l'ouverture, le rend au bouton déclencheur à la fermeture, Échap le ferme (D50).
+- techniques#transition · D49 · Tout geste a un bouton équivalent ; une suppression offre Annuler juste après (D49).
+- techniques#transition · D44 · Une animation remplacée part de la position courante ; son ancien rappel ne rétablit pas l'ancien état (D44).
+- techniques#transition · D50 · Au `pointermove`, aucune mise à jour d'état du framework : écris la position directement, par image (D50).
+- techniques#transition · D44 · Éprouve dans le navigateur : action nominale, répétition rapide, inversion, annulation, puis mouvement réduit (D44).
+- techniques#transition · D44 · Une capture fixe ne prouve pas la fluidité (D44).
+- techniques#perf-a11y · D50 · Texte animé lettre par lettre, effet qui tourne en continu, canvas ou WebGL (D50).
+- techniques#perf-a11y · D50 · Texte cinétique : la phrase entière dans un `<span class="sr-only">`, les fragments animés en `aria-hidden="true"` (D50).
+- techniques#perf-a11y · D50 · Un effet continu se met en pause hors écran (`IntersectionObserver`) et quand l'onglet est caché (`document.hidden`) (D50).
+- techniques#perf-a11y · D50 · Canvas et WebGL : densité de pixels plafonnée à 2 (D50).
+- techniques#perf-a11y · D50 · Un mouvement en boucle de plus de 5 s offre un bouton Pause ; sous `prefers-reduced-motion`, titre fixe et fond figé (D50).
+- techniques#perf-a11y · D45 · Un compteur qui s'incrémente sans donnée réelle derrière est un faux signe de preuve (cœur, étape 4) : valeur fixe datée, ou flux réel cité (D45).
+- techniques#perf-a11y · D44 · Mesure le coût quand c'est le risque ; une émulation de viewport ne démontre pas la fluidité sur un vrai téléphone (D44).
+- techniques#optique · D50 · Verre dépoli, ombres, accent sur texte, icônes SVG (D50).
+- techniques#optique · D50 · Verre dépoli (`backdrop-filter`) : jamais au-dessus d'un contenu dense qui défile sous des libellés (liste, texte), et un repli CSS opaque et contrasté sans le filtre (D50).
+- techniques#optique · D50 · Ombres composées (deux couches : proche et nette, lointaine et diffuse) ou un filet de 1 px ; jamais une ombre grise unique (D50).
+- techniques#optique · D50 · Un accent posé sur du texte prend sa valeur assombrie (`--accent-text`, 4,5:1 au moins), distincte de l'accent de fond (D50).
+- techniques#optique · D50 · Icônes SVG d'une seule épaisseur de trait, `viewBox`, `currentColor`, `aria-hidden="true"` quand elles doublent un libellé ; icône seule : nom accessible sur le bouton (`aria-label`), SVG `aria-hidden` (D50).
+- techniques#optique · D50 · Pas d'opacités fixes (95, 65, 45 %) sans contrôle du contraste ; le noir et le blanc purs restent permis (D50).
+- techniques#mobile-natif · D44 · Écran mobile, web ou natif (D44).
+- techniques#mobile-natif · D44 · En natif, utilise les primitives et les conventions de la plateforme : navigation et retour, taille de texte réglable, clavier, sémantique d'accessibilité, réduction de mouvement (D44).
+- techniques#mobile-natif · D44 · 44 points iOS ou 48 dp Android sont des repères de confort, pas une conversion automatique des pixels CSS (D44).
+- techniques#mobile-natif · D44 · En natif, les règles de mouvement et de transition s'appliquent aux primitives de la plateforme ; la preuve est une capture d'émulateur ou d'appareil, `porte.py` et l'étape navigateur du cœur ne s'appliquent pas, et le checkpoint le dit ; sans émulateur : code livré, rendu NON VÉRIFIÉ, prochaine preuve nommée (D44).
+- techniques#mobile-natif · D44 · Le Web mobile ne certifie ni un build natif, ni le clavier logiciel, ni la performance d'un téléphone réel : dis-le (D44).
+- techniques#hors-web · D44 · Le livrable n'est pas une page web : natif, print, présentation, vidéo, son, spatial (D44).
+- techniques#hors-web · D44 · Parcours : médium réel → capacité de construction et de vérification → preuve propre au médium → repli (D44).
+- techniques#hors-web · D44 · Observe le rendu réel : capture d'appareil, émulateur, épreuve print, vidéo d'interaction ; sans support d'observation, le rendu reste NON VÉRIFIÉ, avec la prochaine preuve (D44).
+- techniques#hors-web · D44 · Une prévisualisation numérique ne prouve ni encre, ni papier, ni projection ; une image fixe ne prouve pas la fluidité (D44).
+- techniques#hors-web · D51 · Print, par défaut si l'imprimeur ne précise rien : fond perdu de 3 mm, profil couleur de l'imprimeur (CMJN), images à 300 dpi à la taille d'impression, PDF d'impression ; un grand format ou un imprimeur peut demander autre chose (2 ou 5 mm, 150 dpi) ; `porte.py` ne s'applique pas, NON VÉRIFIÉ jusqu'à l'épreuve (D51).
+- techniques#hors-web · D51 · Présentation : 16:9 par défaut, sinon le format demandé ; capture de chaque diapositive à 1920 × 1080, export PDF et source ; projection NON VÉRIFIÉE (D51).
+- techniques#hors-web · D44 · Un médium non web ne rétrograde pas silencieusement la décision : il la traduit dans ses idiomes (D44).
+- techniques#hors-web · D44 · L'e-mail HTML n'a pas d'outil de preuve propre : la réponse le dit (D44).
+- techniques#hors-web · D17 · Le parcours d'achat est dans le périmètre : ses règles sont dans `etats-formulaire.md` (engagement) et `brief.md` (fort-enjeu), sans test de paiement réel (D17).
+- typo#voix · D47 · Choisir la police d'un titre ou d'un produit ; police convergente relevée (grotesque large, serif de caractère ou grotesque neutre par défaut, prise par réflexe) (D47).
+- typo#voix · D44 · Prends le vrai titre et le vrai corps, et dis en une phrase ce que la voix doit faire (affirmer avec calme, faire sentir la main, tenir des chiffres serrés) (D44).
+- typo#voix · D44 · Retiens deux ou trois candidates qui diffèrent sur au moins un levier : contraste entre traits épais et fins, largeur (condensée ↔ étendue), ouverture des formes, empattements, hauteur des minuscules (D44).
+- typo#voix · D44 · Écarte celle qui manque d'accents, de chiffres tabulaires quand il y a des données, de graisses ou de licence (D44).
+- typo#voix · D44 · Compare-les sur le vrai titre, côte à côte, même taille, à 390 px (et 1440 px pour un site) ; une phrase par voix : ce qu'elle fait au titre, ce qu'elle coûte (D44).
+- typo#voix · D44 · Vérifie sur capture que la police déclarée est bien celle que le navigateur a chargée (`refs.py` lit la police rendue) : un repli silencieux fausse toutes les mesures (D44).
+- typo#voix · D44 · Retiens celle dont l'effet sert l'hypothèse porteuse ; à effet égal, celle qui tient le mieux le corps et les données, puis la moins attendue (D44).
+- typo#voix · D44 · La page finale garde deux voix au plus, appariées pour une raison écrite en une phrase (D44).
+- typo#voix · D44 · Une marque qui impose sa police : la comparaison porte sur les réglages et le corps (D44).
+- typo#titre · D44 · Écrire ou régler le titre d'un écran ou d'une page (D44).
+- typo#titre · D46 · Écran d'app : le titre nomme l'écran ou son objet (« Mes colis »), selon la convention du genre ; l'accroche reste aux pages qui doivent convaincre (D46).
+- typo#titre · D44 · Budget : rends le titre à la largeur et au corps prévus et compte sur capture combien de caractères tient une ligne, puis écris dans ce budget ; un titre d'accueil vise deux lignes au plus sur téléphone (D44).
+- typo#titre · D44 · Trop long : coupe d'abord des mots, puis place le détail dans la ligne d'appui, une phrase concrète qui dit ce que c'est et pour qui (D44).
+- typo#titre · D44 · Règle-le sur le vrai texte, puis corrige sur capture : une coupe de ligne ne casse pas le sens, un mot isolé en dernière ligne est voulu, des lignes trop inégales se rééquilibrent (`text-wrap: balance`) (D44).
+- typo#titre · D44 · Signaux à examiner, pas des interdits : « la plateforme X pour équipes modernes », le tricolon (« Rapide, simple, sûr »), « Bienvenue » ou « Découvrez » sans dire ce que c'est ou ce que ça permet, « Bienvenue chez [nom] » compris (D44).
+- typo#titre · D44 · Réduire seulement le corps d'un titre trop long affaiblit la hiérarchie (D44).
+- typo#grand-texte · D44 · Un texte dépasse environ 40 px : grand titre, chiffre mis en avant, montant (D44).
+- typo#grand-texte · D44 · Points de départ, non des mesures, à essayer sur la police livrée et le vrai texte (D44).
+- typo#grand-texte · D44; D44 · Plus un texte grandit, plus il se resserre : au-delà d'environ 40 px, rapproche l'interligne de 1,0 (un peu moins que 1,0 pour des capitales ou une police condensée, qui n'ont pas de jambages à loger) (D44) et rends l'approche (l'espace entre les lettres, `letter-spacing`) d'un bas-de-casse légèrement négative ; aucune valeur fixe : essaie deux réglages sur capture et garde le meilleur (D44).
+- typo#grand-texte · D44 · À toute taille, un texte en capitales garde au contraire une approche nulle ou un peu ouverte (D44).
+- typo#grand-texte · D44 · La hiérarchie se fait par l'écart d'échelle avec le texte qui suit, ou par le poids, la position ou l'espace (D44).
+- typo#grand-texte · D44 · Un montant isolé n'a pas besoin de chiffres tabulaires ; une colonne de montants, oui (D44).
+- typo#grand-texte · D44 · Police déjà réglée pour l'affichage, écriture non latine ou marque qui impose ses valeurs : garde ses réglages (D44).
+- typo#lecture-echelle · D44 · Texte courant, tailles de l'écran, ou alerte « plus de 5 tailles » de `porte.py` (D44).
+- typo#lecture-echelle · D44 · Une échelle se décide en peu de paliers nets, souvent trois à cinq tailles ; deux tailles proches se concurrencent (D44).
+- typo#lecture-echelle · D44 · Texte de lecture : corps d'au moins 16 px sur écran, interligne d'environ 1,4 à 1,6, une longueur de ligne de 45 à 80 signes, vérifiés sur la police livrée et le vrai texte (D44).
+- typo#lecture-echelle · D49 · Micro-libellés (légendes, badges, mentions, horodatages) : 12 px au moins à 390 px, contraste 4,5:1 comme tout texte de moins de 18 px ; un libellé plus petit se raccourcit au lieu de rétrécir (D49).
+- typo#lecture-echelle · D20 · Milliers : un seul format dans la page, séparateur visible à la taille servie ; une espace fine (U+202F) trop étroite dans la police se lit « 9375 » : prends U+00A0 (cœur, étape 4) (D20).
+- typo#lecture-echelle · D44 · Un texte justifié demande une colonne assez large et la césure (`hyphens: auto`, avec la langue du document déclarée) ; sans elles, aligne à gauche (D44).
+- typo#lecture-echelle · D33 · Ces repères s'appliquent en construisant la version principale ; ce ne sont pas des bloquants (cœur, étape 5) ; un repère manqué vu sur capture se corrige dans la version principale (D33).
+- typo#lecture-echelle · D33 · Après le rendu, l'alerte de `porte.py` sur le nombre de tailles appelle une contre-version, jamais un refus (D33).
+- typo#lecture-echelle · D44 · Police variable : n'utilise que les axes présents dans la famille livrée, sans style synthétique (D44).
+- typo#lecture-echelle · D44 · Un choix typographique distinctif ne tient pas si zoom, reflow, locale ou ajustement d'espacement le transforment en défaut de lecture (D44).
+- typo#ecriture · D44 · Écrire les textes d'un écran : titres, lignes d'appui, boutons, microcopie (D44).
+- typo#ecriture · D44 · Le texte d'un produit fini informe : ce qu'on fait, pour qui, combien, quand, comment venir ou s'en servir (D44).
+- typo#ecriture · D44 · Préfère le nom précis et le chiffre réel (« livré en une semaine », « 38 places ») au générique : une autre entreprise pourrait-elle imprimer la phrase telle quelle (D44) ?
+- typo#ecriture · D44 · Si oui, précise-la ou coupe-la (D44).
+- typo#ecriture · D44 · Un bouton nomme l'action ou l'objet (« Réserver une table », « Voir les tarifs ») ; l'action principale garde le même nom partout (D44).
+- typo#ecriture · D44 · La page ne commente pas son design : une phrase qui parle de la page ou d'un choix de conception va dans le checkpoint, pas à l'écran (D44).
+- typo#ecriture · D44 · Mots de la production générique (« libérez », « fluide », « sans effort », « tout-en-un ») et tiret cadratin en cadence : signaux à relire, valides s'ils disent exactement ce que fait le produit (D44).
+- typo#ecriture · D44 · Texte fourni par un tiers (mentions légales, santé, finance) : non réécrit (D44).
+- typo#ecriture · D37 · Français : `parcours.py typo PAGE --corriger` (paquet V1.8) avant la porte (cœur, étape 4) (D37).

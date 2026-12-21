@@ -4,7 +4,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 ## État actuel (lire d'abord)
 - Décisions : D0 à D51 dans `carte/decisions.md`.
 - Cœur : `coeur/SKILL.md` gelé à 6 994 o ; `coeur/index.txt` route encore vers les codes V1.8. Il sera rebranché vers `coeur/fiches/<fiche>.md#<section>` en une seule passe, après les 12 fiches (D50). Garder `read_route.py --trouver` (recherche plein texte V1.8, appelée par techniques.md#methode).
-- Fiches closes (11/12 ; media-image v3 et atelier-finition v3 closes le 21/12) : brief, direction, i3-studio, charpente, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image. Reste : atelier-finition, identite.
+- Fiches closes (12/12) : brief, direction, i3-studio, charpente, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image. Reste : atelier-finition, identite.
 - Méthode d'une fiche : v0 → `outils/fiches.py` à 0 défaut → 2 tests d'agent neuf au plus (v0 fiche entière, v1 sections lues seules) → v2 → `carte/coupes-<fiche>.md` + `carte/test-agent-neuf-<fiche>.md` → Junior valide.
 - Outils : `coeur/outils/` (porte.py avec marque par teinte OKLCH ±15°, refs, mesure, medianes, compteur, oeil --vignette-seule, fiches, couverture).
 - Règles : pas de run créatif sans témoin (D47) et pas de run avant la fin des fiches ; ne jamais ouvrir Carnet_de_gout.md ; ne jamais modifier main ni V1.8.
@@ -12,6 +12,11 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Ensuite : 3 fiches → rebranchement de l'index → revue CONVERGENCE (avant 2027-01) → banc étape 2 (témoin modèle seul, trace .jsonl), sur décision de Junior.
 
 ## Historique des points
+
+## Point du 22/12 00h05
+- identite v3 close, D53 validée. Index du cœur rebranché vers coeur/fiches (D50) : SKILL.md 6 957 o, index.txt v3, preparer.sh copie fiches + oeil.py et vérifie les renvois ; couverture.py lit FICHE#section (60/60). Chemins des fiches : scripts/oeil.py.
+- Vérification : carte/verif-extraction.md (6 trous réels sur 80 règles : résilience D10 et HON-07 côté porte ; non-généricité et support/scène côté oeil.py ; contrôles non mesurés et zoom 400 % / 1.4.12 côté etats-formulaire) ; carte/phrases-dxx.md (429 phrases, dont 129 hors D44 à relire d'abord).
+- Filets proposés : carte/critere-reussite.md, carte/grille-5-axes.md, banc/routage/test-routage.md (préparé, non lancé).
 
 ## Point du 21/12 23h45
 - identite.md v2 (6 sections : livrables, signe, diverger, epreuves, seuils, limites ; 2 tests ; fiches.py 0). D53 proposé (vrai client non validé = proposition) : attend Junior. 12/12 fiches écrites. Ensuite : rebranchement complet (SKILL.md ## Index + index.txt + preparer.sh), relecture des phrases (Dxx), vérification des 80 règles dans les fiches.
