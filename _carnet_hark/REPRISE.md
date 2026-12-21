@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 01h10
+- D54 validée. refs.py : accent_terre resserré (teinte 10-32°, saturation 0,3-0,9) : #c0392b, rouges d'erreur et carmin n'y entrent plus ; terracotta #D97757, rouille #B4492A, #C1440E, brun #8B4513 oui ; fixture refs-terre.html. À surveiller au premier vrai run : habillage_gabarit sur des métadonnées légitimes (« Douala · 22 déc · 10 min ») ou un fil d'Ariane. Banc étape 2 : trace .jsonl avec témoin (critère 3), sur feu vert de Junior.
+
 ## Point du 22/12 01h00
 - D54 : revue CONVERGENCE appliquée. coeur/convergence.md [VEILLE 2026-12], échéance 2027-04 ; refs.py brouillon 4 (liste lue, absente → NON VÉRIFIÉ ; police_defaut, accent_terre, mot_accentue, habillage_gabarit, quasi_noir_acide, verre_depoli en signal) ; fixtures refs-neutre, refs-mot-accentue, refs-quasi-noir ; preparer.sh copie la liste et s'arrête sans elle.
 

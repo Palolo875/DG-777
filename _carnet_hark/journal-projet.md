@@ -141,3 +141,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 00h30 : test de routage 6/6, hésitations d'index notées.
 - 2026-12-22 00h45 : « photo introuvable » à l'index ; revue CONVERGENCE proposée (carte/revue-convergence-2026-12.md).
 - 2026-12-22 01h00 : D54, convergence.md + refs.py brouillon 4 + 3 fixtures ; preparer.sh copie la liste.
+- 2026-12-22 01h10 : accent_terre resserré (refs.py), fixture refs-terre ; vigilance habillage_gabarit notée.

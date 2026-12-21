@@ -190,7 +190,9 @@ def mesurer(nav, cible, largeur):
     if m["ambigu"] and m["dense"] and creme(vote(m["dense"])) != mk["fond_creme"]:
         mk["fond_creme"] = None  # fond de page peu visible et la grille dit autre chose : on ne tranche pas
     ac = [hls(t) for t in m["accents"]]
-    mk["accent_terre"] = any(5 <= a <= 28 and ss > 0.4 and 0.28 < ll < 0.6 for a, ll, ss in ac)
+    # terre = brun-orange, rouille, terracotta (teinte 10-32°, saturation 0,3-0,9) ; un rouge vif (#c0392b, ~6°), un rouge d'erreur
+    # ou un carmin n'en sont pas (22/12, Junior)
+    mk["accent_terre"] = any(10 <= a <= 32 and 0.3 < ss <= 0.9 and 0.25 < ll < 0.65 for a, ll, ss in ac)
     mk["violet"] = any(255 <= a <= 295 and ss > 0.4 and 0.2 < ll < 0.75 for a, ll, ss in ac)
     ct = classe(polices["titre"])
     mk["serif_titre"] = None if ct is None else ct == "serif"
