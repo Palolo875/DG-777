@@ -1,0 +1,20 @@
+# Test agent neuf — fiche typo v1 (sections lues seules) — 2026-12-21
+
+1. voix — Librairie Yaoundé, DIRECTION, serif par réflexe. J'écris ce que la voix doit faire (« faire sentir la main, affirmer avec calme »), je garde 2-3 candidates qui diffèrent sur un levier (le serif réflexe + une grotesque étroite + une humane à contraste faible), j'écarte celles sans accents ni graisses, je compare sur le vrai titre à 390 et 1440 px, une phrase par voix, et je retiens selon l'hypothèse porteuse puis la moins attendue.
+→ AUTONOME. Seul flou : « La page finale garde deux voix au plus, appariées pour une seule raison » (une raison écrite, ou une raison unique ?). Correction : « appariées pour une raison que tu écris en une phrase ».
+
+2. titre — Accueil d'une app de suivi de colis. Je coupe le tricolon et garde une chose vraie propre au service, dans un budget de deux lignes à 390 px, en mettant le détail dans la ligne d'appui. Mais j'ai deviné le cas de l'app : la fiche ne parle que de titres « d'accroche », alors que le cœur dit « En app, la direction rendue suit la convention du genre ». J'ai deviné qu'un accueil d'app titre l'objet (« Mes colis ») plutôt qu'un slogan.
+→ À REPRENDRE (léger). Phrase en cause : « une affirmation qu'un concurrent ne pourrait pas signer ». Correction minimale : ajouter « Écran d'app : le titre nomme l'écran ou son objet (« Mes colis »), selon la convention du genre ; l'accroche est réservée aux pages qui doivent convaincre. »
+
+3. grand-texte — « 38 places » à 72 px, en capitales condensées. Une seule ligne, donc l'interligne ne compte pas. Chiffre isolé : pas de chiffres tabulaires. Je teste deux approches sur capture. Mais deux règles s'opposent : « rends l'approche […] légèrement négative » et « À toute taille, un texte en capitales demande au contraire une approche un peu ouverte ». J'ai deviné que la règle des capitales l'emporte, donc 0 à légèrement ouverte.
+→ À REPRENDRE (léger). Correction : « Le resserrement négatif vaut pour le bas-de-casse ; en capitales, même grandes, l'approche reste à 0 ou s'ouvre un peu. »
+
+4. lecture-echelle — Conditions d'une assurance mobile : 15 px, interligne 1,2, lignes de 95 signes, 6 tailles. Dans la version principale, je passe à 16-17 px, interligne 1,5, colonne d'environ 65 signes (max-width en ch), et j'aligne à gauche si le texte est justifié sans césure. Pour les 6 tailles, je fais une contre-version à 4 paliers, un rôle par palier. Ce que j'ai deviné : des repères manqués et relevés APRÈS le rendu se corrigent-ils dans la version principale, ou seulement en contre-version ? La fiche dit « Ces repères s'appliquent en construisant la version principale ; ce ne sont pas des bloquants ».
+→ À REPRENDRE (léger). Correction : « Un repère de lecture manqué et vu sur capture se corrige dans la version principale ; seule l'alerte de porte.py sur les tailles passe par une contre-version. »
+
+5. ecriture — Fiche produit de pagnes. Test : « une autre entreprise pourrait-elle imprimer la phrase telle quelle ? » Oui, donc je remplace par du concret : motif, coton ou wax, métrage, prix en FCFA, délai et zone de livraison, avec les exemples marqués comme tels. Je supprime les tirets cadratins en cadence. Je ne garde « fluide » que pour décrire le tombé réel du tissu (« valides s'ils disent exactement ce que fait le produit »). Le bouton : « Ajouter au panier ».
+→ AUTONOME. Note : « Découvrez » n'est signalé que dans la section titre ; ici, c'est le test de l'autre entreprise qui le règle.
+
+Jargon restant (mot pour mot) : « levier » ; « appariées pour une seule raison » ; « hypothèse porteuse » (définie seulement dans le cœur) ; « Un trait d'esprit au plus, à l'endroit de l'idée » ; « paliers » ; « reflow » ; « n'utilise que les axes présents dans la famille livrée, sans style synthétique » ; « (paquet V1.8) » (renvoie à un fichier que l'agent neuf n'a pas).
+
+Verdict : 2 cas sur 5 autonomes, 3 à reprendre (légers), 0 bloquant. Les sections tiennent seules ; il manque trois arbitrages courts : titre d'app, approche des grandes capitales, repère manqué après le rendu.

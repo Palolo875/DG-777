@@ -1,5 +1,17 @@
-# REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
-Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
+# REPRISE — DG amélioré (état au 21/12/2026 20h35 WAT)
+Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `sauvegarde-2026-12-21-matin`, `sauvegarde-2026-12-21-soir`. Copie de l'espace de travail de Hark : `sauvegarde-hark/`.
+
+## État actuel (lire d'abord)
+- Décisions : D0 à D50 dans `carte/decisions.md` ; D51 proposé (repères print et présentation), attend Junior.
+- Cœur : `coeur/SKILL.md` gelé à 6 994 o ; `coeur/index.txt` route encore vers les codes V1.8. Il sera rebranché vers `coeur/fiches/<fiche>.md#<section>` en une seule passe, après les 12 fiches (D50).
+- Fiches closes (9/12) : brief, direction, i3-studio, charpente, sequence-sections, donnees-micro, typo, etats-formulaire, techniques (v2, sous réserve de D51). Reste : media-image, atelier-finition, identite.
+- Méthode d'une fiche : v0 → `outils/fiches.py` à 0 défaut → 2 tests d'agent neuf au plus (v0 fiche entière, v1 sections lues seules) → v2 → `carte/coupes-<fiche>.md` + `carte/test-agent-neuf-<fiche>.md` → Junior valide.
+- Outils : `coeur/outils/` (porte.py avec marque par teinte OKLCH ±15°, refs, mesure, medianes, compteur, oeil --vignette-seule, fiches, couverture).
+- Règles : pas de run créatif sans témoin (D47) et pas de run avant la fin des fiches ; ne jamais ouvrir Carnet_de_gout.md ; ne jamais modifier main ni V1.8.
+- À corriger : `banc/palier1/dg-hark/RESULTATS.md` affirme encore « 9375 FCFA sans espace » (faux : espace fine U+202F trop étroite dans Manrope).
+- Ensuite : 3 fiches → rebranchement de l'index → revue CONVERGENCE (avant 2027-01) → banc étape 2 (témoin modèle seul, trace .jsonl), sur décision de Junior.
+
+## Historique des points
 
 ## Point du 21/12 20h20
 - etats-formulaire.md v3 close (4 resserrages de Junior). D50 (extraits Etalons pour techniques ; index rebranché à la fin). techniques.md v2 (7 sections ; 2 tests). D51 proposé (print, présentation) : attend Junior. Reste 3 fiches : media-image, atelier-finition, identite.
