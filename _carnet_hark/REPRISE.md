@@ -4,7 +4,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 ## État actuel (lire d'abord)
 - Décisions : D0 à D51 dans `carte/decisions.md`.
 - Cœur : `coeur/SKILL.md` gelé à 6 994 o ; `coeur/index.txt` route encore vers les codes V1.8. Il sera rebranché vers `coeur/fiches/<fiche>.md#<section>` en une seule passe, après les 12 fiches (D50). Garder `read_route.py --trouver` (recherche plein texte V1.8, appelée par techniques.md#methode).
-- Fiches closes (10/12) : brief, direction, i3-studio, charpente, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image. Reste : atelier-finition, identite.
+- Fiches closes (10/12, media-image v3 close le 21/12 23h30) : brief, direction, i3-studio, charpente, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image. Reste : atelier-finition, identite.
 - Méthode d'une fiche : v0 → `outils/fiches.py` à 0 défaut → 2 tests d'agent neuf au plus (v0 fiche entière, v1 sections lues seules) → v2 → `carte/coupes-<fiche>.md` + `carte/test-agent-neuf-<fiche>.md` → Junior valide.
 - Outils : `coeur/outils/` (porte.py avec marque par teinte OKLCH ±15°, refs, mesure, medianes, compteur, oeil --vignette-seule, fiches, couverture).
 - Règles : pas de run créatif sans témoin (D47) et pas de run avant la fin des fiches ; ne jamais ouvrir Carnet_de_gout.md ; ne jamais modifier main ni V1.8.
@@ -12,6 +12,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Ensuite : 3 fiches → rebranchement de l'index → revue CONVERGENCE (avant 2027-01) → banc étape 2 (témoin modèle seul, trace .jsonl), sur décision de Junior.
 
 ## Historique des points
+
+## Point du 21/12 23h30
+- media-image.md v3 close (contre-relecture de Junior) : routes précise que l'interdit d'image générée vise le vrai client, et qu'une démo fictive avec accord peut porter une image générée marquée (aligné sur brief.md, contenu-exemple) ; matiere : « paquet V1.8 » ajouté à `parcours.py recette matiere`. fiches.py 0 défaut, sans retest. Suivant : atelier-finition.md.
 
 ## Point du 21/12 20h35
 - D51 validée (2 précisions). techniques.md v3 close (achat dans le périmètre depuis D17). media-image.md v2 (6 sections ; 2 tests). Reste 2 fiches : atelier-finition, identite.
