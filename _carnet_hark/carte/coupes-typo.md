@@ -1,0 +1,5 @@
+# Coupes de la fiche typo.md (D42, garde-fou 6) — 2026-12-21
+- typographie · SAVOIR/TYPE : « choisis pour langues, chiffres, ponctuation, graisses, lisibilité, licence, performance, fallback et ton » réduit au filtre de voix ; « famille mono-fonctionnelle pour données n'est pas une voix de plus » coupé (taille) ; police variable réduite à « axes présents, sans style synthétique ».
+- TYPE-VOIX : étape 2 « chercher dans les fonderies de SAVOIR/TOOLS/MOYENS, parcours.py polices --catalogue » coupée (outil à rouvrir si le banc montre des voix pauvres) ; « candidat modal nommé comme tel » replié dans le signal ; contre-indications réduites à la marque imposée.
+- Preuve typographique (FORM-LEGIBILITY…) coupée (taxonomie, D41 accord).
+- qualite-creative · CFT-06 : « L'argument avant la page » → sequence-sections (ordre des affirmations) ; « Preuve sans l'inventer » → brief.md (contenu-exemple) ; micro-typographie en français → `parcours.py typo --corriger` (cœur, étape 4) ; ponctuation située réduite au signal « tiret cadratin en cadence » ; contrat réduit (Décision, Contre-indication, Preuve, Limite, Revue) coupé.
