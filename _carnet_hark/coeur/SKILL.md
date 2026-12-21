@@ -14,11 +14,11 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 
 ## 2. Regarder avant de dessiner
 - Prends 2-3 références réelles du genre (celles de la personne, sinon les tiennes) : seule source de style. Pour chacune, une ligne : ce que tu lui prends / ce que tu t'interdis. Jamais la même référence que le brief précédent. Une au moins du même type d'objet ; en app, des captures de vrais produits (stores, centres d'aide, Component Gallery), pas des landings.
-- Test du voisin sur 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici et ce que tes derniers rendus ont déjà fait. Habitude connue (relevée 12-2026) : fond crème, terracotta, serif, prénoms Léa & Malik. En app, la charpente suit la convention du genre ; la divergence porte sur le détail.
+- Test du voisin sur 4 axes (charpente, palette, typo, détail) : écris ce que toute IA ferait ici et ce que tes derniers rendus ont déjà fait. Habitude connue (relevée 12-2026) : fond crème, terracotta, serif, prénoms Léa & Malik. En app, la direction rendue suit la convention du genre.
 
 ## 3. Décider
 - DIRECTION : planche de 4 esquisses rendues, dont la modale.
-- STANDARD : 3 directions écrites, chacune avec palette, typo, objet central, charpente, ce qu'elle refuse ; la modale nommée ; des charpentes différentes, pas seulement des peaux. Rends la convention du genre tirée des références.
+- STANDARD : 3 directions écrites, chacune avec palette, typo, objet central, charpente, ce qu'elle refuse ; la modale nommée à part. Rends la convention du genre tirée des références ; les 2 autres peuvent changer de charpente (principale seulement si choisie au checkpoint). Sans 3e vraiment différente : 2, et dis pourquoi.
 - LITE : une direction.
 - Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Sinon, revois le décor.
 - Marqueur de vague relevé et absent des références lues (`refs.py PAGE --ref URL`, mesuré, pas de mémoire ; référence illisible = NON VÉRIFIÉ, pas d'inversion) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.

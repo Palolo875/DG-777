@@ -11,7 +11,7 @@ Verdicts : modale, diverger, armes-egales, reouvrir À REPRENDRE (léger) ; vue-
 Corrigé en v2 (dernière passe, sans retest, D45) : plafond = sous le niveau d'un produit fini de son genre ; figuratif sans photo → asset fourni, source ouverte, génération marquée ou emplacement ; B/C principales seulement par choix de la personne (D7, D11) ; voix typo : contre-version de l'esquisse au marqueur, la modale garde la sienne ; objet central toujours au premier écran ; ligne vague rendue vérifiable avant de juger, jamais réécrite pour coller au résultat ; réouverture : l'esquisse ou direction qui corrige le défaut observé ; « trace » = journal de run.
 Hors périmètre relevé : jargon du cœur non défini pour un agent neuf (marqueur de vague, objet de preuve, charpente/peau, convention du genre, porte, témoin) → à voir à la relecture du cœur.
 
-## Propositions nouvelles dans la fiche (marquées D44, en attente de Junior)
+## Propositions nouvelles dans la fiche — validées par Junior le 21/12 13h54 (D46)
 1. Conciliation charpente en app (contradiction cœur l. 17 / l. 21).
 2. Pas de 3e direction structurelle : la remplacer ; à défaut, en livrer 2 et dire pourquoi.
 3. Une réouverture par run, hors des 3 tours de la porte ; ensuite la limite est dite au checkpoint.

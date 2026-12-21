@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 14h00
+- D46 (direction.md v2 validée ; cœur l. 17/21 alignés, 6,9 Ko). i3-studio.md v2 bouclée (2 tests, carte/test-agent-neuf-i3-studio.md). Suivant : micro-run unique Z vs Z + I3 (option B) avant les 9 fiches restantes. Relevé 2 fois : « modale » et « marqueur de vague » non définis dans le cœur pour un agent neuf.
+
 ## Point du 21/12 09h45
 - D44 (fidélité au sens, pas au jargon), D45 (statut inconnu → état prudent ; règle d'arrêt des tests). brief.md v3 = modèle (4 tests, carte/test-agent-neuf-brief.md). Outil coeur/outils/fiches.py (fidélité, jargon, forme, taille, source). Suivant : direction.md, 2 tests au plus.
 

@@ -1,5 +1,5 @@
 # direction — étape 3 (décider)
-Fiche v2 (D42, D44, D45), sur le modèle de brief.md. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v2 validée (D42, D44, D45, D46), sur le modèle de brief.md. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
 
 ## modale
 **Signal.** Décision visuelle ouverte (`DIRECTION`, ou `STANDARD` à 3 directions écrites), avant le premier rendu (D36, D44).
