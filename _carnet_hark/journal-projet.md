@@ -137,3 +137,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 00h15 : 6 trous comblés (porte 5.4, oeil.py, etats-formulaire), critère de réussite validé, grille 5 axes fusionnée.
 - 2026-12-22 00h20 : 320 px bloquant dans porte.py 5.4 (décision de Junior), fixture reflow-tableau.
 - 2026-12-22 00h30 : relecture des 129 phrases hors D44, 5 doutes listés (carte/relecture-129.md).
+- 2026-12-22 00h25 : 5 corrections de relecture appliquées (typo, donnees-micro, media-image, direction en clair), fiches.py 0.
