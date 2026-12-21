@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 19h55
+- D49 (micro-libellés → typo, troncature → etats-formulaire, ajouts Etalons). etats-formulaire.md v2 (7 sections ; 2 tests ; fiches.py 0). Systémique relevé : l'index du cœur ne renvoie à aucune fiche (cœur gelé) → à trancher. Reste 4 fiches : techniques, media-image, atelier-finition, identite.
+
 ## Point du 21/12 19h40
 - D48 amendé : porte.py regroupe « marque » par teinte OKLCH ±15° (fixture marque-contraste.html : orange vif + orange assombri pour 4,5:1 → 0 alerte ; marque.html vert + rouge → 1). typo.md v3 (capitales « un peu moins que 1,0 », police réellement chargée, U+202F). Cœur gelé à 6 994 o. Ouvert : plancher des micro-libellés et troncature (où ?). Suivant : etats-formulaire, sur feu vert de Junior.
 
