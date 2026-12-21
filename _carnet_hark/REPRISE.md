@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 14h45
+- charpente.md v2 bouclée (5 sections, 2 tests, carte/test-agent-neuf-charpente.md). fiches.py : contrôle par cellule de tableau, jargon par mot entier hors codes. Reste 8 fiches : sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image, atelier-finition, identite.
+
 ## Point du 21/12 14h40
 - D47 : micro-run Z + I3 jugé B > A (gain I3 sur la mécanique produit, pas encore niveau studio) ; T3 = radar, jamais juge seul ; porte.py refuse le 4e tour (code 3) ; cœur 6 952 o avec « modale » et « marqueur de vague » définis. Suivant : 9 fiches (charpente d'abord), pépites clavier/mouvement/optique gardées pour etats-formulaire, techniques, atelier-finition ; revue CONVERGENCE avant 2027-01.
 

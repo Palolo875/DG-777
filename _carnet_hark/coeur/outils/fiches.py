@@ -34,13 +34,20 @@ for sec in secs:
         l=re.sub(LAB,'',ligne.strip(),flags=re.I).strip()
         l=re.sub(r'([.?!])\s*(\(D\d+[^)]*\))',r' \2\1',l)
         if re.match(r'^Renvois \(D\d+',l): continue
-        for phr in re.split(r'(?<=[.?!])\s+',l):
+        if ligne.lstrip().startswith('|'):  # tableau : chaque cellule est contrôlée seule
+            if re.match(r'^\|[\s|:-]+\|?$',ligne.strip()): continue
+            if re.search(r'\(D\d+[^)]*\)',ligne): continue  # ligne marquée : reformulation assumée
+            morceaux=[c.strip() for c in ligne.strip().strip('|').split('|')]
+        else:
+            morceaux=re.split(r'(?<=[.?!])\s+',l)
+        for phr in morceaux:
             if re.search(r'\(D\d+[^)]*\)',phr): continue
             for ph in re.split(r'\s;\s',phr):
                 ph=ph.strip().rstrip('.;: ')
                 if len(ph)<12: continue
+                sans_code=re.sub(r'`[^`]*`','',ph)  # les codes (`SUPPORT/...`) ne sont pas du jargon
                 for j in JARGON:
-                    if j.lower() in (' '+ph+' ').lower():
+                    if re.search(r'(?<![\wÀ-ÿ])'+re.escape(j.strip())+r'(?![\wÀ-ÿ])',sans_code,flags=re.I):
                         print('  JARGON V1.8 :',j,'—',ph[:80]); defauts+=1
                 if norm(ph) not in corpus:
                     print('  INTROUVABLE DANS V1.8 :',ph[:110]); defauts+=1
