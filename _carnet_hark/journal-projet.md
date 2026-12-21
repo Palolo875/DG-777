@@ -136,3 +136,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 00h05 : rebranchement de l'index (D50), vérif d'extraction (6 trous), phrases Dxx listées, critère de réussite / grille 5 axes / test de routage proposés.
 - 2026-12-22 00h15 : 6 trous comblés (porte 5.4, oeil.py, etats-formulaire), critère de réussite validé, grille 5 axes fusionnée.
 - 2026-12-22 00h20 : 320 px bloquant dans porte.py 5.4 (décision de Junior), fixture reflow-tableau.
+- 2026-12-22 00h30 : relecture des 129 phrases hors D44, 5 doutes listés (carte/relecture-129.md).

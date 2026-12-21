@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 00h30
+- Relecture des 129 phrases hors D44 : carte/relecture-129.md, 5 doutes (seuil grand texte 18 vs 24 px ; contraste des micro-libellés bloquant ; D48 « deux valeurs » ; route précédente du vrai client ; choix de l'agent borné par D35/D11), corrections proposées, non appliquées. Suivant : test de routage.
+
 ## Point du 22/12 00h20
 - 320 px passe bloquant (Junior) : contenu réel ; conteneur en overflow-x auto/scroll exclu (coupe()), fixture reflow-tableau.html à 0 ; resilience.html devient code 1 (attendu). etats-formulaire#mobile aligné.
 
