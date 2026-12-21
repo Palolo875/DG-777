@@ -1,0 +1,9 @@
+# Test de l'agent neuf — identite.md (2026-12-21, D42 garde-fou 7, D45 : 2 tests au plus)
+## Test v0 (23h35, fiche entière) — Mama Pain (vrai client, personne injoignable), monogramme covoiturage (voiture préférée), démo kiné figurative, contreforme bouchée à 16 px, « nom libre ? » + broderie, aucune source concurrente
+seuils AUTONOME ; livrables, diverger, epreuves, limites À REPRENDRE ; signe BLOQUANT (figuratif généré « avec accord » : accord de qui, et la planche exige un SVG).
+Corrigé en v1 : vrai client non validé = proposition (D53 proposé) ; génération avec l'accord de la personne, sinon emplacement ; tracé SVG simplifié pour l'épreuve, sinon non vérifié ; littéral contre pistes non littérales, personne absente → choix sur la planche, dit (D11) ; épreuve ratée : déclinaison (couleur, épaisseur, version 16 px) ou maître (seuils) ; chercher les signes réels du secteur avant « non vérifié » ; prochaine preuve de reproduction nommée.
+## Test v1 (23h36, chaque section lue seule) — coopérative de cacao validée, « Les Voix du Littoral », salle de sport (haltère, personne absente), silhouette de crâne à l'envers, marque verbale à 70 px, sérigraphie sur kraft
+Aucune section bloquante. livrables, limites AUTONOME ; signe, diverger, epreuves, seuils À REPRENDRE (léger).
+Corrigé en v2 (sans retest, D45) : nom long → symbole en petit, marque verbale en grand ; la piste littérale affronte les autres repères attendus ; lecture involontaire jugée à taille et sens d'usage, corrigée sur le maître sans forcément simplifier ; sous 80 px, version compacte ou symbole ; version une couleur livrée à la taille d'impression.
+Non corrigé : palette et voix non validées marquées « proposition » ou non (mineur, couvert par D53 si la personne n'a pas validé).
+**identite.md v2 bouclée, à valider par Junior (D53).**

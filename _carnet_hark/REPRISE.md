@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 21/12 23h45
+- identite.md v2 (6 sections : livrables, signe, diverger, epreuves, seuils, limites ; 2 tests ; fiches.py 0). D53 proposé (vrai client non validé = proposition) : attend Junior. 12/12 fiches écrites. Ensuite : rebranchement complet (SKILL.md ## Index + index.txt + preparer.sh), relecture des phrases (Dxx), vérification des 80 règles dans les fiches.
+
 ## Point du 21/12 23h40
 - atelier-finition.md v3 close (relecture de Junior) ; D52 validée. Retouches : regard.py retiré, commande captures complète (paquet V1.8), oeil.py --vignette-seule en STANDARD (D34), rôles d'accent D48. Fiches closes 11/12. Reste : identite.
 
