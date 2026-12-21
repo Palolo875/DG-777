@@ -17,7 +17,8 @@ def norm(t):
     return re.sub(r'\s+',' ',t).strip().lower()
 corpus=norm(' '.join(p.read_text(encoding='utf-8') for p in v.rglob('*.md')))
 txt=Path(a.fiche).read_text(encoding='utf-8')
-LAB=r'^(\*\*(signal|geste|condition)\.\*\*|retour si :|\d+\.\s)'
+LAB=r'^(\*\*(signal|geste|condition|frontière)\.\*\*|retour si :|\d+\.\s)'
+JARGON=['ITER','fast path','parti ','tension','scène','support','foyer','signature','ancrage','réemploi','curatée','RUN_CARD','N/A-JUSTIFIED','NOT-VERIFIED','VISUAL_TARGET']
 defauts=0
 secs=re.split(r'^## ',txt,flags=re.M)[1:]
 for sec in secs:
@@ -31,11 +32,16 @@ for sec in secs:
     for ligne in sec.splitlines()[1:]:
         if ligne.startswith('Source :') or not ligne.strip(): continue
         l=re.sub(LAB,'',ligne.strip(),flags=re.I).strip()
-        l=re.sub(r'([.?!])\s*(\(D\d+\))',r' \2\1',l)
+        l=re.sub(r'([.?!])\s*(\(D\d+[^)]*\))',r' \2\1',l)
         if re.match(r'^Renvois \(D\d+',l): continue
-        for ph in re.split(r'(?<=[.?!])\s+|\s;\s',l):
-            ph=ph.strip().rstrip('.;: ')
-            if re.search(r'\(D\d+\)',ph) or len(ph)<12: continue
-            if norm(ph) not in corpus:
-                print('  INTROUVABLE DANS V1.8 :',ph[:110]); defauts+=1
+        for phr in re.split(r'(?<=[.?!])\s+',l):
+            if re.search(r'\(D\d+[^)]*\)',phr): continue
+            for ph in re.split(r'\s;\s',phr):
+                ph=ph.strip().rstrip('.;: ')
+                if len(ph)<12: continue
+                for j in JARGON:
+                    if j.lower() in (' '+ph+' ').lower():
+                        print('  JARGON V1.8 :',j,'—',ph[:80]); defauts+=1
+                if norm(ph) not in corpus:
+                    print('  INTROUVABLE DANS V1.8 :',ph[:110]); defauts+=1
 print('défauts :',defauts); sys.exit(1 if defauts else 0)

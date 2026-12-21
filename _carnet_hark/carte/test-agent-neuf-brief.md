@@ -13,3 +13,8 @@ Sous-agent sans contexte, une section seule par situation. Situations : 1 accuei
 5. Frontière floue entre « contenu plausible marqué » (CNT-01) et « un élément que le brief ne donne pas reste inconnu » (CFT-01).
 6. Un lien tel: fonctionnel vers un numéro d'exemple peut appeler un inconnu.
 7. fort-enjeu : part d'expression permise ; quoi dire à la personne qui demande du spectaculaire.
+
+## Test v1 (09h21, cœur + section)
+Verdicts : external-start À REPRENDRE ; premier-objet À REPRENDRE ; contenu-exemple À REPRENDRE (léger) ; fort-enjeu AUTONOME. Le jargon n'est plus relevé.
+Défauts restants → corrigés en v2 : place de l'arbitrage (étape Décider + checkpoint, plus « avant le premier code ») ; faux réalisme et dashboard décoratif définis ; renvois avec chemin de fichier ; check_render.py avec --widths 390,1440 ; droits et rôle d'image déclarés dans la réponse ; adresse et téléphone d'un lieu réel jamais inventés, « à fournir » ; offre = produits courants du métier ; effet permis/interdit en fort-enjeu.
+Non corrigés (hors fiche) : récapitulatif avant envoi vs reçu (bifurcation : la règle de question du cœur s'applique) ; champs obligatoires d'un reçu bancaire (relève d'etats-formulaire).

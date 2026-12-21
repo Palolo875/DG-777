@@ -111,3 +111,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-21 ~09h15 WAT : lot 5 (design/produit/) ouvert dans tri-v18.md ; conflit relevé : ATELIER-EDITION (2 variantes de plus « quel que soit le mode ») contre D3 et D5. 5 points à trancher.
 - 2026-12-21 09h20 WAT : D43, lot 5 clos ; couverture.py au vert (32/32 ancres, 80 règles, 0 non trié) ; garde-fous-visuels → atelier-finition.
 - 2026-12-21 09h15 WAT : fiche pilote brief.md v0 écrite ; fiches.py (fidélité, forme, taille, source) au vert après 3 corrections (2 conditions DIRECTION coupées rattrapées) ; test de l'agent neuf : gestes justes, mais jargon V1.8 opaque → 3 sections à reprendre. Proposé D44 (fidélité au sens, pas au jargon).
+- 2026-12-21 09h25 WAT : D44 consigné ; brief.md v1 testé (1 autonome, 3 à reprendre), v2 corrigée, fiches.py au vert (jargon inclus), tailles 1,5-2,0 Ko.
