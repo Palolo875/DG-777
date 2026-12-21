@@ -24,3 +24,8 @@ Verdicts : external-start AUTONOME ; premier-objet À REPRENDRE (léger) ; conte
 Corrigé en v3 : règle de question du cœur nommée ; check_render limité au test --in-frame, porte.py reste la porte ; bouton sans destination déclare sa limite ; Signal élargi au produit fictif ou démo ; action « à fournir » visible sans lien ; statut de virement inconnu → état le plus prudent (D45 à valider).
 Non corrigé (hors fiche ou jugement) : image générée pour un produit fictif (media-image) ; accroche d'ambiance (« pain chaud chaque matin ») exemple ou trait réel ; canal WhatsApp ; devise et ordres de prix locaux.
 Constat : chaque test trouve de nouvelles questions, de moins en moins bloquantes (v0 : 3 à reprendre ; v1 : 3 ; v2 : 2 légères). Proposé : arrêter quand un test ne relève plus rien qui change l'artefact dans le périmètre de la fiche.
+
+## Test v3 (09h42, règle d'arrêt D45 donnée à l'agent ; cas 4 remplacé par un accès à un dossier médical)
+Verdicts : premier-objet AUTONOME ; fort-enjeu AUTONOME (D45 généralisé bien appliqué hors banque) ; external-start et contenu-exemple : une devinette chacune dans le périmètre.
+Corrigé (dernière passe, sans retest, règle d'arrêt D45) : la modale reste sur la planche comme version refusée, TRUTH vaut pour les 4 esquisses ; démo fictive : photos en emplacement, ou image générée marquée (media-image).
+**brief.md validée comme modèle des 11 fiches.** contenu-exemple à 2 044 o : au plafond, rien de plus.

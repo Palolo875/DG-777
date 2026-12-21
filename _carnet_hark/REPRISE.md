@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 09h45
+- D44 (fidélité au sens, pas au jargon), D45 (statut inconnu → état prudent ; règle d'arrêt des tests). brief.md v3 = modèle (4 tests, carte/test-agent-neuf-brief.md). Outil coeur/outils/fiches.py (fidélité, jargon, forme, taille, source). Suivant : direction.md, 2 tests au plus.
+
 ## Point du 21/12 09h20
 - D43 : lot 5 (design/produit/) clos. couverture.py au vert (0 ancre orpheline, 0 non trié). Fiches : 12, dont atelier-finition (ex garde-fous-visuels). Prochaine étape : fiche pilote brief.md (D42, garde-fous 1-8), jugée par Junior. agent/ et supports/ hors lot.
 
