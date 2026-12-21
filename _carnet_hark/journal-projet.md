@@ -139,3 +139,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 00h30 : relecture des 129 phrases hors D44, 5 doutes listés (carte/relecture-129.md).
 - 2026-12-22 00h25 : 5 corrections de relecture appliquées (typo, donnees-micro, media-image, direction en clair), fiches.py 0.
 - 2026-12-22 00h30 : test de routage 6/6, hésitations d'index notées.
+- 2026-12-22 00h45 : « photo introuvable » à l'index ; revue CONVERGENCE proposée (carte/revue-convergence-2026-12.md).

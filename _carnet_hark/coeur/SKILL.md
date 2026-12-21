@@ -52,6 +52,6 @@ Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5
 |2 regarder: refs→parcours references|trame,voisin→charpente#signaux|sujet,idée ouverte→i3-studio#idee
 |3 décider: direction ouverte→direction#modale,direction#diverger|structure→charpente#filtre|contre-version→direction#armes-egales|identité→identite|gadget→atelier-finition#retrait
 |4 construire: titre,typo,mots→typo|couleur,donnée→donnees-micro#palette|texte sur image→media-image#texte-sur-image|ordre de la page→sequence-sections#sequence|section ordinaire→sequence-sections|solde,quota→donnees-micro#valeur|formulaire→etats-formulaire#saisie-erreur|mobile→etats-formulaire#mobile|achat,panier→etats-formulaire#engagement|mouvement→techniques#mouvement
-|4 signaux: image,photo→media-image#routes|matière→media-image#matiere|état manquant→etats-formulaire#etats|méthode inconnue→techniques#methode
+|4 signaux: image,photo introuvable→media-image#routes|matière→media-image#matiere|état manquant→etats-formulaire#etats|méthode inconnue→techniques#methode
 |5 regarder: défaut dominant→atelier-finition#tour|œil séparé→scripts/oeil.py|finition→atelier-finition#passe|signal « plat »→i3-studio
 |6 livrer: avis,note,preuve→media-image#verite|non-web→techniques#hors-web

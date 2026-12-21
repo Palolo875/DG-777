@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 00h45
+- SKILL.md : « photo introuvable » ajouté à media-image#routes (6 969 o). Revue CONVERGENCE proposée : carte/revue-convergence-2026-12.md (fusions, promotion « mise en page journal », remplacement du signal par « quasi-noir + accent acide », candidats 12-2026), rien de modifié, feu vert de Junior attendu.
+
 ## Point du 22/12 00h30 (suite)
 - 5 corrections de relecture appliquées (627decc). Test de routage : 6/6 (banc/routage/test-routage.md), 6 hésitations d'index notées, non corrigées. Suivant : revue CONVERGENCE (avant 2027-01), puis banc étape 2 sur décision de Junior.
 
