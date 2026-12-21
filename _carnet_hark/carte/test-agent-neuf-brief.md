@@ -18,3 +18,9 @@ Sous-agent sans contexte, une section seule par situation. Situations : 1 accuei
 Verdicts : external-start À REPRENDRE ; premier-objet À REPRENDRE ; contenu-exemple À REPRENDRE (léger) ; fort-enjeu AUTONOME. Le jargon n'est plus relevé.
 Défauts restants → corrigés en v2 : place de l'arbitrage (étape Décider + checkpoint, plus « avant le premier code ») ; faux réalisme et dashboard décoratif définis ; renvois avec chemin de fichier ; check_render.py avec --widths 390,1440 ; droits et rôle d'image déclarés dans la réponse ; adresse et téléphone d'un lieu réel jamais inventés, « à fournir » ; offre = produits courants du métier ; effet permis/interdit en fort-enjeu.
 Non corrigés (hors fiche) : récapitulatif avant envoi vs reçu (bifurcation : la règle de question du cœur s'applique) ; champs obligatoires d'un reçu bancaire (relève d'etats-formulaire).
+
+## Test v2 (09h33, cœur + section, + cas 3b démo fictive « Gombo »)
+Verdicts : external-start AUTONOME ; premier-objet À REPRENDRE (léger) ; contenu-exemple À REPRENDRE ; fort-enjeu AUTONOME.
+Corrigé en v3 : règle de question du cœur nommée ; check_render limité au test --in-frame, porte.py reste la porte ; bouton sans destination déclare sa limite ; Signal élargi au produit fictif ou démo ; action « à fournir » visible sans lien ; statut de virement inconnu → état le plus prudent (D45 à valider).
+Non corrigé (hors fiche ou jugement) : image générée pour un produit fictif (media-image) ; accroche d'ambiance (« pain chaud chaque matin ») exemple ou trait réel ; canal WhatsApp ; devise et ordres de prix locaux.
+Constat : chaque test trouve de nouvelles questions, de moins en moins bloquantes (v0 : 3 à reprendre ; v1 : 3 ; v2 : 2 légères). Proposé : arrêter quand un test ne relève plus rien qui change l'artefact dans le périmètre de la fiche.
