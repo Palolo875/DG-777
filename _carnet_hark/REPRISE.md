@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 09h20
+- D43 : lot 5 (design/produit/) clos. couverture.py au vert (0 ancre orpheline, 0 non trié). Fiches : 12, dont atelier-finition (ex garde-fous-visuels). Prochaine étape : fiche pilote brief.md (D42, garde-fous 1-8), jugée par Junior. agent/ et supports/ hors lot.
+
 ## Point du 21/12 09h00
 - D42 : extraction sous 8 garde-fous. Table de couverture : carte/couverture-fiches.md ; contrôle : python3 coeur/outils/couverture.py (32/32 ancres couvertes, 66 règles tracées, 12 fiches à écrire). Trou : design/produit/, agent/, supports/ jamais triés (2 ancres du cœur : ATELIER-EDITION, UI-UX-REALITY). Prochaine étape : lot 5 (design/produit/) ou fiche pilote brief.md, au choix de Junior.
 

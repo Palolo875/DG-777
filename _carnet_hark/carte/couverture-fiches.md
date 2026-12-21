@@ -1,7 +1,7 @@
 # Couverture des micro-fiches (D42) — état au 2026-12-21
 
 Règle : chaque ancre de l'index et chaque règle gardée par le tri (lots 1-4) a UN propriétaire (une fiche, un outil, le cœur), et une source V1.8 (fichier · section). Contrôle : `python3 coeur/outils/couverture.py` (code 0 = complet, 1 = trou).
-Fiches prévues (coeur/fiches/, ≤ 2 Ko par section lisible seule) : brief, direction, charpente, i3-studio, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image, garde-fous-visuels, identite (12).
+Fiches prévues (coeur/fiches/, ≤ 2 Ko par section lisible seule) : brief, direction, charpente, i3-studio, sequence-sections, donnees-micro, typo, etats-formulaire, techniques, media-image, atelier-finition, identite (12).
 Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.py (CONVERGENCE = données) ; outil V1.8 (parcours.py, read_route.py).
 
 ## A. Ancres de l'index → propriétaire
@@ -30,15 +30,15 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 | parcours recette controles | references/recettes.md | outil V1.8 |
 | parcours recette reponse-courriel | references/recettes.md | outil V1.8 |
 | SAVOIR/TECH/Adapter | savoir/techniques.md | techniques |
-| ACTION/UI-UX-REALITY | produit/interface.md | NON TRIÉ |
+| ACTION/UI-UX-REALITY | produit/interface.md | etats-formulaire |
 | SAVOIR/SOURCE/Routes | savoir/images-et-sources.md | media-image |
 | DIRECTION/ASSET-ROUTE | direction/diriger.md | media-image |
 | SAVOIR/STATE/États | savoir/composition.md | etats-formulaire |
 | SAVOIR/TECH/Mettre | savoir/techniques.md | techniques |
-| ACTION/ATELIER-EDITION | produit/finition.md | NON TRIÉ |
+| ACTION/ATELIER-EDITION | produit/finition.md | atelier-finition |
 | parcours verifier | scripts/parcours.py | outil V1.8 |
 | outils/oeil.py | _carnet_hark | oeil.py |
-| SAVOIR/STATE/Vocabulaire | savoir/composition.md (13,5 Ko lus si appelée entière) | garde-fous-visuels |
+| SAVOIR/STATE/Vocabulaire | savoir/composition.md (13,5 Ko lus si appelée entière) | atelier-finition |
 | SAVOIR/TECH/Traduire | savoir/techniques.md | techniques |
 
 ## B. Règles gardées par le tri → propriétaire unique
@@ -56,8 +56,8 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 | Valeur d'abord, fonds voisins, accent (l. 20) | qualite-creative · CFT-05 | donnees-micro |
 | Écriture : concurrent, la page ne commente pas son design, budget de titre (l. 22) | qualite-creative · CFT-06 | typo |
 | Silhouette, Élément de caractère, Partie ordinaire, Chiffres, Typo fine (l. 24) | composition · Vocabulaire | cœur |
-| Surface (l. 25) | composition | garde-fous-visuels |
-| Marques de démonstration (l. 26) | composition | garde-fous-visuels |
+| Surface (l. 25) | composition | atelier-finition |
+| Marques de démonstration (l. 26) | composition | atelier-finition |
 | Habillage de gabarit (l. 27) | composition | porte |
 | Rayon, retenue du système, accent (l. 28) | composition | porte |
 | États pertinents + RCV-01 (l. 30) | composition · États | etats-formulaire |
@@ -65,7 +65,7 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 | Garde-fou tnum, condition « colonnes et compteurs, pas en phrase » (l. 33) | typographie l. 15 | donnees-micro |
 | Grand texte, équilibre d'un titre, lecture, échelle restreinte (l. 34) | typographie | typo |
 | CONVERGENCE (l. 36) | gout-et-tendances | refs.py |
-| Tenue d'un marqueur gardé (l. 37) | gout-et-tendances | garde-fous-visuels |
+| Tenue d'un marqueur gardé (l. 37) | gout-et-tendances | atelier-finition |
 | MOYENS (l. 38) | gout-et-tendances | cœur |
 | DIVERGENCE 3 règles, sans % ni rangs (l. 53) | diriger | direction |
 | « À armes égales » (l. 54) | diriger | direction |
@@ -104,16 +104,30 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 | SECTIONS (l. 132) | catalogue | sequence-sections |
 | Objet du métier (l. 133) | catalogue l. 349 | i3-studio |
 | MICRO (l. 134) | catalogue | donnees-micro |
-| Parties ordinaires : intensité suit le moment + test logo masqué (l. 137) | catalogue · COMPONENTS | garde-fous-visuels |
+| Parties ordinaires : intensité suit le moment + test logo masqué (l. 137) | catalogue · COMPONENTS | atelier-finition |
 | Signaux + Test de trame (l. 138) | choisir | charpente |
 | Table des 12 caractères (l. 139) | choisir · READ | i3-studio |
 | SIGNATURE : pas de direction nouvelle sans écart nommable (l. 141) | choisir | direction |
 | Thèse : structure tenue hors contenu idéal (l. 141) | choisir | porte |
 | Non-généricité, silhouette (l. 148) | structure · GATE | oeil.py |
 | Liste d'états (l. 148) | structure · GATE | porte |
+| Atelier complet en DIRECTION seulement, intensification dans le max 2 de D3 ; STANDARD : défaut dominant corrigé et recapturé (lot 5) | finition · ATELIER-EDITION | atelier-finition |
+| Variante typo : une voix qui a du caractère, pas une voix neutre facile à battre (lot 5) | finition · Garder se décide à l'atelier | direction |
+| Matière observée, seulement si une matière est déclarée (lot 5) | finition · Matière observée | media-image |
+| Passe de finition : ordre des lots + « un relevé vide ne prouve pas la réussite » (lot 5) | finition · Passe de finition | atelier-finition |
+| Table C1-C6 réduite à défaut → geste (lot 5) | finition · GATE-C | atelier-finition |
+| Démo remplie marquée exemple / état vide conçu = accueil au premier usage (lot 5) | interface · UI-UX-REALITY | etats-formulaire |
+| Flux d'engagement (lot 5) | interface · UI-UX-REALITY | etats-formulaire |
+| Hors web : médium réel → capacité → preuve propre → repli (lot 5) | interface · CAPACITY | techniques |
+| DIRECTION : chaque esquisse tient le niveau au premier écran (lot 5) | premier-rendu · FIRST-RENDER | direction |
+| HON-07 : une capture prouve le rendu, pas l'indépendance du jugement ni une tâche réussie (lot 5) | preuve-visuelle | porte |
+| Profils de surface (quels contrôles selon le mode) (lot 5) | plancher · CONTROLES | porte |
+| Contrôles non mesurés : saisie redondante, aide cohérente, authentification, glisser (lot 5) | plancher · CONTROLES | etats-formulaire |
+| Contraste calculé, jamais à l'œil (lot 5) | plancher · POLICIES | porte |
+| Nouvelle dépendance dans le livrable = accord (lot 5) | plancher · Inspection | techniques |
 
-## C. Non trié (trou relevé le 2026-12-21)
-Le tri des lots 1-4 a couvert design/savoir, design/direction, design/formes et gouvernance/structure.md. Restent jamais triés : **design/produit/** (finition 11,8 Ko, interface 6,4 Ko, plancher 22,4 Ko, premier-rendu, preuve-visuelle ; ~44 Ko), dont 2 ancres du cœur (ATELIER-EDITION, UI-UX-REALITY) ; **agent/** (chemins 43 Ko, repondre 8,7 Ko) ; **supports/** (~10 Ko) ; **references/recettes.md** (servi par parcours.py, pas lu en prose). La phrase « tri documentaire de V1.8 terminé » (D39, D41) vaut pour ces 4 ensembles seulement. Le reste de gouvernance/, maintenance/ et guides/ = atelier hors run (D19).
+## C. Non trié
+Lots 1-5 couvrent design/savoir, design/direction, design/formes, design/produit et gouvernance/structure.md. Hors lot (aucune ancre du cœur, décision de Junior 21/12 08h53) : agent/ (chemins 43 Ko, repondre 8,7 Ko), supports/ (~10 Ko). references/recettes.md est servi par parcours.py. Le reste de gouvernance/, maintenance/ et guides/ = atelier hors run (D19).
 
 ## D. Dépendance à V1.8
 porte.py, oeil.py et l'index (parcours references, verifier, identite, recettes) exigent encore V1.8 dézippée (--v18). Le bras « DG amélioré » du banc embarque donc les scripts de V1.8, pas sa prose. À décider : garder ces scripts comme moteur, ou les extraire à leur tour.

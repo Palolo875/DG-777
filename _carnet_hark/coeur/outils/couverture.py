@@ -8,7 +8,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 idx = (R/'coeur/index.txt').read_text(encoding='utf-8')
 cov = (R/'carte/couverture-fiches.md').read_text(encoding='utf-8')
-FICHES = "brief direction charpente i3-studio sequence-sections donnees-micro typo etats-formulaire techniques media-image garde-fous-visuels identite".split()
+FICHES = "brief direction charpente i3-studio sequence-sections donnees-micro typo etats-formulaire techniques media-image atelier-finition identite".split()
 AUTRES = {"cœur","porte","oeil.py","refs.py","outil V1.8","NON TRIÉ"}
 ancres=set()
 for seg in idx.split('|'):
