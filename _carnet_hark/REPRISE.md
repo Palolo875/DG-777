@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 00h30 (suite)
+- 5 corrections de relecture appliquées (627decc). Test de routage : 6/6 (banc/routage/test-routage.md), 6 hésitations d'index notées, non corrigées. Suivant : revue CONVERGENCE (avant 2027-01), puis banc étape 2 sur décision de Junior.
+
 ## Point du 22/12 00h30
 - Relecture des 129 phrases hors D44 : carte/relecture-129.md, 5 doutes (seuil grand texte 18 vs 24 px ; contraste des micro-libellés bloquant ; D48 « deux valeurs » ; route précédente du vrai client ; choix de l'agent borné par D35/D11), corrections proposées, non appliquées. Suivant : test de routage.
 
