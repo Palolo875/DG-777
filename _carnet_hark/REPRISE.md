@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 19h10
+- donnees-micro.md v2 (palette, valeur, accent, encodage, donnees-exemple ; 2 tests ; fiches.py 0 défaut). Seul point ouvert : D48 (rôle de la couleur de marque, A ou B), à trancher par Junior. Reste 6 fiches : typo, etats-formulaire, techniques, media-image, atelier-finition, identite.
+
 ## Point du 21/12 19h05
 - sequence-sections.md v3 : contre-relecture de Junior (4 points vérifiés dans le texte et appliqués, sans retest, sans run) ; fiche close. Suivant : donnees-micro.md (2 tests au plus).
 
