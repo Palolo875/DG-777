@@ -152,3 +152,5 @@ Fichiers lus en entier dans Design_Governance_V1_GITHUB_R2026-11-25k.zip : catal
 **À trancher par Junior** : (1) la correction formulaire ; (2) SEQUENCE entière plutôt que la seule Structure mobile ; (3) SECTIONS et MICRO en micro-fiches avec ancres ; (4) la table des caractères à la fiche I3 ; (5) la micro-fiche charpente avec la portée logiciel et le filtre en tête.
 
 **Contre-relecture externe (2026-12-21 08h19, transmise par Junior)** : tout vérifié par Hark dans le paquet et intégré ci-dessus : lignes 162 et 349 corrigées, recette reponse-courriel, pointeurs grille-*, test des Parties ordinaires, tests calés sur les étapes 1-2 d'oeil.py. Rien ne change dans les 5 points à trancher.
+
+**Tranché par Junior (21/12 08h23, D41)** : oui sur les 5 points, sans réserve. Index corrigé dans coeur/SKILL.md et coeur/index.txt (formulaire ; + SECTIONS, MICRO). Tri documentaire de V1.8 terminé.

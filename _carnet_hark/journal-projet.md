@@ -106,3 +106,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 00h10 Sauvegarde demandée par Junior : REPRISE.md mis à jour, archive/ (copies hors dépôt), tag sauvegarde-2026-12-21.
 - 2026-12-21 ~08h05 WAT : lot 4 (BIBLIOTHEQUE) ouvert dans carte/tri-v18.md. Fait nouveau : l'ancre « formulaire → BIBLIOTHEQUE/CONTRACTS » est une erreur héritée de V1.8 l. 165 (formulaires = fiches de la bibliothèque) ; vraie route : SAVOIR/CONTEXT + recette controles. Pépites oubliées : table des caractères (choisir.md), SECTIONS, MICRO, objet du métier. En attente de Junior.
 - 2026-12-21 08h25 WAT : contre-relecture externe du lot 4 vérifiée et intégrée (lignes 162/349, reponse-courriel, recettes grille-*, test Parties ordinaires, calage oeil.py).
+- 2026-12-21 08h30 WAT : D41, lot 4 clos (oui de Junior sur les 5 points). Index corrigé, cœur 6,87 Ko. Tri V1.8 terminé.

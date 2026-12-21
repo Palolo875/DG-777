@@ -1,7 +1,11 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
-## Point du 21/12 00h10 (le plus récent ; la suite de ce fichier est l'état du 20/12 19h10)
+## Point du 21/12 08h30
+- D41 : lot 4 (BIBLIOTHEQUE) clos, tri documentaire de V1.8 TERMINÉ. Index du cœur corrigé (formulaire → SAVOIR/CONTEXT/Accessibilité + recettes controles, reponse-courriel ; + SECTIONS, MICRO). Cœur 6,87 Ko.
+- Suite : extraire les micro-fiches dans coeur/fiches/ (d'abord i3-studio.md avec la table des caractères) ; revue CONVERGENCE avant 2027-01 ; trou D10 (liste d'états prête) à la passe d'outillage ; banc sur demande.
+
+## Point du 21/12 00h10 ( la suite de ce fichier est l'état du 20/12 19h10)
 - Décisions : carte/decisions.md, D0 à D40. Tri V1.8 terminé : savoir (D37, D39), direction (D38), tableau dans carte/tri-v18.md.
 - Fiche I3 (du « propre » au « niveau studio ») : carte/I3-studio.md v2, validée (D40).
 - Outils : porte.py 5.3 (+ gabarit et typo fine de V1.8 lus, + collisions texte-contrôle) ; oeil.py (œil séparé : parcours critique V1.8 + vignette 390 à 25 % couleur et gris). Prérequis : numpy pillow playwright scipy, V1.8 dézippée (--v18).
