@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 21/12/2026 00h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegarde figée : tag `sauvegarde-2026-12-21`.
 
+## Point du 21/12 20h20
+- etats-formulaire.md v3 close (4 resserrages de Junior). D50 (extraits Etalons pour techniques ; index rebranché à la fin). techniques.md v2 (7 sections ; 2 tests). D51 proposé (print, présentation) : attend Junior. Reste 3 fiches : media-image, atelier-finition, identite.
+
 ## Point du 21/12 19h55
 - D49 (micro-libellés → typo, troncature → etats-formulaire, ajouts Etalons). etats-formulaire.md v2 (7 sections ; 2 tests ; fiches.py 0). Systémique relevé : l'index du cœur ne renvoie à aucune fiche (cœur gelé) → à trancher. Reste 4 fiches : techniques, media-image, atelier-finition, identite.
 

@@ -6,3 +6,4 @@ Corrigé en v1 : check_render situé (outil appelé par porte.py) ; « aucun des
 mobile AUTONOME ; 6 À REPRENDRE (léger) ; aucun bloquant.
 Corrigé en v2 (sans retest, D45) : statut inconnu → jamais repayer, vérifier le statut avec délai ; démo « dans la livraison » ; « nom d'une personne (client, patient, payeur) » ; « réserve » → alerte à juger (D33) ; incomplet refusé à la sortie du champ, format externe NON VÉRIFIÉ ; conduite d'un menu ; bouton nommé par son effet, jamais « Annuler » seul quand annuler coûte ; valeurs d'espacement agrandi.
 **etats-formulaire.md v2 bouclée.**
+v3 (20h15, contre-relecture de Junior) : « paquet V1.8, appelé par porte.py » dans troncature et clavier-focus ; champ secret jamais réaffiché (autocomplete current-password, one-time-code) ; jamais outline: none sans :focus-visible ; cibles 24 px plancher WCAG, 40-44 px visés à 390 px. Fiche close.
