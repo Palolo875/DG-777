@@ -98,3 +98,4 @@ C1 Exemplaires — TRANCHÉ 11h23 (voir D2) · C2 Checkpoint — TRANCHÉ 11h25 
 
 ## Faits nouveaux
 - Mini-runs cible 01/02 : même squelette + étiquettes mono → appuie D3 et D15.
+| D52 | PROPOSÉ. atelier-finition : (a) un surtitre ou badge posé par réflexe au-dessus de chaque titre se retire sauf s'il porte une information que le titre n'a pas, en DIRECTION comme en STANDARD (Etalons Design.md §6) ; (b) budget de contre-versions : la variante de retrait est une comparaison d'atelier jamais montrée ; la personne voit au plus 2 contre-versions (marqueur absent des références d'abord, puis intensification ou rien) (D3, D35, D43) | à trancher par Junior | test agent neuf atelier-finition v0 (retrait bloquant) | au banc, un DIRECTION montre plus de 2 contre-versions, ou un badge porteur d'information est retiré |

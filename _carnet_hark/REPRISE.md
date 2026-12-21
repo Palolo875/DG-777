@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 21/12 23h25
+- atelier-finition.md v2 (6 sections : tour, lecture, retrait, defaut-geste, passe, parties-ordinaires ; 2 tests ; fiches.py 0). D52 proposé (surtitre réflexe ; budget de contre-versions, retrait jamais montré) : attend Junior. Reste 1 fiche : identite. V1.8 de référence : R2026-11-25k (branche claude/chat-session-bfv0no).
+
 ## Point du 21/12 23h30
 - media-image.md v3 close (contre-relecture de Junior) : routes précise que l'interdit d'image générée vise le vrai client, et qu'une démo fictive avec accord peut porter une image générée marquée (aligné sur brief.md, contenu-exemple) ; matiere : « paquet V1.8 » ajouté à `parcours.py recette matiere`. fiches.py 0 défaut, sans retest. Suivant : atelier-finition.md.
 
