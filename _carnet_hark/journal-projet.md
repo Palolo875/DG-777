@@ -108,3 +108,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-21 08h25 WAT : contre-relecture externe du lot 4 vérifiée et intégrée (lignes 162/349, reponse-courriel, recettes grille-*, test Parties ordinaires, calage oeil.py).
 - 2026-12-21 08h30 WAT : D41, lot 4 clos (oui de Junior sur les 5 points). Index corrigé, cœur 6,87 Ko. Tri V1.8 terminé.
 - 2026-12-21 09h00 WAT : D42 (8 garde-fous). Table de couverture + couverture.py : 32/32 ancres, 66 règles, code 1 à cause de 2 ancres NON TRIÉES (design/produit/). Trou relevé : design/produit/, agent/, supports/ jamais triés ; « tri terminé » (D39, D41) à nuancer.
+- 2026-12-21 ~09h15 WAT : lot 5 (design/produit/) ouvert dans tri-v18.md ; conflit relevé : ATELIER-EDITION (2 variantes de plus « quel que soit le mode ») contre D3 et D5. 5 points à trancher.
