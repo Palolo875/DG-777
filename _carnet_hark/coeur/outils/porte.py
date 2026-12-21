@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.3, 2026-12-20 (rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés, 320 px, en alertes ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -122,6 +122,17 @@ JS = r"""() => {
   return out;
 }"""
 
+JS_STRESS = r"""() => {
+  // Résilience (D10) : contenu long (chaque texte doublé) et assets absents (images et fonds retirés).
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = []; let n;
+  while ((n = w.nextNode())) { const p = n.parentElement; if (p && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) && n.nodeValue.trim().length > 1) nodes.push(n); }
+  for (const t of nodes) t.nodeValue = t.nodeValue + ' ' + t.nodeValue.trim();
+  for (const i of document.querySelectorAll('img')) { i.removeAttribute('srcset'); i.removeAttribute('src'); }
+  for (const e of document.querySelectorAll('*')) { if (getComputedStyle(e).backgroundImage.includes('url(')) e.style.backgroundImage = 'none'; }
+  return nodes.length;
+}"""
+
 JS_COLLISION = r"""() => {
   const vw = document.documentElement.clientWidth;
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -185,6 +196,23 @@ def mesurer(page, largeurs):
                 par_largeur[L]["collision"] = {"statique": haut["statique"], "flottant": haut["flottant"],
                                                "fin_masquee": bas["masque"] + bas["flottant"]}  # en bas de page, rien ne doit rester dessous
                 pg.close()
+                # résilience (D10) : même largeur, texte doublé et assets retirés ; débordements seulement
+                try:
+                    pg = nav.new_page(viewport={"width": L, "height": mesure.hauteur(L)})
+                    pg.goto(Path(page).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(500)
+                    pg.evaluate(JS_STRESS); pg.wait_for_timeout(300)
+                    par_largeur[L]["resil"] = pg.evaluate(JS)["deborde"]
+                    pg.close()
+                except Exception as exc:
+                    par_largeur[L]["resil"] = None
+            # 320 px (reflow, équivalent du zoom 400 % à 1280 px) : contenu réel, débordements seulement
+            try:
+                pg = nav.new_page(viewport={"width": 320, "height": 700})
+                pg.goto(Path(page).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(500)
+                par_largeur["320"] = pg.evaluate(JS)["deborde"]
+                pg.close()
+            except Exception:
+                par_largeur["320"] = None
         finally:
             nav.close()
     return par_largeur
@@ -243,6 +271,19 @@ def main():
         m = {}
         non_verifie.append(f"débordements et style ({type(exc).__name__})")
 
+    # résilience (D10) et 320 px : alertes, jamais bloquantes (contenu simulé) ; mesure ratée → NON VÉRIFIÉ
+    r320 = m.pop("320", None) if isinstance(m, dict) else None
+    resil_alertes = []
+    if m and r320 is None:
+        non_verifie.append("320 px (reflow, zoom 400 %)")
+    elif r320:
+        resil_alertes.append(f"320 px (reflow, zoom 400 %) : {len(r320)} débordement(s), ex. {' ; '.join(r320[:3])}")
+    for L, d in m.items():
+        rs = d.get("resil")
+        if rs is None:
+            non_verifie.append(f"{L} px : résilience (texte long, assets absents)")
+        elif rs:
+            resil_alertes.append(f"{L} px, texte doublé et images retirées : {len(rs)} débordement(s), ex. {' ; '.join(rs[:3])}")
     # débordements : tous les éléments, à chaque largeur
     tous = [f"{L} px : {x}" for L, d in m.items() for x in d["deborde"]]
     if tous:
@@ -274,6 +315,7 @@ def main():
                            "U+00A0 ou une police dont l'espace fine se voit")
 
     alertes, roles_vus, a_corriger = [], {}, []
+    alertes += [f"RÉSILIENCE (D10) {x} → etats-formulaire#troncature, etats-formulaire#mobile" for x in resil_alertes]
     if milliers_alerte:
         alertes.append(milliers_alerte)
     # collisions texte-contrôle (I3, D39) : fin de page masquée sous une barre fixe = bloquant ; texte collé à un contrôle
@@ -360,6 +402,8 @@ def main():
         print("RÔLES : " + " ; ".join(f"{k} → {'/'.join(v)}" for k, v in sorted(declares.items())))
     for x in non_verifie:
         print(f"NON VÉRIFIÉ : {x}")
+    print("NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple")
+    print("PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.")
     print("ŒIL SÉPARÉ : " + ("à déclencher en STANDARD (≥2 alertes)" if len(alertes) >= 2 else "non déclenché (0-1 alerte)")
           + " ; toujours en DIRECTION et sur flux sensible")
     if bloquants and tour >= 3:

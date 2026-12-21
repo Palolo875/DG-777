@@ -9,15 +9,15 @@
 ## 3. Les 80 règles de couverture-fiches.md (table B)
 Méthode : recouvrement des mots de la règle avec le texte de son propriétaire (63/80 à 50 % ou plus), puis vérification à la main des scores bas. Le recouvrement ne prouve pas le sens.
 Présentes après vérification à la main : MOYENS et REUSE (cœur, étape 2, test du voisin) ; champ MODAL et calibration locale (direction) ; CTA honnête (brief, bouton sans vraie destination ; etats-formulaire, conséquence simulée) ; singularité et 12 caractères (i3-studio) ; Chromium seul (techniques, pas porte) ; profils de surface (porte --mode app|site).
-**Trous réels :**
-| Règle | Propriétaire | État |
-|---|---|---|
-| Test de résilience visuelle (contenu long, vide/erreur, asset retiré, mobile) | porte | ABSENT : trou D10 connu |
-| HON-07 : une capture prouve le rendu, pas l'indépendance du jugement ni une tâche réussie | porte | ABSENT (ni note, ni message) |
-| Non-généricité (« sans image, données et nom, cette structure pourrait-elle appartenir à 50 produits ? ») | oeil.py | ABSENT de la consigne (silhouette : images V1.8 seulement) |
-| Test de support, test de scène | oeil.py | PARTIEL : vue sans texte, question non posée |
-| Contrôles non mesurés : saisie redondante, aide cohérente, authentification, glisser | etats-formulaire | ABSENT |
-| Accessibilité « ce qui se décide en concevant » | etats-formulaire | PARTIEL : 320 px, ordre, focus, cibles 24/44 présents ; zoom 400 % et espacement 1.4.12 absents |
+**Trous réels, comblés le 22/12 :**
+| Règle | Propriétaire | Avant | Comblé |
+|---|---|---|---|
+| Test de résilience visuelle (contenu long, asset retiré, mobile) | porte | absent (trou D10) | porte.py 5.4 : texte doublé + images retirées à chaque largeur, et 320 px, en alertes ; état vide, chargement, erreur : ligne NON SIMULÉ ; fixture resilience.html |
+| HON-07 | porte | absent | ligne PORTÉE en fin de sortie |
+| Non-généricité (50 produits), silhouette | oeil.py | absent de la consigne | étape 1 (50 produits) et étape 2 (au flou) |
+| Test de support, test de scène | oeil.py | partiel | étape 1 : décision de mise en page restante ; titre + bouton + image décorative au lieu d'un outil = échec |
+| Contrôles non mesurés | etats-formulaire | **erreur de ma vérif** : saisie redondante et glisser étaient déjà là | ajouté : aide cohérente, authentification (3.2.6, 3.3.8), « non mesurés sur capture » |
+| Accessibilité « en concevant » | etats-formulaire | **erreur de ma vérif** : 320 px et espacement étaient déjà là | précisé : zoom 400 % (1.4.10), 1.4.12 nommés |
 
 ## 4. Scores bruts
 - 0.00 | cœur | MOYENS (l. 38) | manque: moyens

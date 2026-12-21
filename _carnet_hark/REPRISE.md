@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 00h15
+- 6 trous comblés : porte.py 5.4 (résilience D10 en alertes : texte doublé + images retirées, 320 px ; ligne NON SIMULÉ ; portée HON-07 ; fixture resilience.html ; 14 fixtures sans régression) ; oeil.py (non-généricité, silhouette au flou, support et scène dans les étapes 1-2) ; etats-formulaire (aide cohérente, authentification, zoom 400 %, 1.4.12). Deux « trous » étaient des erreurs de ma vérif (déjà présents). Critère de réussite validé (+ coût non mesuré sans .jsonl) ; grille unique 5 axes fusionnée. Suivant : relire les 129 phrases hors D44, puis test de routage.
+
 ## Point du 22/12 00h05
 - identite v3 close, D53 validée. Index du cœur rebranché vers coeur/fiches (D50) : SKILL.md 6 957 o, index.txt v3, preparer.sh copie fiches + oeil.py et vérifie les renvois ; couverture.py lit FICHE#section (60/60). Chemins des fiches : scripts/oeil.py.
 - Vérification : carte/verif-extraction.md (6 trous réels sur 80 règles : résilience D10 et HON-07 côté porte ; non-généricité et support/scène côté oeil.py ; contrôles non mesurés et zoom 400 % / 1.4.12 côté etats-formulaire) ; carte/phrases-dxx.md (429 phrases, dont 129 hors D44 à relire d'abord).

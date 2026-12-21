@@ -37,13 +37,13 @@ Ta réponse (en français, une page au plus) :
 Écris ta réponse dans {sortie}, et rien d'autre.
 """
 
-ETAPES_APP = """1. `1-sans-texte-390.png` (l'écran, texte masqué) : quelle idée se lit en une seconde, en une phrase ?
-2. `2-vignette-390.png` (le premier écran à 25 %, en couleur puis en gris) : où tombe la masse n° 1 ? Qu'est-ce qui s'écrase ou se confond en gris ?
+ETAPES_APP = """1. `1-sans-texte-390.png` (l'écran, texte masqué) : quelle idée se lit en une seconde, en une phrase ? Reste-t-il une décision de mise en page (oui/non) ? Sans image, données ni nom, cette structure pourrait-elle appartenir à 50 autres produits (oui/non, et ce qui la rend propre au sujet) ? Titre, sous-texte, bouton et image décorative alors que la tâche demande un outil : dis-le, c'est un échec.
+2. `2-vignette-390.png` (le premier écran à 25 %, en couleur puis en gris) : où tombe la masse n° 1 ? Qu'est-ce qui s'écrase ou se confond en gris ? Au flou, la masse n° 1, l'ordre de lecture et les axes restent-ils lisibles (oui/non) ?
 3. `3-ecran-390.png` (haute définition) : le texte confirme-t-il l'idée lue sans lui ?
 4. `4-mouvement.png` : ce qui bouge, si cela sert l'idée, ou rien.{refs}"""
 
-ETAPES_SITE = """1. `1-sans-texte-1440.png` (le premier écran au bureau, texte masqué) : quelle idée se lit en une seconde, en une phrase ?
-2. `2-reduite-1440.png` puis `2-vignette-390.png` (bureau réduit ; mobile à 25 %, en couleur puis en gris) : où tombe la masse n° 1 ? Qu'est-ce qui s'écrase ou se confond en gris ?
+ETAPES_SITE = """1. `1-sans-texte-1440.png` (le premier écran au bureau, texte masqué) : quelle idée se lit en une seconde, en une phrase ? Reste-t-il une décision de mise en page (oui/non) ? Sans image, données ni nom, cette structure pourrait-elle appartenir à 50 autres produits (oui/non, et ce qui la rend propre au sujet) ? Titre, sous-texte, bouton et image décorative alors que la tâche demande un outil : dis-le, c'est un échec.
+2. `2-reduite-1440.png` puis `2-vignette-390.png` (bureau réduit ; mobile à 25 %, en couleur puis en gris) : où tombe la masse n° 1 ? Qu'est-ce qui s'écrase ou se confond en gris ? Au flou, la masse n° 1, l'ordre de lecture et les axes restent-ils lisibles (oui/non) ?
 3. `3-ecran-1440.png` et `4-ecran-390.png` (haute définition) : le texte confirme-t-il l'idée lue sans lui ?
 4. `5-mouvement.png` : ce qui bouge, si cela sert l'idée, ou rien.{refs}"""
 
