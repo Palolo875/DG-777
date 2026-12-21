@@ -12,10 +12,22 @@ unzip -q "$BASE/v18.zip" -d "$SKILL"
 rm -f "$SKILL/SKILL.md" "$BASE/v18.zip"
 # 2. Cœur DG amélioré + outils du carnet dans scripts/
 cp "$RACINE/_carnet_hark/coeur/SKILL.md" "$SKILL/SKILL.md"
-cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur}.py "$SKILL/scripts/"
+cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil}.py "$SKILL/scripts/"
+# 2b. Fiches (routes de l'index du cœur, D50) et index long
+mkdir -p "$SKILL/fiches"
+cp "$RACINE"/_carnet_hark/coeur/fiches/*.md "$SKILL/fiches/"
+cp "$RACINE/_carnet_hark/coeur/index.txt" "$SKILL/index.txt"
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow  # parcours.py finition, branché dans porte.py
 # 3. Garde-fous
 if find "$SKILL" -iname '*carnet*gout*' | grep -q .; then echo "Carnet_de_gout présent : ARRÊT"; exit 1; fi
 python3 -c "import playwright" 2>/dev/null || { pip install -q playwright && python3 -m playwright install --with-deps chromium; }
-( cd "$SKILL" && python3 scripts/read_route.py SAVOIR/TYPE >/dev/null && echo "read_route : OK" )
+( cd "$SKILL" && python3 scripts/read_route.py --trouver typographie >/dev/null && echo "read_route --trouver : OK" )
+# 4. Chaque renvoi FICHE#section de l'index existe
+python3 - "$SKILL" <<'PY'
+import re,sys,pathlib
+k=pathlib.Path(sys.argv[1]); f={p.stem:set(re.findall(r"^## (\S+)",p.read_text(),re.M)) for p in (k/"fiches").glob("*.md")}
+t=(k/"SKILL.md").read_text()+(k/"index.txt").read_text()
+bad=[m.group(0) for m in re.finditer(r"([a-z0-9-]+)#([a-z0-9-]+)",t) if m.group(2) not in f.get(m.group(1),())]
+print("renvois de l'index :", "OK" if not bad else "MANQUANTS "+", ".join(bad)); sys.exit(1 if bad else 0)
+PY
 echo "Prêt : agent dans $BASE/dg-run (vide sauf .claude/ et livrable/), skill dans $SKILL"

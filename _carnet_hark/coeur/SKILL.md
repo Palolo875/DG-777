@@ -47,11 +47,11 @@ Le checkpoint est la livraison ; n'attends pas de réponse. Dans cet ordre, cour
 Sans réponse, la version principale tient. Choisir une autre esquisse ou direction est une retouche, pas un nouveau run.
 Budget par rapport au modèle seul : LITE ≤1,2× (provisoire), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu y gagne.
 
-## Index (lire : `read_route.py CODE`, sous-section = `CODE/Début-du-titre`)
-|1 brief: vague→DIRECTION/EXTERNAL-START|commerce,service sans contenu→DIRECTION/EXTERNAL-START|chiffres,dates d'exemple→DIRECTION/FIRST-OBJECT
-|2 regarder: refs→parcours references|trame,voisin→BIBLIOTHEQUE/SELECT/Signaux|sujet,idée ouverte→SAVOIR/CRAFT/CFT-01/Inventaire
-|3 décider: direction ouverte→DIRECTION/CREATIVE-BOOT,DIRECTION/VISUAL_TARGET,DIRECTION/DIVERGENCE|modale à nommer→SAVOIR/TOOLS/CONVERGENCE|identité→SAVOIR/IDENTITY,parcours identite
-|4 construire: titre,typo→SAVOIR/TYPE,SAVOIR/TYPE-VOIX|couleur,donnée→SAVOIR/CRAFT/CFT-05|texte sur image→SAVOIR/CRAFT/CFT-03|ordre de composition→BIBLIOTHEQUE/SEQUENCE|section ordinaire(tarifs,FAQ,contact,inscription)→BIBLIOTHEQUE/SECTIONS|solde,budget,quota→BIBLIOTHEQUE/MICRO|formulaire→SAVOIR/CONTEXT/Accessibilité,parcours recette controles,parcours recette reponse-courriel(sans serveur)|mobile→SAVOIR/TECH/Adapter|achat,prix,panier→ACTION/UI-UX-REALITY
-|4 signaux: photo introuvable→SAVOIR/SOURCE/Routes|asset manquant→DIRECTION/ASSET-ROUTE|état manquant→SAVOIR/STATE/États,SAVOIR/CONTEXT/Accessibilité|interaction→SAVOIR/TECH/Mettre
-|5 regarder: défaut dominant→ACTION/ATELIER-EDITION|rendu→parcours verifier|œil séparé→outils/oeil.py|finition→SAVOIR/STATE/Vocabulaire
-|6 livrer: non-web→SAVOIR/TECH/Traduire
+## Index (lire : `fiches/FICHE.md`, section `## nom` ; chercher : `read_route.py --trouver TERME`)
+|1 brief: vague,commerce sans contenu→brief#external-start|objet de preuve→brief#premier-objet|chiffres,dates,contacts d'exemple→brief#contenu-exemple|santé,paiement,accès→brief#fort-enjeu
+|2 regarder: refs→parcours references|trame,voisin→charpente#signaux|sujet,idée ouverte→i3-studio#idee
+|3 décider: direction ouverte→direction#modale,direction#diverger|structure→charpente#filtre|contre-version→direction#armes-egales|identité→identite|gadget→atelier-finition#retrait
+|4 construire: titre,typo,mots→typo|couleur,donnée→donnees-micro#palette|texte sur image→media-image#texte-sur-image|ordre de la page→sequence-sections#sequence|section ordinaire→sequence-sections|solde,quota→donnees-micro#valeur|formulaire→etats-formulaire#saisie-erreur|mobile→etats-formulaire#mobile|achat,panier→etats-formulaire#engagement|mouvement→techniques#mouvement
+|4 signaux: image,photo→media-image#routes|matière→media-image#matiere|état manquant→etats-formulaire#etats|méthode inconnue→techniques#methode
+|5 regarder: défaut dominant→atelier-finition#tour|œil séparé→scripts/oeil.py|finition→atelier-finition#passe|signal « plat »→i3-studio
+|6 livrer: avis,note,preuve→media-image#verite|non-web→techniques#hors-web
