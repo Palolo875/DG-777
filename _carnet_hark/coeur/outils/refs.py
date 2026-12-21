@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 3, 2026-12-20 (fond de page d'abord, grille en repli ; mono : police inconnue → None ; marqueur du rendu non classé → code 2).
+"""Marqueurs de vague : rendu contre références (D2, D35). Brouillon 4, 2026-12-22 (liste convergence.md [VEILLE 2026-12] ; 4 relevés ajoutés ; fond de page d'abord, grille en repli ; mono : police inconnue → None ; marqueur du rendu non classé → code 2).
 
 Lit le RENDU, pas le CSS déclaré :
   - fond : fond opaque du conteneur le plus profond couvrant ≥ 80 % du viewport (html, body, main, .app…) ;
@@ -8,7 +8,10 @@ Lit le RENDU, pas le CSS déclaré :
     la grille de 6 points est affichée si elle voit surtout autre chose ;
   - polices : police réellement rendue (CDP CSS.getPlatformFontsForNode), pas la pile font-family ;
   - couleurs : converties par le navigateur (canvas), tout format.
-Marqueurs mesurés (liste V1.8 CONVERGENCE, partielle) : fond_creme, rouille_terracotta, violet, serif_titre, inter, mono.
+Liste datée : convergence.md du carnet ([VEILLE 2026-12], D35), cherchée dans $DG_CONVERGENCE, à côté de refs.py, puis dans ../convergence.md ;
+  absente → NON VÉRIFIÉ (code 2), jamais de repli sur la liste V1.8. Échéance passée → signalée.
+Marqueurs mesurés : fond_creme, accent_terre, violet, serif_titre, police_defaut, mono, mot_accentue, habillage_gabarit,
+  quasi_noir_acide, verre_depoli. Seuls les marqueurs « actif » de la liste déclenchent D35 ; « à confirmer » = signal sans inversion.
 Règle D35 : un marqueur du rendu absent de TOUTES les références lues → la version des références devient la principale.
 Une référence illisible (erreur, code ≥ 400, page quasi vide, voile > 50 % de l'écran) est NON VÉRIFIÉE :
 tant qu'une référence est illisible, aucun marqueur n'est déclaré absent (pas d'inversion).
@@ -28,6 +31,20 @@ SANS_SURS = ("sans", "grotesk", "grotesque", "inter", "helvetica", "arial", "rob
              "circular", "graphik", "aeonik", "gt america", "söhne", "sohne", "neue haas", "avenir", "futura", "gotham",
              "sora", "satoshi", "plus jakarta", "nunito", "open sans", "lato", "outfit", "urbanist", "mona", "hubot")
 MONOS = ("mono", "courier", "consolas", "menlo", "code")
+DEFAUTS = ("inter", "geist", "roboto", "arial", "helvetica", "segoe ui", "sf pro", "system-ui", "-apple-system", "dejavu sans", "liberation sans", "noto sans")
+
+
+def lire_liste():
+    import datetime, re
+    ici = Path(__file__).resolve().parent
+    for c in [os.environ.get("DG_CONVERGENCE"), ici / "convergence.md", ici.parent / "convergence.md"]:
+        if c and Path(c).exists():
+            t = Path(c).read_text(encoding="utf-8")
+            statut = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| `([a-z_0-9]+)` \| ([^|]+)\|", t, re.M)}
+            ech = re.search(r"^Échéance : (\d{4})-(\d{2})", t, re.M)
+            passee = bool(ech) and datetime.date.today() >= datetime.date(int(ech.group(1)), int(ech.group(2)), 1)
+            return {"chemin": str(c), "statut": statut, "echeance": ech.group(0) if ech else None, "passee": passee}
+    return None
 
 JS = """() => {
   const vw = innerWidth, vh = innerHeight;
@@ -92,7 +109,23 @@ JS = """() => {
     if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .5) continue;
     const r = e.getBoundingClientRect(); const b = enRgb(s.backgroundColor);
     if (r.width * r.height > vw * vh * .5 && b && b[3] > 100) voile = true; }
-  return {fonds, grille, dense, ambigu, source, accents, texte: document.body.innerText.trim().length, voile};
+  // un seul mot du titre mis à part : un enfant du titre dont la couleur, le style ou la famille diffère du titre
+  let motAccentue = false;
+  if (titre) { const ts = getComputedStyle(titre);
+    for (const c of titre.querySelectorAll('*')) { const cs = getComputedStyle(c);
+      if (!c.textContent.trim() || c.textContent.trim().length > 40) continue;
+      if (cs.color !== ts.color || cs.fontStyle !== ts.fontStyle || cs.fontFamily !== ts.fontFamily) { motAccentue = true; break; } } }
+  // habillage de gabarit : « → » collé aux boutons et liens (2 au moins), ou chaîne « A · B · C »
+  const fleches = [...document.querySelectorAll('a, button')].filter(e => /→\\s*$/.test(e.textContent.trim())).length;
+  const points = /\\S+ · \\S+[^\\n]* · \\S+/.test(document.body.innerText);
+  // verre dépoli hors barre fixe ou collante et hors boîte de dialogue
+  let verre = false;
+  for (const e of document.body.querySelectorAll('*')) { const s = getComputedStyle(e);
+    const bf = s.backdropFilter || s.webkitBackdropFilter || '';
+    if (!/blur/.test(bf) || s.position === 'fixed' || s.position === 'sticky' || e.closest('dialog,[role=dialog]')) continue;
+    const r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.top < vh * 2) { verre = true; break; } }
+  return {fonds, grille, dense, ambigu, source, accents, texte: document.body.innerText.trim().length, voile,
+          motAccentue, fleches, points, verre};
 }"""
 
 
@@ -157,14 +190,18 @@ def mesurer(nav, cible, largeur):
     if m["ambigu"] and m["dense"] and creme(vote(m["dense"])) != mk["fond_creme"]:
         mk["fond_creme"] = None  # fond de page peu visible et la grille dit autre chose : on ne tranche pas
     ac = [hls(t) for t in m["accents"]]
-    mk["rouille_terracotta"] = any(5 <= a <= 28 and ss > 0.4 and 0.28 < ll < 0.6 for a, ll, ss in ac)
+    mk["accent_terre"] = any(5 <= a <= 28 and ss > 0.4 and 0.28 < ll < 0.6 for a, ll, ss in ac)
     mk["violet"] = any(255 <= a <= 295 and ss > 0.4 and 0.2 < ll < 0.75 for a, ll, ss in ac)
     ct = classe(polices["titre"])
     mk["serif_titre"] = None if ct is None else ct == "serif"
-    mk["inter"] = any("inter" == (v or "").lower().split(" var")[0].strip() or (v or "").lower().startswith("inter")
-                      for v in polices.values())
+    rendues = [v.lower() for v in polices.values() if v]
+    mk["police_defaut"] = None if not rendues else all(any(d in v for d in DEFAUTS) for v in rendues)
     cp = classe(polices["petit"])
     mk["mono"] = None if cp is None else cp == "mono"
+    mk["mot_accentue"] = bool(m["motAccentue"])
+    mk["habillage_gabarit"] = m["fleches"] >= 2 or m["points"]
+    mk["verre_depoli"] = bool(m["verre"])
+    mk["quasi_noir_acide"] = l < 0.12 and any(ss > 0.6 and 0.35 < ll < 0.7 and (70 <= a <= 150 or a <= 20 or a >= 350) for a, ll, ss in ac)
     return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "source": m["source"],
             "grille": None if gr == fond else "#%02x%02x%02x" % gr, "polices": polices, "marqueurs": mk}
 
@@ -186,6 +223,10 @@ def main():
     ap.add_argument("--ref", action="append", required=True)
     ap.add_argument("--largeur", type=int, default=1440)
     a = ap.parse_args()
+    liste = lire_liste()
+    if liste is None:
+        print("REFS : liste convergence.md introuvable ($DG_CONVERGENCE, à côté de refs.py, ou ../convergence.md). NON VÉRIFIÉ, pas de repli sur V1.8.")
+        return 2
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         nav = p.chromium.launch(proxy=proxy(), args=["--ignore-certificate-errors"])
@@ -207,6 +248,7 @@ def main():
             print(f"- {nom} : fond {r['fond']} ({r['source']}), titre {r['polices']['titre']} ; marqueurs : {', '.join(on) or 'aucun'}")
         else:
             print(f"- {nom} : NON VÉRIFIÉE ({r['raison']})")
+    print(f"LISTE : {liste['chemin']} · {liste['echeance'] or 'échéance absente'}" + (" · ÉCHÉANCE PASSÉE : revue CONVERGENCE due" if liste["passee"] else ""))
     illisibles = [u for u, r in refs.items() if not r["lisible"]]
     lues = [r for r in refs.values() if r["lisible"]]
     code = 0
@@ -220,6 +262,13 @@ def main():
             code = 2 if code != 1 else 1
             continue
         if not v:
+            continue
+        st = liste["statut"].get(k)
+        if st is None:
+            print(f"MARQUEUR {k} : relevé mais absent de la liste datée → ignoré (liste à mettre à jour)")
+            continue
+        if st != "actif":
+            print(f"SIGNAL {k} ({st}) : relevé sur le rendu ; à nommer dans la modale, sans inversion D35")
             continue
         dans = [r for r in lues if r["marqueurs"].get(k)]
         inconnus = [r for r in lues if r["marqueurs"].get(k) is None]

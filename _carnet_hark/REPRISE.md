@@ -13,6 +13,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 
 ## Historique des points
 
+## Point du 22/12 01h00
+- D54 : revue CONVERGENCE appliquée. coeur/convergence.md [VEILLE 2026-12], échéance 2027-04 ; refs.py brouillon 4 (liste lue, absente → NON VÉRIFIÉ ; police_defaut, accent_terre, mot_accentue, habillage_gabarit, quasi_noir_acide, verre_depoli en signal) ; fixtures refs-neutre, refs-mot-accentue, refs-quasi-noir ; preparer.sh copie la liste et s'arrête sans elle.
+
 ## Point du 22/12 00h45
 - SKILL.md : « photo introuvable » ajouté à media-image#routes (6 969 o). Revue CONVERGENCE proposée : carte/revue-convergence-2026-12.md (fusions, promotion « mise en page journal », remplacement du signal par « quasi-noir + accent acide », candidats 12-2026), rien de modifié, feu vert de Junior attendu.
 
