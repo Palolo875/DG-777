@@ -11,6 +11,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Cœur 6 998 o (raccourcis listés dans journal-projet 22/12 15h10 et 15h20) ; MODE-EMPLOI ≤ 1 Ko.
 - Feu vert de Junior (15h07) pour l'étape 2. Bloqué : la consigne de l'étape 2 « mot pour mot » n'est consignée nulle part (ni dépôt, ni historique de cette conversation) → texte demandé à Junior avant tout run ; à l'avenir, consigner chaque prompt de bras dans banc/<étape>/consigne.md.
 - Backlog outils (contre-relecture 15h07, sans bloquer l'étape 2, aucune correction avant les verdicts) : porte.py barre() accepte tout background-image ≠ none (dégradé transparent, image cassée) ; alpha() ne lit pas hsla() à virgules (renvoie 1) ; opacité et alpha testés séparément (0,9 × 0,9 = 0,81 passe) ; controle.py : code 1 avec en-tête valide jamais classé en panne (normal) ; filtre de constat vague limité à Capture.
+- Backlog produit (Junior, 22/12 20h51) : la projection de rythme doit séparer les charges fixes (loyer) des dépenses variables, ou ne pas projeter. Aucune correction faite.
 - (avant) En attente : contre-relecture de Junior, puis feu vert pour l'étape 2 (un seul run de B, consigne étape 2 mot pour mot, web autorisé, même traceur ; planche A / B étape 2 / nouveau B mélangée ; clé après verdicts ; au-delà de 2× : « échec sur le coût »).
 - Remesure B (c313585, 09h43) : 9 appels, 2,4 min, 0 référence lue (consigne du harnais), capture non regardée ; biais dans banc/etape2/remesure-B/RESULTATS.md.
 

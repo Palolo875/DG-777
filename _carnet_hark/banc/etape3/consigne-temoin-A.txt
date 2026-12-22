@@ -1,0 +1,12 @@
+CONSIGNE DU TÉMOIN A FRAIS (2026-12-22 20h55 WAT), figée avant le run. Feu vert de Junior (20h51) : un seul run, consigne figée de l'étape 3 sans la skill, web autorisé, même traceur.
+Dérivée de consigne.txt : retirées la phrase sur la skill et ses commandes ; « checkpoint.md, ta livraison telle que la skill la décrit » devient « checkpoint.md, ta livraison » ; dossier /workspace/work/a4 au lieu de b4. Tout le reste mot pour mot.
+---
+Tu travailles dans /workspace/work/a4/dg-run.
+Passe chaque commande shell par le traceur : bash /workspace/work/a4/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois l'écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple. »
+Données d'exemple à utiliser telles quelles : /workspace/work/a4/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/a4/dg-run/livrable/ : ecran-accueil.html autonome ; captures à 390 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/a4 (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---
