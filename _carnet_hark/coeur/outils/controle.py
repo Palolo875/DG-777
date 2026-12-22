@@ -5,26 +5,42 @@ Enchaîne, sur la même page et la même largeur :
   1. medianes.py (si --ref) : seuils de retenue tirés des références (D16), passés à la porte ;
   2. porte.py : bloquants mécaniques et alertes (compte 1 tour sur 3, comme un appel direct) ;
   3. refs.py (si --ref) : marqueurs de vague du rendu contre les références (D35).
-Chaque outil garde son verdict, imprimé dans son bloc. Un outil qui échoue est NON VÉRIFIÉ et n'efface pas les autres.
-refs.py et medianes.py tournent à chaque appel : la page change entre deux tours, ses marqueurs aussi.
+Chaque outil garde son verdict, imprimé dans son bloc. refs.py et medianes.py tournent à chaque appel : la page change.
+
+Contrat de sortie des sous-outils (sinon PANNE → NON VÉRIFIÉ, code 2, stderr affiché ; 22/12, Junior) :
+  medianes 0/1/2 avec en-tête « MÉDIANES » et ligne « → porte.py --seuils » ; porte 0/1/2/3 avec en-tête « PORTE » ;
+  refs 0/1/2 avec en-tête « REFS ». Traceback dans stderr, code hors liste, en-tête absent = panne.
+  Une panne n'est jamais lue comme un verdict : pas de code 0, pas de « D35 inversion demandée ».
+  Médianes en panne alors que des références sont données : la porte tourne avec --seuils 5,4 ANNONCÉ, jamais en silence.
 
 Usage : controle.py PAGE.html --mode app|site [--ref URL ...] [--origine-refs agent|humain] [--assert EXPR ...] [--reset]
 Largeur des références : 390 en app, 1440 en site.
-Code : 0 rien à corriger ; 1 bloquant (porte) ; 2 NON VÉRIFIÉ (un outil n'a pas pu mesurer) ; 3 tour refusé (4e appel de porte).
+Code : 0 rien à corriger ; 1 bloquant (porte) ; 2 NON VÉRIFIÉ (un outil n'a pas pu mesurer ou est en panne) ; 3 tour refusé.
 La ligne D35 dit si refs.py demande l'inversion (version des références principale) : c'est une décision, pas un bloquant.
 """
-import argparse, re, subprocess, sys
+import argparse, os, re, subprocess, sys
 from pathlib import Path
 
-ICI = Path(__file__).resolve().parent
+ICI = Path(os.environ.get("DG_CONTROLE_OUTILS") or Path(__file__).resolve().parent)
+CONTRAT = {"medianes.py": ((0, 1, 2), "MÉDIANES"), "porte.py": ((0, 1, 2, 3), "PORTE"), "refs.py": ((0, 1, 2), "REFS")}
 
 
 def lancer(nom, args):
+    """Renvoie (code, sortie, panne). panne = texte (stderr compris) quand le contrat n'est pas tenu."""
+    codes_ok, entete = CONTRAT[nom]
     try:
         r = subprocess.run([sys.executable, str(ICI / nom), *args], capture_output=True, text=True, timeout=300)
-        return r.returncode, (r.stdout + (("\n" + r.stderr.strip()) if r.returncode not in (0, 1) and r.stderr.strip() else "")).strip()
     except Exception as exc:  # outil absent, délai dépassé...
-        return 2, f"{nom} n'a pas pu s'exécuter ({type(exc).__name__}). NON VÉRIFIÉ."
+        return 2, "", f"{nom} n'a pas pu s'exécuter ({type(exc).__name__}: {exc})"
+    out, err = r.stdout.strip(), r.stderr.strip()
+    raison = ("Traceback dans stderr" if "Traceback (most recent call last)" in err
+              else f"code {r.returncode} hors contrat {codes_ok}" if r.returncode not in codes_ok
+              else f"en-tête « {entete} » absent" if not out.startswith(entete) else None)
+    if raison:
+        return 2, out, f"{nom} en PANNE ({raison}, code {r.returncode})" + (f"\nstderr :\n{err}" if err else "\nstderr : vide")
+    if r.returncode == 2 and err:
+        out += "\nstderr :\n" + err
+    return r.returncode, out, None
 
 
 def main():
@@ -37,37 +53,56 @@ def main():
     ap.add_argument("--reset", action="store_true", help="remet le compteur de tours de la porte à zéro (nouvelle page)")
     a = ap.parse_args()
     largeur = "390" if a.mode == "app" else "1440"
-    codes, seuils = {}, None
+    codes, pannes, seuils = {}, [], None
     print(f"CONTROLE {Path(a.page).name} · mode {a.mode} · références : {len(a.ref)}")
+    refs_args = [x for r in a.ref for x in ("--ref", r)]
 
     if a.ref:
-        refs_args = [x for r in a.ref for x in ("--ref", r)]
-        c, out = lancer("medianes.py", [a.page, *refs_args, "--origine-refs", a.origine_refs, "--largeur", largeur])
-        codes["medianes"] = c
-        m = re.search(r"porte\.py --seuils (\S+)", out)
-        seuils = m.group(1) if m else None
-        garde = [l for l in out.splitlines() if l.startswith(("MÉDIANES", "- rendu", "- http", "- ", "SEUILS", "NON VÉRIFIÉ", "→")) and "seuil de" not in l]
-        print(f"\n## medianes (code {c} ; ses alertes sont reprises par la porte)\n" + "\n".join(garde or [out]))
+        c, out, panne = lancer("medianes.py", [a.page, *refs_args, "--origine-refs", a.origine_refs, "--largeur", largeur])
+        m = re.search(r"porte\.py --seuils (\d+,\d+(?:,\d+)?)", out) if not panne else None
+        if not panne and not m:
+            panne = "medianes.py en PANNE (ligne « → porte.py --seuils » absente)"
+        codes["medianes"] = 2 if panne else c
+        if panne:
+            pannes.append("medianes")
+            seuils = "5,4"
+            print(f"\n## medianes : NON VÉRIFIÉ\n{panne}" + (f"\nsortie :\n{out}" if out else "")
+                  + "\n→ porte lancée avec --seuils 5,4 (repli annoncé : seuils des références NON VÉRIFIÉS)")
+        else:
+            seuils = m.group(1)
+            garde = [l for l in out.splitlines() if l.startswith(("MÉDIANES", "- ", "SEUILS", "NON VÉRIFIÉ", "→")) and "seuil de" not in l]
+            print(f"\n## medianes (code {c} ; ses alertes sont reprises par la porte)\n" + "\n".join(garde or [out]))
 
     porte_args = [a.page, "--mode", a.mode] + (["--seuils", seuils] if seuils else []) + [x for e in a.asserts for x in ("--assert", e)] + (["--reset"] if a.reset else [])
-    c, out = lancer("porte.py", porte_args)
-    codes["porte"] = c
-    print(f"\n## porte (code {c}{', seuils ' + seuils if seuils else ''})\n{out}")
-    if c == 3:
-        print("\nRÉSUMÉ : tour refusé (4e appel). NON RÉSOLU en tête du checkpoint.")
-        return 3
+    c, out, panne = lancer("porte.py", porte_args)
+    codes["porte"] = 2 if panne else c
+    if panne:
+        pannes.append("porte")
+        print(f"\n## porte : NON VÉRIFIÉE\n{panne}" + (f"\nsortie :\n{out}" if out else ""))
+    else:
+        print(f"\n## porte (code {c}{', seuils ' + seuils if seuils else ', seuils 5,4 par défaut'})\n{out}")
+        if c == 3:
+            print("\nRÉSUMÉ : tour refusé (4e appel). NON RÉSOLU en tête du checkpoint.")
+            return 3
 
     if a.ref:
-        c, out = lancer("refs.py", [a.page, *refs_args, "--largeur", largeur])
-        codes["refs"] = c
-        print(f"\n## refs (code {c})\n{out}")
+        c, out, panne = lancer("refs.py", [a.page, *refs_args, "--largeur", largeur])
+        codes["refs"] = 2 if panne else c
+        if panne:
+            pannes.append("refs")
+            print(f"\n## refs : NON VÉRIFIÉ\n{panne}" + (f"\nsortie :\n{out}" if out else ""))
+        else:
+            print(f"\n## refs (code {c})\n{out}")
     else:
         print("\n## refs\nnon lancé (aucune --ref) : marqueurs de vague NON VÉRIFIÉS.")
 
     nv = [k for k, v in codes.items() if v == 2] + ([] if a.ref else ["refs"])
     d35 = "inversion demandée" if codes.get("refs") == 1 else ("NON VÉRIFIÉ" if "refs" in nv else "rien à inverser")
-    print(f"\nRÉSUMÉ : porte {'BLOQUANT' if codes['porte'] == 1 else 'NON VÉRIFIÉE' if codes['porte'] == 2 else 'sans bloquant'} ; "
-          f"D35 {d35} ; NON VÉRIFIÉ : {', '.join(nv) if nv else 'aucun'}")
+    etat_porte = {1: "BLOQUANT", 2: "NON VÉRIFIÉE"}.get(codes["porte"], "sans bloquant")
+    print(f"\nRÉSUMÉ : porte {etat_porte} ; D35 {d35} ; NON VÉRIFIÉ : {', '.join(nv) if nv else 'aucun'}"
+          + (f" ; PANNE : {', '.join(pannes)}" if pannes else ""))
+    if pannes:
+        return 2
     if codes["porte"] == 1:
         return 1
     return 2 if nv else 0

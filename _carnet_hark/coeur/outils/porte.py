@@ -141,8 +141,19 @@ JS_COLLISION = r"""() => {
     if (p === 'fixed' || p === 'sticky') return a; } return null; };
   const ctl = [...document.querySelectorAll('button,a[href],[role=button],input,select,textarea')].filter(vis);
   const vh = window.innerHeight;
-  const barre = f => { const r = f.getBoundingClientRect();
+  // bande exemptée (22/12, Junior) : pleine largeur, collée au bord haut ou bas ET réellement opaque et visible ;
+  // cherchée du contrôle jusqu'à son ancêtre fixe : un conteneur fixe transparent n'exempte pas le bouton qu'il porte
+  const alpha = s => { const c = s.backgroundColor; if (!c || c === 'transparent') return 0;
+    const m = c.match(/\/\s*([\d.]+)(%?)\s*\)$/) || c.match(/^rgba\([^)]*,\s*([\d.]+)(%?)\s*\)$/);
+    return m ? (+m[1]) / (m[2] ? 100 : 1) : 1; };
+  const opaque = a => { const s = getComputedStyle(a);
+    if (s.visibility !== 'visible' || s.display === 'none') return false;
+    let op = 1; for (let x = a; x; x = x.parentElement) op *= +getComputedStyle(x).opacity;
+    return op >= 0.9 && (alpha(s) >= 0.9 || s.backgroundImage !== 'none'); };
+  const geo = a => { const r = a.getBoundingClientRect();
     return r.left <= 1 && r.right >= vw - 1 && (r.top <= 1 || r.bottom >= vh - 1); };
+  const barre = (c, f) => { for (let a = c; a; a = a.parentElement) { if (geo(a) && opaque(a)) return true; if (a === f) break; }
+    return false; };
   const res = {statique: [], flottant: [], masque: []};
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) {
@@ -154,8 +165,8 @@ JS_COLLISION = r"""() => {
         const dx = Math.max(cr.left - tr.right, tr.left - cr.right, 0), dy = Math.max(cr.top - tr.bottom, tr.top - cr.bottom, 0);
         const txt = t.textContent.trim().slice(0, 30), nom = c.tagName.toLowerCase() + (c.classList.length ? '.' + c.classList[0] : '');
         if (!fixe(c) && !tf && Math.hypot(dx, dy) < 2) res.statique.push(txt + ' ↔ ' + nom);
-        else if (fixe(c) && !tf && dx === 0 && dy === 0)  // seule exemptée : barre pleine largeur collée au bord haut ou bas (pli de défilement) ; tout autre élément fixe = flottant (22/12, Junior : plus de seuil en % de largeur)
-          (barre(fixe(c)) ? res.masque : res.flottant).push(txt + ' sous ' + nom);
+        else if (fixe(c) && !tf && dx === 0 && dy === 0)  // seule exemptée : bande pleine largeur, collée au bord, opaque et visible (pli de défilement) ; tout autre élément fixe = flottant (22/12, Junior : plus de seuil en % de largeur)
+          (barre(c, fixe(c)) ? res.masque : res.flottant).push(txt + ' sous ' + nom);
       } } }
   return res; }"""
 

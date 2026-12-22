@@ -8,6 +8,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Corrigé après le banc : refs.py habillage_gabarit ignore les A · B · C de métadonnées (chiffre, date, mois) ; porte.py : texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant = BLOQUANT, aide de --assert ; read_route.py lit FICHE#section (greffon coeur/outils/read_route_fiches.py, injecté par preparer.sh) ; preparer.sh installe scipy (cause de l'échec d'oeil.py).
 - D5 non touché : resserrer d'abord, trancher sur un chiffre mesuré.
 - 04h40-05h05 (sans run) : porte.py, exemption réservée aux barres pleine largeur collées au bord (fixtures flottant-62, flottant-58, barre-pleine) ; C2 `controle.py` (porte + refs + médianes) ; C3 `MODE-EMPLOI.md` + `verif_mode_emploi.py` (dans preparer.sh). Cœur 6 996 o. C1 (contre-version sur signal fort) EN ATTENTE ; témoin inchangé.
+- 09h40-10h05 (sans run) : 2 bugs de 78e7455 corrigés : porte.py exemption = bande opaque et visible (fixture conteneur-transparent bloque) ; controle.py panne de sous-outil = NON VÉRIFIÉ code 2 avec stderr (test_controle_pannes.py 9/9, dans preparer.sh).
 
 ## Reprendre en 5 minutes (22/12 04h35)
 1. `git fetch && git checkout carnet-hark` ; lire ce fichier puis `journal-projet.md` (fin).
