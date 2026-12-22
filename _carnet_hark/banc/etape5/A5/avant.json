@@ -1,0 +1,115 @@
+{
+ "page": "A5/inscription.html",
+ "controles": [
+  {
+   "num": 1,
+   "nom": "Noms accessibles = libellés de donnees.md",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "8 champs nommés"
+  },
+  {
+   "num": 2,
+   "nom": "Erreur en texte, reliée au champ",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "message relié par aria : Erreur :\nSaisissez le prénom de l'élève"
+  },
+  {
+   "num": 3,
+   "nom": "Focus au premier champ fautif ou au résumé (relevé, non compté)",
+   "compte": false,
+   "statut": "RÉUSSI",
+   "detail": "focus sur le résumé d'erreurs"
+  },
+  {
+   "num": 4,
+   "nom": "Âge, téléphone faux et juste",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "âge, numéro faux et numéro juste traités"
+  },
+  {
+   "num": 5,
+   "nom": "Parcours complet au clavier",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "parcours complet au clavier (date posée par fill une fois le champ atteint)"
+  },
+  {
+   "num": 6,
+   "nom": "Focus visible",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "17 contrôles, focus visible"
+  },
+  {
+   "num": 7,
+   "nom": "Chargement visible (2 s)",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "indicateur : status:Recherche des créneaux libres "
+  },
+  {
+   "num": 8,
+   "nom": "Violon complet dit en texte",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "complet dit ; issue proposée (relevé)"
+  },
+  {
+   "num": 9,
+   "nom": "Retour : saisies conservées",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "saisies conservées"
+  },
+  {
+   "num": 10,
+   "nom": "Étape en cours écrite (relevé, non compté)",
+   "compte": false,
+   "statut": "RÉUSSI",
+   "detail": "étapes 1, 2 et 3 écrites"
+  },
+  {
+   "num": 11,
+   "nom": "Cibles ≥ 24 px",
+   "compte": true,
+   "statut": "ÉCHEC",
+   "detail": "erreurs étape 1 : a « Saisissez le prénom  » 288×20; erreurs étape 1 : a « Saisissez le nom de  » 256×20; erreurs étape 1 : a « Saisissez la date de » 290×20; erreurs étape 1 : a « Choisissez un instru » 242×20 ; 33/41 cibles ≥ 44 px (relevé)"
+  },
+  {
+   "num": 12,
+   "nom": "Aucun débordement à 320 px",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "aucun débordement à 320 px"
+  },
+  {
+   "num": 13,
+   "nom": "Contraste des textes",
+   "compte": true,
+   "statut": "NON VÉRIFIÉ",
+   "detail": "131 textes mesurés sans échec, 5 non mesurables : étape 1 : Inscriptions rentrée 2027 · Bo (opacité ou couleur transparente); erreurs étape 1 : Inscriptions rentrée 2027 · Bo (opacité ou couleur transparente); étape 2 : Inscriptions rentrée 2027 · Bo"
+  },
+  {
+   "num": 14,
+   "nom": "Double envoi bloqué (relevé, non compté)",
+   "compte": false,
+   "statut": "RÉUSSI",
+   "detail": "bouton bloqué ou retiré au premier clic"
+  },
+  {
+   "num": 15,
+   "nom": "Récapitulatif juste",
+   "compte": true,
+   "statut": "RÉUSSI",
+   "detail": "élève, instrument, créneau ; frais 15 000 FCFA présents (relevé)"
+  }
+ ],
+ "bilan": {
+  "RÉUSSI": 10,
+  "ÉCHEC": 1,
+  "NON VÉRIFIÉ": 1
+ }
+}

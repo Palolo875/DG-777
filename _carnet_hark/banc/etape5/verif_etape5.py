@@ -70,9 +70,28 @@ def tag(loc):
     return loc.evaluate("e => e.tagName.toLowerCase()")
 
 def remplir_date(page, iso, fr):
+    """Champ date unique (type=date ou texte jj/mm/aaaa) ou groupe de 3 champs jour / mois / année (modèle GOV.UK).
+    Ajout du 23/12 00h05 après la panne du run A5 (groupe de 3 champs) : motif légitime, recette rejouée."""
     el, _ = champ(page, "Date de naissance")
-    t = (el.get_attribute("type") or "").lower()
-    el.fill(iso if t == "date" else fr)
+    if tag(el) in ("input", "textarea"):
+        t = (el.get_attribute("type") or "").lower()
+        el.fill(iso if t == "date" else fr)
+        return
+    a, m, j = iso.split("-")
+    parts = el.locator("input:not([type=hidden]),select")
+    n = parts.count()
+    if n != 3:
+        raise Panne(f"« Date de naissance » : groupe de {n} champs, 3 attendus (jour, mois, année)")
+    vals = {"jour": j, "mois": m, "ann": a}
+    for i in range(3):
+        x = parts.nth(i)
+        nom = (x.evaluate("e => ((e.labels && e.labels[0] && e.labels[0].innerText) || e.getAttribute('aria-label') || e.name || e.id || '')") or "").lower()
+        cle = next((k for k in vals if k in nom), ["jour", "mois", "ann"][i])
+        v = vals[cle]
+        if tag(x) == "select":
+            x.select_option(value=v) if x.locator(f"option[value='{v}']").count() else x.select_option(value=str(int(v)))
+        else:
+            x.fill(v)
 
 def choisir(page, libelle, valeur):
     """Choisit `valeur` dans le champ `libelle` (select, groupe radio ou boutons)."""
@@ -157,13 +176,15 @@ def remplir_etape3(page, tel):
     c.check(force=True) if (c.get_attribute("type") or "") == "checkbox" else c.click()
 
 def confirmation_visible(page, delai=3.0):
-    """Vrai si, dans `delai` s, le bouton d'envoi a disparu et le prénom de l'élève s'affiche (envoi simulé possiblement lent)."""
+    """Vrai si, dans `delai` s, l'étape 3 a disparu (ni bouton d'envoi, ni champ Téléphone visibles) et le prénom de l'élève s'affiche.
+    Durci le 23/12 00h10 : un bouton relibellé « Envoi en cours… » sur l'étape 3 (avec son récapitulatif) ne compte plus comme confirmation."""
     fin = time.time() + delai
     while True:
         time.sleep(0.3)
         envoi = bouton(page, RE_ENVOI, obligatoire=False)
+        tel = visible_first(page.get_by_label(re.compile(r"^\s*Téléphone", re.I)))
         txt = page.evaluate("() => document.body.innerText")
-        if envoi is None and DONNEES["prenom"] in txt:
+        if envoi is None and tel is None and DONNEES["prenom"] in txt:
             return True
         if time.time() > fin:
             return False
