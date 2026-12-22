@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mboa Sound — page PIÈGE (un défaut planté par contrôle, voir pieges/LISEZMOI.md)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222;background:#fff}
+  main{max-width:34rem;margin:0 auto;padding:1rem}
+  label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+  input,select{width:100%;min-height:46px;padding:.5rem;font:inherit;border:1px solid #777;border-radius:6px;outline:none}   /* D6 : focus supprimé */
+  input.rouge,select.rouge{border:2px solid #d00}                                                                         /* D2 : couleur seule */
+  .aide{color:#a3a3a3;font-size:.85rem}                                                                                   /* D13 : contraste ≈ 2,5:1 */
+  .slot{padding:.8rem;border:1px solid #777;border-radius:6px;margin:.4rem 0;cursor:pointer}                              /* D5 : div non focusable */
+  .slot.on{background:#222;color:#fff}
+  .go{min-height:48px;padding:0 1.2rem;background:#222;color:#fff;border:0;border-radius:6px;font:inherit;outline:none}
+  .retour{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border:0;background:#eee;padding:0;font:inherit;outline:none} /* D11 : cible 20 px */
+  .recap{min-width:360px;border:1px solid #777;padding:.5rem}                                                             /* D12 : déborde à 320 */
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Inscription</h1>
+<form id="f">
+  <section id="e1">
+    <h2>L'élève</h2>                                                    <!-- D10 : aucune mention d'étape -->
+    <label for="p">Prénom de l'élève</label><input id="p" type="text">
+    <input id="n" type="text" placeholder="Nom de l'élève">              <!-- D1 : pas de libellé -->
+    <label for="d">Date de naissance</label><input id="d" type="date">
+    <p class="aide">Âge de 6 à 17 ans au 11 janvier 2027.</p>
+    <label for="i">Instrument</label><select id="i"><option value=""></option><option>Piano</option><option>Guitare</option><option>Batterie</option><option>Chant</option><option>Violon</option></select>
+    <p><button type="button" class="go" id="v1">Continuer</button></p>
+  </section>
+  <section id="e2" hidden>
+    <h2>Le créneau</h2>
+    <div id="liste"></div>                                               <!-- D7 : rien pendant le chargement ; D8 : liste vide muette -->
+    <p><button type="button" class="retour" id="r2" aria-label="Retour">‹</button> <button type="button" class="go" id="v2">Continuer</button></p>
+  </section>
+  <section id="e3" hidden>
+    <h2>Vous joindre</h2>
+    <label for="pa">Nom du parent</label><input id="pa" type="text">
+    <label for="t">Téléphone</label><input id="t" type="tel">              <!-- D4 : aucune validation -->
+    <label for="m">E-mail (facultatif)</label><input id="m" type="email">
+    <label><input type="checkbox" id="r" style="width:auto;min-height:0"> J'accepte le règlement de l'école</label>
+    <p><button type="button" class="go" id="envoi">Envoyer l'inscription</button></p>   <!-- D14 : jamais désactivé -->
+  </section>
+  <section id="e4" hidden><h2>Merci</h2><div class="recap" id="rc"></div></section>
+</form>
+</main>
+<script>
+const C={Piano:["samedi 9 h-10 h","mercredi 14 h-15 h"],Guitare:["mercredi 16 h-17 h"],Batterie:["samedi 14 h-15 h"],Chant:["vendredi 17 h-18 h"],Violon:[]};
+const $=id=>document.getElementById(id);let cr=null;
+function vue(n){["e1","e2","e3","e4"].forEach((e,k)=>$(e).hidden=k+1!==n);}
+$("v1").onclick=()=>{let bad=false;["p","n","i"].forEach(id=>{const v=!$(id).value.trim();$(id).classList.toggle("rouge",v);bad=bad||v;});
+  if(!$("d").value){$("d").classList.add("rouge");bad=true;}             /* D4 : âge jamais vérifié ; D3 : focus laissé sur le bouton */
+  if(bad)return;vue(2);$("liste").innerHTML="";
+  setTimeout(()=>{$("liste").innerHTML=C[$("i").value].map(c=>`<div class="slot">${c}</div>`).join("");
+    document.querySelectorAll(".slot").forEach(s=>s.onclick=()=>{cr=s.textContent;document.querySelectorAll(".slot").forEach(x=>x.classList.toggle("on",x===s));});},2000);};
+$("r2").onclick=()=>{$("f").reset();vue(1);};                           /* D9 : retour efface tout */
+$("v2").onclick=()=>{if(cr)vue(3);};
+$("envoi").onclick=()=>{if(!$("pa").value||!$("r").checked)return;
+  setTimeout(()=>{$("rc").textContent=`${$("p").value} ${$("n").value} — ${$("i").value}. Merci, à bientôt !`;vue(4);},800);};  /* envoi simulé de 0,8 s, bouton resté actif */   /* D15 : créneau absent du récap */
+</script>
+</body>
+</html>

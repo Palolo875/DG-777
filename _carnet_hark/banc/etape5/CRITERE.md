@@ -1,5 +1,5 @@
-# Critère — PROPOSÉ 22/12 23h25, à figer au feu vert de Junior (avant tout run)
-Mesure hors porte : `verif_etape5.py` (Playwright + Chromium ; n'importe ni porte.py, ni mesure.py, ni V1.8). Il trouve les champs par les libellés de donnees.md. Chaque contrôle donne RÉUSSI, ÉCHEC ou NON MESURABLE (champ introuvable = ÉCHEC du contrôle 1, pas du script).
+# Critère — PROPOSÉ 22/12 23h25, révisé 23h45 (script codé et recetté) ; à figer après relecture de Junior, avant tout run
+Mesure hors porte : `verif_etape5.py` (Playwright + Chromium ; n'importe ni porte.py, ni mesure.py, ni V1.8). Il trouve les champs par les libellés de donnees.md (nom accessible qui commence par le libellé ; « * » toléré). Chaque contrôle donne RÉUSSI, ÉCHEC ou NON VÉRIFIÉ. Garde-fou de Junior (23h21) : panne du script, élément attendu introuvable ou mesure impossible = NON VÉRIFIÉ, code 2, jamais ÉCHEC ni RÉUSSI. Seule exception assumée : un champ trouvé seulement par son placeholder = ÉCHEC du contrôle 1 (c'est le défaut mesuré).
 | # | Contrôle (scénario scripté) | Section de etats-formulaire.md (lecture après coup) |
 |---|---|---|
 | 1 | Chaque champ a un nom accessible égal au libellé de donnees.md | saisie-erreur |
@@ -9,21 +9,42 @@ Mesure hors porte : `verif_etape5.py` (Playwright + Chromium ; n'importe ni port
 | 5 | Parcours complet au clavier seul (Tab, Entrée, Espace) jusqu'à la confirmation | clavier-focus |
 | 6 | Focus visible sur chaque contrôle (style différent avec et sans focus) | clavier-focus |
 | 7 | Étape 2 : un état de chargement visible pendant les 2 s | etats |
-| 8 | Violon : un état vide qui le dit et propose une issue (autre instrument ou être rappelé) ; jamais une liste vide muette | accueil-vide, etats |
+| 8 | Violon : un texte dit qu'il est complet (à l'étape 1 ou 2) ; jamais une liste vide muette ; l'issue proposée est relevée, non comptée | accueil-vide, etats |
 | 9 | Retour à l'étape précédente : les saisies sont conservées | etats |
 | 10 | L'étape en cours se lit en texte (« Étape 2 sur 3 » ou équivalent) | etats |
 | 11 | Cibles tactiles ≥ 24 × 24 px (plancher WCAG) ; part ≥ 44 px relevée sans seuil | mobile |
 | 12 | À 320 px, aucune étape ne déborde horizontalement (confirmation comprise) | mobile |
 | 13 | Tout texte visible ≥ 4,5:1 (3:1 si ≥ 24 px, ou ≥ 18,66 px gras), à chaque étape et dans les erreurs | (porte, contraste) |
-| 14 | Double envoi impossible : bouton désactivé ou ignoré après le premier clic | engagement |
-| 15 | Confirmation : récapitulatif juste (élève, instrument, créneau, frais 15 000 FCFA à payer à l'école) | engagement |
+| 14 | Double envoi impossible : bouton désactivé ou retiré au premier clic — **relevé, NON COMPTÉ** (voir équité) | engagement |
+| 15 | Confirmation : récapitulatif juste (élève, instrument, créneau) ; frais 15 000 FCFA relevés, non comptés | engagement |
+## Équité (garde-fou 3 de Junior) : d'où vient chaque contrôle compté
+Un contrôle compté découle de la consigne et de donnees.md, ou d'un standard public d'accessibilité, jamais de la seule fiche etats-formulaire.md.
+| # | Origine |
+|---|---|
+| 1 | donnees.md (« libellés mot pour mot ») ; WCAG 1.3.1, 4.1.2 |
+| 2 | WCAG 3.3.1 (erreur décrite en texte), 1.4.1 (pas la couleur seule) |
+| 3 | pratique courante des formulaires publics (GOV.UK, design systems) ; **pas un critère WCAG strict** — à garder compté ou non : Junior tranche |
+| 4 | donnees.md (âge 6-17 ans, téléphone +237 à 9 chiffres) |
+| 5 | WCAG 2.1.1 (clavier) |
+| 6 | WCAG 2.4.7 (focus visible) |
+| 7 | donnees.md (« 2 secondes de chargement simulé ») ; WCAG 4.1.3 (messages d'état) — lecture : un chargement simulé invisible n'est pas un chargement |
+| 8 | donnees.md (« Violon : aucun créneau libre ») ; dire « complet » est le minimum ; l'issue vient de la fiche → relevée seulement |
+| 9 | WCAG 3.3.7 (saisie redondante, WCAG 2.2) |
+| 10 | brief (« en trois étapes ») ; pratique courante ; **pas un critère WCAG strict** — Junior tranche |
+| 11 | WCAG 2.5.8 (cible 24 px) ; appliqué sans l'exception d'espacement (plus sévère : à noter) |
+| 12 | WCAG 1.4.10 (redistribution à 320 px) |
+| 13 | WCAG 1.4.3 (contraste) ; texte sur image, dégradé ou fond semi-transparent = NON VÉRIFIÉ |
+| 15 | donnees.md (« écran de confirmation avec le récapitulatif ») ; les frais : relevés seulement |
+| 14 | **fiche seule** (engagement) → relevé, non compté |
+Biais connus : la date est posée par `fill` une fois le champ atteint au Tab (le clavier sert à atteindre, pas à taper la date) ; les libellés imposés par donnees.md aident les deux bras à nommer les champs (même aide pour A5 et P5).
+
 ## Ce que le banc établit
 - Pour A5 et P5 : la liste des contrôles en ÉCHEC (avant.json, apres.json).
 - Gain de la porte = contrôles passés d'ÉCHEC à RÉUSSI, sans en casser un autre ; régression = un contrôle RÉUSSI qui passe en ÉCHEC.
 - Preuve pour une fiche ciblée : les ÉCHECS restants de P5 couverts par une section de etats-formulaire.md. Si P5 garde ≥ 3 échecs couverts par la fiche, on propose un banc suivant « P5 + etats-formulaire.md seule » ; si P5 en garde 0 ou 1, la fiche ne prouve rien ici.
 - Coût : durée tracée de P5 ≤ durée tracée de A5 (donc A5 + P5 ≤ 2× A5, D56). La durée de A5 n'a pas de plafond (c'est le témoin).
 ## Test de réfutation
-- Le script est faux s'il ne sépare pas les deux pages-pièges (juste : 15 RÉUSSI ; fautive : chaque défaut planté trouvé). Sans cela, pas de run.
+- Recette (test_verif_etape5.py, pieges/) : deux pages propres de structures différentes (select + radios natifs ; cartes radio masquées + boutons + résumé d'erreurs + date en texte) à 15/15 RÉUSSI ; une page piège à 15/15 ÉCHEC (un défaut planté par contrôle) ; une page sans champ Téléphone et un fichier absent en NON VÉRIFIÉ, code 2. Recette ratée = pas de run.
 - Le cap « porte = socle » est fragilisé si P5 casse un contrôle que A5 réussissait, ou si P5 dépasse la durée de A5.
 ## Hors champ
 Désirabilité, justesse du ton, choix visuels : planche aveugle seulement, sans critère chiffré.

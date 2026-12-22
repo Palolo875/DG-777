@@ -161,3 +161,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 22h32-22h45 WAT : bras « modèle seul + porte » : critère réussi (4,54 ; 4,61 ; 320 px OK, vérifié hors porte), 3 lignes changées, palette intacte, 10 appels, 59,7 s ; A frais + bras = 1,4×. Planche P/Q, clé locale. banc/etape4/RESULTATS.md.
 - 2026-12-22 23h15 WAT : sauvegarde à la demande de Junior (sauvegarde-hark/ mis à jour, bancs locaux en texte, brief et journal de Hark), tag sauvegarde-2026-12-22-soir. Clé P/Q volontairement hors dépôt jusqu'au verdict.
 - 2026-12-22 23h25 WAT : verdict étape 4 consigné (Q > P aveugle Junior ; P = Q non aveugle) ; cap porte = socle ; proposition étape 5 (formulaire 3 étapes, 15 contrôles hors porte), sans run.
+- 2026-12-22 23h40 WAT : verif_etape5.py + 4 pages de recette ; recette réussie (propres 15/15, piège 15/15 ÉCHEC, pannes code 2) ; CRITERE.md révisé (équité, 14 non compté). Aucun run d'agent.

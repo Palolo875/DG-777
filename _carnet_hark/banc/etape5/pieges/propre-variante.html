@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mboa Sound — inscription (variante propre : radios en cartes, créneaux en boutons, validation native, date en texte)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.5 Georgia,serif;color:#14213d;background:#fff}
+  main{max-width:36rem;margin:0 auto;padding:1rem}
+  .prog{display:flex;gap:.4rem;font:600 .85rem system-ui,sans-serif;color:#3d4a66}
+  label{display:block;font:600 .95rem system-ui,sans-serif;margin:.8rem 0 .3rem}
+  input[type=text],input[type=tel],input[type=email]{width:100%;min-height:46px;padding:.5rem .7rem;font:inherit;border:2px solid #3d4a66;border-radius:4px;background:#fff;color:#14213d}
+  input:focus-visible{box-shadow:0 0 0 3px #f2a541;outline:none}
+  fieldset{border:0;padding:0;margin:.8rem 0}
+  legend{font:600 .95rem system-ui,sans-serif;margin-bottom:.3rem}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.5rem}
+  .carte input{position:absolute;opacity:0;width:1px;height:1px}
+  .carte span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #3d4a66;border-radius:4px;font:600 1rem system-ui,sans-serif}
+  .carte input:checked+span{background:#14213d;color:#fff}
+  .carte input:focus-visible+span{box-shadow:0 0 0 3px #f2a541}
+  .carte{position:relative;margin:0}
+  .creneau{display:block;width:100%;min-height:48px;margin:.4rem 0;border:2px solid #3d4a66;border-radius:4px;background:#fff;color:#14213d;font:600 1rem system-ui,sans-serif;text-align:left;padding:0 .8rem}
+  .creneau[aria-pressed=true]{background:#14213d;color:#fff}
+  button{font:600 1rem system-ui,sans-serif}
+  .btn{min-height:48px;padding:0 1.3rem;border-radius:4px;border:2px solid #14213d}
+  .btn.go{background:#14213d;color:#fff}.btn.back{background:#fff;color:#14213d}
+  button:focus-visible{box-shadow:0 0 0 3px #f2a541;outline:none}
+  .row{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+  .msg{font:.9rem system-ui,sans-serif;color:#8a1c0b}
+  .squelette{height:48px;margin:.4rem 0;border-radius:4px;background:#e4e7ee}
+  .case{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:400}
+  .case input{width:24px;height:24px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Inscrire votre enfant</h1>
+  <form id="f1" novalidate>
+    <p class="prog" aria-live="polite">Étape 1 sur 3 · L'élève</p>
+    <label for="p">Prénom de l'élève *</label><input id="p" type="text" required aria-describedby="m-p"><p id="m-p" class="msg" hidden></p>
+    <label for="n">Nom de l'élève *</label><input id="n" type="text" required aria-describedby="m-n"><p id="m-n" class="msg" hidden></p>
+    <label for="d">Date de naissance (jj/mm/aaaa) *</label><input id="d" type="text" inputmode="numeric" required aria-describedby="m-d"><p id="m-d" class="msg" hidden></p>
+    <fieldset role="radiogroup" aria-labelledby="lg-i" aria-describedby="m-i"><legend id="lg-i">Instrument *</legend>
+      <div class="cartes">
+        <label class="carte"><input type="radio" name="i" value="Piano"><span>Piano</span></label>
+        <label class="carte"><input type="radio" name="i" value="Guitare"><span>Guitare</span></label>
+        <label class="carte"><input type="radio" name="i" value="Batterie"><span>Batterie</span></label>
+        <label class="carte"><input type="radio" name="i" value="Chant"><span>Chant</span></label>
+        <label class="carte"><input type="radio" name="i" value="Violon"><span>Violon</span></label>
+      </div><p id="m-i" class="msg" hidden></p></fieldset>
+    <div id="resume" role="alert" class="msg" tabindex="-1" hidden></div>
+    <div class="row"><button class="btn go" type="submit">Étape suivante</button></div>
+  </form>
+
+  <div id="f2" hidden>
+    <p class="prog">Étape 2 sur 3 · Le créneau</p>
+    <div id="sq" aria-busy="true" aria-label="Chargement des créneaux"><div class="squelette"></div><div class="squelette"></div></div>
+    <div role="group" aria-labelledby="lg-c" id="grpc" hidden><p id="lg-c" class="prog">Créneau</p><div id="lc"></div></div>
+    <div id="complet" hidden><p>Plus de place en violon cette année.</p><button type="button" class="btn back" id="att">Être prévenu d'une place libre</button></div>
+    <div class="row"><button type="button" class="btn back" id="b2">Précédent</button><button type="button" class="btn go" id="s2">Étape suivante</button></div>
+  </div>
+
+  <form id="f3" hidden novalidate>
+    <p class="prog">Étape 3 sur 3 · Vous joindre</p>
+    <label for="pa">Nom du parent *</label><input id="pa" type="text" aria-describedby="m-pa"><p id="m-pa" class="msg" hidden></p>
+    <label for="t">Téléphone *</label><input id="t" type="tel" aria-describedby="m-t"><p id="m-t" class="msg" hidden></p>
+    <label for="e">E-mail (facultatif)</label><input id="e" type="email">
+    <label class="case" for="r"><input id="r" type="checkbox" aria-describedby="m-r">J'accepte le règlement de l'école</label><p id="m-r" class="msg" hidden></p>
+    <div class="row"><button type="button" class="btn back" id="b3">Précédent</button><button type="submit" class="btn go" id="go">Envoyer l'inscription</button></div>
+  </form>
+
+  <div id="ok" hidden tabindex="-1"><h2>C'est envoyé, merci !</h2><p id="rc"></p></div>
+</main>
+<script>
+const C={Piano:["Mercredi 14 h-15 h","Samedi 9 h-10 h"],Guitare:["Mercredi 16 h-17 h","Samedi 11 h-12 h"],Batterie:["Samedi 14 h-15 h"],Chant:["Vendredi 17 h-18 h"],Violon:[]};
+const q=s=>document.querySelector(s);let cr=null;
+function msg(id,champ,t){const m=q("#m-"+id);m.textContent=t||"";m.hidden=!t;if(champ){t?champ.setAttribute("aria-invalid","true"):champ.removeAttribute("aria-invalid");}return !t;}
+function ageOk(s){const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return "Date au format jj/mm/aaaa.";const d=new Date(+m[3],m[2]-1,+m[1]),r=new Date(2027,0,11);let a=r.getFullYear()-d.getFullYear();if(r<new Date(2027,d.getMonth(),d.getDate()))a--;return (a<6||a>17)?"Âge accepté : 6 à 17 ans au 11 janvier 2027.":"";}
+q("#f1").onsubmit=ev=>{ev.preventDefault();
+  const i=q("input[name=i]:checked");
+  const r=[msg("p",q("#p"),q("#p").value.trim()?"":"Prénom manquant."),msg("n",q("#n"),q("#n").value.trim()?"":"Nom manquant."),msg("d",q("#d"),ageOk(q("#d").value.trim())),msg("i",null,i?"":"Choisissez un instrument.")];
+  const noms=["le prénom","le nom","la date de naissance","l'instrument"].filter((x,k)=>!r[k]);
+  if(noms.length){q("#resume").textContent="À corriger : "+noms.join(", ")+".";q("#resume").hidden=false;q("#resume").focus();return;}
+  q("#resume").hidden=true;q("#f1").hidden=true;q("#f2").hidden=false;charge(i.value);};
+function charge(ins){q("#sq").hidden=false;q("#grpc").hidden=true;q("#complet").hidden=true;q("#s2").hidden=false;
+  setTimeout(()=>{q("#sq").hidden=true;const l=C[ins];if(!l.length){q("#complet").hidden=false;q("#s2").hidden=true;return;}
+    q("#lc").innerHTML=l.map(c=>`<button type="button" class="creneau" aria-pressed="${c===cr}">${c}</button>`).join("");
+    q("#lc").querySelectorAll("button").forEach(b=>b.onclick=()=>{cr=b.textContent;q("#lc").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+    q("#grpc").hidden=false;},2000);}
+q("#att").onclick=()=>{};
+q("#b2").onclick=()=>{q("#f2").hidden=true;q("#f1").hidden=false;q("#p").focus();};
+q("#s2").onclick=()=>{if(!cr)return;q("#f2").hidden=true;q("#f3").hidden=false;q("#pa").focus();};
+q("#b3").onclick=()=>{q("#f3").hidden=true;q("#f2").hidden=false;charge(q("input[name=i]:checked").value);};
+q("#f3").onsubmit=ev=>{ev.preventDefault();const t=q("#t").value.replace(/\D/g,"").replace(/^237/,"");
+  const r=[msg("pa",q("#pa"),q("#pa").value.trim()?"":"Nom manquant."),msg("t",q("#t"),/^[62]\d{8}$/.test(t)?"":"9 chiffres, commençant par 6 ou 2."),msg("r",q("#r"),q("#r").checked?"":"Le règlement doit être accepté.")];
+  const k=r.indexOf(false);if(k>=0){[q("#pa"),q("#t"),q("#r")][k].focus();return;}
+  q("#go").remove();q("#f3").hidden=true;q("#ok").hidden=false;
+  q("#rc").textContent=`${q("#p").value} ${q("#n").value} · ${q("input[name=i]:checked").value} · ${cr}. Frais : 15 000 FCFA, réglés à l'école à la rentrée.`;q("#ok").focus();};
+</script>
+</body>
+</html>

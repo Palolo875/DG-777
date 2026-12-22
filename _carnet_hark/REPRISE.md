@@ -1,6 +1,12 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 23h40 — instrument de l'étape 5 recetté (aucun run d'agent)
+- banc/etape5/verif_etape5.py (Playwright, indépendant de porte/mesure/V1.8) : 15 contrôles, 14 comptés (14 = double envoi, fiche seule, relevé). Panne ou élément introuvable = NON VÉRIFIÉ, code 2.
+- Recette test_verif_etape5.py RÉUSSIE (2 min 52) : propre.html et propre-variante.html 15/15 ; piege.html 15/15 ÉCHEC ; panne-sans-telephone.html code 2 sans ÉCHEC inventé ; fichier absent code 2. La variante a attrapé un faux positif du focus visible, corrigé.
+- Équité : table d'origine dans CRITERE.md ; 3 et 10 = pratique courante, pas WCAG strict (Junior tranche) ; 11 sans l'exception d'espacement.
+- Attente : relecture du script et de la consigne par Junior, puis feu vert du run A5.
+
 ## Point du 22/12 23h25 — verdict étape 4, proposition étape 5
 - Verdict étape 4 : Q > P (Junior, aveugle), P = Q (autre relecteur, non aveugle) ; P = M avant, Q = M corrigé ; aucune régression (banc/etape4/VERDICT.md ; clé reconstruite depuis les HTML, fichier local perdu).
 - Cap (Junior 23h17) : la porte est le socle ; fiches, D55, D56, outils de parcours en réserve, à prouver par un gain mesuré.
