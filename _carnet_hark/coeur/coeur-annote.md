@@ -57,7 +57,8 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ## 6. Livrer
 - Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût mesuré par compteur.py contre le témoin, sinon « non mesuré sans témoin », jamais « dans le budget » (D5, ajout Junior 16h25, précisé 20/12 22h, défaut du test de fumée). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
   - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
-- Budget : coût relatif au modèle seul, LITE ≤1,2× provisoire (D5 amendé 18h31), STANDARD ≤1,5×, DIRECTION ≤2-3× si le rendu gagne. (D5)
+- Budget : coût relatif au modèle seul, LITE ≤1,2× provisoire (D5 amendé 18h31), STANDARD ≤2× la durée du témoin, appels et octets à côté (D56, 22/12, amende D5), DIRECTION ≤2-3× si le rendu gagne. (D5, D56)
+- Plancher de désirabilité hors LITE : 2-3 références lues ou absence + raison ; typo notée avec raison ; capture regardée, un constat ; traces dans traces.md, existence vérifiée par controle.py. (D55)
   - Évite : Run 26 ≈ 18× les tours du modèle seul.
 
 ---

@@ -22,7 +22,7 @@ def essai(outil, panne):
         for nom, code in BON.items():
             corps = PANNES[panne].replace("{entete}", ENTETE[nom]) if nom == outil else code
             (d / nom).write_text(f"import sys, pathlib\npathlib.Path({str(trace)!r}).write_text(' '.join(sys.argv[1:])) if {nom == 'porte.py'} else None\n{corps}\n")
-        r = subprocess.run([sys.executable, str(ICI / "controle.py"), "page.html", "--mode", "app", "--ref", "https://exemple.org"],
+        r = subprocess.run([sys.executable, str(ICI / "controle.py"), "page.html", "--mode", "app", "--ref", "https://exemple.org", "--traces", str(ICI / "fixtures" / "traces" / "complete.md")],
                            capture_output=True, text=True, env={**os.environ, "DG_CONTROLE_OUTILS": str(d)})
         out = r.stdout + r.stderr
         args_porte = trace.read_text() if trace.exists() else ""
@@ -41,7 +41,7 @@ def temoin():
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         for nom, code in BON.items(): (d / nom).write_text(code + "\n")
-        r = subprocess.run([sys.executable, str(ICI / "controle.py"), "page.html", "--mode", "app", "--ref", "https://exemple.org"],
+        r = subprocess.run([sys.executable, str(ICI / "controle.py"), "page.html", "--mode", "app", "--ref", "https://exemple.org", "--traces", str(ICI / "fixtures" / "traces" / "complete.md")],
                            capture_output=True, text=True, env={**os.environ, "DG_CONTROLE_OUTILS": str(d)})
     return [] if r.returncode == 0 and "porte sans bloquant" in r.stdout else [f"témoin sain : code {r.returncode}"]
 

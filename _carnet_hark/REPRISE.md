@@ -1,5 +1,12 @@
-# REPRISE — DG amélioré (état au 22/12/2026 04h35 WAT)
+# REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
+
+## Point du 22/12 15h10 — D55, D56, étape 1 (sans run)
+- D55 plancher de désirabilité (hors LITE) : traces.md (Références / Typo / Capture), existence vérifiée par controle.py (`--niveau`, `--traces`) ; manquante sans explication = bloquant ; absence annoncée = passe, affichée. Tests : coeur/outils/test_controle_traces.py 15/15 (fixtures/traces/), test_controle_pannes.py 9/9, branchés dans preparer.sh.
+- D56 coût : STANDARD ≤ 2× la durée du témoin (compteur.py : durée bloquante, tours/appels/octets en contrôle ; « ÉCHEC SUR LE COÛT (D56) »). Remesure B (2,4 / 1,2 min) = 2,00× pile, à la limite.
+- Cœur 6 998 o (raccourcis listés dans journal-projet 22/12 15h10) ; MODE-EMPLOI 1 021 o.
+- En attente : contre-relecture de Junior, puis feu vert pour l'étape 2 (un seul run de B, consigne étape 2 mot pour mot, web autorisé, même traceur ; planche A / B étape 2 / nouveau B mélangée ; clé après verdicts ; au-delà de 2× : « échec sur le coût »).
+- Remesure B (c313585, 09h43) : 9 appels, 2,4 min, 0 référence lue (consigne du harnais), capture non regardée ; biais dans banc/etape2/remesure-B/RESULTATS.md.
 
 ## Point du 22/12 04h35 — banc étape 2
 - Fait (03h35-03h41) : 1 brief (Run 26, STANDARD) + données identiques (banc/etape2/donnees.md : Douala, FCFA, Aïcha et Serge), 2 bras, sous-agents Hark, traceur t.sh. Résultats : banc/etape2/RESULTATS.md ; planches et pages anonymes dans banc/etape2/ ; dossiers A/ et B/ après levée de l'aveugle.
@@ -14,7 +21,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 1. `git fetch && git checkout carnet-hark` ; lire ce fichier puis `journal-projet.md` (fin).
 2. V1.8 de référence : R2026-11-25k, zip sur la branche `claude/chat-session-bfv0no` → dézipper dans /tmp/v18z (symlink /tmp/v18).
 3. Contrôles : `python3 coeur/outils/fiches.py` (0 défaut), `python3 coeur/outils/couverture.py` (61/61 + 3 redirections, code 0), `bash preparer.sh <dossier>` (s'arrête si convergence.md manque).
-4. État : décisions D0–D54 (`carte/decisions.md`) ; 12/12 fiches closes (`coeur/fiches/`) ; cœur `coeur/SKILL.md` 6 996 o (plafond 7 Ko) ; index rebranché FICHE#section ; routage 6/6 ; porte.py 5.4 (320 px bloquant) ; refs.py brouillon 4 + `coeur/convergence.md` [VEILLE 2026-12], échéance 2027-04 ; accent_terre resserré (a892ade).
+4. État : décisions D0–D56 (`carte/decisions.md`) ; 12/12 fiches closes (`coeur/fiches/`) ; cœur `coeur/SKILL.md` 6 996 o (plafond 7 Ko) ; index rebranché FICHE#section ; routage 6/6 ; porte.py 5.4 (320 px bloquant) ; refs.py brouillon 4 + `coeur/convergence.md` [VEILLE 2026-12], échéance 2027-04 ; accent_terre resserré (a892ade).
 5. Ouvert : routage à re-tester (6 cas, sur demande) ; proposition STANDARD → 1,5× à trancher (carte/proposition-standard-1-5x.md) ; remesure du bras B seul après corrections, sur feu vert.
 6. Règles : un lot à la fois, Junior tranche, pas de push ni de run sans feu vert, ne jamais toucher main ni ouvrir Carnet_de_gout.md.
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compteur d'appels : coût réel du run face au budget D5. Brouillon 1, 2026-12-20.
 
-D5 : coût relatif au modèle seul (témoin) — LITE ~1× (lu ≤ 1,2×), STANDARD ≤ 1,5×, DIRECTION ≤ 3×.
+D5 : coût relatif au modèle seul (témoin) — LITE ~1× (lu ≤ 1,2×), DIRECTION ≤ 3× : bloquant sur tours ou appels.
+D56 (22/12, amende D5) : STANDARD ≤ 2× la DURÉE du témoin, mêmes conditions ; tours, appels et octets affichés à côté, à titre de contrôle.
 Compte sur la trace réelle, jamais sur une estimation de l'agent :
   - tours   = réponses distinctes du modèle (message.id ; Claude Code coupe une réponse en plusieurs lignes) ;
   - appels  = blocs tool_use ;
@@ -13,13 +14,15 @@ Appelable en cours de run : il dit combien de tours restent avant dépassement.
 
 Usage : compteur.py [RUN.jsonl] --mode lite|standard|direction (--temoin T.jsonl | --temoin-tours N [--temoin-appels N] [--temoin-minutes M])
                     [--tours N --appels N --minutes M]
-Code : 0 dans le budget ; 1 DÉPASSEMENT (tours ou appels) ; 2 NON VÉRIFIÉ (trace illisible ou témoin absent).
+                    [--octets N --temoin-octets N]
+Code : 0 dans le budget ; 1 DÉPASSEMENT (tours ou appels ; en STANDARD : durée) ; 2 NON VÉRIFIÉ (trace illisible ou témoin absent).
 """
 import argparse, json, math, sys
 from datetime import datetime
 from pathlib import Path
 
-BUDGET = {"lite": 1.2, "standard": 1.5, "direction": 3.0}
+BUDGET = {"lite": 1.2, "standard": 2.0, "direction": 3.0}
+BLOQUE = {"lite": ("tours", "appels"), "standard": ("minutes",), "direction": ("tours", "appels")}
 
 
 def date(t):
@@ -74,19 +77,21 @@ def main():
     ap.add_argument("--tours", type=int)
     ap.add_argument("--appels", type=int)
     ap.add_argument("--minutes", type=float)
+    ap.add_argument("--octets", type=int, help="octets lus et écrits du run (contrôle, jamais bloquant)")
+    ap.add_argument("--temoin-octets", type=int)
     a = ap.parse_args()
     plafond = BUDGET[a.mode]
 
     try:
         if a.trace:
             run, source = lire_trace(a.trace), "trace"
-        elif a.tours is not None or a.appels is not None:
+        elif a.tours is not None or a.appels is not None or a.minutes is not None:
             run, source = {"tours": a.tours, "appels": a.appels, "minutes": a.minutes, "cache": None}, "déclaré"
         else:
             raise ValueError("ni trace ni chiffres du run")
         if a.temoin:
             tem = lire_trace(a.temoin)
-        elif a.temoin_tours or a.temoin_appels:
+        elif a.temoin_tours or a.temoin_appels or a.temoin_minutes:
             tem = {"tours": a.temoin_tours, "appels": a.temoin_appels, "minutes": a.temoin_minutes, "cache": None}
         else:
             raise ValueError("témoin absent (modèle seul) : pas de coût relatif possible")
@@ -94,35 +99,39 @@ def main():
         print(f"COMPTEUR : {exc}. NON VÉRIFIÉ.")
         return 2
 
-    print(f"COMPTEUR · mode {a.mode.upper()} · plafond D5 {plafond}× le modèle seul · run {source}")
+    critere = "durée (D56)" if a.mode == "standard" else "tours ou appels (D5)"
+    print(f"COMPTEUR · mode {a.mode.upper()} · plafond {plafond}× le modèle seul sur {critere} · run {source}")
+    run["octets"], tem["octets"] = a.octets, a.temoin_octets
     depasse, compares = [], 0
-    for k, unite in (("tours", ""), ("appels", ""), ("minutes", " min")):
+    for k, unite in (("tours", ""), ("appels", ""), ("minutes", " min"), ("octets", " o")):
         r, t = run.get(k), tem.get(k)
         if r is None or not t:
-            print(f"- {k} : run {fmt(r, unite)}, témoin {fmt(t, unite)} → NON VÉRIFIÉ")
+            if k != "octets" or r is not None or t:
+                print(f"- {k} : run {fmt(r, unite)}, témoin {fmt(t, unite)} → NON VÉRIFIÉ" + ("  (critère D56 : durée)" if k in BLOQUE[a.mode] else ""))
             continue
         ratio = r / t
         ligne = f"- {k} : run {fmt(r, unite)}, témoin {fmt(t, unite)} → {ratio:.2f}×"
-        if k in ("tours", "appels"):
+        if k in BLOQUE[a.mode]:
             compares += 1
             if ratio > plafond:
                 depasse.append(f"{k} {ratio:.1f}×")
                 ligne += f"  DÉPASSEMENT (plafond {plafond}×)"
             else:
-                ligne += f"  reste {math.floor(t * plafond) - r} {k} avant le plafond"
+                reste = t * plafond - r
+                ligne += f"  reste {reste:.1f} min avant le plafond" if k == "minutes" else f"  reste {math.floor(reste)} {k} avant le plafond"
         else:
-            ligne += "  (indicatif, non bloquant)"
+            ligne += "  (contrôle, non bloquant)"
         print(ligne)
     if run.get("cache"):
         print(f"- cache lu : {fmt(run['cache'])} jetons" + (f" (témoin {fmt(tem['cache'])})" if tem.get("cache") else ""))
     if not compares:
-        print("NON VÉRIFIÉ : ni tours ni appels comparables.")
+        print("NON VÉRIFIÉ : " + ("durée non comparable (D56)." if a.mode == "standard" else "ni tours ni appels comparables."))
         return 2
     if depasse:
-        print(f"DÉPASSEMENT D5 : {', '.join(depasse)}. À écrire en tête du checkpoint (coût), "
+        print(("ÉCHEC SUR LE COÛT (D56) : " if a.mode == "standard" else "DÉPASSEMENT D5 : ") + f"{', '.join(depasse)}. À écrire en tête du checkpoint (coût), "
               f"et en {a.mode.upper()} : arrêter les passes facultatives, livrer avec ce qui est vérifié.")
         return 1
-    print("Dans le budget D5.")
+    print("Dans le budget " + ("D56." if a.mode == "standard" else "D5."))
     return 0
 
 

@@ -182,3 +182,4 @@ Sources : cible docs/01 EX-01..20 ; dépôt claude/suivi/Pistes_innovantes.md (P
 ## Cœur — brouillon 1.2 figé pour test (20/12 16h27)
 - D3 aligné ; NON RÉSOLU après 3 tours ; budget dépassé signalé ; accents sans rôle déclaré ; habitude datée 12-2026.
 - Suivant : outillage 3 → 2 → 1 → 4 → 5, premier test sur mini-run-01.
+- 22/12 15h10 : D55 (plancher de désirabilité : références, typo, capture tracées) et D56 (STANDARD ≤ 2× la durée du témoin) consignées ; étape 1 outillée sans run, en attente de contre-relecture.

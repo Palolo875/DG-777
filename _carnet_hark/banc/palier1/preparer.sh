@@ -43,5 +43,6 @@ bad=[m.group(0) for m in re.finditer(r"([a-z0-9-]+)#([a-z0-9-]+)",t) if m.group(
 print("renvois de l'index :", "OK" if not bad else "MANQUANTS "+", ".join(bad)); sys.exit(1 if bad else 0)
 PY
 python3 "$RACINE/_carnet_hark/coeur/outils/test_controle_pannes.py" >/dev/null || { echo "controle.py : test de panne en échec : ARRÊT"; exit 1; }
+python3 "$RACINE/_carnet_hark/coeur/outils/test_controle_traces.py" >/dev/null || { echo "controle.py : test des traces D55 en échec : ARRÊT"; exit 1; }
 python3 "$SKILL/scripts/verif_mode_emploi.py" "$SKILL/scripts" || { echo "MODE-EMPLOI.md désynchronisé : ARRÊT"; exit 1; }
 echo "Prêt : agent dans $BASE/dg-run (vide sauf .claude/ et livrable/), skill dans $SKILL"
