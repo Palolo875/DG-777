@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre budget — accueil</title>
+<style>
+  :root{
+    --fond:#EEF2F1; --surface:#FFFFFF; --encre:#14201C; --doux:#4F5C57; --trait:#D5DDDA;
+    --marque:#0E5E52; --marque-clair:#DCEDE9;
+    --aicha:#7A3FB0; --serge:#B85A00; --commun:#3B6EA8;
+    --ok:#1F7A3A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#C9D2CF}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--encre);background:var(--fond);
+    max-width:430px;margin:0 auto;min-height:100vh;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;padding-bottom:104px}
+  .num{font-variant-numeric:tabular-nums}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
+  .foyer{display:flex;align-items:center;gap:10px}
+  .avatars{display:flex}
+  .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;border:2px solid var(--fond)}
+  .av + .av{margin-left:-8px}
+  .av.a{background:var(--aicha)} .av.s{background:var(--serge)}
+  .foyer p{font-size:13px;color:var(--doux)}
+  .titre-foyer{font-size:15px;font-weight:700;color:var(--encre)}
+  .icone-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--trait);background:var(--surface);display:grid;place-items:center;color:var(--encre);cursor:pointer}
+  main{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+
+  .solde{background:var(--marque);color:#fff;border-radius:20px;padding:20px}
+  .solde .lib{font-size:13px;opacity:.9}
+  .solde .montant{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
+  .solde .montant small{font-size:18px;font-weight:600;letter-spacing:0}
+  .solde .sous{font-size:13px;opacity:.9}
+  .jauge{height:10px;border-radius:5px;background:rgba(255,255,255,.25);margin:16px 0 8px;position:relative;overflow:hidden}
+  .jauge i{position:absolute;left:0;top:0;bottom:0;width:69.4%;background:#fff;border-radius:5px}
+  .jauge b{position:absolute;top:0;bottom:0;left:71%;width:2px;background:#FFD7A0}
+  .legende{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;opacity:.92;gap:8px}
+  .rythme{margin-top:12px;border-top:1px solid rgba(255,255,255,.3);padding-top:12px;font-size:13px}
+
+  .carte{background:var(--surface);border-radius:20px;padding:16px}
+  .tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px}
+  h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .lien{font-size:13px;color:var(--marque);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;margin:-12px -4px}
+
+  .postes{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .poste .ligne{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:15px}
+  .poste .barre{height:6px;border-radius:3px;background:var(--marque-clair);margin-top:6px;overflow:hidden}
+  .poste .barre i{display:block;height:100%;background:var(--marque);border-radius:3px}
+
+  .depenses{list-style:none}
+  .dep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--trait);min-height:56px}
+  .dep:first-child{border-top:0;padding-top:0}
+  .pastille{width:10px;height:10px;border-radius:50%;flex:none}
+  .dep .txt{flex:1;min-width:0}
+  .dep .txt strong{display:block;font-weight:600;font-size:15px}
+  .dep .txt span{font-size:13px;color:var(--doux)}
+  .dep .m{font-weight:600;font-size:15px}
+
+  .revenus{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rev{background:var(--fond);border-radius:12px;padding:12px}
+  .rev span{font-size:13px;color:var(--doux);display:flex;align-items:center;gap:6px}
+  .rev strong{font-size:15px;font-weight:700}
+  .total-rev{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--doux)}
+
+  .epargne .barre{height:10px;border-radius:5px;background:var(--marque-clair);overflow:hidden;margin:10px 0 8px}
+  .epargne .barre i{display:block;height:100%;width:41%;background:var(--marque);border-radius:5px}
+  .epargne .grand{font-size:18px;font-weight:700}
+  .epargne p{font-size:13px;color:var(--doux)}
+
+  .note-ex{font-size:12px;color:var(--doux);text-align:center;padding:8px 16px 0}
+
+  .ajouter{min-width:56px;flex:1;min-height:48px;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--encre);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+  .ajouter .plus{width:44px;height:32px;border-radius:16px;background:var(--encre);color:#fff;display:grid;place-items:center}
+  nav{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:var(--surface);border-top:1px solid var(--trait);display:flex;justify-content:space-around;padding:6px 4px 10px}
+  nav a{min-width:56px;flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--doux);text-decoration:none}
+  nav a[aria-current]{color:var(--marque);font-weight:700}
+  nav svg,.icone-btn svg{width:22px;height:22px}
+  :focus-visible{outline:3px solid var(--commun);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="foyer">
+    <div class="avatars" aria-hidden="true"><span class="av a" data-accent-role="personne">A</span><span class="av s" data-accent-role="personne">S</span></div>
+    <div><h1 class="titre-foyer">Aïcha et Serge</h1><p>Décembre 2026, au 22/12</p></div>
+  </div>
+  <button class="icone-btn" type="button" aria-label="Notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="solde" aria-labelledby="t-solde" data-accent-role="marque">
+    <p class="lib" id="t-solde">Reste à dépenser ce mois, budget commun</p>
+    <p class="montant num">137&nbsp;500 <small>FCFA</small></p>
+    <p class="sous">sur un budget de <span class="num">450&nbsp;000 FCFA</span></p>
+    <div class="jauge" role="img" aria-label="Dépensé : 69 % du budget ; 71 % du mois écoulé"><i></i><b data-accent-role="donnee"></b></div>
+    <div class="legende"><span>Dépensé <span class="num">312&nbsp;500 FCFA</span> (69&nbsp;%)</span><span>Mois écoulé 71&nbsp;%</span></div>
+    <p class="rythme">Encore 10 jours, aujourd’hui compris : environ <strong class="num">13&nbsp;750 FCFA par jour</strong> pour finir le mois dans le budget.</p>
+  </section>
+
+  <section class="carte" aria-labelledby="t-dep">
+    <div class="tete"><h2 id="t-dep">Dernières dépenses</h2><a class="lien" href="#" data-accent-role="marque">Tout voir</a></div>
+    <ul class="depenses">
+      <li class="dep"><span class="pastille" style="background:var(--aicha)" data-accent-role="personne"></span><div class="txt"><strong>Marché Sandaga</strong><span>Aïcha, courses, 21/12</span></div><span class="m num">−12&nbsp;500</span></li>
+      <li class="dep"><span class="pastille" style="background:var(--serge)" data-accent-role="personne"></span><div class="txt"><strong>Taxi</strong><span>Serge, transport, 20/12</span></div><span class="m num">−3&nbsp;000</span></li>
+      <li class="dep"><span class="pastille" style="background:var(--serge)" data-accent-role="personne"></span><div class="txt"><strong>Facture ENEO</strong><span>Serge, électricité et eau, 19/12</span></div><span class="m num">−24&nbsp;000</span></li>
+      <li class="dep"><span class="pastille" style="background:var(--commun)" data-accent-role="personne"></span><div class="txt"><strong>Restaurant</strong><span>Commun, sorties, 18/12</span></div><span class="m num">−18&nbsp;000</span></li>
+    </ul>
+  </section>
+
+  <section class="carte" aria-labelledby="t-postes">
+    <div class="tete"><h2 id="t-postes">Où part l’argent</h2><span class="num" style="font-size:13px;color:var(--doux)">312&nbsp;500 FCFA</span></div>
+    <ul class="postes">
+      <li class="poste"><div class="ligne"><span>Loyer</span><span class="num">150&nbsp;000</span></div><div class="barre"><i style="width:48%" data-accent-role="donnee"></i></div></li>
+      <li class="poste"><div class="ligne"><span>Courses</span><span class="num">78&nbsp;000</span></div><div class="barre"><i style="width:25%" data-accent-role="donnee"></i></div></li>
+      <li class="poste"><div class="ligne"><span>Transport</span><span class="num">32&nbsp;500</span></div><div class="barre"><i style="width:10.4%" data-accent-role="donnee"></i></div></li>
+      <li class="poste"><div class="ligne"><span>Électricité et eau</span><span class="num">24&nbsp;000</span></div><div class="barre"><i style="width:7.7%" data-accent-role="donnee"></i></div></li>
+      <li class="poste"><div class="ligne"><span>Sorties</span><span class="num">18&nbsp;000</span></div><div class="barre"><i style="width:5.8%" data-accent-role="donnee"></i></div></li>
+      <li class="poste"><div class="ligne"><span>Téléphone et internet</span><span class="num">10&nbsp;000</span></div><div class="barre"><i style="width:3.2%" data-accent-role="donnee"></i></div></li>
+    </ul>
+  </section>
+
+  <section class="carte epargne" aria-labelledby="t-ep">
+    <div class="tete"><h2 id="t-ep">Épargne commune</h2><span style="font-size:13px;color:var(--doux)">objectif juin 2027</span></div>
+    <p class="grand num">410&nbsp;000 <span style="font-weight:500;color:var(--doux);font-size:15px">/ 1&nbsp;000&nbsp;000 FCFA</span></p>
+    <div class="barre" role="img" aria-label="41 % de l’objectif"><i data-accent-role="donnee"></i></div>
+    <p>41 % atteint ; il reste <span class="num">590&nbsp;000 FCFA</span> à mettre de côté.</p>
+  </section>
+
+  <section class="carte" aria-labelledby="t-rev">
+    <div class="tete"><h2 id="t-rev">Revenus du mois</h2></div>
+    <div class="revenus">
+      <div class="rev"><span><i class="pastille" style="background:var(--aicha)" data-accent-role="personne"></i>Aïcha</span><strong class="num">340&nbsp;000</strong></div>
+      <div class="rev"><span><i class="pastille" style="background:var(--serge)" data-accent-role="personne"></i>Serge</span><strong class="num">280&nbsp;000</strong></div>
+    </div>
+    <div class="total-rev"><span>Total du foyer</span><span class="num">620&nbsp;000 FCFA</span></div>
+  </section>
+
+  <p class="note-ex">Données d’exemple, montants en FCFA</p>
+</main>
+
+
+<nav aria-label="Navigation principale">
+  <a href="#" aria-current="page" data-accent-role="marque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Dépenses</a>
+  <button class="ajouter" type="button" aria-label="Ajouter une dépense"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Ajouter</button>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>Épargne</a>
+</nav>
+</body>
+</html>
