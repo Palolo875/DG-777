@@ -18,3 +18,28 @@ aveugle/X.html, Y.html, Z.html ; planche-premier.png (390 × 844), planche-page.
 Bras : A (modèle seul, étape 2), B étape 2 (1806e58), nouveau B (étape 3). Aucune correction entre le run et les verdicts.
 
 ## Relevés du nouveau B (références lues, police, constat sur capture) : poussés avec la clé, après le verdict (ils révèlent le bras).
+
+## Verdict de Junior (2026-12-22 15h40, aveugle) : Z > Y > X — clé levée
+**Clé : X = A (modèle seul, étape 2) ; Y = B étape 2 (1806e58) ; Z = nouveau B (étape 3).** Donc nouveau B > B étape 2 > A.
+- Z : composition la plus sobre (moins de boîtes dans des boîtes), jauge hachurée Dépensé 69 % | Aujourd'hui, 22 déc. | Reste 31 % = vraie signature et information ; aucun masquage ; filtres Tous/Aïcha/Serge/Commun, projection 440 300 (estimation), mention des données d'exemple. Perfectible : 9 jours restants (hors aujourd'hui) à préciser face aux 10 de X/Y ; revenus sans barre de répartition ; pastilles A/S pastel peu contrastées ; typo propre mais neutre.
+- Y : bon fond produit, mais bouton flottant qui masque 78 000 (Courses).
+- X : chaleureux mais générique (crème, carte vert foncé, ambre, emojis), sans mention fictive, sans rythme du mois, « 307 500 » sans FCFA.
+- Coût : progrès visuel net, échec sur le coût franc (6,5× la durée).
+
+## Relevés du nouveau B
+- Références lues : 3 (Honeydue, Spendee, Splitwise ; pages App Store, écrans lus sur les captures officielles via l'API iTunes Lookup ; parcours.py references a expiré sur apps.apple.com). Limite : refs.py a mesuré la page web de l'App Store, pas les écrans.
+- Police : Figtree 500/700, comparée à Manrope et IBM Plex Sans sur le vrai titre et « 137 500 FCFA », intégrée en data: (OFL).
+- Constat sur capture : la légende « Aujourd'hui, 22 » chevauchait « Reste 31 % » ; bloc épargne sans marge interne ; corrigés et revérifiés.
+- Contrôle : 2 tours, 0 bloquant au final, 1 alerte (5 axes au premier écran) → 1 contre-version écrite. Traces D55 complètes. Œil séparé déclenché au tour 1 (2 alertes), mené par le même agent (oeil.py a produit les images ; pas d'agent neuf) : séparation partielle.
+
+## Où partent les 7,85 min (trace t.sh : 194 s d'exécution, 277 s entre les commandes = réflexion et écriture du modèle)
+| Poste | Commandes | ≈ durée | Part |
+|---|---|---|---|
+| Références (dont parcours.py references expiré : 91 s d'exécution) | 4-7 + lecture des images | ≈ 138 s | 29 % |
+| Captures, controle.py ×2 (≈ 33 s chacun), retouches | 12-16, 20 | ≈ 117 s | 25 % |
+| Écriture du HTML (hors traceur) | avant 11 | ≈ 88 s | 19 % |
+| Œil séparé (oeil.py 15 s + critique par le même agent) | 17-19 | ≈ 60 s | 13 % |
+| Checkpoint | 21 | ≈ 38 s | 8 % |
+| Typo (3 polices intégrées, comparaison) | 8-10 | ≈ 19 s | 4 % |
+| Lecture de la skill, fiches, aides | 1-3 | ≈ 7 s | 2 % |
+Pistes (à trancher, aucune correction faite) : délai court sur parcours.py references (91 s perdus sur une page qui ne se lit pas) ; œil séparé par le même agent = coût sans indépendance ; controle.py ≈ 33 s par tour. Un témoin A frais dans les mêmes conditions (web autorisé) reste à mesurer : le 1,2 min date de l'étape 2.

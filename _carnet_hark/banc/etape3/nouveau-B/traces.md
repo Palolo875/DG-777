@@ -1,0 +1,3 @@
+Références : https://apps.apple.com/us/app/honeydue-couples-finance/id1157633945 ; https://apps.apple.com/us/app/spendee-budget-expenses/id635861140 ; https://apps.apple.com/us/app/splitwise/id458023433
+Typo : Figtree 500/700 — comparée à Manrope et IBM Plex Sans sur « Notre budget de décembre » et « 137 500 FCFA » à 390 px : Figtree, ronde et ouverte, donne le ton d’un couple sans perdre la netteté des chiffres ; Plex plus serrée mais mécanique, Manrope trop large en chiffres tabulaires.
+Capture : capture-390-premier-ecran.png — au 1er rendu, la légende « Aujourd’hui, 22 » chevauchait « Reste 31 % » et le bloc épargne n’avait pas de marge interne : corrigés, revérifiés sur la 2e capture ; « FCFA » ne se coupe plus de son nombre.

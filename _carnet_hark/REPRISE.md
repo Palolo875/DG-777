@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 15h50 — banc étape 3
+- Un run du nouveau B (consigne reconstruite, web autorisé) : verdict aveugle Z > Y > X, soit nouveau B > B étape 2 > A. Coût : 7,85 min / 1,2 min = 6,5× → échec sur le coût (conditions approchées). Répartition : références 29 % (91 s perdus sur parcours.py references), captures et contrôle 25 %, HTML 19 %, œil séparé par le même agent 13 %. Détail : banc/etape3/RESULTATS.md. Ouvert : pistes de coût à trancher ; témoin A frais web autorisé.
+
 ## Point du 22/12 15h10 — D55, D56, étape 1 (sans run)
 - D55 plancher de désirabilité (hors LITE) : traces.md (Références / Typo / Capture), existence vérifiée par controle.py (`--niveau`, `--traces`) ; manquante sans explication = bloquant ; absence annoncée = passe, affichée. Tests : coeur/outils/test_controle_traces.py 15/15 (fixtures/traces/), test_controle_pannes.py 9/9, branchés dans preparer.sh.
 - D56 coût : STANDARD ≤ 2× la durée du témoin (compteur.py : durée bloquante, tours/appels/octets en contrôle ; « ÉCHEC SUR LE COÛT (D56) »). Remesure B (2,4 / 1,2 min) = 2,00× pile, à la limite.
