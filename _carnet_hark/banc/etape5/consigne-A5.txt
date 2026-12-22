@@ -1,4 +1,4 @@
-CONSIGNE A5 (modèle seul) — PROPOSÉE 22/12 23h25, à figer au feu vert. Calquée mot pour mot sur consigne-temoin-A.txt (étape 3), brief et dossier changés.
+CONSIGNE A5 (modèle seul) — FIGÉE 22/12 23h55 WAT (feu vert de Junior 23h42, après recette réussie). Calquée mot pour mot sur consigne-temoin-A.txt (étape 3), brief et dossier changés. Biais noté : Playwright déjà installé dans le bac à sable (A frais l avait installé lui-même).
 ---
 Tu travailles dans /workspace/work/a5/dg-run.
 Passe chaque commande shell par le traceur : bash /workspace/work/a5/dg-run/t.sh 'TA COMMANDE'.

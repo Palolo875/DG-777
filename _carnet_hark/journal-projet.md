@@ -162,3 +162,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 23h15 WAT : sauvegarde à la demande de Junior (sauvegarde-hark/ mis à jour, bancs locaux en texte, brief et journal de Hark), tag sauvegarde-2026-12-22-soir. Clé P/Q volontairement hors dépôt jusqu'au verdict.
 - 2026-12-22 23h25 WAT : verdict étape 4 consigné (Q > P aveugle Junior ; P = Q non aveugle) ; cap porte = socle ; proposition étape 5 (formulaire 3 étapes, 15 contrôles hors porte), sans run.
 - 2026-12-22 23h40 WAT : verif_etape5.py + 4 pages de recette ; recette réussie (propres 15/15, piège 15/15 ÉCHEC, pannes code 2) ; CRITERE.md révisé (équité, 14 non compté). Aucun run d'agent.
+- 2026-12-22 23h55 WAT : 3 et 10 en relevé (12 comptés) ; #3 focus réel exigé, résumé sans champs ; #10 texte « étape n sur 3 » ou court isolé, aria-current visible, étapes 1-3 ; page faux-positifs ; recette réussie ; consignes A5/P5 figées.

@@ -4,7 +4,7 @@ N'importe rien de porte.py, mesure.py, controle.py ni de V1.8. Playwright + Chro
 Usage : verif_etape5.py PAGE.html [--json SORTIE]
 Statuts par contrôle : RÉUSSI, ÉCHEC, NON VÉRIFIÉ (panne, élément attendu introuvable, mesure impossible).
 Code de sortie : 2 si un contrôle compté est NON VÉRIFIÉ (ou page illisible), sinon 1 si un ÉCHEC, sinon 0.
-Le contrôle 14 (double envoi) est relevé mais NON COMPTÉ : il ne découle que de la fiche (voir CRITERE.md, équité)."""
+Contrôles 3, 10 et 14 relevés mais NON COMPTÉS (Junior 22/12 23h42 : ni donnees.md ni WCAG strict ; voir CRITERE.md, équité). Score = 12 contrôles."""
 import json, re, sys, time, traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -294,7 +294,11 @@ def c2_c3_erreurs(page):
         const bloc = e.closest('label,fieldset,.champ,.field,div'); 
         return {invalid: e.getAttribute('aria-invalid'), lie, natif: !e.validity.valid && !!e.validationMessage, msg: e.validationMessage,
                 bloc: bloc ? bloc.innerText : '', actif: document.activeElement === e,
-                actifInfo: document.activeElement ? (document.activeElement.getAttribute('role') || document.activeElement.tagName) + ':' + (document.activeElement.innerText || '').slice(0, 60) : ''}; }""")
+                actifInfo: document.activeElement ? (document.activeElement.getAttribute('role') || document.activeElement.tagName) + ':' + (document.activeElement.innerText || '').slice(0, 60) : '',
+                actifTag: document.activeElement ? document.activeElement.tagName.toLowerCase() : '',
+                actifRole: document.activeElement ? (document.activeElement.getAttribute('role') || '') : '',
+                actifTexte: document.activeElement ? (document.activeElement.innerText || '') : '',
+                actifChamps: document.activeElement ? document.activeElement.querySelectorAll('input,select,textarea').length : 0}; }""")
     apres = page.evaluate(JS_TEXTE_VISIBLE)
     nouveau = [l for l in apres.splitlines() if l.strip() and l not in avant.splitlines()]
     pres_du_champ = [l for l in nouveau if l.strip() and l.strip() in info["bloc"]]
@@ -311,9 +315,15 @@ def c2_c3_erreurs(page):
         r2 = ("ÉCHEC", "texte d'erreur non relié au champ : " + nouveau[0][:40])
     else:
         r2 = ("ÉCHEC", "aucun message en texte (couleur seule ou rien)")
-    if info["actif"] or info["natif"]:
+    # focus réel exigé (plus de validation native sans focus) ; résumé = élément non champ, non libellé,
+    # dont le texte contient une ligne d'erreur apparue après l'envoi (pas un simple conteneur ni « Prénom (obligatoire) »)
+    resume = (info["actifTag"] not in ("input", "select", "textarea", "label", "body", "button", "form", "main", "section")
+              and info["actifChamps"] == 0          # un résumé ne contient pas les champs (sinon : simple conteneur)
+              and any(l.strip() and l.strip() in info["actifTexte"] for l in nouveau)
+              and len(info["actifTexte"]) < 400)
+    if info["actif"]:
         r3 = ("RÉUSSI", "focus sur le premier champ fautif")
-    elif re.search(r"erreur|corrig|oblig|prénom", info["actifInfo"], re.I):
+    elif resume:
         r3 = ("RÉUSSI", "focus sur le résumé d'erreurs")
     else:
         r3 = ("ÉCHEC", "focus ailleurs : " + info["actifInfo"][:40])
@@ -502,15 +512,30 @@ def c9_retour(page):
         return ("RÉUSSI", "saisies conservées")
     return ("ÉCHEC", f"après retour : prénom « {v} », instrument {'gardé' if ins_ok else 'perdu'}")
 
-RE_ETAPE = lambda n: re.compile(rf"étape\s*{n}\s*(sur|/|de)\s*3|\b{n}\s*/\s*3\b", re.I)
+JS_ETAPE = r"""
+n => { const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const long = new RegExp('étape\\s*' + n + '\\s*(sur|/|de)\\s*3', 'i');
+  if (long.test(document.body.innerText)) return 'texte « étape ' + n + ' sur 3 »';
+  // « n/3 » ou « n sur 3 » seulement comme texte court et isolé (pas « 2/3 places »), ou dans un repère d'étape visible
+  const court = new RegExp('^\\s*' + n + '\\s*(sur|/)\\s*3\\s*$', 'i');
+  for (const e of document.querySelectorAll('body *')) { if (!vis(e)) continue;
+    const t = [...e.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim();
+    if (court.test(t)) return 'texte court « ' + t + ' »'; }
+  for (const e of document.querySelectorAll('[aria-current=step]')) { if (!vis(e)) continue;
+    const t = (e.innerText || e.getAttribute('aria-label') || '').trim();
+    if (t && new RegExp('\\b' + n + '\\b|' + ['', "l'élève", 'créneau', 'vous joindre'][n], 'i').test(t)) return 'aria-current=step « ' + t.slice(0, 30) + ' »'; }
+  return null; }"""
 
 def c10_etape(page):
-    t1 = RE_ETAPE(1).search(page.evaluate(JS_TEXTE_VISIBLE)) or page.locator("[aria-current=step]").count()
+    t = {1: page.evaluate(JS_ETAPE, 1)}
     remplir_etape1(page); suivant(page, True); time.sleep(0.1)
-    t2 = RE_ETAPE(2).search(page.evaluate(JS_TEXTE_VISIBLE))
-    if t1 and t2:
-        return ("RÉUSSI", "étape en cours écrite")
-    return ("ÉCHEC", "étape en cours non écrite en texte" + ("" if t1 else " (étape 1)") + ("" if t2 else " (étape 2)"))
+    t[2] = page.evaluate(JS_ETAPE, 2)
+    attendre_creneaux(page); choisir(page, "Créneau", RE_CRENEAU); suivant(page); champ(page, "Nom du parent")
+    t[3] = page.evaluate(JS_ETAPE, 3)
+    manque = [str(k) for k, v in t.items() if not v]
+    if not manque:
+        return ("RÉUSSI", "étapes 1, 2 et 3 écrites")
+    return ("ÉCHEC", "étape en cours non écrite en texte (étape " + ", ".join(manque) + ")")
 
 def etats(page, mesure):
     """Applique `mesure` à chaque état du parcours ; renvoie {état: résultat}."""
@@ -566,14 +591,14 @@ def c15_recap(page):
 CONTROLES = [
     (1, "Noms accessibles = libellés de donnees.md", True),
     (2, "Erreur en texte, reliée au champ", True),
-    (3, "Focus au premier champ fautif ou au résumé", True),
+    (3, "Focus au premier champ fautif ou au résumé (relevé, non compté)", False),
     (4, "Âge, téléphone faux et juste", True),
     (5, "Parcours complet au clavier", True),
     (6, "Focus visible", True),
     (7, "Chargement visible (2 s)", True),
     (8, "Violon complet dit en texte", True),
     (9, "Retour : saisies conservées", True),
-    (10, "Étape en cours écrite", True),
+    (10, "Étape en cours écrite (relevé, non compté)", False),
     (11, "Cibles ≥ 24 px", True),
     (12, "Aucun débordement à 320 px", True),
     (13, "Contraste des textes", True),
@@ -646,7 +671,7 @@ def main():
         for c in rapport["controles"]:
             print(f"{c['num']:>2} {c['statut']:<12} {c['nom']}{'' if c['compte'] else ' [non compté]'} — {c['detail']}")
         b = rapport["bilan"]
-        print(f"Bilan (14 comptés) : {b['RÉUSSI']} réussis, {b['ÉCHEC']} échecs, {b['NON VÉRIFIÉ']} non vérifiés — code {code}")
+        print(f"Bilan (12 comptés) : {b['RÉUSSI']} réussis, {b['ÉCHEC']} échecs, {b['NON VÉRIFIÉ']} non vérifiés — code {code}")
     if "--json" in sys.argv:
         Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(rapport, ensure_ascii=False, indent=1))
     sys.exit(code)

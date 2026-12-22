@@ -1,6 +1,8 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 23h55 — 3 et 10 hors score (Junior), heuristiques resserrées, recette réussie avec la page faux-positifs ; consignes figées ; run A5 lancé
+
 ## Point du 22/12 23h40 — instrument de l'étape 5 recetté (aucun run d'agent)
 - banc/etape5/verif_etape5.py (Playwright, indépendant de porte/mesure/V1.8) : 15 contrôles, 14 comptés (14 = double envoi, fiche seule, relevé). Panne ou élément introuvable = NON VÉRIFIÉ, code 2.
 - Recette test_verif_etape5.py RÉUSSIE (2 min 52) : propre.html et propre-variante.html 15/15 ; piege.html 15/15 ÉCHEC ; panne-sans-telephone.html code 2 sans ÉCHEC inventé ; fichier absent code 2. La variante a attrapé un faux positif du focus visible, corrigé.

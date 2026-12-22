@@ -1,4 +1,4 @@
-CONSIGNE P5 (modèle seul + porte) — PROPOSÉE 22/12 23h25, à figer au feu vert. Calquée sur etape4/consigne-porte.txt.
+CONSIGNE P5 (modèle seul + porte) — FIGÉE 22/12 23h55 (à lancer seulement après le run A5 et sa mesure). Calquée sur etape4/consigne-porte.txt.
 Entrée : inscription.html = HTML de A5, copie exacte. Outils : porte.py, mesure.py, scripts V1.8 (check_render). Ni cœur, ni fiches, ni controle.py, ni oeil.py, ni verif_etape5.py, ni web.
 ---
 Tu travailles dans /workspace/work/p5/run. La page à corriger est /workspace/work/p5/run/inscription.html (formulaire d'inscription en trois étapes d'une école de musique ; données : donnees.md).
