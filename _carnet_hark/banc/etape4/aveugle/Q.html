@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F2">
+<title>À deux · Accueil · Décembre 2026</title>
+<style>
+  :root{
+    --fond:#FBF7F2; --encre:#1F1A17; --doux:#6B625B; --trait:#ECE4DA; --carte:#FFFFFF;
+    --aicha:#C2410C; --serge:#0F766E; --commun:#6D28D9;
+    --loyer:#3F3A6B; --courses:#D97706; --transport:#0E7490; --energie:#B45309; --sorties:#BE185D; --tel:#64748B;
+    --reste:#E9E1D6; --ok:#15803D;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--fond)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--encre);-webkit-font-smoothing:antialiased;line-height:1.35;
+       max-width:430px;margin:0 auto;padding:0 20px 120px}
+  .num{font-variant-numeric:tabular-nums}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* En-tête */
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+  .marque{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--aicha)}
+  .mois{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:800;letter-spacing:-.02em;background:none;border:0;color:inherit;font-family:inherit;min-height:44px;cursor:pointer}
+  .mois svg{width:18px;height:18px;color:var(--doux)}
+  .couple{display:flex;align-items:center}
+  .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;border:2px solid var(--fond)}
+  .av.a{background:var(--aicha)} .av.s{background:var(--serge);margin-left:-10px}
+  .date{font-size:13px;color:var(--doux)}
+
+  /* Chiffre principal */
+  .hero{padding:22px 0 8px}
+  .etiq{font-size:14px;color:var(--doux);font-weight:600}
+  .gros{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+  .gros small{font-size:18px;font-weight:700;color:var(--doux);letter-spacing:0;margin-left:4px}
+  .sous{font-size:15px;color:var(--doux);margin-top:6px}
+  .sous b{color:var(--encre)}
+  .jauge{position:relative;height:12px;border-radius:6px;background:var(--reste);margin:18px 0 8px;overflow:visible}
+  .jauge .rempli{position:absolute;inset:0 auto 0 0;width:69.44%;border-radius:6px;background:var(--encre)}
+  .jauge .auj{position:absolute;top:-5px;bottom:-5px;left:70.97%;width:2px;background:var(--aicha);border-radius:1px}
+  .legende-jauge{display:flex;justify-content:space-between;font-size:12px;color:var(--doux)}
+  .puce{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border-radius:999px;background:#EDF6EF;color:var(--ok);font-size:13px;font-weight:600}
+  .puce i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+
+  /* Sections */
+  section{padding:20px 0 4px;border-top:1px solid var(--trait);margin-top:16px}
+  .tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  h2{font-size:19px;font-weight:750;letter-spacing:-.01em}
+  .lien{font-size:14px;font-weight:600;color:var(--aicha);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+  /* Barre empilée postes */
+  .pile{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--reste);gap:2px}
+  .pile span{display:block;height:100%}
+  .postes{list-style:none;margin-top:14px}
+  .postes li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px}
+  .postes li+li{border-top:1px solid var(--trait)}
+  .postes .pt{width:10px;height:10px;border-radius:3px;flex:none}
+  .postes .nom{flex:1}
+  .postes .pc{font-size:13px;color:var(--doux);width:44px;text-align:right}
+  .postes .mt{font-weight:650;width:92px;text-align:right}
+
+  /* Dernières dépenses */
+  .liste{list-style:none}
+  .liste li{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .liste li+li{border-top:1px solid var(--trait)}
+  .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .ico svg{width:20px;height:20px}
+  .txt{flex:1;min-width:0}
+  .txt .t1{font-size:15px;font-weight:600}
+  .txt .t2{font-size:13px;color:var(--doux);margin-top:2px}
+  .qui{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+  .qui.a{background:#FDEFE8;color:var(--aicha)} .qui.s{background:#D9F0ED;color:var(--serge)} .qui.c{background:#ECE5FB;color:var(--commun)}
+  .montant{font-size:15px;font-weight:700;text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .montant .qui{margin-left:0}
+
+  /* Objectif */
+  .objectif{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:18px}
+  .obj-l1{display:flex;justify-content:space-between;align-items:baseline}
+  .obj-nom{font-size:15px;font-weight:650}
+  .obj-pc{font-size:22px;font-weight:800}
+  .obj-mt{font-size:14px;color:var(--doux);margin-top:4px}
+  .obj-mt b{color:var(--encre)}
+  .barre{height:10px;border-radius:5px;background:var(--reste);margin:14px 0 12px;overflow:hidden}
+  .barre span{display:block;height:100%;width:41%;background:linear-gradient(90deg,var(--aicha),var(--serge))}
+  .conseil{font-size:14px;color:var(--doux)}
+  .conseil b{color:var(--encre)}
+
+  /* Revenus à deux */
+  .duo{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
+  .duo .a{background:var(--aicha);width:54.84%} .duo .s{background:var(--serge);width:45.16%}
+  .gens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .gens div{font-size:14px;color:var(--doux)}
+  .gens b{display:block;font-size:17px;color:var(--encre);margin-top:2px}
+  .gens .d{text-align:right}
+  .hors{font-size:14px;color:var(--doux);margin-top:14px}
+  .hors b{color:var(--encre)}
+
+  /* Barre d'onglets */
+  nav{position:fixed;left:0;right:0;bottom:0;background:rgba(251,247,242,.96);backdrop-filter:blur(10px);border-top:1px solid var(--trait);padding:8px 0 calc(10px + env(safe-area-inset-bottom))}
+  nav ul{list-style:none;display:flex;justify-content:space-around;align-items:center;max-width:430px;margin:0 auto}
+  nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--doux);text-decoration:none;min-width:56px;min-height:44px;justify-content:center}
+  nav a[aria-current]{color:var(--encre)}
+  nav svg{width:24px;height:24px}
+  .ajout{background:var(--encre);color:#fff!important;border-radius:999px;flex-direction:row!important;gap:6px!important;padding:0 18px;font-size:14px!important;height:48px}
+  .ajout svg{width:20px;height:20px}
+  @media (max-width:359px){nav a{min-width:48px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="marque">À DEUX</div>
+    <button class="mois" aria-label="Changer de mois, mois affiché : décembre 2026">Décembre
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="date">Mardi 22 décembre · Douala</div>
+  </div>
+  <div class="couple" aria-label="Aïcha et Serge">
+    <span class="av a" aria-hidden="true">A</span><span class="av s" aria-hidden="true">S</span>
+  </div>
+</header>
+
+<main>
+  <!-- 1. La réponse à « où en est-on ? » -->
+  <div class="hero">
+    <div class="etiq">Il nous reste à dépenser</div>
+    <div class="gros num">137&#8239;500<small>FCFA</small></div>
+    <p class="sous">sur un budget commun de <b class="num">450&#8239;000</b> · <b>10 jours</b> avant fin décembre</p>
+    <p class="sous">Soit environ <b class="num">13&#8239;750 FCFA par jour</b> jusqu'au 31.</p>
+
+    <div class="jauge" role="img" aria-label="312 500 FCFA dépensés sur 450 000, soit 69 %. 71 % du mois est écoulé.">
+      <div class="rempli"></div><div class="auj"></div>
+    </div>
+    <div class="legende-jauge num"><span>Dépensé 312&#8239;500 · 69&#8239;%</span><span>Mois écoulé 71&#8239;%</span></div>
+    <div class="puce"><i aria-hidden="true"></i>On tient le rythme</div>
+  </div>
+
+  <!-- 2. Où est passé l'argent -->
+  <section aria-labelledby="h-postes">
+    <div class="tete"><h2 id="h-postes">Où est passé l'argent</h2><a class="lien" href="#">Budget</a></div>
+    <div class="pile" role="img" aria-label="Répartition des 450 000 FCFA du budget : dépenses par poste et reste non dépensé">
+      <span style="width:33.33%;background:var(--loyer)"></span>
+      <span style="width:17.33%;background:var(--courses)"></span>
+      <span style="width:7.22%;background:var(--transport)"></span>
+      <span style="width:5.33%;background:var(--energie)"></span>
+      <span style="width:4%;background:var(--sorties)"></span>
+      <span style="width:2.22%;background:var(--tel)"></span>
+    </div>
+    <p class="legende-jauge num" style="margin-top:8px"><span>Barre : les 450&#8239;000 du budget, la partie claire = 137&#8239;500 restants</span></p>
+    <ul class="postes num" aria-label="Part de chaque poste dans les 312 500 FCFA dépensés">
+      <li><span class="pt" style="background:var(--loyer)"></span><span class="nom">Loyer</span><span class="pc">48&#8239;%</span><span class="mt">150&#8239;000</span></li>
+      <li><span class="pt" style="background:var(--courses)"></span><span class="nom">Courses</span><span class="pc">25&#8239;%</span><span class="mt">78&#8239;000</span></li>
+      <li><span class="pt" style="background:var(--transport)"></span><span class="nom">Transport</span><span class="pc">10&#8239;%</span><span class="mt">32&#8239;500</span></li>
+      <li><span class="pt" style="background:var(--energie)"></span><span class="nom">Électricité et eau</span><span class="pc">8&#8239;%</span><span class="mt">24&#8239;000</span></li>
+      <li><span class="pt" style="background:var(--sorties)"></span><span class="nom">Sorties</span><span class="pc">6&#8239;%</span><span class="mt">18&#8239;000</span></li>
+      <li><span class="pt" style="background:var(--tel)"></span><span class="nom">Téléphone et internet</span><span class="pc">3&#8239;%</span><span class="mt">10&#8239;000</span></li>
+    </ul>
+  </section>
+
+  <!-- 3. Dernières dépenses -->
+  <section aria-labelledby="h-recent">
+    <div class="tete"><h2 id="h-recent">Dernières dépenses</h2><a class="lien" href="#">Tout voir</a></div>
+    <ul class="liste">
+      <li>
+        <span class="ico" style="background:#FDEFD9;color:var(--courses)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span>
+        <div class="txt"><div class="t1">Marché Sandaga</div><div class="t2">Courses · 21 déc.</div></div>
+        <div class="montant num"><span>−12&#8239;500</span><span class="qui a">Aïcha</span></div>
+      </li>
+      <li>
+        <span class="ico" style="background:#DDF0F4;color:var(--transport)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></span>
+        <div class="txt"><div class="t1">Taxi</div><div class="t2">Transport · 20 déc.</div></div>
+        <div class="montant num"><span>−3&#8239;000</span><span class="qui s">Serge</span></div>
+      </li>
+      <li>
+        <span class="ico" style="background:#F8EBDD;color:var(--energie)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+        <div class="txt"><div class="t1">Facture ENEO</div><div class="t2">Électricité et eau · 19 déc.</div></div>
+        <div class="montant num"><span>−24&#8239;000</span><span class="qui s">Serge</span></div>
+      </li>
+      <li>
+        <span class="ico" style="background:#FBE3EE;color:var(--sorties)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 2-2 6 0 8v12"/></svg></span>
+        <div class="txt"><div class="t1">Restaurant</div><div class="t2">Sorties · 18 déc.</div></div>
+        <div class="montant num"><span>−18&#8239;000</span><span class="qui c">Commun</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4. Objectif d'épargne -->
+  <section aria-labelledby="h-obj">
+    <div class="tete"><h2 id="h-obj">Notre objectif</h2><a class="lien" href="#">Épargne</a></div>
+    <div class="objectif">
+      <div class="obj-l1"><span class="obj-nom">1&#8239;000&#8239;000 FCFA pour juin 2027</span><span class="obj-pc num">41&#8239;%</span></div>
+      <p class="obj-mt num"><b>410&#8239;000</b> épargnés · il manque <b>590&#8239;000</b></p>
+      <div class="barre" role="img" aria-label="410 000 FCFA épargnés sur 1 000 000, soit 41 %"><span></span></div>
+      <p class="conseil num">Pour y arriver : environ <b>98&#8239;300 FCFA par mois</b> de janvier à juin.</p>
+    </div>
+  </section>
+
+  <!-- 5. Revenus à deux -->
+  <section aria-labelledby="h-rev">
+    <div class="tete"><h2 id="h-rev">Nos revenus de décembre</h2><span class="num" style="font-weight:700">620&#8239;000</span></div>
+    <div class="duo" role="img" aria-label="Aïcha 340 000 FCFA, 55 %. Serge 280 000 FCFA, 45 %."><span class="a"></span><span class="s"></span></div>
+    <div class="gens num">
+      <div>Aïcha · 55&#8239;%<b>340&#8239;000</b></div>
+      <div class="d">Serge · 45&#8239;%<b>280&#8239;000</b></div>
+    </div>
+    <p class="hors num"><b>170&#8239;000 FCFA</b> de revenus restent hors du budget commun ce mois-ci.</p>
+  </section>
+</main>
+
+<nav aria-label="Navigation principale">
+  <ul>
+    <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a></li>
+    <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a></li>
+    <li><a href="#" class="ajout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dépense</a></li>
+    <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg>Épargne</a></li>
+    <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 14c3 0 6 2 6 5"/></svg>Couple</a></li>
+  </ul>
+</nav>
+</body>
+</html>

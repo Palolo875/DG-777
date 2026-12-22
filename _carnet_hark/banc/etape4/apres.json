@@ -1,0 +1,87 @@
+{
+ "contraste_cibles": [
+  {
+   "texte": "On tient le rythme",
+   "couleur": "rgb(21, 128, 61)",
+   "fond": "rgb(237, 246, 239)",
+   "taille": 13,
+   "poids": "600",
+   "ratio": 4.54
+  },
+  {
+   "texte": "Aïcha",
+   "couleur": "rgb(194, 65, 12)",
+   "fond": "rgb(253, 239, 232)",
+   "taille": 11,
+   "poids": "700",
+   "ratio": 4.61
+  },
+  {
+   "texte": "Serge",
+   "couleur": "rgb(15, 118, 110)",
+   "fond": "rgb(217, 240, 237)",
+   "taille": 11,
+   "poids": "700",
+   "ratio": 4.6
+  },
+  {
+   "texte": "Serge",
+   "couleur": "rgb(15, 118, 110)",
+   "fond": "rgb(217, 240, 237)",
+   "taille": 11,
+   "poids": "700",
+   "ratio": 4.6
+  },
+  {
+   "texte": "Commun",
+   "couleur": "rgb(109, 40, 217)",
+   "fond": "rgb(236, 229, 251)",
+   "taille": 11,
+   "poids": "700",
+   "ratio": 5.81
+  }
+ ],
+ "contraste_cibles_ok": true,
+ "textes_sous_4_5": 0,
+ "debordement_320": {
+  "scrollWidth": 320,
+  "bord_droit_max": 320,
+  "element": "nav"
+ },
+ "debordement_320_ok": true,
+ "couleurs_texte_distinctes": [
+  "rgb(107, 98, 91)",
+  "rgb(109, 40, 217)",
+  "rgb(15, 118, 110)",
+  "rgb(194, 65, 12)",
+  "rgb(21, 128, 61)",
+  "rgb(255, 255, 255)",
+  "rgb(31, 26, 23)"
+ ],
+ "couleurs_fond_distinctes": [
+  "rgb(100, 116, 139)",
+  "rgb(14, 116, 144)",
+  "rgb(15, 118, 110)",
+  "rgb(180, 83, 9)",
+  "rgb(190, 24, 93)",
+  "rgb(194, 65, 12)",
+  "rgb(21, 128, 61)",
+  "rgb(217, 119, 6)",
+  "rgb(217, 240, 237)",
+  "rgb(221, 240, 244)",
+  "rgb(233, 225, 214)",
+  "rgb(236, 229, 251)",
+  "rgb(237, 246, 239)",
+  "rgb(248, 235, 221)",
+  "rgb(251, 227, 238)",
+  "rgb(251, 247, 242)",
+  "rgb(253, 239, 217)",
+  "rgb(253, 239, 232)",
+  "rgb(255, 255, 255)",
+  "rgb(31, 26, 23)",
+  "rgb(63, 58, 107)",
+  "rgba(251, 247, 242, 0.96)"
+ ],
+ "nb_couleurs_texte": 7,
+ "nb_couleurs_fond": 22
+}

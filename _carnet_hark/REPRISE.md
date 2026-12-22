@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 22h45 — étape 4, modèle seul + porte
+- Critère réussi : 2 bloquants corrigés (vérif hors porte), palette et composition intactes, 59,7 s, 10 appels ; A frais + porte = 1,4× (< 2×). Planche P/Q, clé locale jusqu'au verdict. Détail : banc/etape4/RESULTATS.md.
+
 ## Point du 22/12 22h25 — planche M/N
 - Verdict non aveugle de Junior : M (témoin A frais) > N (nouveau B). Gain de qualité de la skill non établi ; coût en échec (3,2×). Base retenue : M corrigé. Clé et verdict : banc/etape3/aveugle-A-frais/. Prochain : proposition du bras « modèle seul + porte » (bloquants seulement), sans run avant feu vert.
 
