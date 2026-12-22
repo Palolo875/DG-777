@@ -224,8 +224,8 @@ def proxy():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("page")
-    ap.add_argument("--ref", action="append", required=True)
-    ap.add_argument("--largeur", type=int, default=1440)
+    ap.add_argument("--ref", action="append", required=True, metavar="URL", help="référence lue (répétable) ; illisible = NON VÉRIFIÉ")
+    ap.add_argument("--largeur", type=int, default=1440, help="largeur de mesure en px (390 en app)")
     a = ap.parse_args()
     liste = lire_liste()
     if liste is None:

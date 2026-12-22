@@ -12,7 +12,7 @@ unzip -q "$BASE/v18.zip" -d "$SKILL"
 rm -f "$SKILL/SKILL.md" "$BASE/v18.zip"
 # 2. Cœur DG amélioré + outils du carnet dans scripts/
 cp "$RACINE/_carnet_hark/coeur/SKILL.md" "$SKILL/SKILL.md"
-cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil}.py "$SKILL/scripts/"
+cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil,controle,verif_mode_emploi}.py "$RACINE/_carnet_hark/coeur/outils/MODE-EMPLOI.md" "$SKILL/scripts/"
 # 2b. Fiches (routes de l'index du cœur, D50) et index long
 mkdir -p "$SKILL/fiches"
 cp "$RACINE"/_carnet_hark/coeur/fiches/*.md "$SKILL/fiches/"
@@ -42,4 +42,5 @@ t=(k/"SKILL.md").read_text()+(k/"index.txt").read_text()
 bad=[m.group(0) for m in re.finditer(r"([a-z0-9-]+)#([a-z0-9-]+)",t) if m.group(2) not in f.get(m.group(1),())]
 print("renvois de l'index :", "OK" if not bad else "MANQUANTS "+", ".join(bad)); sys.exit(1 if bad else 0)
 PY
+python3 "$SKILL/scripts/verif_mode_emploi.py" "$SKILL/scripts" || { echo "MODE-EMPLOI.md désynchronisé : ARRÊT"; exit 1; }
 echo "Prêt : agent dans $BASE/dg-run (vide sauf .claude/ et livrable/), skill dans $SKILL"

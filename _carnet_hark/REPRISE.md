@@ -7,12 +7,13 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - Mesures : A 7 appels / 1,2 min, 1 bloquant + 6 alertes ; B 32 appels / 5,7 min, 0 bloquant + 1 alerte. Coût ≈ 4,6× (plafond STANDARD D5 : 1,5×) ; répartition : banc/etape2/repartition-appels-B.md (7 appels gaspillés, ≈ 3,6× après purge).
 - Corrigé après le banc : refs.py habillage_gabarit ignore les A · B · C de métadonnées (chiffre, date, mois) ; porte.py : texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant = BLOQUANT, aide de --assert ; read_route.py lit FICHE#section (greffon coeur/outils/read_route_fiches.py, injecté par preparer.sh) ; preparer.sh installe scipy (cause de l'échec d'oeil.py).
 - D5 non touché : resserrer d'abord, trancher sur un chiffre mesuré.
+- 04h40-05h05 (sans run) : porte.py, exemption réservée aux barres pleine largeur collées au bord (fixtures flottant-62, flottant-58, barre-pleine) ; C2 `controle.py` (porte + refs + médianes) ; C3 `MODE-EMPLOI.md` + `verif_mode_emploi.py` (dans preparer.sh). Cœur 6 996 o. C1 (contre-version sur signal fort) EN ATTENTE ; témoin inchangé.
 
 ## Reprendre en 5 minutes (22/12 04h35)
 1. `git fetch && git checkout carnet-hark` ; lire ce fichier puis `journal-projet.md` (fin).
 2. V1.8 de référence : R2026-11-25k, zip sur la branche `claude/chat-session-bfv0no` → dézipper dans /tmp/v18z (symlink /tmp/v18).
 3. Contrôles : `python3 coeur/outils/fiches.py` (0 défaut), `python3 coeur/outils/couverture.py` (61/61 + 3 redirections, code 0), `bash preparer.sh <dossier>` (s'arrête si convergence.md manque).
-4. État : décisions D0–D54 (`carte/decisions.md`) ; 12/12 fiches closes (`coeur/fiches/`) ; cœur `coeur/SKILL.md` 6 993 o (plafond 7 Ko) ; index rebranché FICHE#section ; routage 6/6 ; porte.py 5.4 (320 px bloquant) ; refs.py brouillon 4 + `coeur/convergence.md` [VEILLE 2026-12], échéance 2027-04 ; accent_terre resserré (a892ade).
+4. État : décisions D0–D54 (`carte/decisions.md`) ; 12/12 fiches closes (`coeur/fiches/`) ; cœur `coeur/SKILL.md` 6 996 o (plafond 7 Ko) ; index rebranché FICHE#section ; routage 6/6 ; porte.py 5.4 (320 px bloquant) ; refs.py brouillon 4 + `coeur/convergence.md` [VEILLE 2026-12], échéance 2027-04 ; accent_terre resserré (a892ade).
 5. Ouvert : routage à re-tester (6 cas, sur demande) ; proposition STANDARD → 1,5× à trancher (carte/proposition-standard-1-5x.md) ; remesure du bras B seul après corrections, sur feu vert.
 6. Règles : un lot à la fois, Junior tranche, pas de push ni de run sans feu vert, ne jamais toucher main ni ouvrir Carnet_de_gout.md.
 
