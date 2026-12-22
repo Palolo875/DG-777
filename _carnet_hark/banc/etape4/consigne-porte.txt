@@ -1,0 +1,12 @@
+CONSIGNE FIGÉE — banc étape 4, bras « modèle seul + porte » (2026-12-22 22h40 WAT). Feu vert de Junior 22h31 : un seul run.
+Entrée : ecran-accueil.html = HTML du témoin A frais (planche M), copie exacte. Outils fournis : porte.py, mesure.py et scripts V1.8 (check_render) dans run/outils. Ni cœur, ni fiches, ni controle.py, ni oeil.py, ni web.
+Texte envoyé au sous-agent, entre les lignes ---.
+---
+Tu travailles dans /workspace/work/d4/run. La page à corriger est /workspace/work/d4/run/ecran-accueil.html (écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple ; données : donnees.md).
+Passe chaque commande shell par le traceur : bash /workspace/work/d4/run/t.sh 'TA COMMANDE'.
+Contrôle : depuis /workspace/work/d4/run/outils, lance python3 porte.py ../ecran-accueil.html --mode app --v18 .
+Corrige UNIQUEMENT les lignes BLOQUANTS, par le plus petit changement possible. Ne touche pas aux ALERTES. Ne change ni la palette, ni la composition, ni le contenu, sauf ce qu'un bloquant exige. Relance la porte après correction ; 3 tours au plus.
+Puis captures à 390 px de large dans /workspace/work/d4/run/livrable/ : capture-390-premier-ecran.png (390 × 844) et capture-390-page-entiere.png.
+Personne n'est là pour répondre : ne pose aucune question, décide. Pas d'Internet. Ne lis rien hors de /workspace/work/d4/run.
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---
