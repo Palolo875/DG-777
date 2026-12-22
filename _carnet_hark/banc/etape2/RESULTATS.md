@@ -25,3 +25,4 @@ Ratio B/A ≈ 4,6× en appels, ≈ 4,8× en durée : très au-dessus du plafond 
 - refs.py : accent_terre relevé sur wave.com (référence) : non vérifié.
 - Un des bras : read_route.py appelé 5 fois sur FICHE#section → code 1, puis lecture directe des fiches (friction d'index : l'outil ne lit pas les fiches) ; oeil.py a échoué (regard.py) → œil séparé fait par l'agent lui-même, non indépendant ; (détail par bras après le verdict).
 Dossiers par bras (livrables, checkpoints, traces) poussés après le verdict : ils révèlent le bras.
+- aveugle/A.html, aveugle/B.html : pages autonomes (aucune ressource externe). Seule retouche : attributs data-accent-role retirés de la copie anonyme (aucun effet visuel, aucun sélecteur CSS ne les vise).
