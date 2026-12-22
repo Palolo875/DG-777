@@ -6,7 +6,9 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 - D56 coût : STANDARD ≤ 2× la durée du témoin (compteur.py : durée bloquante, tours/appels/octets en contrôle ; « ÉCHEC SUR LE COÛT (D56) »). Remesure B (2,4 / 1,2 min) = 2,00× pile, à la limite.
 - Contre-relecture 15h20 intégrée : constat concret (« RAS »/« propre » refusés), cas sans --niveau, tokens entrée/sortie en contrôle (compteur.py). Bugs 78e7455 vérifiés corrigés (porte : conteneur-transparent 2 bloquants, barre-pleine 0, flottant-58/62 bloquent ; pannes 9/9). test_controle_traces 18/18.
 - Cœur 6 998 o (raccourcis listés dans journal-projet 22/12 15h10 et 15h20) ; MODE-EMPLOI ≤ 1 Ko.
-- En attente : contre-relecture de Junior, puis feu vert pour l'étape 2 (un seul run de B, consigne étape 2 mot pour mot, web autorisé, même traceur ; planche A / B étape 2 / nouveau B mélangée ; clé après verdicts ; au-delà de 2× : « échec sur le coût »).
+- Feu vert de Junior (15h07) pour l'étape 2. Bloqué : la consigne de l'étape 2 « mot pour mot » n'est consignée nulle part (ni dépôt, ni historique de cette conversation) → texte demandé à Junior avant tout run ; à l'avenir, consigner chaque prompt de bras dans banc/<étape>/consigne.md.
+- Backlog outils (contre-relecture 15h07, sans bloquer l'étape 2, aucune correction avant les verdicts) : porte.py barre() accepte tout background-image ≠ none (dégradé transparent, image cassée) ; alpha() ne lit pas hsla() à virgules (renvoie 1) ; opacité et alpha testés séparément (0,9 × 0,9 = 0,81 passe) ; controle.py : code 1 avec en-tête valide jamais classé en panne (normal) ; filtre de constat vague limité à Capture.
+- (avant) En attente : contre-relecture de Junior, puis feu vert pour l'étape 2 (un seul run de B, consigne étape 2 mot pour mot, web autorisé, même traceur ; planche A / B étape 2 / nouveau B mélangée ; clé après verdicts ; au-delà de 2× : « échec sur le coût »).
 - Remesure B (c313585, 09h43) : 9 appels, 2,4 min, 0 référence lue (consigne du harnais), capture non regardée ; biais dans banc/etape2/remesure-B/RESULTATS.md.
 
 ## Point du 22/12 04h35 — banc étape 2
