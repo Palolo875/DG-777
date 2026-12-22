@@ -30,6 +30,8 @@ s=s.replace('\nif __name__ == "__main__":', "\n"+g+'if __name__ == "__main__":',
 r.write_text(s,encoding="utf-8")
 PY
 ( cd "$SKILL" && python3 scripts/read_route.py brief#fort-enjeu | grep -q "OWNER: fiches/brief.md" && echo "read_route FICHE#section : OK" ) || { echo "read_route FICHE#section : ÉCHEC"; exit 1; }
+# 2e. parcours.py references : délai par adresse 15 s au lieu de 30 (greffon du carnet, chantier B, 23/12) ; V1.8 reste intact
+python3 "$RACINE/_carnet_hark/coeur/outils/references_timeout.py" "$SKILL/scripts/parcours.py" || { echo "greffon references_timeout : ARRÊT"; exit 1; }
 # 3. Garde-fous
 if find "$SKILL" -iname '*carnet*gout*' | grep -q .; then echo "Carnet_de_gout présent : ARRÊT"; exit 1; fi
 python3 -c "import playwright" 2>/dev/null || { pip install -q playwright && python3 -m playwright install --with-deps chromium; }

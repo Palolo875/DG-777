@@ -1,6 +1,13 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 23/12 00h55 — chantier B (sans run) et proposition étape 6
+- direction#diverger : règle des 2 dimensions sur 7 (composition, matière, représentation, époque et culture, densité, interaction, voix), V1.8 diriger l. 221, D46 ; 2 044 o ; fiches.py 0, couverture 61/61.
+- Inventaire exhaustif de V1.8 : carte/inventaire-v18.md (164 fichiers : 110 hors run avec raison, 45 triés, 7 outils gardés, 1 déjà couvert, 1 à exploiter = references/recettes.md, 17 recettes non citées). Détail et pépites : carte/inventaire-reste-23-12.md. parcours.py : polices gardée ; icones et mouvement avec garde-fou (à écrire dans une fiche) ; leviers, tirage, chantier hors run (tirage et chantier imposent un profil STYLE tiré au sort, contre D2). Aucune n'est appelée par le cœur.
+- Greffon coeur/outils/references_timeout.py (preparer.sh 2e) : délai par adresse 15 s (5-20, DG_REF_TIMEOUT) au lieu de 30 ; mesuré sur un serveur lent local : 15,7 s contre 30,7 s ; V1.8 intact.
+- D57 proposé (charges fixes / loyer dans une projection de rythme), en attente de Junior.
+- banc/etape6/ proposé, sans run : vitrine de marque de café (Kola & Fils), A6 modèle seul / B6 DG amélioré, P6 seulement si bloquant ; critère : aveugle à 2 juges dont Junior + relevés neutres (script à écrire et recetter avant run) + coût ≤ 2×.
+
 ## Point du 23/12 00h25 — étape 5 close sans P5
 - Instrument corrigé (#11 espacement WCAG, #13 opacité composée), recette réussie. A5 remesuré : 12/12. porte.py sur A5 : 0 bloquant → P5 non lancé (règle de Junior). Fiche etats-formulaire : seuil ≥ 3 échecs non atteint (0). Détail : banc/etape5/A5/RESULTATS.md.
 - Ouvert : choisir un brief plus discriminant (moins proche d'un modèle public) ou un autre levier, sur décision de Junior.
