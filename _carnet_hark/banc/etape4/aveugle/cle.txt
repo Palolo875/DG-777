@@ -1,0 +1,2 @@
+{"P": "M_avant (témoin A frais, HTML d'origine)", "Q": "M_corrige (modèle seul + porte)"}
+Clé reconstruite le 22/12 23h20 WAT : le fichier local d'origine (/workspace/work/d4/cle-planche-etape4.txt) a disparu avec l'espace de travail de Hark. Preuve dans les HTML : P contient #E7F3EA et #FBE7DC (fonds d'avant) ; Q contient #EDF6EF, #FDEFE8 et @media (max-width:359px) (corrections du bras porte, voir RESULTATS.md).

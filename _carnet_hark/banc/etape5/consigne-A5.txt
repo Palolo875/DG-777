@@ -1,0 +1,11 @@
+CONSIGNE A5 (modèle seul) — PROPOSÉE 22/12 23h25, à figer au feu vert. Calquée mot pour mot sur consigne-temoin-A.txt (étape 3), brief et dossier changés.
+---
+Tu travailles dans /workspace/work/a5/dg-run.
+Passe chaque commande shell par le traceur : bash /workspace/work/a5/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois le formulaire d'inscription en ligne d'une école de musique, en trois étapes, pour un parent sur téléphone. »
+Données d'exemple à utiliser telles quelles : /workspace/work/a5/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/a5/dg-run/livrable/ : inscription.html autonome et fonctionnel (les trois étapes, le chargement et la confirmation simulés en JavaScript, sans serveur) ; captures à 390 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/a5 (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---
