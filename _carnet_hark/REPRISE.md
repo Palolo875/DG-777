@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 22h25 — planche M/N
+- Verdict non aveugle de Junior : M (témoin A frais) > N (nouveau B). Gain de qualité de la skill non établi ; coût en échec (3,2×). Base retenue : M corrigé. Clé et verdict : banc/etape3/aveugle-A-frais/. Prochain : proposition du bras « modèle seul + porte » (bloquants seulement), sans run avant feu vert.
+
 ## Point du 22/12 20h56 — témoin A frais
 - Un run (consigne-temoin-A.txt, web autorisé, sans skill) : 19 appels, 2,43 min. Nouveau B / A frais = 3,2× en durée → échec sur le coût (D56), au lieu de 6,5×. Biais : 11 appels de A sur 19 hors traceur. Aucune autre modification. Prochain : Junior tranche (leviers de coût, plafond D56, traceur à étendre ?).
 
