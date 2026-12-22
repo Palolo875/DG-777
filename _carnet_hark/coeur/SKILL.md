@@ -31,14 +31,14 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - Savoir rare (photo introuvable, état vide ou erreur, formulaire, achat, mobile) : lis sa route quand la situation arrive.
 
 ## 5. Regarder le rendu
-- Rends dans un navigateur et capture : 390 px pour un écran d'app mobile ; 390 et 1440 px pour un site ou un dashboard. Regarde la capture, note au moins un constat.
+- Rends et capture : 390 px pour un écran d'app ; 390 et 1440 px pour un site ou un dashboard. Regarde-la, note au moins un constat concret (défaut, point vérifié).
 - Hors LITE, ces trois traces (références, typo, capture) vont dans `traces.md` ; manquante sans raison = bloquant.
 - Bloquant = cassé mécanique : débordement, contraste insuffisant, texte masqué, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`controle.py`, 4e refusé ; usage : `scripts/MODE-EMPLOI.md`, pas le code). Bloquant après trois tours : NON RÉSOLU en tête du checkpoint.
 - Alerte = trop de tailles ou de couleurs de texte (5 et 4 sans références, sinon les leurs), rayons emboîtés faux (intérieur ≠ extérieur − écart), accent sans rôle déclaré. Une alerte appelle une contre-version, jamais un refus.
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit capture et brief avant tout journal, nomme 3 défauts localisés, puis un verdict fermé, deux tours au plus.
 
 ## 6. Livrer
-Le checkpoint est la livraison ; n'attends aucune réponse. Dans cet ordre :
+Le checkpoint est la livraison, sans attendre de réponse. Dans cet ordre :
 - hypothèse porteuse et classement ;
 - écarts vérifiés / NON VÉRIFIÉS ;
 - ce qui est vérifié et ce qui ne l'est pas ;

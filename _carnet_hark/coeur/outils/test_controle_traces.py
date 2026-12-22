@@ -26,6 +26,9 @@ CAS = [
     ("fichier de traces absent", ["--traces", "inexistant.md"], 1, ["traces absentes"]),
     ("traces.md par défaut à côté de la page", [], 0, ["traces complètes"]),
     ("LITE, aucune trace", ["--niveau", "lite", "--traces", "inexistant.md"], 0, ["non requises (LITE)"]),
+    ("constat vague « RAS »", ["--traces", "capture-ras.md"], 1, ["constat vague"]),
+    ("constat vague « Rendu propre. »", ["--traces", "capture-propre.md"], 1, ["constat vague"]),
+    ("sans --niveau : STANDARD par défaut, capture manquante", ["--traces", "manquante-capture.md"], 1, ["niveau standard", "BLOQUANT : Capture"]),
     ("DIRECTION, capture manquante", ["--niveau", "direction", "--traces", "manquante-capture.md"], 1, ["niveau direction", "BLOQUANT : Capture"]),
 ]
 

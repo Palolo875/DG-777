@@ -16,7 +16,8 @@ Contrat de sortie des sous-outils (sinon PANNE → NON VÉRIFIÉ, code 2, stderr
 Traces du plancher de désirabilité (D55, 22/12) : en STANDARD et DIRECTION, traces.md (à côté de la page, ou --traces)
   porte trois lignes « Références : », « Typo : », « Capture : ». Seule leur existence est vérifiée, jamais leur qualité.
   Références : 2 URL ou plus, ou « absence — raison ». Typo : « police — raison » (absence refusée : un choix existe toujours).
-  Capture : « fichier regardé — constat » (fichier .png cité : doit exister), ou « absence — raison ».
+  Capture : « fichier regardé — constat concret » (défaut ou point vérifié ; « RAS », « propre », « ok »… refusés ;
+  fichier .png cité : doit exister), ou « absence — raison ».
   Ligne manquante ou vide, ou absence sans raison : BLOQUANT. Absence annoncée : passe, affichée au résumé. LITE : non requises.
 
 Usage : controle.py PAGE.html --mode app|site [--niveau lite|standard|direction] [--traces FICHIER] [--ref URL ...] [--origine-refs agent|humain] [--assert EXPR ...] [--reset]
@@ -51,6 +52,7 @@ def lancer(nom, args):
 
 SEP = re.compile(r"\s+[—–-]\s+")
 URL = re.compile(r"https?://\S+")
+VAGUE = re.compile(r"(ras|r\.a\.s|rien|rien à signaler|rien à dire|ok|okay|propre|rendu propre|bon|bien|tout va bien|parfait|conforme|aucun (problème|défaut|souci)|vu|regardée?|nickel|correct)", re.I)
 
 
 def verifier_traces(chemin):
@@ -84,6 +86,8 @@ def verifier_traces(chemin):
         parts = SEP.split(v, maxsplit=1)
         if len(parts) < 2 or not parts[0].strip() or not parts[1].strip():
             bloq.append(f"{cle} : « {'police' if cle == 'Typo' else 'fichier regardé'} — {'raison' if cle == 'Typo' else 'constat'} » attendu"); continue
+        if cle == "Capture" and (VAGUE.fullmatch(re.sub(r"[\s.!…]+$", "", parts[1].strip())) or len(parts[1].strip()) < 12):
+            bloq.append(f"Capture : constat vague « {parts[1].strip()} » (nomme un défaut ou un point vérifié)"); continue
         if cle == "Capture":
             png = re.search(r"\S+\.png\b", parts[0])
             if png and not (chemin.parent / png.group(0)).exists() and not Path(png.group(0)).exists():

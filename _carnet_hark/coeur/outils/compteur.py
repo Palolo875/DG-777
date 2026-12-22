@@ -2,7 +2,7 @@
 """Compteur d'appels : coût réel du run face au budget D5. Brouillon 1, 2026-12-20.
 
 D5 : coût relatif au modèle seul (témoin) — LITE ~1× (lu ≤ 1,2×), DIRECTION ≤ 3× : bloquant sur tours ou appels.
-D56 (22/12, amende D5) : STANDARD ≤ 2× la DURÉE du témoin, mêmes conditions ; tours, appels et octets affichés à côté, à titre de contrôle.
+D56 (22/12, amende D5) : STANDARD ≤ 2× la DURÉE du témoin, mêmes conditions ; tours, appels, octets et tokens (entrée/sortie, si la trace les donne) affichés à côté, à titre de contrôle.
 Compte sur la trace réelle, jamais sur une estimation de l'agent :
   - tours   = réponses distinctes du modèle (message.id ; Claude Code coupe une réponse en plusieurs lignes) ;
   - appels  = blocs tool_use ;
@@ -14,7 +14,7 @@ Appelable en cours de run : il dit combien de tours restent avant dépassement.
 
 Usage : compteur.py [RUN.jsonl] --mode lite|standard|direction (--temoin T.jsonl | --temoin-tours N [--temoin-appels N] [--temoin-minutes M])
                     [--tours N --appels N --minutes M]
-                    [--octets N --temoin-octets N]
+                    [--octets N --temoin-octets N] [--tokens-entree N --tokens-sortie N --temoin-tokens-entree N --temoin-tokens-sortie N]
 Code : 0 dans le budget ; 1 DÉPASSEMENT (tours ou appels ; en STANDARD : durée) ; 2 NON VÉRIFIÉ (trace illisible ou témoin absent).
 """
 import argparse, json, math, sys
@@ -57,7 +57,10 @@ def lire_trace(chemin):
         raise ValueError("aucune réponse du modèle reconnue (format Claude Code attendu)")
     minutes = (max(heures) - min(heures)).total_seconds() / 60 if len(heures) > 1 else None
     cache = sum(u.get("cache_read_input_tokens", 0) for u in reponses.values())
-    return {"tours": len(reponses), "appels": appels, "minutes": minutes, "cache": cache or None}
+    t_in = sum(u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) for u in reponses.values())
+    t_out = sum(u.get("output_tokens", 0) for u in reponses.values())
+    return {"tours": len(reponses), "appels": appels, "minutes": minutes, "cache": cache or None,
+            "tokens_entree": t_in or None, "tokens_sortie": t_out or None}
 
 
 def fmt(x, unite=""):
@@ -79,6 +82,8 @@ def main():
     ap.add_argument("--minutes", type=float)
     ap.add_argument("--octets", type=int, help="octets lus et écrits du run (contrôle, jamais bloquant)")
     ap.add_argument("--temoin-octets", type=int)
+    for x in ("tokens-entree", "tokens-sortie", "temoin-tokens-entree", "temoin-tokens-sortie"):
+        ap.add_argument("--" + x, type=int, help="contrôle, jamais bloquant" if x == "tokens-entree" else None)
     a = ap.parse_args()
     plafond = BUDGET[a.mode]
 
@@ -102,11 +107,14 @@ def main():
     critere = "durée (D56)" if a.mode == "standard" else "tours ou appels (D5)"
     print(f"COMPTEUR · mode {a.mode.upper()} · plafond {plafond}× le modèle seul sur {critere} · run {source}")
     run["octets"], tem["octets"] = a.octets, a.temoin_octets
+    for k in ("tokens_entree", "tokens_sortie"):
+        run[k] = getattr(a, k) if getattr(a, k) is not None else run.get(k)
+        tem[k] = getattr(a, "temoin_" + k) if getattr(a, "temoin_" + k) is not None else tem.get(k)
     depasse, compares = [], 0
-    for k, unite in (("tours", ""), ("appels", ""), ("minutes", " min"), ("octets", " o")):
+    for k, unite in (("tours", ""), ("appels", ""), ("minutes", " min"), ("octets", " o"), ("tokens_entree", " tok"), ("tokens_sortie", " tok")):
         r, t = run.get(k), tem.get(k)
         if r is None or not t:
-            if k != "octets" or r is not None or t:
+            if k not in ("octets", "tokens_entree", "tokens_sortie") or r is not None or t:
                 print(f"- {k} : run {fmt(r, unite)}, témoin {fmt(t, unite)} → NON VÉRIFIÉ" + ("  (critère D56 : durée)" if k in BLOQUE[a.mode] else ""))
             continue
         ratio = r / t
