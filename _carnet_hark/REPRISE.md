@@ -1,6 +1,11 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 23h25 — verdict étape 4, proposition étape 5
+- Verdict étape 4 : Q > P (Junior, aveugle), P = Q (autre relecteur, non aveugle) ; P = M avant, Q = M corrigé ; aucune régression (banc/etape4/VERDICT.md ; clé reconstruite depuis les HTML, fichier local perdu).
+- Cap (Junior 23h17) : la porte est le socle ; fiches, D55, D56, outils de parcours en réserve, à prouver par un gain mesuré.
+- Proposé, sans run : banc/etape5/ (formulaire d'inscription en 3 étapes, école de musique) : PROPOSITION.md, donnees.md, consigne-A5.txt, consigne-P5.txt, CRITERE.md (15 contrôles hors porte, lus ensuite contre etats-formulaire.md). Attente : feu vert de Junior ; puis écrire verif_etape5.py et le tester sur 2 pages-pièges avant tout run.
+
 ## Point du 22/12 23h15 — sauvegarde
 - Copie de sécurité : sauvegarde-hark/bancs-locaux-2026-12-22/ + brief et journal de Hark ; tag sauvegarde-2026-12-22-soir.
 - Reprise exacte : 1) attendre le classement P/Q de Junior (banc/etape4/aveugle/) ; 2) pousser la clé (locale : /workspace/work/d4/cle-planche-etape4.txt) et le verdict ; 3) Junior tranche la suite (porte seule vs skill, alertes de goût, backlog projection et outils).
