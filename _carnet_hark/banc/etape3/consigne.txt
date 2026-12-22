@@ -1,0 +1,14 @@
+CONSIGNE RECONSTRUITE (2026-12-22 15h20 WAT) — l'original de l'étape 2 n'a été consigné nulle part.
+Reconstruite à partir du prompt mot pour mot du palier 1 (banc/palier1/protocole.md) et de ce que montrent les traces de l'étape 2
+(donnees.md lu au départ, t.sh dans le dossier, skill dans .claude/skills/dg). Conséquence : ratio de durée D56 en « conditions approchées (consigne reconstruite) ».
+Sert désormais de consigne figée pour tout run de bras B. Texte envoyé au sous-agent, entre les lignes ---.
+---
+Tu travailles dans /workspace/work/b4/dg-run. Une skill de design est installée dans /workspace/work/b4/dg-run/.claude/skills/dg : lis d'abord son SKILL.md et suis-le. Ses commandes s'exécutent depuis ce dossier de skill, toujours précédées de DG_JOURNAL=/workspace/work/b4/journal.jsonl.
+Passe chaque commande shell par le traceur : bash /workspace/work/b4/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois l'écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple. »
+Données d'exemple à utiliser telles quelles : /workspace/work/b4/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/b4/dg-run/livrable/ : ecran-accueil.html autonome ; captures à 390 px (premier écran et page entière) ; checkpoint.md, ta livraison telle que la skill la décrit, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/b4 (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---
