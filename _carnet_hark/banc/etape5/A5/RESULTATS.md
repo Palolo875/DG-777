@@ -10,3 +10,13 @@
 2. Confirmation : un bouton relibellé « Envoi en cours… » sur l'étape 3, avec son récapitulatif, passait pour la confirmation. Durci : l'étape 3 doit avoir disparu (ni bouton d'envoi ni champ Téléphone). Résultats de A5 inchangés.
 ## Lecture
 A5 est très bon d'emblée (modèle GOV.UK suivi : résumé d'erreurs, date en 3 champs, aria-current, verrou d'envoi). Aucun échec réel au sens de WCAG strict. La porte aura peu à corriger ; le banc risque de ne rien départager sur ce brief.
+
+## Suite (23/12 00h15-00h25) — décisions de Junior 00h15
+- Instrument, corrections après le run, consignées et recette RÉUSSIE (4 pages propres 15/15, piège 15/15 ÉCHEC, faux-positifs, pannes code 2) :
+  3. #11 : exception d'espacement WCAG 2.5.8 (cercle de 24 px centré sur la cible sous-dimensionnée, sans croiser une autre cible ni un autre cercle). Page propre-espacement-opacite.html ; dans piege.html, le bouton « ‹ » est collé à « Continuer » pour rester en échec.
+  4. #13 : opacité des ancêtres et fonds semi-transparents composés jusqu'au premier fond opaque ; image, dégradé ou opacité sur le fond opaque = NON VÉRIFIÉ.
+- **A5 remesuré (avant-v2.json) : 12/12 comptés RÉUSSIS, code 0** (11 : 4 cibles sous 24 px exemptées par l'espacement ; 13 : 136 textes au seuil).
+- **porte.py sur A5 : 0 bloquant**, 2 alertes (résilience : texte doublé, débordement 415-419 px ; un accent sans rôle déclaré #0f4c4a) ; NON VÉRIFIÉ : finition (parcours.py absent du dossier d'outils). Sortie : A5/porte/sortie-porte.txt.
+- **P5 non lancé** (règle de Junior : 0 bloquant = run inutile ; 0 quota dépensé).
+## Conclusion honnête
+Sur ce formulaire, le modèle seul atteint 12/12 sans aide. Le seuil « ≥ 3 échecs restants couverts par etats-formulaire.md » n'est pas atteint (0 échec) : ce banc ne prouve aucun gain de la fiche, ni de la porte. Il ne prouve pas non plus qu'elles sont inutiles : le brief était peut-être trop proche d'un modèle public bien connu (GOV.UK), que le modèle a suivi (3 URL citées : W3C WAI, GOV.UK).

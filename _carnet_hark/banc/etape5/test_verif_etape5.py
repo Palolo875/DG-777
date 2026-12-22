@@ -14,7 +14,7 @@ ok = True
 def attendu(nom, cond, info=""):
     global ok
     print(("OK   " if cond else "RATÉ ") + nom + ("" if cond else " — " + info)); ok &= cond
-for page in ("propre.html", "propre-variante.html", "propre-date-3-champs.html"):
+for page in ("propre.html", "propre-variante.html", "propre-date-3-champs.html", "propre-espacement-opacite.html"):
     code, st, out = run(ICI / "pieges" / page)
     attendu(f"{page} : 15/15 RÉUSSI, code 0", code == 0 and len(st) == 15 and all(v == "RÉUSSI" for v in st.values()), out)
 code, st, out = run(ICI / "pieges" / "piege.html")

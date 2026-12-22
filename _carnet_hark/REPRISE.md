@@ -1,6 +1,10 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 23/12 00h25 — étape 5 close sans P5
+- Instrument corrigé (#11 espacement WCAG, #13 opacité composée), recette réussie. A5 remesuré : 12/12. porte.py sur A5 : 0 bloquant → P5 non lancé (règle de Junior). Fiche etats-formulaire : seuil ≥ 3 échecs non atteint (0). Détail : banc/etape5/A5/RESULTATS.md.
+- Ouvert : choisir un brief plus discriminant (moins proche d'un modèle public) ou un autre levier, sur décision de Junior.
+
 ## Point du 23/12 00h10 — run A5 mesuré : 10 réussis, 1 échec (cibles, strict), 1 non vérifié (opacité) ; 2 décisions à Junior avant P5 (banc/etape5/A5/RESULTATS.md)
 
 ## Point du 22/12 23h55 — 3 et 10 hors score (Junior), heuristiques resserrées, recette réussie avec la page faux-positifs ; consignes figées ; run A5 lancé

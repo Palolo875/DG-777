@@ -164,3 +164,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-22 23h40 WAT : verif_etape5.py + 4 pages de recette ; recette réussie (propres 15/15, piège 15/15 ÉCHEC, pannes code 2) ; CRITERE.md révisé (équité, 14 non compté). Aucun run d'agent.
 - 2026-12-22 23h55 WAT : 3 et 10 en relevé (12 comptés) ; #3 focus réel exigé, résumé sans champs ; #10 texte « étape n sur 3 » ou court isolé, aria-current visible, étapes 1-3 ; page faux-positifs ; recette réussie ; consignes A5/P5 figées.
 - 2026-12-23 00h10 WAT : run A5 (14 appels déclarés, 4 tracés, 179 s) ; mesure 10/12, ÉCHEC 11 (liens 20 px mais espacés 25 px), NON VÉRIFIÉ 13 (opacité 0,9, 8,24:1 à la main) ; instrument : date 3 champs + confirmation durcie, recette réussie.
+- 2026-12-23 00h25 WAT : #11 et #13 corrigés (Junior), recette réussie ; A5 = 12/12 ; porte.py 0 bloquant ; P5 non lancé ; fiche etats-formulaire sans preuve sur ce brief (0 échec).

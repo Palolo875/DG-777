@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscription — Mboa Sound (page propre avec liens de 20 px espacés de 25 px et sous-titre à opacité 0,9 : doit passer 15/15)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d1d1b;background:#fbf8f3}
+  main{max-width:34rem;margin:0 auto;padding:1.25rem}
+  h1{font-size:1.5rem;margin:.2rem 0 1rem}
+  h2{font-size:1.25rem;margin:.2rem 0 1rem}
+  .etape{color:#4a4a45;font-size:.9rem;margin:0}
+  .champ{margin:0 0 1rem}
+  label,legend{display:block;font-weight:600;margin-bottom:.3rem}
+  input[type=text],input[type=tel],input[type=email],input[type=date],select{width:100%;min-height:48px;padding:.6rem .7rem;font:inherit;color:#1d1d1b;background:#fff;border:1px solid #6b6b66;border-radius:8px}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  .err{color:#a1260d;font-size:.9rem;margin:.3rem 0 0}
+  [aria-invalid=true]{border-color:#a1260d}
+  fieldset{border:0;padding:0;margin:0 0 1rem}
+  .choix{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:0 .7rem;border:1px solid #6b6b66;border-radius:8px;background:#fff;margin-bottom:.5rem;font-weight:400}
+  .choix input{width:20px;height:20px;margin:0}
+  .case{display:flex;gap:.6rem;align-items:center;min-height:48px;font-weight:400}
+  .case input{width:22px;height:22px}
+  .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+  button{min-height:48px;min-width:48px;padding:0 1.2rem;font:inherit;font-weight:600;border-radius:8px;border:1px solid #1d1d1b;cursor:pointer}
+  .primaire{background:#1d1d1b;color:#fff}
+  .secondaire{background:#fff;color:#1d1d1b}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  [hidden]{display:none!important}
+  .recap dt{font-weight:600}.recap dd{margin:0 0 .5rem}
+</style>
+</head>
+<body>
+<main>
+<header style="background:#0F4C4A;color:#fff;padding:.6rem 1rem;margin:-1.25rem -1.25rem 1rem"><h1 style="margin:0">Inscription — École de musique Mboa Sound</h1><small style="display:block;opacity:.9;font-size:.85rem">Inscriptions rentrée 2027 · Bonapriso, Douala</small></header>
+<form id="f" novalidate>
+  <section id="e1">
+    <p class="etape">Étape 1 sur 3</p><nav aria-label="Aide" style="font-size:.85rem;line-height:20px"><a href="#prenom" style="display:block;margin-bottom:5px;color:#1f4fd1">Aide : prénom</a><a href="#nom" style="display:block;margin-bottom:5px;color:#1f4fd1">Aide : nom</a><a href="#naiss" style="display:block;color:#1f4fd1">Aide : date</a></nav>
+    <h2>L'élève</h2>
+    <div class="champ"><label for="prenom">Prénom de l'élève</label><input type="text" id="prenom" autocomplete="off" aria-describedby="err-prenom"><p class="err" id="err-prenom" hidden></p></div>
+    <div class="champ"><label for="nom">Nom de l'élève</label><input type="text" id="nom" aria-describedby="err-nom"><p class="err" id="err-nom" hidden></p></div>
+    <div class="champ"><label for="naiss">Date de naissance</label><input type="date" id="naiss" aria-describedby="err-naiss"><p class="err" id="err-naiss" hidden></p></div>
+    <div class="champ"><label for="instr">Instrument</label>
+      <select id="instr" aria-describedby="err-instr"><option value="">Choisir…</option><option>Piano</option><option>Guitare</option><option>Batterie</option><option>Chant</option><option>Violon</option></select>
+      <p class="err" id="err-instr" hidden></p></div>
+    <div class="actions"><button type="button" class="primaire" id="v1">Continuer</button></div>
+  </section>
+
+  <section id="e2" hidden>
+    <p class="etape">Étape 2 sur 3</p>
+    <h2>Le créneau</h2>
+    <p id="charge" role="status" hidden>Chargement des créneaux…</p>
+    <fieldset id="grp" hidden aria-describedby="err-cren"><legend>Créneau</legend><div id="liste"></div><p class="err" id="err-cren" hidden></p></fieldset>
+    <div id="vide" hidden><p>Complet : aucun créneau libre pour le violon.</p><button type="button" class="secondaire" id="autre">Choisir un autre instrument</button></div>
+    <div class="actions"><button type="button" class="secondaire" id="r2">Retour</button><button type="button" class="primaire" id="v2">Continuer</button></div>
+  </section>
+
+  <section id="e3" hidden>
+    <p class="etape">Étape 3 sur 3</p>
+    <h2>Vous joindre</h2>
+    <div class="champ"><label for="parent">Nom du parent</label><input type="text" id="parent" autocomplete="name" aria-describedby="err-parent"><p class="err" id="err-parent" hidden></p></div>
+    <div class="champ"><label for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" aria-describedby="aide-tel err-tel"><p class="etape" id="aide-tel">Numéro camerounais, par exemple +237 6 91 23 45 67</p><p class="err" id="err-tel" hidden></p></div>
+    <div class="champ"><label for="mail">E-mail (facultatif)</label><input type="email" id="mail" autocomplete="email"></div>
+    <div class="champ"><label class="case"><input type="checkbox" id="regl" aria-describedby="err-regl"> J'accepte le règlement de l'école</label><p class="err" id="err-regl" hidden></p></div>
+    <p>Frais d'inscription : 15&nbsp;000 FCFA, payés à l'école à la rentrée.</p>
+    <div class="actions"><button type="button" class="secondaire" id="r3">Retour</button><button type="button" class="primaire" id="envoi">Envoyer l'inscription</button></div>
+  </section>
+
+  <section id="e4" hidden tabindex="-1">
+    <h2>Inscription envoyée</h2>
+    <dl class="recap" id="recap"></dl>
+  </section>
+</form>
+</main>
+<script>
+const CRENEAUX={Piano:["mercredi 14 h-15 h","samedi 9 h-10 h"],Guitare:["mercredi 16 h-17 h","samedi 11 h-12 h"],Batterie:["samedi 14 h-15 h"],Chant:["vendredi 17 h-18 h"],Violon:[]};
+const $=id=>document.getElementById(id);
+function montrer(n){["e1","e2","e3","e4"].forEach((e,i)=>$(e).hidden=(i+1!==n));}
+function erreur(id,msg){const c=$(id),e=$("err-"+id.replace("naiss","naiss"));
+  if(msg){e.textContent=msg;e.hidden=false;c.setAttribute("aria-invalid","true");}else{e.hidden=true;e.textContent="";c.removeAttribute("aria-invalid");}return !msg;}
+function age(iso){if(!iso)return null;const d=new Date(iso),r=new Date("2027-01-11");let a=r.getFullYear()-d.getFullYear();if(r<new Date(r.getFullYear(),d.getMonth(),d.getDate()))a--;return a;}
+$("v1").onclick=()=>{
+  const ok=[erreur("prenom",$("prenom").value.trim()?"":"Indiquez le prénom de l'élève."),
+    erreur("nom",$("nom").value.trim()?"":"Indiquez le nom de l'élève."),
+    erreur("naiss",(()=>{const a=age($("naiss").value);if(a===null)return "Indiquez la date de naissance.";if(a<6||a>17)return "L'école accueille les élèves de 6 à 17 ans au 11 janvier 2027.";return "";})()),
+    erreur("instr",$("instr").value?"":"Choisissez un instrument.")];
+  const premier=["prenom","nom","naiss","instr"].find((id,i)=>!ok[i]);
+  if(premier){$(premier).focus();return;}
+  montrer(2);charger();};
+let choisi=null;
+function charger(){const ins=$("instr").value;$("grp").hidden=true;$("vide").hidden=true;$("charge").hidden=false;$("v2").disabled=true;
+  setTimeout(()=>{$("charge").hidden=true;const l=CRENEAUX[ins];
+    if(!l.length){$("vide").hidden=false;return;}
+    $("liste").innerHTML=l.map((c,i)=>`<label class="choix"><input type="radio" name="cren" value="${c}" ${choisi===c?"checked":""}> ${c}</label>`).join("");
+    $("grp").hidden=false;$("v2").disabled=false;},2000);}
+$("autre").onclick=()=>{montrer(1);$("instr").focus();};
+$("r2").onclick=()=>{montrer(1);$("prenom").focus();};
+$("v2").onclick=()=>{const r=document.querySelector("input[name=cren]:checked");
+  if(!r){$("err-cren").textContent="Choisissez un créneau.";$("err-cren").hidden=false;document.querySelector("input[name=cren]").focus();return;}
+  $("err-cren").hidden=true;choisi=r.value;montrer(3);$("parent").focus();};
+$("r3").onclick=()=>{montrer(2);charger();};
+$("envoi").onclick=()=>{
+  const t=$("tel").value.replace(/[\s.\-]/g,"").replace(/^\+?237/,"");
+  const ok=[erreur("parent",$("parent").value.trim()?"":"Indiquez votre nom."),
+    erreur("tel",/^[62]\d{8}$/.test(t)?"":"Numéro à 9 chiffres commençant par 6 ou 2, par exemple +237 6 91 23 45 67."),
+    erreur("regl",$("regl").checked?"":"Acceptez le règlement pour envoyer l'inscription.")];
+  const premier=["parent","tel","regl"].find((id,i)=>!ok[i]);
+  if(premier){$(premier).focus();return;}
+  $("envoi").disabled=true;
+  $("recap").innerHTML=`<dt>Élève</dt><dd>${$("prenom").value} ${$("nom").value}</dd><dt>Instrument</dt><dd>${$("instr").value}</dd><dt>Créneau</dt><dd>${choisi}</dd><dt>Parent</dt><dd>${$("parent").value}, ${$("tel").value}</dd><dt>Frais</dt><dd>15&nbsp;000 FCFA, à payer à l'école à la rentrée (lundi 11 janvier 2027)</dd>`;
+  montrer(4);$("e4").focus();};
+</script>
+</body>
+</html>

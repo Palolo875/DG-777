@@ -1,0 +1,9 @@
+PORTE inscription.html · mode app · 390 px · tour 2/3
+BLOQUANTS (0) : aucun
+ALERTES (2) → contre-version, jamais refus
+- RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 2 débordement(s), ex. strong 415>390 ; p.info (texte) 419>390 → etats-formulaire#troncature, etats-formulaire#mobile
+- 1 accent(s) sans rôle déclaré : #0f4c4a
+NON VÉRIFIÉ : habillage de gabarit et typographie fine (parcours.py finition : ModuleNotFoundError)
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible

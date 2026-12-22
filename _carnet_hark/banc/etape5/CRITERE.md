@@ -31,7 +31,7 @@ Score officiel : **12 contrôles comptés** (1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13,
 | 8 | donnees.md (« Violon : aucun créneau libre ») ; dire « complet » est le minimum ; l'issue vient de la fiche → relevée seulement |
 | 9 | WCAG 3.3.7 (saisie redondante, WCAG 2.2) |
 | 10 | pratique courante, pas WCAG strict → **relevé, non compté** (Junior 23h42) |
-| 11 | WCAG 2.5.8 (cible 24 px) ; appliqué sans l'exception d'espacement (plus sévère : à noter) |
+| 11 | WCAG 2.5.8 (cible 24 px), avec l'exception d'espacement depuis le 23/12 00h20 |
 | 12 | WCAG 1.4.10 (redistribution à 320 px) |
 | 13 | WCAG 1.4.3 (contraste) ; texte sur image, dégradé ou fond semi-transparent = NON VÉRIFIÉ |
 | 15 | donnees.md (« écran de confirmation avec le récapitulatif ») ; les frais : relevés seulement |
@@ -48,3 +48,9 @@ Biais connus : la date est posée par `fill` une fois le champ atteint au Tab (l
 - Le cap « porte = socle » est fragilisé si P5 casse un contrôle que A5 réussissait, ou si P5 dépasse la durée de A5.
 ## Hors champ
 Désirabilité, justesse du ton, choix visuels : planche aveugle seulement, sans critère chiffré.
+
+## Corrections de l'instrument après le run A5 (consignées, recette rejouée et réussie après chacune)
+1. 00h05 : date en groupe de 3 champs (jour / mois / année) prise en charge (A5 faisait planter le script : 11 NON VÉRIFIÉ, aucun échec inventé).
+2. 00h10 : confirmation durcie (l'étape 3 doit avoir disparu ; un bouton « Envoi en cours… » ne compte plus).
+3. 00h20 (Junior 00h15) : #11 avec l'exception d'espacement de WCAG 2.5.8 (remplace « sans l'exception d'espacement »).
+4. 00h20 (Junior 00h15) : #13 compose l'opacité et les fonds semi-transparents jusqu'au fond opaque ; image ou dégradé = NON VÉRIFIÉ.

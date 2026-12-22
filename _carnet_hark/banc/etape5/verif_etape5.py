@@ -208,19 +208,25 @@ JS_CONTRASTE = r"""
     if (!t) continue;
     if (e.closest('[disabled],[aria-disabled=true]')) continue;      // WCAG 1.4.3 : composant inactif exempté
     if (e.closest('.sr-only,.visually-hidden')) continue;
-    let op = 1, fond = null, inconnu = null;
+    // Composition (Junior 23/12 00h15) : opacité des ancêtres et fonds semi-transparents composés jusqu'au premier fond opaque ;
+    // image ou dégradé = NON VÉRIFIÉ ; opacité portée par le fond opaque lui-même ou au-dessus = NON VÉRIFIÉ (mélange avec la couche du dessous).
+    let opTexte = 1, couches = [], fond = null, inconnu = null;
     for (let n = e; n; n = n.parentElement) {
-      const s = getComputedStyle(n); op *= parseFloat(s.opacity);
+      const s = getComputedStyle(n); const o = parseFloat(s.opacity);
       if (s.backgroundImage !== 'none') { inconnu = 'image ou dégradé de fond'; break; }
       const b = parse(s.backgroundColor);
-      if (b && b.a >= 0.99) { fond = b; break; }
-      if (b && b.a > 0.01) { inconnu = 'fond semi-transparent'; break; }
+      if (b && b.a >= 0.99) { if (o < 0.99) inconnu = 'opacité sur le fond opaque'; else fond = b; break; }
+      opTexte *= o;
+      if (b && b.a > 0.01) couches.push({r: b.r, g: b.g, b: b.b, a: b.a * (o < 0.99 ? 1 : 1)});
     }
     if (!inconnu && !fond) fond = {r:255, g:255, b:255, a:1};
-    const s = getComputedStyle(e); const c = parse(s.color);
-    if (!inconnu && (op < 0.99 || !c || c.a < 0.99)) inconnu = 'opacité ou couleur transparente';
+    const s = getComputedStyle(e); const c0 = parse(s.color);
+    if (!inconnu && !c0) inconnu = 'couleur illisible';
     if (inconnu) { out.inconnus.push(t.slice(0, 30) + ' (' + inconnu + ')'); continue; }
-    const L1 = lum(c), L2 = lum(fond); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+    const mix = (h, b, a) => ({r: h.r * a + b.r * (1 - a), g: h.g * a + b.g * (1 - a), b: h.b * a + b.b * (1 - a), a: 1});
+    let arriere = fond; for (let k = couches.length - 1; k >= 0; k--) arriere = mix(couches[k], arriere, couches[k].a);
+    const c = mix(c0, arriere, c0.a * opTexte);
+    const L1 = lum(c), L2 = lum(arriere); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
     const px = parseFloat(s.fontSize), gras = parseInt(s.fontWeight) >= 700;
     const seuil = (px >= 24 || (px >= 18.66 && gras)) ? 3 : 4.5;
     out.mesures++;
@@ -235,7 +241,8 @@ JS_CIBLES = r"""
   const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   const sel = 'a[href],button,input:not([type=hidden]),select,textarea,[role=button],[role=radio],[role=checkbox],[role=option],[tabindex]:not([tabindex="-1"])';
-  const res = {total: 0, petits: [], ge44: 0};
+  const res = {total: 0, petits: [], ge44: 0, exemptes: 0};
+  const cibles = [];
   for (const e of document.querySelectorAll(sel)) {
     if (!vis(e) && !(e.type === 'radio' || e.type === 'checkbox')) continue;
     if (e.tagName === 'A' && e.closest('p,li') && e.closest('p,li').innerText.trim().length > e.innerText.trim().length + 3) continue; // lien dans une phrase : exception WCAG 2.5.8
@@ -247,8 +254,22 @@ JS_CIBLES = r"""
     }
     if (w === 0 && h === 0) continue;
     res.total++;
-    if (w < 24 - 0.5 || h < 24 - 0.5) res.petits.push(`${e.tagName.toLowerCase()} « ${(e.innerText || e.value || e.getAttribute('aria-label') || '').trim().slice(0, 20)} » ${Math.round(w)}×${Math.round(h)}`);
+    // boîte de la cible (avec son libellé pour radio / case), pour l'exception d'espacement
+    let bx = r; if ((e.type === 'radio' || e.type === 'checkbox')) { const l = e.closest('label') || (e.id && document.querySelector(`label[for="${e.id}"]`)); if (l) bx = l.getBoundingClientRect(); }
+    cibles.push({e, nom: `${e.tagName.toLowerCase()} « ${(e.innerText || e.value || e.getAttribute('aria-label') || '').trim().slice(0, 20)} » ${Math.round(w)}×${Math.round(h)}`,
+                 petit: (w < 24 - 0.5 || h < 24 - 0.5), cx: bx.left + bx.width / 2, cy: bx.top + bx.height / 2,
+                 l: bx.left, t: bx.top, rr: bx.right, b: bx.bottom});
     if (h >= 44 && w >= 44) res.ge44++;
+  }
+  // WCAG 2.5.8, exception d'espacement (Junior 23/12 00h15) : un cercle de 24 px de diamètre centré sur la cible sous-dimensionnée
+  // ne croise aucune autre cible, ni le cercle d'une autre cible sous-dimensionnée.
+  const croiseRect = (c, o) => { const dx = Math.max(o.l - c.cx, 0, c.cx - o.rr), dy = Math.max(o.t - c.cy, 0, c.cy - o.b); return dx * dx + dy * dy < 144 - 0.01; };
+  for (const c of cibles) { if (!c.petit) continue;
+    let conflit = null;
+    for (const o of cibles) { if (o === c || o.e.contains(c.e) || c.e.contains(o.e)) continue;
+      if (croiseRect(c, o)) { conflit = o; break; }
+      if (o.petit && Math.hypot(o.cx - c.cx, o.cy - c.cy) < 24 - 0.01) { conflit = o; break; } }
+    if (conflit) res.petits.push(c.nom + ' (trop près de ' + conflit.nom.split(' »')[0] + ' »)'); else res.exemptes++;
   }
   return res;
 }"""
@@ -574,8 +595,9 @@ def c11_cibles(page):
     r = etats(page, lambda p: p.evaluate(JS_CIBLES))
     petits = [f"{k} : {x}" for k, v in r.items() for x in v["petits"]]
     tot = sum(v["total"] for v in r.values()); ge = sum(v["ge44"] for v in r.values())
-    rel = f" ; {ge}/{tot} cibles ≥ 44 px (relevé)"
-    return ("ÉCHEC", "; ".join(dict.fromkeys(petits))[:300] + rel) if petits else ("RÉUSSI", "toutes ≥ 24 px" + rel)
+    ex = sum(v.get("exemptes", 0) for v in r.values())
+    rel = f" ; {ge}/{tot} cibles ≥ 44 px (relevé)" + (f" ; {ex} sous 24 px exemptées par l'espacement (WCAG 2.5.8)" if ex else "")
+    return ("ÉCHEC", "; ".join(dict.fromkeys(petits))[:300] + rel) if petits else ("RÉUSSI", "toutes ≥ 24 px ou assez espacées" + rel)
 
 def c12_320(page):
     r = etats(page, lambda p: p.evaluate(JS_DEBORD))
