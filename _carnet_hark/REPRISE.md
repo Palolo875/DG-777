@@ -1,6 +1,9 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 20h56 — témoin A frais
+- Un run (consigne-temoin-A.txt, web autorisé, sans skill) : 19 appels, 2,43 min. Nouveau B / A frais = 3,2× en durée → échec sur le coût (D56), au lieu de 6,5×. Biais : 11 appels de A sur 19 hors traceur. Aucune autre modification. Prochain : Junior tranche (leviers de coût, plafond D56, traceur à étendre ?).
+
 ## Point du 22/12 15h50 — banc étape 3
 - Un run du nouveau B (consigne reconstruite, web autorisé) : verdict aveugle Z > Y > X, soit nouveau B > B étape 2 > A. Coût : 7,85 min / 1,2 min = 6,5× → échec sur le coût (conditions approchées). Répartition : références 29 % (91 s perdus sur parcours.py references), captures et contrôle 25 %, HTML 19 %, œil séparé par le même agent 13 %. Détail : banc/etape3/RESULTATS.md. Ouvert : pistes de coût à trancher ; témoin A frais web autorisé.
 

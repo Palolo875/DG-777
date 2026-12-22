@@ -43,3 +43,16 @@ Bras : A (modèle seul, étape 2), B étape 2 (1806e58), nouveau B (étape 3). A
 | Typo (3 polices intégrées, comparaison) | 8-10 | ≈ 19 s | 4 % |
 | Lecture de la skill, fiches, aides | 1-3 | ≈ 7 s | 2 % |
 Pistes (à trancher, aucune correction faite) : délai court sur parcours.py references (91 s perdus sur une page qui ne se lit pas) ; œil séparé par le même agent = coût sans indépendance ; controle.py ≈ 33 s par tour. Un témoin A frais dans les mêmes conditions (web autorisé) reste à mesurer : le 1,2 min date de l'étape 2.
+
+## Témoin A frais (2026-12-22, 20h52-20h54 WAT, consigne-temoin-A.txt, feu vert 20h51)
+Même harnais (sous-agent Hark), web autorisé, même traceur, sans la skill. Livrables : temoin-A-frais/.
+| | Témoin A frais | Nouveau B | Ratio B/A |
+|---|---|---|---|
+| Appels déclarés | 19 | 29 | 1,5× |
+| Appels shell tracés | 8 | 21 | 2,6× |
+| Durée tracée | 146 s (2,43 min) | 471 s (7,85 min) | **3,2×** |
+| Octets lus (sorties shell) | 4 131 o | 70 228 o | 17× |
+| Octets écrits (commandes shell) | 2 311 o | 24 256 o | 10× |
+Ratio de durée avec un témoin dans les mêmes conditions : **3,2× > 2× → ÉCHEC SUR LE COÛT (D56)**. L'écart passe de 6,5× à 3,2× : le témoin de l'étape 2 (1,2 min, sans web) sous-estimait le coût de base.
+Biais communs, non corrigés : le traceur ne voit que le shell ; recherches web et écriture du HTML (outil d'écriture) passent hors traceur, et ce qui précède le 1er appel shell n'est pas compté. Chez A, 11 appels sur 19 sont hors traceur (contre 8 sur 29 chez B) : la durée de A est probablement plus sous-estimée que celle de B.
+Relevés de A : 4 références citées (2 pages lues, 2 « vues en extrait de recherche ») ; polices système ; captures faites mais aucun constat écrit dessus ; installation de Playwright comprise dans sa durée (≈ 19 s). Pas de planche aveugle (non demandée).
