@@ -23,11 +23,13 @@ lignes=[l for l in cov.splitlines() if l.startswith('| ') and not l.startswith('
 tableA={}
 section=None
 proprios=[]
+redir=[]  # table R : anciens codes → route actuelle (FICHE#section)
 for l in cov.splitlines():
     if l.startswith('## '): section=l[3:4]
     if l.startswith('| ') and not l.startswith('|---'):
         c=[x.strip() for x in l.strip().strip('|').split('|')]
-        if c[0] in ('Ancre (code V1.8)','Règle (ligne de tri-v18.md)'): continue
+        if c[0] in ('Ancre (code V1.8)','Règle (ligne de tri-v18.md)','Ancien code (index V1.8)'): continue
+        if section=='R': redir.append((c[0],c[-1])); continue
         proprios.append((section,c[0],c[-1]))
         if section=='A': tableA[c[0]]=c[-1]
 trou=0
@@ -43,6 +45,11 @@ for a in orph: print('ANCRE SANS PROPRIÉTAIRE :',a); trou=1
 for s,n,p in proprios:
     if p not in FICHES and p not in AUTRES: print('PROPRIÉTAIRE INCONNU :',n,'→',p); trou=1
     if p=='NON TRIÉ': print('NON TRIÉ :',n); trou=1
+for n,route in redir:
+    for r in re.sub(r'\(.*?\)','',route).split(','):
+        r=r.strip()
+        if r and not _fiche_ok(r): print('REDIRECTION CASSÉE :',n,'→',r); trou=1
+print(f'anciens codes redirigés : {len(redir)}')
 d=R/'coeur/fiches'
 manq=[f for f in FICHES if not (d/f'{f}.md').exists()]
 print(f'ancres : {len(ancres)} ; couvertes : {len(ancres)-len(orph)} ; règles tracées : {sum(1 for s,_,_ in proprios if s=="B")}')

@@ -10,11 +10,11 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 |---|---|---|
 | DIRECTION/EXTERNAL-START | direction/cadrer.md | brief |
 | DIRECTION/FIRST-OBJECT | direction/premier-objet.md | brief |
-| parcours references | scripts/parcours.py | outil V1.8 |
+| parcours.py references | scripts/parcours.py | outil V1.8 |
 | BIBLIOTHEQUE/SELECT/Signaux | formes/choisir.md · Signaux + Test de trame | charpente |
 | SAVOIR/CRAFT/CFT-01/Inventaire | savoir/qualite-creative.md · CFT-01 | i3-studio |
-| DIRECTION/CREATIVE-BOOT | direction/diriger.md | direction |
-| DIRECTION/VISUAL_TARGET | direction/diriger.md | direction |
+| DIRECTION/CREATIVE-BOOT (ancien code, redirigé, voir R) | direction/diriger.md | direction |
+| DIRECTION/VISUAL_TARGET (ancien code, redirigé, voir R) | direction/diriger.md | direction |
 | DIRECTION/DIVERGENCE | direction/diriger.md | direction |
 | SAVOIR/TOOLS/CONVERGENCE | savoir/gout-et-tendances.md | refs.py |
 | SAVOIR/IDENTITY | savoir/identite.md | identite |
@@ -40,6 +40,16 @@ Destinations hors fiche : cœur ; porte (porte.py + note D10) ; oeil.py ; refs.p
 | outils/oeil.py | _carnet_hark | oeil.py |
 | SAVOIR/STATE/Vocabulaire | savoir/composition.md (13,5 Ko lus si appelée entière) | atelier-finition |
 | SAVOIR/TECH/Traduire | savoir/techniques.md | techniques |
+
+## R. Anciens codes de l'index → route actuelle (rebranchement final, 2026-12-22)
+
+| Ancien code (index V1.8) | Sort au tri | Route actuelle |
+|---|---|---|
+| DIRECTION/CREATIVE-BOOT | prose coupée ; MODAL (1 ligne) et HON-03 gardés (tri l. 56-57) | direction#modale |
+| DIRECTION/VISUAL_TARGET | coupé avec CADRES, SPECCED, RUN_CARD (tri l. 58) | direction#modale, direction#diverger (« direction ouverte ») |
+| SAVOIR/STATE/Jugement | coupé, sans geste ; « finition » redirigé vers Vocabulaire (tri l. 23) | atelier-finition#passe |
+
+Un agent qui trouve un de ces codes (read_route.py, ancienne trace) lit la route actuelle, pas la prose V1.8.
 
 ## B. Règles gardées par le tri → propriétaire unique
 
