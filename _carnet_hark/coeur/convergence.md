@@ -12,7 +12,7 @@ Un marqueur nomme la modale (ce que toute IA ferait ici) ; il n'interdit rien. U
 | `mono` | actif | libellés mono, souvent en capitales | oui |
 | `violet` | actif | violet, indigo (en recul en 12-2026) | oui |
 | `mot_accentue` | actif | un seul mot du titre mis à part (couleur, italique, autre police) | oui |
-| `habillage_gabarit` | actif | habillage de gabarit : « → » ajouté aux boutons et liens, chaînes « A · B · C » | oui |
+| `habillage_gabarit` | actif | habillage de gabarit : « → » ajouté aux boutons et liens, chaînes « A · B · C » sans chiffre, date ni mois (métadonnées exclues, 2026-12-22) | oui |
 | `quasi_noir_acide` | actif | fond quasi noir avec un seul accent acide (vert acide, vermillon) | oui |
 | `verre_depoli` | à confirmer | verre dépoli (backdrop-filter) hors barre fixe et modale | oui |
 | `halo_degrade` | actif | halos et dégradés décoratifs | non |

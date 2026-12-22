@@ -117,7 +117,9 @@ JS = """() => {
       if (cs.color !== ts.color || cs.fontStyle !== ts.fontStyle || cs.fontFamily !== ts.fontFamily) { motAccentue = true; break; } } }
   // habillage de gabarit : « → » collé aux boutons et liens (2 au moins), ou chaîne « A · B · C »
   const fleches = [...document.querySelectorAll('a, button')].filter(e => /→\\s*$/.test(e.textContent.trim())).length;
-  const points = /\\S+ · \\S+[^\\n]* · \\S+/.test(document.body.innerText);
+  // A · B · C de métadonnées (un segment porte un chiffre, une date ou un mois) : légitime, non compté (verdict Junior 22/12)
+  const MOIS = /(^|\\s)(janv|févr|fevr|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec)/i;
+  const points = document.body.innerText.split('\\n').some(l => { const g = l.split(' · '); return g.length >= 3 && !g.some(x => /\\d/.test(x) || MOIS.test(x)); });
   // verre dépoli hors barre fixe ou collante et hors boîte de dialogue
   let verre = false;
   for (const e of document.body.querySelectorAll('*')) { const s = getComputedStyle(e);
