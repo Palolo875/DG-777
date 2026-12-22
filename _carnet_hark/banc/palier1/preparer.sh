@@ -19,7 +19,17 @@ cp "$RACINE"/_carnet_hark/coeur/fiches/*.md "$SKILL/fiches/"
 cp "$RACINE/_carnet_hark/coeur/index.txt" "$SKILL/index.txt"
 # 2c. Liste datée des marqueurs de vague (D35, [VEILLE 2026-12]) à côté de refs.py ; absente → arrêt (pas de repli sur V1.8)
 cp "$RACINE/_carnet_hark/coeur/convergence.md" "$SKILL/scripts/convergence.md" || { echo "convergence.md absente : ARRÊT"; exit 1; }
-python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow  # parcours.py finition, branché dans porte.py
+python3 -c "import numpy, PIL, scipy" 2>/dev/null || pip install -q numpy pillow scipy  # parcours.py finition (porte.py) ; scipy : regard.py, appelé par parcours.py critique (oeil.py) — banc étape 2
+# 2d. read_route.py accepte FICHE#section (greffon du carnet, banc étape 2) ; le lecteur V1.8 reste inchangé pour les codes
+python3 - "$SKILL/scripts/read_route.py" "$RACINE/_carnet_hark/coeur/outils/read_route_fiches.py" <<'PY'
+import sys,pathlib
+r=pathlib.Path(sys.argv[1]); s=r.read_text(encoding="utf-8"); g=pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+a='code = executer("read_route", main, sys.argv[1:])'
+assert a in s and '\nif __name__ == "__main__":' in s, "read_route.py V1.8 inattendu : ARRÊT"
+s=s.replace('\nif __name__ == "__main__":', "\n"+g+'if __name__ == "__main__":',1).replace(a,'code = executer("read_route", _fiche_ou_main, sys.argv[1:])')
+r.write_text(s,encoding="utf-8")
+PY
+( cd "$SKILL" && python3 scripts/read_route.py brief#fort-enjeu | grep -q "OWNER: fiches/brief.md" && echo "read_route FICHE#section : OK" ) || { echo "read_route FICHE#section : ÉCHEC"; exit 1; }
 # 3. Garde-fous
 if find "$SKILL" -iname '*carnet*gout*' | grep -q .; then echo "Carnet_de_gout présent : ARRÊT"; exit 1; fi
 python3 -c "import playwright" 2>/dev/null || { pip install -q playwright && python3 -m playwright install --with-deps chromium; }

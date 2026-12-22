@@ -222,7 +222,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("page")
     ap.add_argument("--mode", choices=["app", "site"], required=True, help="app : 390 px ; site/dashboard : 390 et 1440 px (D33)")
-    ap.add_argument("--assert", dest="asserts", action="append", default=[])
+    ap.add_argument("--assert", dest="asserts", action="append", default=[], metavar="EXPRESSION",
+                    help="test littéral : expression JavaScript vraie à l'état observé (répétable), ex. "
+                         "--assert \"document.body.innerText.includes('312 500')\" ; transmise à check_render.py ; fausse = bloquant")
     ici = Path(__file__).resolve().parent  # installé dans scripts/ d'un paquet V1.8 : check_render.py est à côté
     ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", str(ici) if (ici / "check_render.py").exists() else "/tmp/v18/scripts"))
     ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
@@ -320,7 +322,7 @@ def main():
     if milliers_alerte:
         alertes.append(milliers_alerte)
     # collisions texte-contrôle (I3, D39) : fin de page masquée sous une barre fixe = bloquant ; texte collé à un contrôle
-    # ou caché au premier écran sous un bouton flottant = alerte
+    # ou caché au premier écran (scroll 0) sous un bouton flottant = bloquant depuis le banc étape 2 ; texte collé à un contrôle = alerte
     fin, stat, flot = [], [], []
     for L, d in m.items():
         c = d.get("collision", {})
@@ -329,9 +331,11 @@ def main():
         flot += [f"{L} px : {x}" for x in c.get("flottant", [])]
     if fin:
         bloquants.append({"check": "Texte masqué en fin de page sous un élément fixe", "detail": " ; ".join(dict.fromkeys(fin))})
-    if stat or flot:
-        alertes.append("texte collé à un contrôle ou caché au premier écran sous un bouton flottant : "
-                       + " ; ".join(list(dict.fromkeys(stat + flot))[:4]))
+    if flot:  # banc étape 2 (22/12, Junior) : texte ou montant masqué au premier écran (scroll = 0) par un élément fixe ou flottant = bloquant
+        bloquants.append({"check": "Texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant",
+                          "detail": " ; ".join(list(dict.fromkeys(flot))[:4])})
+    if stat:
+        alertes.append("texte collé à un contrôle : " + " ; ".join(list(dict.fromkeys(stat))[:4]))
     # signaux V1.8 branchés (lot 1, 20/12 22h52) : lecture seule ; parcours.py finition, deux gestes seulement
     GESTES_V18 = {"Habillage de gabarit": "garde la marque qui encode une information du contenu, retire les autres",
                   "Typographie fine": "étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)"}

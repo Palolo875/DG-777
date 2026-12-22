@@ -6,7 +6,7 @@ Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main,
 2. V1.8 de référence : R2026-11-25k, zip sur la branche `claude/chat-session-bfv0no` → dézipper dans /tmp/v18z (symlink /tmp/v18).
 3. Contrôles : `python3 coeur/outils/fiches.py` (0 défaut), `python3 coeur/outils/couverture.py` (61/61 + 3 redirections, code 0), `bash preparer.sh <dossier>` (s'arrête si convergence.md manque).
 4. État : décisions D0–D54 (`carte/decisions.md`) ; 12/12 fiches closes (`coeur/fiches/`) ; cœur `coeur/SKILL.md` 6 993 o (plafond 7 Ko) ; index rebranché FICHE#section ; routage 6/6 ; porte.py 5.4 (320 px bloquant) ; refs.py brouillon 4 + `coeur/convergence.md` [VEILLE 2026-12], échéance 2027-04 ; accent_terre resserré (a892ade).
-5. Ouvert : banc étape 2 (témoin + trace .jsonl, critère 3 de coût) sur feu vert de Junior uniquement ; 3 anciens codes redirigés et 6 hésitations d'index traitées le 22/12 03h45 (journal ; cœur 6 993 o ; routage à re-tester, 6 cas, sur demande) ; vigilance habillage_gabarit au premier vrai run.
+5. Banc étape 2 FAIT le 22/12 (banc/etape2/ : B = DG amélioré > A = témoin à l'aveugle ; coût ≈ 4,6× → ≈ 3,6× après les 3 corrections du 22/12 04h25, à remesurer ; D5 non touché). Ouvert : 3 anciens codes redirigés et 6 hésitations d'index traitées le 22/12 03h45 (journal ; cœur 6 993 o ; routage à re-tester, 6 cas, sur demande) ; vigilance habillage_gabarit au premier vrai run.
 6. Règles : un lot à la fois, Junior tranche, pas de push ni de run sans feu vert, ne jamais toucher main ni ouvrir Carnet_de_gout.md.
 
 ## Ancien état (21/12, historique)
