@@ -1,0 +1,44 @@
+[
+  {
+    "type": "site",
+    "source": "apps.apple.com",
+    "page": "https://apps.apple.com/us/app/honeydue-couples-finance/id1157633945",
+    "titre": "",
+    "auteur": "",
+    "licence": "consultation",
+    "statut": "injoignable (TimeoutError)",
+    "n": 1,
+    "consulte": "2026-12-22",
+    "change": "",
+    "ne_se_transfere_pas": "",
+    "usage": "regarder"
+  },
+  {
+    "type": "site",
+    "source": "apps.apple.com",
+    "page": "https://apps.apple.com/us/app/spendee-budget-expenses/id635861140",
+    "titre": "",
+    "auteur": "",
+    "licence": "consultation",
+    "statut": "injoignable (TimeoutError)",
+    "n": 2,
+    "consulte": "2026-12-22",
+    "change": "",
+    "ne_se_transfere_pas": "",
+    "usage": "regarder"
+  },
+  {
+    "type": "site",
+    "source": "apps.apple.com",
+    "page": "https://apps.apple.com/us/app/splitwise/id458023433",
+    "titre": "",
+    "auteur": "",
+    "licence": "consultation",
+    "statut": "injoignable (TimeoutError)",
+    "n": 3,
+    "consulte": "2026-12-22",
+    "change": "",
+    "ne_se_transfere_pas": "",
+    "usage": "regarder"
+  }
+]

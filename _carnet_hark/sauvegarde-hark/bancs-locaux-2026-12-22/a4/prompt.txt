@@ -1,0 +1,8 @@
+Tu travailles dans /workspace/work/a4/dg-run.
+Passe chaque commande shell par le traceur : bash /workspace/work/a4/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois l'écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple. »
+Données d'exemple à utiliser telles quelles : /workspace/work/a4/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/a4/dg-run/livrable/ : ecran-accueil.html autonome ; captures à 390 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/a4 (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.

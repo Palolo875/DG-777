@@ -1,6 +1,10 @@
 # REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
 
+## Point du 22/12 23h15 — sauvegarde
+- Copie de sécurité : sauvegarde-hark/bancs-locaux-2026-12-22/ + brief et journal de Hark ; tag sauvegarde-2026-12-22-soir.
+- Reprise exacte : 1) attendre le classement P/Q de Junior (banc/etape4/aveugle/) ; 2) pousser la clé (locale : /workspace/work/d4/cle-planche-etape4.txt) et le verdict ; 3) Junior tranche la suite (porte seule vs skill, alertes de goût, backlog projection et outils).
+
 ## Point du 22/12 22h45 — étape 4, modèle seul + porte
 - Critère réussi : 2 bloquants corrigés (vérif hors porte), palette et composition intactes, 59,7 s, 10 appels ; A frais + porte = 1,4× (< 2×). Planche P/Q, clé locale jusqu'au verdict. Détail : banc/etape4/RESULTATS.md.
 

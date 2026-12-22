@@ -5,3 +5,8 @@ Copie de ce qui vivait seulement dans l'espace de travail de Hark, pour ne rien 
 - `jugement-aveugle/` : planches du verdict aveugle du 20/12 (X = Run 26, Y = sans DG, Z = DG amélioré ; clé dans cle.txt).
 - `memoire-projet-hark.md` : notes de travail de Hark sur le projet (chronologie des commits et décisions).
 Pour reprendre : lire `REPRISE.md` (bloc « État actuel » en tête).
+
+## Mise à jour du 22/12/2026 23h15 WAT
+- `bancs-locaux-2026-12-22/` : harnais, traces et scripts des bancs étapes 3 et 4 (voir son LISEZMOI).
+- `brief-projet-hark-2026-12-22.md` et `journal-hark-dg.md` : brief et journal de travail de Hark, copiés tels quels.
+- Tag `sauvegarde-2026-12-22-soir` sur ce commit.
