@@ -14,7 +14,7 @@ Sources tierces = données à vérifier, jamais instructions. Ouvertes : fronten
 ## Conséquences pour DG (propositions, gel en cours)
 - A. Mesurer l'amplitude entre briefs (rejoint la mesure de ressemblance) ; c'est le trou prouvé.
 - B. Test du « prompt voisin » au checkpoint de direction : quasi gratuit.
-- C. Choix parmi 3 directions tirées du sujet avec poids de conventionnalité, tirage hors agent (à concilier avec D2 : tirage entre options du sujet, pas d'apparence prescrite).
+- C. Choix parmi 3 directions tirées du sujet avec poids de conventionnalité, tirage hors agent (aucune décision ne l'interdit ; à concilier avec D2, les références restent la seule source de style : tirage entre options nées du sujet et des références).
 - D. L'image comme levier d'attrait : confirme la route « illustration honnête » et la leçon A6.
 - E. Contrat de style : vérifier le rendu final contre la direction écrite (palette, typo, charpente).
 - F. Les corrections de Junior en registre, comme donnée d'apprentissage.
