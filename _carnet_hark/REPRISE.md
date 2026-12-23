@@ -1,3 +1,12 @@
+## REPRISE RAPIDE (2026-12-23 17h40) — lire d'abord
+1. État : branche carnet-hark, tag `sauvegarde-2026-12-23-nuit`. Retour avant D62 : tag `avant-d62`.
+2. Décisions du jour : carte/decisions.md D62, D62b (Junior a délégué ; gel levé sous non-régression ; STANDARD = modèle + porte).
+3. Plan en cours : carte/plan-d62-2026-12-23.md (+ compléments 1 et 2). Fait : étape 1 (media-image#routes, e139766). Suivant : étape 2, porte.py focus non masqué 2.4.11 (+ captures d'états, 1.4.11 à vérifier dans check_render.py d'abord).
+4. Résumé des discussions : carte/resume-depuis-etape6-2026-12-23.md ; détail : carte/discussion-pipeline-composition-2026-12-23.md ; recherche : carte/recherche-da-polish-2026-12-23.md ; corrections de Junior : carte/corrections-junior.md.
+5. Banc 7 : banc/etape7/PROPOSITION.md, rien lancé ; prévenir Junior et vérifier la limite journalière avant.
+6. Outils : V1.8 = `git show origin/claude/chat-session-bfv0no:Design_Governance_V1_GITHUB_R2026-11-25k.zip`, dézippé dans /tmp/v18z, symlink /tmp/v18 (fiches.py, porte.py). Contrôles : `python3 coeur/outils/fiches.py fiches/X.md`, `python3 coeur/outils/couverture.py`.
+7. Mémoire Hark du projet copiée : sauvegarde-hark/memoire-projet-hark.md.
+
 # REPRISE — DG amélioré (état au 23/12/2026 13h40 WAT)
 ## Reprendre en 5 minutes (n'importe quelle session)
 1. `git clone` puis `git checkout carnet-hark` ; lire ce fichier, puis `carte/decisions.md` (D0-D61) et la fin de `journal-projet.md`.
