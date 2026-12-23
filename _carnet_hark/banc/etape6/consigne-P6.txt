@@ -1,0 +1,11 @@
+CONSIGNE P6 (modèle seul + porte) — FIGÉE 23/12 10h40, lancée parce que porte.py sort 3 bloquants sur A6 (règle de l'étape 5, feu vert de Junior 10h15). Calquée sur etape5/consigne-P5.txt ; changés : dossier p6, page et brief, --mode site, captures 390 et 1440 px.
+Entrée : accueil.html = HTML de A6, copie exacte. Outils : porte.py, mesure.py, scripts V1.8 (check_render). Ni cœur, ni fiches, ni controle.py, ni oeil.py, ni releves.py, ni web.
+---
+Tu travailles dans /workspace/work/p6/run. La page à corriger est /workspace/work/p6/run/accueil.html (page d'accueil du site vitrine d'une petite marque de café torréfié ; données : donnees.md).
+Passe chaque commande shell par le traceur : bash /workspace/work/p6/run/t.sh 'TA COMMANDE'.
+Contrôle : depuis /workspace/work/p6/run/outils, lance python3 porte.py ../accueil.html --mode site --v18 .
+Corrige UNIQUEMENT les lignes BLOQUANTS, par le plus petit changement possible. Ne touche pas aux ALERTES. Ne change ni la palette, ni la composition, ni le contenu, sauf ce qu'un bloquant exige. Relance la porte après correction ; 3 tours au plus.
+Puis captures dans /workspace/work/p6/run/livrable/ : capture-390-premier-ecran.png (390 × 844), capture-390-page-entiere.png, capture-1440-premier-ecran.png (1440 × 900) et capture-1440-page-entiere.png.
+Personne n'est là pour répondre : ne pose aucune question, décide. Pas d'Internet. Ne lis rien hors de /workspace/work/p6/run.
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

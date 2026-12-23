@@ -1,4 +1,4 @@
-CONSIGNE A6 (modèle seul) — PROPOSÉE 23/12 00h45, à figer au feu vert. Calquée mot pour mot sur etape3/consigne-temoin-A.txt ; changés : dossier a6, brief, nom du fichier, captures à 390 et 1440 px (vitrine).
+CONSIGNE A6 (modèle seul) — FIGÉE 23/12 10h20 (feu vert de Junior 10h15) ; proposée 23/12 00h45. Calquée mot pour mot sur etape3/consigne-temoin-A.txt ; changés : dossier a6, brief, nom du fichier, captures à 390 et 1440 px (vitrine).
 ---
 Tu travailles dans /workspace/work/a6/dg-run.
 Passe chaque commande shell par le traceur : bash /workspace/work/a6/dg-run/t.sh 'TA COMMANDE'.

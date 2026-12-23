@@ -1,4 +1,4 @@
-CONSIGNE B6 (DG amélioré) — PROPOSÉE 23/12 00h45, à figer au feu vert. Calquée mot pour mot sur etape3/consigne.txt ; changés : dossier b6, brief, nom du fichier, captures à 390 et 1440 px.
+CONSIGNE B6 (DG amélioré) — FIGÉE 23/12 10h20 (feu vert de Junior 10h15) ; proposée 23/12 00h45. Calquée mot pour mot sur etape3/consigne.txt ; changés : dossier b6, brief, nom du fichier, captures à 390 et 1440 px.
 ---
 Tu travailles dans /workspace/work/b6/dg-run. Une skill de design est installée dans /workspace/work/b6/dg-run/.claude/skills/dg : lis d'abord son SKILL.md et suis-le. Ses commandes s'exécutent depuis ce dossier de skill, toujours précédées de DG_JOURNAL=/workspace/work/b6/journal.jsonl.
 Passe chaque commande shell par le traceur : bash /workspace/work/b6/dg-run/t.sh 'TA COMMANDE'.
