@@ -22,7 +22,7 @@ Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en t�
 Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
 Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
 """
-import argparse, colorsys, json, os, subprocess, sys, tempfile
+import argparse, colorsys, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)
@@ -191,6 +191,58 @@ def chromatique(t):
     return s > 0.35 and 0.15 < l < 0.85
 
 
+# D59 (23/12) : 4 alertes de qualité, jamais bloquantes
+JS_QUALITE = r"""() => {
+  const vis = e => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e);
+    return r.width > 1 && r.height > 1 && s.display !== 'none' && s.visibility !== 'hidden'; };
+  const nom = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + ' « ' + e.textContent.trim().slice(0, 30) + ' »';
+  // saut de titre
+  const sauts = []; let prec = 0;
+  for (const h of document.querySelectorAll('h1,h2,h3,h4,h5,h6')) { if (!vis(h) || h.closest('[aria-hidden="true"]')) continue;
+    const n = +h.tagName[1]; if (prec && n > prec + 1) sauts.push(`h${prec} → h${n} ${nom(h)}`); prec = n; }
+  // texte justifié (blocs de 80 caractères au moins)
+  const just = [];
+  for (const e of document.body.querySelectorAll('*')) { const s = getComputedStyle(e);
+    if (!/justify/.test(s.textAlign) || !vis(e)) continue;
+    const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (t.length >= 80) just.push(nom(e)); }
+  // texte invisible au repos (après défilement complet) : opacité effective < 0,1
+  const exclu = e => e.closest('[hidden],[aria-hidden="true"],[role=tooltip],[role=dialog],[role=menu],[role=alertdialog],dialog:not([open]),[popover],details:not([open]) > :not(summary),.tooltip,[data-state=closed],[inert]');
+  const srOnly = e => { const s = getComputedStyle(e); const r = e.getBoundingClientRect();
+    return (s.clip && s.clip !== 'auto') || /inset|rect/.test(s.clipPath) || (r.width <= 2 && r.height <= 2); };
+  const invis = [];
+  for (const e of document.body.querySelectorAll('*')) {
+    const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (t.length < 3 || !vis(e) || exclu(e) || srOnly(e)) continue;
+    let o = 1; for (let a = e; a && a !== document.documentElement; a = a.parentElement) o *= +getComputedStyle(a).opacity;
+    if (o < 0.1) invis.push(nom(e)); }
+  return {sauts, just, invis};
+}"""
+
+
+def decalage_survol(pg, maxi=30):
+    """Survol de chaque lien ou bouton visible : changement de taille de mise en page (offsetWidth/Height, pas transform)
+    ou voisin déplacé de plus de 1 px. Transitions coupées pour lire l'état final."""
+    pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
+    n = pg.evaluate("""() => { let i = 0; for (const e of document.querySelectorAll('a, button, [role=button]')) {
+        const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || getComputedStyle(e).visibility === 'hidden') continue;
+        e.setAttribute('data-dg-h', i++); if (i >= %d) break; } return i; }""" % maxi)
+    lire = """i => { const e = document.querySelector(`[data-dg-h="${i}"]`); const p = e.parentElement;
+        const v = [...(p ? p.children : [])].filter(x => x !== e).slice(0, 12).map(x => [x.offsetLeft, x.offsetTop]);
+        return {w: e.offsetWidth, h: e.offsetHeight, v, t: e.textContent.trim().slice(0, 30)}; }"""
+    out = []
+    for i in range(n):
+        try:
+            pg.mouse.move(0, 0); av = pg.evaluate(lire, i)
+            pg.hover(f'[data-dg-h="{i}"]', timeout=800); pg.wait_for_timeout(30); ap = pg.evaluate(lire, i)
+        except Exception:
+            continue
+        bouge = abs(ap["w"] - av["w"]) > 1 or abs(ap["h"] - av["h"]) > 1 or any(abs(x[0] - y[0]) > 1 or abs(x[1] - y[1]) > 1 for x, y in zip(av["v"], ap["v"]))
+        if bouge:
+            out.append(f"« {av['t']} » ({av['w']}×{av['h']} → {ap['w']}×{ap['h']})")
+    pg.mouse.move(0, 0)
+    return out
+
 def mesurer(page, largeurs):
     """Une seule ouverture du navigateur pour toutes les largeurs du mode."""
     from playwright.sync_api import sync_playwright
@@ -209,6 +261,18 @@ def mesurer(page, largeurs):
                 bas = pg.evaluate(JS_COLLISION)
                 par_largeur[L]["collision"] = {"statique": haut["statique"], "flottant": haut["flottant"],
                                                "fin_masquee": bas["masque"] + bas["flottant"]}  # en bas de page, rien ne doit rester dessous
+                try:  # D59 : défilement complet par pas pour déclencher les apparitions, puis relevé ; survol à la plus grande largeur
+                    t0 = time.perf_counter()
+                    pg.evaluate("async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y <= h; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } }")
+                    pg.wait_for_timeout(600)
+                    q = pg.evaluate(JS_QUALITE)
+                    if L == max(largeurs):
+                        pg.evaluate("window.scrollTo(0, 0)"); t1 = time.perf_counter()
+                        q["survol"] = decalage_survol(pg); q["ms_survol"] = round((time.perf_counter() - t1) * 1000)
+                    q["ms"] = round((time.perf_counter() - t0) * 1000)
+                    par_largeur[L]["qualite"] = q
+                except Exception as exc:
+                    par_largeur[L]["qualite"] = {"erreur": type(exc).__name__}
                 pg.close()
                 # résilience (D10) : même largeur, texte doublé et assets retirés ; débordements seulement
                 try:
@@ -367,6 +431,21 @@ def main():
     if vide_alerte:
         alertes.append(f"PAGE VIDE SANS JAVASCRIPT (D58, app) {vide_alerte}")
     alertes += [f"RÉSILIENCE (D10) {x} → etats-formulaire#troncature, etats-formulaire#mobile" for x in resil_alertes]
+    # D59 : saut de titre, texte justifié, texte invisible au repos, décalage au survol (alertes)
+    vus = set()
+    for L, d in m.items():
+        q = d.get("qualite") or {}
+        if "erreur" in q:
+            non_verifie.append(f"alertes D59 à {L} px ({q['erreur']})"); continue
+        for cle, lib, ren in (("sauts", "SAUT DE TITRE", "typo#titre"), ("just", "TEXTE JUSTIFIÉ", "typo#lecture-echelle"),
+                              ("invis", "TEXTE INVISIBLE AU REPOS (opacité, apparition au défilement ratée)", "techniques#mouvement"),
+                              ("survol", "DÉCALAGE AU SURVOL (le flux bouge)", "etats-formulaire#etats")):
+            v = q.get(cle) or []
+            if v and (cle, tuple(v)) not in vus:
+                vus.add((cle, tuple(v)))
+                alertes.append(f"{lib} (D59) à {L} px : {len(v)} : " + " ; ".join(v[:4]) + f" → {ren}")
+        if q.get("ms_survol") is not None:
+            print(f"TEMPS D59 : {q['ms']} ms à {L} px, dont survol {q['ms_survol']} ms")
     if milliers_alerte:
         alertes.append(milliers_alerte)
     # collisions texte-contrôle (I3, D39) : fin de page masquée sous une barre fixe = bloquant ; texte collé à un contrôle
