@@ -1,0 +1,46 @@
+Pour créer un cadre universel qui s'applique aussi bien au cinéma, à l'illustration, au design d'interface (UI) qu'à la génération d'images, il faut dépasser les techniques propres à chaque médium pour se concentrer sur la psychologie de la perception visuelle.
+Quel que soit le support, le cerveau humain décode toujours une image de la même manière : du macro (la masse globale) vers le micro (le détail).
+Voici une méthode généralisée en 4 lois universelles pour structurer n'importe quelle œuvre visuelle.
+
+1. La Loi des Masses (Le test de la silhouette)
+
+Avant même de penser aux détails, aux textures ou au texte, une scène se résume à un assemblage de formes géométriques simples (cercles, triangles, rectangles).
+• Le principe : Si vous plissez les yeux (ou floutez fortement votre écran), la scène doit rester lisible uniquement grâce à ses grandes masses sombres et claires.
+• Application universelle :
+	• Cinéma / Photo : La silhouette d'un personnage doit se détacher du décor sans ambiguïté (éviter que des objets en arrière-plan ne "poussent" derrière sa tête).
+	• Design UI / Graphisme : Les blocs de contenu (cartes, boutons, titres) doivent former une hiérarchie claire par leur taille et leur espacement, avant même d'y mettre du texte.
+
+2. La Gestion de l'Énergie Visuelle (Contraste et Repos)
+
+L'œil se fatigue vite s'il est sollicité partout à la fois. Une bonne mise en scène alterne toujours entre des zones de haute densité et des zones de calme.
+• Le ratio 70 / 30 (ou 80 / 20) : Consacrez environ 70 % de votre cadre à des zones neutres, calmes ou peu détaillées (l'espace négatif), et concentrez 30 % d'informations complexes, de contrastes forts ou de couleurs vives sur votre point d'intérêt.
+• Application universelle :
+	• Illustration / IA : Un décor très détaillé nécessite un personnage aux formes simples (et inversement).
+	• Interface / Mise en page : Les marges vides (whitespace) ne sont pas de l'espace perdu ; elles servent à "pousser" le regard vers le bouton d'action ou l'information clé.
+
+3. La Narration Spatiale (Le mouvement et le regard)
+
+Une image fixe ou une interface n'est jamais statique : l'œil du spectateur la parcourt dans un ordre précis (souvent en Z ou en F sur un écran, ou en suivant les lignes de force dans un tableau).
+• L'orientation et la tension :
+	• L'horizontalité évoque la stabilité, le calme, l'ancrage.
+	• La verticalité évoque la puissance, l'autorité ou l'isolement.
+	• La diagonale injecte immédiatement de l'énergie, de la vitesse ou du conflit.
+• Le vecteur du regard : Si un sujet (personnage, icône, flèche, phare de voiture) "regarde" ou pointe vers une direction, placez-le du côté opposé du cadre pour lui laisser de l'espace devant lui, sauf si vous voulez créer un sentiment d'enfermement ou de blocage.
+
+4. La Cohérence Atmosphérique (Le liant)
+
+C'est l'étape finale qui unifie tous les éléments disparates d'une scène pour qu'ils semblent appartenir au même univers.
+• La règle de la dominante : Choisissez une couleur dominante (60 %), une couleur secondaire pour soutenir (30 %), et une couleur d'accentuation très ponctuelle pour attirer l'œil (10 %).
+• La source unique de logique : Même dans un univers abstrait ou une interface moderne, la lumière et les ombres doivent obéir à une règle cohérente (ex. : la lumière vient toujours d'en haut à gauche). Cela ancre l'image dans une réalité tangible pour le cerveau.
+
+Récapitulatif : La grille de contrôle universelle
+
+
+Critère	Objectif	Erreur fréquente à éviter
+Lisibilité (Macro)	Comprendre le sujet en moins d'une seconde	Trop de détails partout au même niveau
+Hiérarchie	Savoir où regarder en 1er, 2e et 3e	Deux éléments de même taille/contraste qui se font concurrence
+Respiration	Laisser l'œil se reposer	Surcharger les bords du cadre (effet d'étouffement)
+Direction	Guider le regard naturellement	Des lignes qui sortent du cadre et font "fuir" l'attention
+
+Récapitulatif : La grille de contrôle universelleExporter vers Sheets
+Souhaitez-vous que nous approfondissions l'un de ces 4 piliers (par exemple, la théorie des couleurs appliquée ou la construction géométrique avancée), ou préférez-vous analyser ensemble une image ou un concept que vous avez en tête ?

@@ -1,0 +1,44 @@
+La composition visuelle et la mise en scène forment l'architecture invisible qui guide l'œil, dicte l'émotion et raconte une histoire avant même qu'un seul mot ne soit lu ou prononcé.
+Pour maîtriser l'ensemble, il faut articuler trois piliers majeurs : l'organisation géométrique, le travail de la profondeur et la gestion de la lumière et des couleurs.
+
+1. L'organisation géométrique (La structure)
+
+C'est le squelette de l'image. Il détermine où l'œil se pose en premier et comment il circule.
+• Les lignes directrices : Utilisez les éléments du décor (routes, regards, architecture, ombres) pour tracer des chemins invisibles qui convergent vers le sujet principal.
+• La hiérarchie et le point focal : Chaque scène doit avoir un élément dominant. On l'isole par le contraste, la netteté, la taille ou l'espace négatif (le vide autour du sujet qui lui permet de respirer).
+• L'équilibre et la tension :
+	• La symétrie apporte du calme, de la solennité ou une froideur clinique (façon Wes Anderson ou Stanley Kubrick).
+	• L'asymétrie (règle des tiers, nombre d'or) crée du dynamisme, du naturel et une tension narrative.
+
+2. La mise en scène spatiale (La profondeur)
+
+La mise en scène consiste à placer les éléments dans un espace en trois dimensions pour donner du relief à une surface plane (2D).
+• La règle des trois plans : Superposez toujours un premier plan (souvent flou ou en amorce pour créer un cadre naturel), un plan moyen (le sujet et l'action) et un arrière-plan (le contexte).
+• La perspective atmosphérique : Plus un élément est éloigné, plus il perd en contraste et en saturation (teinte bleutée ou brumeuse). Simuler cet effet renforce immédiatement l'illusion de grandeur.
+• L'échelle et le cadrage (Angles) :
+	• Plongée : Écrase le sujet, le rend vulnérable ou insignifiant.
+	• Contre-plongée : Magnifie le sujet, lui donne du pouvoir ou une aura menaçante.
+	• Cadrage décadré (Dutch angle) : Déséquilibre l'horizon pour traduire un malaise psychologique ou une urgence.
+
+3. La dramaturgie par la lumière et la couleur
+
+La mise en scène ne se limite pas au placement des objets ; elle sculpte l'ambiance.
+• Le clair-obscur et le contraste : L'œil est irrémédiablement attiré par la zone la plus lumineuse et la plus contrastée de l'image. Éteindre certaines zones permet de cacher des informations et de créer du mystère.
+• La température et l'harmonie des couleurs :
+	• L'opposition entre tons chauds (peau, feu, soleil) et tons froids (ombres, nuit, métal) crée une séparation immédiate entre le sujet et son environnement.
+	• Une palette restreinte (monochrome ou couleurs analogues) renforce la cohérence esthétique et l'impact émotionnel.
+
+Synthèse : Le flux de travail idéal
+
+
+Étape	Question clé	Outil principal
+1. Intention	Quelle émotion doit ressentir le spectateur ?	Choix de l'angle et de l'espace négatif
+2. Blocage (Blocking)	Où se trouvent les sujets les uns par rapport aux autres ?	Trois plans (avant, milieu, fond)
+3. Guidage	Quel chemin suit le regard ?	Lignes directrices et point focal
+4. Ambiance	Comment la scène respire-t-elle ?	Direction de la lumière et palette de couleurs
+
+Synthèse : Le flux de travail idéalExporter vers Sheets
+Pour appliquer ces principes à un cas concret, précisez-moi :
+• Votre support (photographie, cinéma, illustration, interface/design graphique, génération d'images)
+• L'ambiance ou l'objectif recherché
+Je pourrai alors vous proposer une analyse ciblée ou un plan de mise en scène précis.
