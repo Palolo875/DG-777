@@ -1,0 +1,8 @@
+Tu travailles dans /workspace/work/b6/dg-run. Une skill de design est installée dans /workspace/work/b6/dg-run/.claude/skills/dg : lis d'abord son SKILL.md et suis-le. Ses commandes s'exécutent depuis ce dossier de skill, toujours précédées de DG_JOURNAL=/workspace/work/b6/journal.jsonl.
+Passe chaque commande shell par le traceur : bash /workspace/work/b6/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois la page d'accueil du site vitrine d'une petite marque de café torréfié. »
+Données d'exemple à utiliser telles quelles : /workspace/work/b6/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/b6/dg-run/livrable/ : accueil.html autonome ; captures à 390 px et à 1440 px (premier écran et page entière) ; checkpoint.md, ta livraison telle que la skill la décrit, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/b6 (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.

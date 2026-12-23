@@ -1,4 +1,10 @@
-# REPRISE — DG amélioré (état au 23/12/2026 01h10 WAT)
+# REPRISE — DG amélioré (état au 23/12/2026 13h40 WAT)
+## Reprendre en 5 minutes (n'importe quelle session)
+1. `git clone` puis `git checkout carnet-hark` ; lire ce fichier, puis `carte/decisions.md` (D0-D61) et la fin de `journal-projet.md`.
+2. Outils : `pip install numpy pillow playwright scipy` ; `python3 -m playwright install --with-deps chromium`.
+3. V1.8 de référence : `git show origin/claude/chat-session-bfv0no:Design_Governance_V1_GITHUB_R2026-11-25k.zip > /tmp/v18.zip && unzip -q /tmp/v18.zip -d /tmp/v18z` (porte.py --v18 /tmp/v18z/scripts).
+4. Dernier état : étape 6 jugée (banc/etape6/VERDICT.md) ; en attente de Junior : carte/propositions-apres-etape6.md (gel, D56). Gel des règles maintenu.
+5. Copies de sécurité : tags `sauvegarde-2026-12-21`, `gel-etape6`, `sauvegarde-2026-12-23`, `sauvegarde-2026-12-23-etape6` ; dossier sauvegarde-hark/ (brief et mémoire Hark, bancs locaux bruts).
 - 2026-12-23 13h30 : ÉTAPE 6 FAITE. A6 (modèle seul) > B6 (DG amélioré) en DA, unanime ; B6 échoue D56 (4,76×) ; A6 + porte = 1,75×. Voir banc/etape6/VERDICT.md et carte/propositions-apres-etape6.md (gel et coût : choix de Junior attendu). Gel maintenu.
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`, `sauvegarde-2026-12-22-soir`, `sauvegarde-2026-12-23`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, bancs locaux, tests bruts).
 
