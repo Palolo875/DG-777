@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés en alertes ; 320 px sur contenu réel en bloquant ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.5, 2026-12-24 (D62 : focus 2.4.11 bloquant ; barre fixe exemptée seulement si opaque : dégradé opaque, opacité × alpha) ; 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés en alertes ; 320 px sur contenu réel en bloquant ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -144,13 +144,19 @@ JS_COLLISION = r"""() => {
   const vh = window.innerHeight;
   // bande exemptée (22/12, Junior) : pleine largeur, collée au bord haut ou bas ET réellement opaque et visible ;
   // cherchée du contrôle jusqu'à son ancêtre fixe : un conteneur fixe transparent n'exempte pas le bouton qu'il porte
-  const alpha = s => { const c = s.backgroundColor; if (!c || c === 'transparent') return 0;
-    const m = c.match(/\/\s*([\d.]+)(%?)\s*\)$/) || c.match(/^rgba\([^)]*,\s*([\d.]+)(%?)\s*\)$/);
+  // D62 étape 3 : alpha d'une couleur, quelle que soit sa syntaxe (rgba/hsla à virgules, « / a », %)
+  const a1 = c => { if (!c || c === 'transparent') return 0;
+    const m = c.match(/\/\s*([\d.]+)(%?)\s*\)$/) || c.match(/^(?:rgba|hsla)\([^)]*,\s*([\d.]+)(%?)\s*\)$/);
     return m ? (+m[1]) / (m[2] ? 100 : 1) : 1; };
+  const alpha = s => a1(s.backgroundColor);
+  // fond image : une image (url) couvre ; un dégradé couvre seulement si toutes ses couleurs sont opaques
+  const fondImage = b => { if (!b || b === 'none') return false; if (/url\(/.test(b)) return true;
+    const cs = b.match(/(?:rgba?|hsla?|color|oklch|oklab|lab|lch)\([^()]*\)|transparent/g) || [];
+    return cs.length > 0 && cs.every(c => a1(c) >= 0.9); };
   const opaque = a => { const s = getComputedStyle(a);
     if (s.visibility !== 'visible' || s.display === 'none') return false;
     let op = 1; for (let x = a; x; x = x.parentElement) op *= +getComputedStyle(x).opacity;
-    return op >= 0.9 && (alpha(s) >= 0.9 || s.backgroundImage !== 'none'); };
+    return fondImage(s.backgroundImage) ? op >= 0.9 : op * alpha(s) >= 0.9; };  // D62 étape 3 : opacité × alpha combinés
   const geo = a => { const r = a.getBoundingClientRect();
     return r.left <= 1 && r.right >= vw - 1 && (r.top <= 1 || r.bottom >= vh - 1); };
   const barre = (c, f) => { for (let a = c; a; a = a.parentElement) { if (geo(a) && opaque(a)) return true; if (a === f) break; }

@@ -45,7 +45,7 @@ JS = r"""() => {
 }"""
 
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\U0001F000-\U0001F2FF]")
-PREUVE = re.compile(r"(★|☆|⭐|\b\d[,.]\d\s*/\s*5\b|\b\d\s*/\s*5\b|\bavis\b|\btémoignages?\b|clients? (satisfaits|heureux|conquis)|\bvendus?\b|\bventes?\b|\bnote\b|\+\s?\d[\d\s]*\s*(clients|tasses|sachets|kg|commandes)|\d[\d\s]*\+\s*(clients|tasses|sachets|commandes))", re.I)
+PREUVE = re.compile(r"(★|☆|⭐|\b\d[,.]\d\s*/\s*5\b|\b\d\s*/\s*5\b|\bavis\b|\btémoignages?\b|clients? (satisfaits|heureux|conquis)|\d[\d\s\u00a0\u202f.,]*(?:\s\w+){0,2}\s+vendu(?:e|s|es)?\b|\bventes?\b|\bnote\b|\+\s?\d[\d\s]*\s*(clients|tasses|sachets|kg|commandes)|\d[\d\s]*\+\s*(clients|tasses|sachets|commandes))", re.I)
 
 
 def rgb(c):

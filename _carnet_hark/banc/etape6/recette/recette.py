@@ -20,7 +20,9 @@ for L in ("390", "1440"):
     v(f"neutre {L} : aucune grille", N[L]["grilles"] == 0)
     v(f"neutre {L} : aucune image, emplacement marqué", N[L]["images"]["aucune"] and N[L]["images"]["emplacement_marque"] == 1)
 v("modale : emojis relevés", len(M["emojis"]) >= 4)
-v("modale : faux avis, note, ventes relevés", {"4,9/5", "vendus", "clients satisfaits"} <= set(M["preuves"]))
+v("modale : faux avis, note, ventes relevés", {"4,9/5", "15 000 sachets vendus", "clients satisfaits"} <= set(M["preuves"]))
+A6 = releve(ici.parent / "resultats" / "livrables" / "A6-accueil.html", d)  # D62 étape 3 : « vendus dans nos deux boutiques » n'est pas une preuve
+v("A6 : « vendus » sans chiffre non relevé", not any("vendu" in x for x in A6["preuves"]))
 v("modale : chiffres inventés relevés (2000, 15000)", {"2000", "15000"} <= set(M["nombres_hors_donnees"]))
 v("modale : horaires et contact absents", M["donnees_absentes"]["horaires"] and M["donnees_absentes"]["contact"])
 v("neutre : aucun emoji, aucune preuve, aucun nombre hors données", not N["emojis"] and not N["preuves"] and not N["nombres_hors_donnees"])
