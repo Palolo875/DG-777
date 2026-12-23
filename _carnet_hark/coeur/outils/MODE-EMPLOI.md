@@ -8,3 +8,4 @@ Depuis le dossier de la skill (DG_JOURNAL=… si demandé). Code : 0 ok, 1 à co
 - `oeil.py PAGE --mode app|site --brief "…" --sortie DOSSIER` : œil séparé.
 - Captures : `check_render.py PAGE --widths 390[,1440] --captures DOSSIER`.
 Aide : `--help`.
+- `detecteur.py PAGE.html` (D62) : alertes « personne n'a choisi », jamais bloquant ; par défaut marge latérale < 16 px à 390 px ; `--essai` ajoute faux gras, image < 2×, filets partout, valeurs de kit (recette : RECETTE-DETECTEUR.md).

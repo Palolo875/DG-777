@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Détecteur v0 « personne n'a choisi » (D62 étape 4, 2026-12-24). ALERTES seulement, jamais bloquant, séparé de porte.py.
+Par défaut : contrôle 3 seul. Les contrôles 1, 2, 4, 5 sont en essai (--essai) : recette sur 22 planches (banc/) sans défaut
+réel prouvé (1, 2 : aucune occurrence ; 4 : signale aussi A6 gagnante ; 5 : seulement la famille A frais, à juger par Junior).
+
+Cinq contrôles, mesurés dans Chromium à 390 et 1440 px (contenu réel, page au repos) :
+  1 FAUX GRAS / ITALIQUE : texte en graisse ≥ 600 ou en italique dans une police web chargée dont les chasses
+    restent celles du romain 400 (le navigateur fabrique le gras ou l'italique). Polices système ignorées.
+  2 IMAGE SOUS-DÉFINIE : image matricielle affichée ≥ 48 px dont la largeur naturelle < 2 × la largeur rendue
+    (floue sur écran dense). SVG ignorés.
+  3 MARGE LATÉRALE < 16 px (390 px seulement) : texte ou contrôle visible à moins de 16 px du bord gauche ou droit
+    de la fenêtre, sauf dans un élément pleine largeur qui a son propre fond (bandeau, barre).
+  4 FILETS PARTOUT : un parent dont ≥ 3 enfants frères visibles portent tous un filet (bordure haute ou basse ≥ 1 px)
+    → la séparation n'a pas été choisie ; garder l'espace ou un seul filet.
+  5 VALEURS DE KIT : ≥ 3 valeurs par défaut d'un kit connu dans la page (couleurs Tailwind 500/600/700, ombres
+    Tailwind « shadow »/« shadow-md », bleu #007bff de Bootstrap).
+Sortie courte ; code 0 (alertes ou rien), 2 si la mesure n'a pas pu se faire (NON VÉRIFIÉ).
+Usage : detecteur.py PAGE.html [--json]
+"""
+import argparse, json, sys
+from pathlib import Path
+
+KIT = {  # Tailwind v3 (500, 600, 700) des teintes les plus courantes + Bootstrap 4 primaire
+    "rgb(59, 130, 246)", "rgb(37, 99, 235)", "rgb(29, 78, 216)",      # blue
+    "rgb(99, 102, 241)", "rgb(79, 70, 229)", "rgb(67, 56, 202)",      # indigo
+    "rgb(139, 92, 246)", "rgb(124, 58, 237)", "rgb(109, 40, 217)",    # violet
+    "rgb(16, 185, 129)", "rgb(5, 150, 105)", "rgb(4, 120, 87)",       # emerald
+    "rgb(34, 197, 94)", "rgb(22, 163, 74)", "rgb(21, 128, 61)",       # green
+    "rgb(239, 68, 68)", "rgb(220, 38, 38)", "rgb(185, 28, 28)",       # red
+    "rgb(245, 158, 11)", "rgb(217, 119, 6)", "rgb(180, 83, 9)",       # amber
+    "rgb(100, 116, 139)", "rgb(71, 85, 105)", "rgb(51, 65, 85)",      # slate
+    "rgb(107, 114, 128)", "rgb(75, 85, 99)", "rgb(55, 65, 81)",       # gray
+    "rgb(15, 23, 42)", "rgb(17, 24, 39)",                             # slate-900, gray-900
+    "rgb(0, 123, 255)",                                               # Bootstrap 4 primary
+}
+ESSAI = {"faux", "image", "filets", "kit"}  # recette du 24/12 : seul 3 (marge) a trouvé un défaut réel (Contact à 6 px, A6/P6)
+OMBRES_KIT = ("rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+              "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px")
+
+JS = r"""async (args) => {
+  const [L, KIT, OMBRES] = args; const vw = document.documentElement.clientWidth;
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
+  const nom = e => e.tagName.toLowerCase() + (e.classList.length ? '.' + e.classList[0] : '');
+  const txt = e => (e.innerText || e.getAttribute('alt') || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+  const out = {faux: [], image: [], marge: [], filets: [], kit: []};
+  await document.fonts.ready;
+  // 1 faux gras / italique
+  // police web chargée : gras ou italique fabriqué = mêmes chasses que le romain 400 (Chromium épaissit ou penche sans changer
+  // les avances) ; une vraie graisse ou un vrai italique change les chasses. Mesure au canvas, une fois par famille et style.
+  const web = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '').toLowerCase()));
+  const cv = document.createElement('canvas').getContext('2d'), ech = 'Budget commun 137 500 FCFA, dépenses ÉQUILIBRÉES';
+  const larg = (fam, g, st) => { cv.font = `${st} ${g} 40px "${fam}", monospace`; return cv.measureText(ech).width; };
+  const lourd = {}, penche = {};  // face déclarée ≥ 600 ou italique : le navigateur la prend, rien n'est fabriqué
+  for (const f of document.fonts) { if (f.status !== 'loaded') continue; const fam = f.family.replace(/["']/g, '').toLowerCase();
+    if (f.weight.split(' ').some(x => +x >= 600 || x === 'bold')) lourd[fam] = true; if (f.style !== 'normal') penche[fam] = true; }
+  const memo = {}, vusF = new Set();
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.textContent.trim() || !e || !vis(e)) continue;
+    const s = getComputedStyle(e), fam = s.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    if (!web.has(fam.toLowerCase())) continue; const g = +s.fontWeight, it = s.fontStyle !== 'normal';
+    if (g < 600 && !it) continue;
+    const k = fam.toLowerCase() + (g >= 600 ? ' ' + g : '') + (it ? ' italique' : '');
+    if (!(k in memo)) { const r = larg(fam, 400, 'normal');
+      const fl = fam.toLowerCase();
+      memo[k] = (g >= 600 && !lourd[fl] && Math.abs(larg(fam, g, 'normal') - r) < 0.5) || (it && !penche[fl] && Math.abs(larg(fam, g >= 600 ? g : 400, 'italic') - larg(fam, g >= 600 ? g : 400, 'normal')) < 0.5); }
+    if (memo[k] && !vusF.has(k)) { vusF.add(k); out.faux.push(`${k} (« ${txt(e)} »)`); } }
+  // 2 image sous-définie
+  for (const im of document.images) { if (!vis(im) || !im.naturalWidth || /\.svg(\?|$)/i.test(im.currentSrc || im.src)) continue;
+    const r = im.getBoundingClientRect(); if (r.width < 48) continue;
+    if (im.naturalWidth < 2 * r.width) out.image.push(`${im.getAttribute('alt') || (im.currentSrc || im.src).split('/').pop().slice(0, 40)} : ${im.naturalWidth} px pour ${Math.round(r.width)} px affichés`); }
+  // 3 marge latérale (390 px)
+  if (L <= 400) {
+    const fond = e => { for (let a = e; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a), r = a.getBoundingClientRect();
+      const plein = r.left <= 1 && r.right >= vw - 1; const f = (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || s.backgroundImage !== 'none';
+      if (plein && f && a !== document.documentElement) { const pad = Math.min(parseFloat(s.paddingLeft), parseFloat(s.paddingRight)); return pad >= 0; } } return false; };
+    const vusM = new Set();
+    const cands = [];  // texte seulement : la boîte d'un onglet de barre peut toucher le bord, pas son libellé
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) { const t = tw.currentNode; if (t.textContent.trim()) cands.push(t); }
+    for (const c of cands) { let r, e;
+      if (c.nodeType === 3) { const rg = document.createRange(); rg.selectNodeContents(c); r = rg.getBoundingClientRect(); e = c.parentElement; }
+      else { r = c.getBoundingClientRect(); e = c; }
+      if (!e || !vis(e) || r.width < 1 || r.height < 1 || r.right < 0 || r.left > vw) continue;
+      const g = r.left, d = vw - r.right; if (g >= 16 && d >= 16) continue;
+      if (e.closest('[aria-hidden=true]')) continue;
+      let fx = false; for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position;
+        if ((p === 'fixed' || p === 'sticky') && a.getBoundingClientRect().bottom >= innerHeight - 1) { fx = true; break; } }
+      if (fx && e.closest('nav,[role=tablist]')) continue;  // barre d'onglets fixée en bas : cellules réparties, pas une marge
+      if (getComputedStyle(e).overflowX === 'auto' || e.closest('[style*=overflow]')) continue;
+      // le texte d'un bandeau pleine largeur à fond propre compte quand même : seul l'élément pleine largeur lui-même est exempté
+      if (r.left <= 1 && r.right >= vw - 1) continue;
+      const lib = (c.nodeType === 3 ? c.textContent : txt(c)).trim().replace(/\s+/g, ' ').slice(0, 30);
+      const k = lib + Math.round(Math.min(g, d)); if (vusM.has(k)) continue; vusM.add(k);
+      out.marge.push(`« ${lib} » à ${Math.round(Math.min(g, d))} px du bord ${g < d ? 'gauche' : 'droit'}`); } }
+  // 4 filets partout
+  for (const p of document.querySelectorAll('body *')) { const k = [...p.children].filter(vis); if (k.length < 3) continue;
+    const filet = e => { const s = getComputedStyle(e);
+      const b = side => parseFloat(s[`border${side}Width`]) >= 1 && s[`border${side}Style`] !== 'none' && !/rgba\([^)]*,\s*0\)/.test(s[`border${side}Color`]);
+      return b('Top') || b('Bottom'); };
+    if (k.every(filet)) out.filets.push(`${nom(p)} : ${k.length} enfants (${nom(k[0])}) tous à filet`); }
+  // 5 valeurs de kit
+  const kit = new Set();
+  for (const e of document.querySelectorAll('body, body *')) { if (!vis(e)) continue; const s = getComputedStyle(e);
+    for (const v of [s.color, s.backgroundColor, s.borderTopColor]) if (KIT.includes(v)) kit.add(v);
+    if (OMBRES.includes(s.boxShadow)) kit.add('ombre ' + s.boxShadow.slice(0, 30)); }
+  out.kit = [...kit];
+  return out; }"""
+
+
+def mesurer(page):
+    from playwright.sync_api import sync_playwright
+    res = {}
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            for L, H in ((390, 844), (1440, 900)):
+                pg = b.new_page(viewport={"width": L, "height": H}, device_scale_factor=1)
+                pg.goto(Path(page).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(600)
+                res[L] = pg.evaluate(JS, [L, sorted(KIT), list(OMBRES_KIT)])
+                pg.close()
+        finally:
+            b.close()
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("page"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--essai", action="store_true", help="ajoute les contrôles en essai (1, 2, 4, 5) : recette D62 étape 4 sans défaut réel prouvé sur les planches")
+    a = ap.parse_args()
+    try:
+        m = mesurer(a.page)
+    except Exception as exc:
+        print(f"DÉTECTEUR {Path(a.page).name} : mesure impossible ({type(exc).__name__}). NON VÉRIFIÉ."); return 2
+    LIB = {"faux": ("Faux gras ou italique (police sans cette graisse ou ce style)", "charge la graisse ou l'italique, ou n'en mets pas"),
+           "image": ("Image sous-définie (< 2× la taille affichée)", "fournis une source ≥ 2× (srcset) ou affiche-la plus petite"),
+           "marge": ("Marge latérale < 16 px à 390 px", "padding latéral ≥ 16 px sur le conteneur"),
+           "filets": ("Filets partout (chaque bloc frère a son trait)", "l'espace sépare déjà : garde un seul filet, ou aucun"),
+           "kit": ("Valeurs de kit par défaut (≥ 3)", "remplace par les valeurs de la direction choisie")}
+    alertes = {}
+    for L, d in m.items():
+        for k, v in d.items():
+            if not v: continue
+            if k == "kit" and len(v) < 3: continue
+            if k in ESSAI and not a.essai: continue
+            alertes.setdefault(k, []).extend(f"{L} px : {x}" for x in v)
+    if a.json:
+        print(json.dumps(alertes, ensure_ascii=False, indent=1)); return 0
+    print(f"DÉTECTEUR {Path(a.page).name} · 390, 1440 px · alertes seulement (D62)")
+    if not alertes:
+        print("ALERTES : aucune"); return 0
+    print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus")
+    for k in ("faux", "image", "marge", "filets", "kit"):
+        if k in alertes:
+            v = list(dict.fromkeys(alertes[k]))
+            print(f"- {LIB[k][0]} : {len(v)} : " + " ; ".join(v[:4]) + f" → {LIB[k][1]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
