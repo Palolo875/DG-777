@@ -28,3 +28,11 @@ Garder pour media-image (images héro, générées, produit) : hiérarchie des b
 ## Assets et composants (16h50)
 Constat clé : media-image#routes (photo du client manquante → « emplacement marqué, conçu à la taille de la future photo ») a produit le cadre vide perdant de B6 ; A6 a mieux résolu par une illustration honnête de l'objet (sachets). Vérité et routes sont bonnes, la forme de l'emplacement non.
 Proposé (après gel) : 1 ordre des routes revu : vrai du client > construit en code (SVG, CSS, donnée) > illustration honnête dans la matière du sujet (marquée) > banque d'images traitée en lot > généré avec accord > emplacement marqué en dernier, et « habité » (silhouette de l'objet, légende de ce qui viendra) jamais un cadre vide ; 2 icônes : moins, avec libellé, une seule famille choisie (Lucide par défaut = marqueur actif), aucune icône décorative ; 3 composants : éléments natifs d'abord (recette controles), un seul système par page (hauteurs, rayons, états complets survol/focus/désactivé/chargement/erreur), parties ordinaires empruntent une propriété ; 4 polices : licence vérifiée (pépite Fontshare FFL), deux familles au plus. Mesurable par le détecteur : nombre de hauteurs de bouton et de rayons distincts, familles d'icônes, emplacement vide au premier écran.
+## Qualité des assets et composants (16h51)
+Critères proposés (après gel) — mesurables (M) ou regard (R) :
+- Images : définition ≥ 2× la taille rendue (M, naturalWidth vs rendu × densité) ; recadrage tenu à 390 et 1440 avec point focal (R + capture) ; lot cohérent (R) ; poids raisonnable, format moderne (M) ; alt présent et utile (M présence, R sens) ; droits connus (trace).
+- Illustrations : une seule main (trait, épaisseur, palette du sujet), pas de clip-art mélangé (R).
+- Icônes : une famille, une épaisseur de trait, une taille optique, alignées sur la ligne de texte (M : épaisseurs et familles distinctes ; R : alignement).
+- SVG : viewBox, currentColor, pas de texte figé qui rapetisse à 390 (recette graphique) (M).
+- Polices : graisses réellement chargées, pas de faux gras ou faux italique (M : font-synthesis / poids demandés absents), font-display, licence (trace).
+- Composants : états complets, cible ≥ 24 px (WCAG 2.5.8, M), focus visible, natifs, mêmes hauteurs et rayons (M), tient avec contenu long et vide (M via résilience porte).
