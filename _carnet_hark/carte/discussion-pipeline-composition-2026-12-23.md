@@ -36,3 +36,5 @@ Critères proposés (après gel) — mesurables (M) ou regard (R) :
 - SVG : viewBox, currentColor, pas de texte figé qui rapetisse à 390 (recette graphique) (M).
 - Polices : graisses réellement chargées, pas de faux gras ou faux italique (M : font-synthesis / poids demandés absents), font-display, licence (trace).
 - Composants : états complets, cible ≥ 24 px (WCAG 2.5.8, M), focus visible, natifs, mêmes hauteurs et rayons (M), tient avec contenu long et vide (M via résilience porte).
+## Exécution des assets et composants (16h53)
+Proposé (après gel), surtout mesurable : demi-pixels (bords et filets en position fractionnaire = flous) ; trait d'icône qui grossit avec l'échelle (vector-effect absent) ; padding de bouton asymétrique gauche ≠ droite ; icône décentrée de son libellé (écart vertical) ; anneau de focus présent avec un décalage ; durées de transition multiples sans raison ; zone cliquable ≥ taille visible ; troncature propre d'un libellé long ; artefacts de compression (regard). Même règle : garder seulement ce qui sépare les planches.
