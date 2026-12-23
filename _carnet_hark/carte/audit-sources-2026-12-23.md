@@ -32,7 +32,7 @@ Critère de rigueur : un signe ne vaut que s'il est **plus fréquent sur les sit
 - **Pour le banc étape 6** : AUV-Bench montre qu'un modèle juge mal ; garder un juge humain (Junior) et ajouter la question binaire « livrerais-tu ça ? » (protocole Critlabs, paires aveugles).
 
 ### Affirmations à corriger
-- « AI Act art. 50 » attribué à images-et-sources.md l. 108 : **faux**. La l. 108 parle de provenance d'asset, pas de l'AI Act. À rayer partout où elle est citée.
+- « AI Act art. 50 » : **vrai, garder**. Sources officielles lues (digital-strategy.ec.europa.eu, FAQ article 50 ; EUR-Lex 2026/1744) : l'article 50 s'applique depuis le 2 août 2026, non reporté ; seul le marquage machine (50(2)) des systèmes déjà sur le marché avait jusqu'au 2 décembre 2026. La phrase de media-image#…(l. 13) est juste et bien marquée (D44). Seule l'idée qu'elle viendrait de V1.8 images-et-sources l. 108 est fausse : cette ligne parle de provenance d'asset, pas de l'AI Act.
 - AUV-Bench : **vérifié** (arXiv 2609.34854, données Hugging Face, code github.com/yuu250/AUV_Bench).
 
 ## 2. Pépites V1.8 relues mot à mot
