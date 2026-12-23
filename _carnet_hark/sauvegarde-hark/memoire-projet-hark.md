@@ -1,18 +1,33 @@
-# Projet : Accès au dépôt DG-777
-But : travailler avec Junior sur DG amélioré (skill de gouvernance design) dans github.com/Palolo875/DG-777, branche carnet-hark, dossier _carnet_hark/. main (V1.8) ne se modifie pas.
-Clone local : /workspace/work/DG-777 (GitHub reconnecté le 20/12/2026, droits push).
-Point d'entrée de l'état : _carnet_hark/REPRISE.md ; registre carte/decisions.md (D0-D36) ; journal-projet.md ; tri de la V1.8 par lots dans carte/tri-v18.md.
-Règles : un lot à la fois ; vérifier dans le paquet/les runs avant d'affirmer ; Junior tranche ; consigner (journal-projet + fichier du lot) puis pousser sur carnet-hark ; réponses en français ; quotas serrés, pas de run sans demande.
-Outils : playwright + chromium à réinstaller si absents ; V1.8 dézippée dans /tmp/v18z (scripts/), porte.py --v18 /tmp/v18z/scripts.
-Suite au 21/12 00h05 : tri V1.8 terminé (D37-D39) ; I3 v2 validée ; D40 poussé (aec29c3), sauvegarde 2a78610 + tag sauvegarde-2026-12-21, archive/ dans _carnet_hark : œil séparé = coeur/outils/oeil.py, porte.py 5.3 (collisions texte-contrôle). Prochain : trou D10 (états critiques, contenus d'exemple), extraction des micro-fiches, revue CONVERGENCE avant 2027-01, banc palier 1 (sur demande de Junior). Cœur 6,67 Ko, garde-fou ~6,5-7 Ko.
-Outils sandbox : pip numpy pillow playwright scipy requis (porte.py 5.3, oeil.py).
-État au 21/12 23h20 (lu dans REPRISE.md, clone à jour sur c8ce770) : D0-D51 ; 10/12 fiches closes dans coeur/fiches/ (reste atelier-finition, identite) ; cœur gelé 6 994 o ; index rebranché après les 12 fiches (D50) ; pas de run avant fin des fiches (D47). GitHub déconnecté côté Hark le 21/12 : reconnecter avant tout push. Toujours git fetch + lire REPRISE.md en début de session (d'autres sessions poussent).
-21/12 23h25 : media-image v3 close (159a879) ; atelier-finition v2 poussée (ecedcd5), D52 proposé (surtitre réflexe ; max 2 contre-versions, retrait jamais montré) attend Junior. Reste identite. V1.8 de référence = R2026-11-25k, zip sur la branche claude/chat-session-bfv0no (main n'a que la 15k) → dézipper dans /tmp/v18z, symlink /tmp/v18. fiches.py : toute phrase non verbatim V1.8 porte un (Dxx), souvent (D44).
-21/12 23h45 : atelier-finition v3 close (D52 validée, 4662dea) ; identite v2 poussée (a6df022), D53 proposé (vrai client non validé = proposition). 12/12 fiches écrites. Suite : rebranchement (SKILL.md Index + index.txt + preparer.sh), relecture Dxx, vérif des 80 règles.
-22/12 00h05 : 12/12 fiches closes (D52, D53 validées). Index rebranché (a143a9d), vérif d'extraction + filets proposés (fab8859) : 6 trous (porte résilience D10 + HON-07 ; oeil.py non-généricité + support/scène ; etats-formulaire contrôles non mesurés + zoom 400 %/1.4.12), 129 phrases hors D44 à relire. Attente du choix de Junior. Revue CONVERGENCE avant 2027-01.
-22/12 00h15 : 6 trous comblés (30b1a68) : porte.py 5.4 (résilience D10 en alertes, HON-07), oeil.py, etats-formulaire. critère validé, grille 5 axes fusionnée. Question ouverte : 320 px alerte ou bloquant. Suivant : 129 phrases hors D44, puis test de routage.
-22/12 00h30 : 320 px bloquant (9dfae1a) ; relecture 129 phrases (6254693) : 5 doutes proposés dans carte/relecture-129.md, en attente du oui de Junior ; puis test de routage.
-22/12 00h30 : corrections de relecture appliquées (627decc) ; test de routage 6/6 (1f54692), 6 hésitations d'index notées. Choix attendu : retoucher ## Index ou revue CONVERGENCE.
-22/12 00h45 : revue CONVERGENCE proposée (94880cf, carte/revue-convergence-2026-12.md) ; feu vert de Junior attendu sur fusions, candidats, emplacement de la liste (refs.py), échéance 2027-04.
-22/12 01h00 : D54 appliquée (8a4e1a1) : coeur/convergence.md [VEILLE 2026-12] échéance 2027-04, refs.py brouillon 4, preparer.sh copie la liste. Reste : banc étape 2 sur décision de Junior.
-22/12 01h10 : accent_terre resserré (a892ade). Tout prêt ; banc étape 2 (trace .jsonl + témoin) seulement sur feu vert de Junior.
+# Projet : Dépôt GitHub DG-777 (DG amélioré)
+Goal: improve Design Governance (DG) V1.8 into "DG amélioré", proven on a blind bench vs model alone and V1.8. Repo https://github.com/Palolo875/DG-777 (public; GitHub connected 2026-12-20).
+Branches: main/DG-SCRATCH (V1 zip), claude/chat-session-bfv0no (V1.8, zip R2026-11-25k), carnet-hark (living work, _carnet_hark/; never modify main/DG).
+Rules:
+- Start every session from _carnet_hark/REPRISE.md on carnet-hark (git fetch first). Local clone: /workspace/work/DG-777.
+- Junior's workflow: one subject at a time; verify in package, runs and all branches; dated targeted research; propose in plain French with a refutation test; Junior decides; log in carte/decisions.md + journal-projet.md + carnet.md; push to carnet-hark.
+- Never open Carnet_de_gout.md.
+- Reply in French.
+Push: git with credentials github, author Palolo875 <216696607+Palolo875@users.noreply.github.com>; V1.8 scripts extracted at /tmp/v18x/scripts (DG_V18_SCRIPTS); playwright installed in sandbox (may need reinstall).
+Done 20/12 18h35: commit 988b76f (refs.py fixes, porte.py nested radii, compteur.py D5).
+Done 18h45: commit f7d5547 (refs.py fond de page ≥80% + grid fallback; D5 amended LITE 1.2x provisional, bench jsonl vs jsonl).
+Done 19h00: commit 809738a (medianes.py D16 + porte.py --seuils). Sandbox setup: decompose.py at /tmp/reverse2/, numpy+pillow.
+Done 19h10: commit eeda1f7 (mesure.py shared first-screen instrument; tooling complete).
+Done 19h20: commit d86c71e banc/palier1/preparer.sh + protocole.md (smoke test: 1 DG amélioré STANDARD run, brief Run 26). Junior runs it in Claude Code (quotas tight, économe mode); then I analyse results; step 2 = témoin modèle seul jsonl; then ITER retouche.
+Later: bench D6 palier 1 (app Run 26, landing vélo type Run 25, petite retouche ITER, jsonl vs jsonl).
+Junior often relays an external reviewer's feedback as pasted text; verify each claim in code before applying. Open offers: mini-benches every ~10 decisions; tag D0-D36 fact vs hypothesis.
+
+Smoke test run in Hark 20/12 19h09 (commit a9646b4, banc/palier1/dg-hark/). Blind verdict 19h25 (1 AI judge relayed): Z (DG amélioré) > X (Run 26) >> Y (sans DG); key revealed, commit 1c0aac3. Candidate D20 check: homogeneous thousands separator (fr-FR toLocaleString skips 4-digit grouping). Offered: témoin sans DG run in Hark (declared counts); true D5 needs both arms in Claude Code; D28 needs Junior's own judgment. To fix in cœur: cost line must say 'non mesuré sans témoin'. Hark subagents see user context (Cameroon) → note as bias.
+
+État 21/12 18h46 : origin/carnet-hark = 2c0432b (D0-D47, tri V1.8 clos lots 1-5, 5/12 micro-fiches dans coeur/fiches : brief, direction, i3-studio, charpente, sequence-sections ; reste 7 : donnees-micro, typo, etats-formulaire, techniques, media-image, atelier-finition, identite). Cœur 6 952 o. D47 : Z+I3 > Z, pas niveau studio ; pas de run sans témoin. Local resynced to origin; stale local commit 6af5770 kept on branch sauvegarde-6af5770 (not pushed). Sandbox lacks playwright/scipy (reinstall before tools).
+21/12 19h10: sequence-sections v3 (5e7f3c8), donnees-micro v2 (993114a). Waiting on Junior: D48 brand-colour role A (add 'marque' to cœur + porte.py ROLES) or B (no role). Remaining 6 fiches: typo, etats-formulaire, techniques, media-image, atelier-finition, identite.
+21/12 19h18: D48 = A (marque role, 1 teinte/page) commit 6a8f5b3; typo.md v2 commit 4893a38. Remaining 5 fiches: etats-formulaire, techniques, media-image, atelier-finition, identite. Asked Junior to confirm 3 additions in typo (grotesque neutre D47, app title = screen name D46, caps tracking) and go on etats-formulaire.
+21/12 19h40: commit 43386a7 (D48 amended OKLCH ±15°, typo v3). Junior validated typo 3 additions; cœur frozen 6 994 o. Asked: micro-libellés/troncature → typo or etats-formulaire. Do not start etats-formulaire without Junior's go.
+21/12 19h55: commit c517d73 (D49, typo micro-libellés, etats-formulaire v2). Remaining 4 fiches: techniques, media-image, atelier-finition, identite. Asked Junior: rewire cœur index to coeur/fiches/ now or after all 12 (index currently points only to V1.8 codes; cœur frozen 6 994 o).
+21/12 20h20: commit 29dd056 (etats-formulaire v3 close, D50, techniques v2, D51 proposé print/présentation awaiting Junior). Index rebranch to coeur/fiches/ once after 12 fiches (D50). Remaining: media-image, atelier-finition, identite.
+21/12 20h35: backup commit 31b869b + tag sauvegarde-2026-12-21-soir; _carnet_hark/sauvegarde-hark/ holds Hark-only files (raw tests, tri, blind-judgment boards, project notes). REPRISE.md now opens with 'État actuel' block. Branch sauvegarde-6af5770 pushed. D51 still awaiting Junior.
+21/12 20h36: commits c843b52+c8ce770 (D51 validated, techniques v3 close, media-image v2). 10/12 fiches; remaining atelier-finition, identite. Next: atelier-finition on Junior's go.
+22/12 23h15: synced to origin 8faafef (D0-D56+, 12/12 fiches, bancs étapes 2-4). Waiting Junior's blind P/Q ranking (banc/etape4/aveugle). Key file /workspace/work/d4 lost with sandbox; key reconstructible from HTML colours (do not reveal before verdict).
+22/12 23h25: commits 63a8aee + REPRISE. Étape 4 verdict Q>P (blind Junior), P=Q (other). Cap: porte = socle, rest in reserve. Étape 5 proposed in banc/etape5 (music-school 3-step form, A5 then P5, 15 hors-porte checks); next on go: write verif_etape5.py + test on 2 trap pages before any run.
+22/12 23h40: commit étape 5 instrument (verif_etape5.py + recette réussie). Waiting Junior's review of script+consigne, then go for run A5. Open: controls 3 and 10 are common practice not strict WCAG (Junior decides).
+23/12 00h10: A5 run measured (commit above). Ask Junior: #11 WCAG spacing exception? #13 composite opacity? before P5 run.
+23/12 00h25: étape 5 closed without P5 (A5 12/12, porte 0 bloquant). Next: Junior picks a more discriminating brief or other lever.
+23/12 00h55: chantier B done (commit above). Waiting Junior: D57, 11 pépites/garde-fous icones+mouvement, recettes.md exploitation, étape 6 proposal (then write neutral-relevés script + recette before run).

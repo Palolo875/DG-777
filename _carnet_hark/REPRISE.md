@@ -1,5 +1,12 @@
-# REPRISE — DG amélioré (état au 22/12/2026 15h10 WAT)
-Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, dg_carnet).
+# REPRISE — DG amélioré (état au 23/12/2026 01h10 WAT)
+Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`, `sauvegarde-2026-12-22-soir`, `sauvegarde-2026-12-23`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, bancs locaux, tests bruts).
+
+## État actuel (lire d'abord, 23/12 01h10)
+- Cap (Junior 22/12 23h17) : porte.py = socle ; fiches, D55, D56 et outils de parcours en réserve, à prouver par un gain mesuré.
+- Bancs : étape 4 (modèle seul + porte) réussie, Q > P aveugle ; étape 5 (formulaire 3 étapes) close sans P5 : A5 = 12/12, porte 0 bloquant, aucune preuve pour la fiche etats-formulaire sur un motif GOV.UK.
+- Chantier B fait (76f8211) : diverger 7 dimensions ; inventaire V1.8 exhaustif (carte/inventaire-v18.md) ; greffon délai references 15 s.
+- En attente de Junior : D57 (charges fixes / loyer) ; sort de references/recettes.md (17 recettes non citées) et de integrite.md (fichiers bruts envoyés à Junior 00h51) ; 11 pépites et garde-fous icones / mouvement ; étape 6 (vitrine Kola & Fils, banc/etape6/) → ensuite écrire et recetter le script de relevés neutres AVANT tout run.
+- Reprendre : git fetch ; lire ce bloc puis le dernier point ; outils : `pip install playwright numpy pillow scipy && python3 -m playwright install --with-deps chromium` ; V1.8 : dézipper le paquet de la branche claude/chat-session-bfv0no.
 
 ## Point du 23/12 00h55 — chantier B (sans run) et proposition étape 6
 - direction#diverger : règle des 2 dimensions sur 7 (composition, matière, représentation, époque et culture, densité, interaction, voix), V1.8 diriger l. 221, D46 ; 2 044 o ; fiches.py 0, couverture 61/61.
