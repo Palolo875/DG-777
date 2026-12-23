@@ -232,6 +232,24 @@ def mesurer(page, largeurs):
     return par_largeur
 
 
+def sans_js(page):
+    """Texte visible sans JavaScript / avec (D58) : None si la mesure échoue."""
+    from playwright.sync_api import sync_playwright
+    page = str(page)
+    url = Path(page).resolve().as_uri() if "://" not in page else page
+    n = {}
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for js in (False, True):
+            c = b.new_context(java_script_enabled=js, viewport={"width": 1280, "height": 800})
+            pg = c.new_page(); pg.goto(url, wait_until="load", timeout=30000)
+            if js: pg.wait_for_timeout(500)
+            n[js] = len((pg.evaluate("() => document.body ? document.body.innerText : ''") if js else pg.inner_text("body")).strip())
+            c.close()
+        b.close()
+    return n[False], n[True]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("page")
@@ -287,6 +305,20 @@ def main():
         m = {}
         non_verifie.append(f"débordements et style ({type(exc).__name__})")
 
+    # page vide sans JavaScript (D58 ; Design Lounge 30/11/2026 : 70 % des sites IA contre 2 % faits main) :
+    # bloquant pour un site (vitrine, contenu), alerte pour une app interactive
+    vide_alerte = None
+    try:
+        sj, aj = sans_js(page)
+        if aj >= 200 and sj < 0.2 * aj:
+            fait = f"{sj} caractères visibles sans JavaScript contre {aj} avec → rendre le contenu en HTML, JavaScript en plus"
+            if a.mode == "site":
+                bloquants.append({"check": "Page vide sans JavaScript (D58)", "detail": fait})
+            else:
+                vide_alerte = fait
+    except Exception as exc:
+        non_verifie.append(f"page sans JavaScript ({type(exc).__name__})")
+
     # résilience (D10) et 320 px : alertes, jamais bloquantes (contenu simulé) ; mesure ratée → NON VÉRIFIÉ
     r320 = m.pop("320", None) if isinstance(m, dict) else None
     resil_alertes = []
@@ -332,6 +364,8 @@ def main():
                            "U+00A0 ou une police dont l'espace fine se voit")
 
     alertes, roles_vus, a_corriger = [], {}, []
+    if vide_alerte:
+        alertes.append(f"PAGE VIDE SANS JAVASCRIPT (D58, app) {vide_alerte}")
     alertes += [f"RÉSILIENCE (D10) {x} → etats-formulaire#troncature, etats-formulaire#mobile" for x in resil_alertes]
     if milliers_alerte:
         alertes.append(milliers_alerte)

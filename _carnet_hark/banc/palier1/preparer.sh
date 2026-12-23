@@ -17,6 +17,7 @@ cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil
 mkdir -p "$SKILL/fiches"
 cp "$RACINE"/_carnet_hark/coeur/fiches/*.md "$SKILL/fiches/"
 cp "$RACINE/_carnet_hark/coeur/index.txt" "$SKILL/index.txt"
+cp "$RACINE/_carnet_hark/coeur/reserve-v18.md" "$SKILL/reserve-v18.md"   # D58 : réserve, non routée
 # 2c. Liste datée des marqueurs de vague (D35, [VEILLE 2026-12]) à côté de refs.py ; absente → arrêt (pas de repli sur V1.8)
 cp "$RACINE/_carnet_hark/coeur/convergence.md" "$SKILL/scripts/convergence.md" || { echo "convergence.md absente : ARRÊT"; exit 1; }
 python3 -c "import numpy, PIL, scipy" 2>/dev/null || pip install -q numpy pillow scipy  # parcours.py finition (porte.py) ; scipy : regard.py, appelé par parcours.py critique (oeil.py) — banc étape 2

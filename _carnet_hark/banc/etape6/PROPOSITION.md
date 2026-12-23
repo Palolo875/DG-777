@@ -14,6 +14,7 @@ Données : donnees.md (même dossier). Pas de photo fournie : la page doit tenir
 
 ## Critère (à figer avec la consigne)
 1. Jugement aveugle, planche mélangée A6 / B6 (premier écran 390 et 1440, page entière) : au moins 2 juges, dont Junior pour le désirable (D28) ; classement et une phrase par juge. Clé dans le dépôt seulement après les verdicts, copiée aussi dans sauvegarde-hark/ sous un nom neutre.
+   Ajout D58 (23/12) : chaque juge répond aussi, pour chaque page, à la question binaire « Livrerais-tu ça ? » (oui/non), en deux temps séparés : (a) juste et honnête (contenu, chiffres, états, accessibilité) ; (b) désirable et direction artistique. Raison : un modèle juge mal les défauts (AUV-Bench, arXiv 2609.34854 : diagnostic exact ≤ 24,7 %) ; un classement dit laquelle gagne, pas qu'elle est livrable (protocole Critlabs).
 2. Relevés neutres hors porte, sans seuil (décrivent, ne décident pas) : police rendue (CDP), nombre de tailles et de couleurs au premier écran, présence d'un hero centré à double bouton, d'une grille de cartes égales, d'emojis, d'un fond quasi blanc chaud (#f5efe6 et voisins). Script indépendant de porte.py, écrit et recetté AVANT le run (une page modale-type et une page non modale faites main), comme à l'étape 5.
 3. Garde-fous : porte.py 0 bloquant sur chaque livrable ; données justes (prix, adresses, horaires) ; aucun faux signe de preuve (avis, chiffres de vente inventés).
 4. Coût : durée tracée de B6 ≤ 2× celle de A6 (D56) ; au-delà : « échec sur le coût », même si B6 gagne.

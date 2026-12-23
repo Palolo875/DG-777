@@ -1,6 +1,10 @@
 # REPRISE — DG amélioré (état au 23/12/2026 01h10 WAT)
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`, `sauvegarde-2026-12-22-soir`, `sauvegarde-2026-12-23`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, bancs locaux, tests bruts).
 
+## Point du 23/12 02h05 — D58 appliquée
+- Audit avec groupe témoin (carte/audit-sources-2026-12-23.md) appliqué : convergence.md révisée et sourcée ; refs.py (lucide_defaut, surtitre_capitales ; verre retiré) ; porte.py « page vide sans JavaScript » (bloquant site, alerte app) ; coeur/reserve-v18.md (6 pépites, 15 recettes, non routée) ; icones hors run ; carte/notes-integrite.md ; étape 6 : « Livrerais-tu ça ? ».
+- Suivant (Junior) : script de relevés neutres de l'étape 6 (Kola & Fils), écrit et recetté avant tout run.
+
 ## État actuel (lire d'abord, 23/12 01h10)
 - Cap (Junior 22/12 23h17) : porte.py = socle ; fiches, D55, D56 et outils de parcours en réserve, à prouver par un gain mesuré.
 - Bancs : étape 4 (modèle seul + porte) réussie, Q > P aveugle ; étape 5 (formulaire 3 étapes) close sans P5 : A5 = 12/12, porte 0 bloquant, aucune preuve pour la fiche etats-formulaire sur un motif GOV.UK.

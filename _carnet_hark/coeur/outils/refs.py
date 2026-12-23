@@ -11,7 +11,7 @@ Lit le RENDU, pas le CSS déclaré :
 Liste datée : convergence.md du carnet ([VEILLE 2026-12], D35), cherchée dans $DG_CONVERGENCE, à côté de refs.py, puis dans ../convergence.md ;
   absente → NON VÉRIFIÉ (code 2), jamais de repli sur la liste V1.8. Échéance passée → signalée.
 Marqueurs mesurés : fond_creme, accent_terre, violet, serif_titre, police_defaut, mono, mot_accentue, habillage_gabarit,
-  quasi_noir_acide, verre_depoli. Seuls les marqueurs « actif » de la liste déclenchent D35 ; « à confirmer » = signal sans inversion.
+  quasi_noir_acide, lucide_defaut, surtitre_capitales (D58 : verre_depoli retiré). Seuls les marqueurs « actif » de la liste déclenchent D35 ; « à confirmer » = signal sans inversion.
 Règle D35 : un marqueur du rendu absent de TOUTES les références lues → la version des références devient la principale.
 Une référence illisible (erreur, code ≥ 400, page quasi vide, voile > 50 % de l'écran) est NON VÉRIFIÉE :
 tant qu'une référence est illisible, aucun marqueur n'est déclaré absent (pas d'inversion).
@@ -120,14 +120,20 @@ JS = """() => {
   // A · B · C de métadonnées (un segment porte un chiffre, une date ou un mois) : légitime, non compté (verdict Junior 22/12)
   const MOIS = /(^|\\s)(janv|févr|fevr|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec)/i;
   const points = document.body.innerText.split('\\n').some(l => { const g = l.split(' · '); return g.length >= 3 && !g.some(x => /\\d/.test(x) || MOIS.test(x)); });
-  // verre dépoli hors barre fixe ou collante et hors boîte de dialogue
-  let verre = false;
-  for (const e of document.body.querySelectorAll('*')) { const s = getComputedStyle(e);
-    const bf = s.backdropFilter || s.webkitBackdropFilter || '';
-    if (!/blur/.test(bf) || s.position === 'fixed' || s.position === 'sticky' || e.closest('dialog,[role=dialog]')) continue;
-    const r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.top < vh * 2) { verre = true; break; } }
+  // icônes Lucide par défaut (D58) : svg.lucide, [data-lucide] ou script lucide ; 2 au moins
+  const lucide = document.querySelectorAll('svg.lucide, svg[class*="lucide-"], [data-lucide]').length
+               + ([...document.scripts].some(sc => /lucide/i.test(sc.src)) ? 2 : 0);
+  // surtitre en capitales espacées ou pastille juste au-dessus d'un titre (D58)
+  let surtitres = 0, pastille = false;
+  for (const h of document.querySelectorAll('h1, h2')) { const e = h.previousElementSibling;
+    if (!e || !e.textContent.trim() || e.textContent.trim().length > 40) continue;
+    const s = getComputedStyle(e); const fs = parseFloat(s.fontSize) || 16; const ls = parseFloat(s.letterSpacing) || 0;
+    const caps = s.textTransform === 'uppercase' || (e.textContent === e.textContent.toUpperCase() && /[A-Z]/.test(e.textContent));
+    if (caps && ls / fs >= 0.05) surtitres++;
+    const r = e.getBoundingClientRect(); const rad = parseFloat(s.borderTopLeftRadius) || 0; const b = enRgb(s.backgroundColor);
+    if (h.tagName === 'H1' && r.height > 0 && rad >= r.height / 2 - 1 && ((b && b[3] > 0) || parseFloat(s.borderTopWidth) > 0)) pastille = true; }
   return {fonds, grille, dense, ambigu, source, accents, texte: document.body.innerText.trim().length, voile,
-          motAccentue, fleches, points, verre};
+          motAccentue, fleches, points, lucide, surtitres, pastille};
 }"""
 
 
@@ -204,7 +210,8 @@ def mesurer(nav, cible, largeur):
     mk["mono"] = None if cp is None else cp == "mono"
     mk["mot_accentue"] = bool(m["motAccentue"])
     mk["habillage_gabarit"] = m["fleches"] >= 2 or m["points"]
-    mk["verre_depoli"] = bool(m["verre"])
+    mk["lucide_defaut"] = m["lucide"] >= 2
+    mk["surtitre_capitales"] = m["surtitres"] >= 2 or m["pastille"]
     mk["quasi_noir_acide"] = l < 0.12 and any(ss > 0.6 and 0.35 < ll < 0.7 and (70 <= a <= 150 or a <= 20 or a >= 350) for a, ll, ss in ac)
     return {"lisible": True, "fond": "#%02x%02x%02x" % fond, "source": m["source"],
             "grille": None if gr == fond else "#%02x%02x%02x" % gr, "polices": polices, "marqueurs": mk}
