@@ -166,3 +166,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-23 00h10 WAT : run A5 (14 appels déclarés, 4 tracés, 179 s) ; mesure 10/12, ÉCHEC 11 (liens 20 px mais espacés 25 px), NON VÉRIFIÉ 13 (opacité 0,9, 8,24:1 à la main) ; instrument : date 3 champs + confirmation durcie, recette réussie.
 - 2026-12-23 00h25 WAT : #11 et #13 corrigés (Junior), recette réussie ; A5 = 12/12 ; porte.py 0 bloquant ; P5 non lancé ; fiche etats-formulaire sans preuve sur ce brief (0 échec).
 - 2026-12-23 00h55 WAT : chantier B — diverger 7 dimensions ; inventaire V1.8 exhaustif (164 fichiers) ; parcours.py : tirage/chantier/leviers hors run, icones/mouvement avec garde-fou ; greffon references 15 s (15,7 s vs 30,7 s) ; D57 proposé ; étape 6 vitrine proposée sans run.
+- 2026-12-23 01h40 : audit des sources (8 lues, 4 avec témoin) et du reste V1.8 (8 pépites relues, 17 recettes) : carte/audit-sources-2026-12-23.md ; verdicts proposés, rien appliqué.
