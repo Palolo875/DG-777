@@ -1,0 +1,41 @@
+Le polish (la finition) est l'étape qui fait passer une œuvre d'un statut "fonctionnel ou correct" à un rendu professionnel, tactile et mémorable. Si la composition est l'architecture, le polish est le choix des matériaux, le vernis et l'éclairage final.
+Quel que soit le médium (cinéma, illustration, design UI ou IA), la finition repose sur 4 leviers universels qui trompent le cerveau pour lui donner une impression de qualité et de réalisme.
+
+1. La Hiérarchie des Bords (Edge Control)
+
+L'œil humain ne perçoit pas tout avec la même netteté. Une image où tous les contours sont nets paraît artificielle, plate ou "numérique" (effet copier-coller).
+• Bords durs (Hard edges) : Réservez-les uniquement au point focal et aux zones de fort contraste lumineux. C'est ce qui attire l'attention.
+• Bords doux ou perdus (Soft & Lost edges) : Laissez les contours des éléments secondaires se fondre dans l'ombre ou l'arrière-plan.
+• Application : Flou de profondeur de champ (bokeh) en photo/cinéma, coups de pinceau diffus en illustration, ou ombres portées très douces et diffuses en design UI.
+
+2. La Micro-Texture et l'Imperfection
+
+La perfection géométrique et les aplats totalement lisses trahissent l'origine synthétique d'une création. Le cerveau associe les micro-détails à la tangibilité.
+• Le grain et le bruit : Ajouter une très légère couche de grain (argentique, bruit numérique subtil, texture papier) unifie les différentes couches d'une image et lie les couleurs entre elles.
+• L'usure et la variation : Rien dans la nature n'est uniforme. Introduisez de subtiles variations de teinte dans une même surface, des micro-rayures, de la poussière en suspension dans la lumière, ou des dégradés imperceptibles sur les boutons d'une interface.
+
+3. Les Phénomènes Optiques et Atmosphériques
+
+La lumière ne se contente pas d'éclairer des surfaces ; elle interagit avec l'air et l'objectif (ou l'œil) qui la capte.
+• Le Glow et la Halation (Halo lumineux) : Les sources très lumineuses débordent légèrement sur les zones sombres adjacentes. Simuler ce léger flou lumineux donne immédiatement de la chaleur et de la puissance à une scène.
+• La lumière réfléchie (Bounce light) : Un objet posé sur une table rouge recevra forcément un léger reflet rouge sur sa face inférieure. Intégrer ces micro-rebonds de couleur ancre les objets dans leur environnement.
+• L'occlusion ambiante (Ambient Occlusion) : C'est l'ombre très dense et fine qui se forme là où deux surfaces se touchent (ex. : le creux d'un pli, le point de contact d'un objet au sol). Sans elle, les éléments semblent flotter.
+
+4. Le Traitement Final (Color Grading & Netteté)
+
+C'est l'étape d'étalonnage qui verrouille l'ambiance émotionnelle et assure que l'œuvre résiste à tous les écrans.
+• L'harmonie des ombres et des hautes lumières : Teintez légèrement vos noirs (souvent vers le bleu, le vert ou le violet très sombre) et vos blancs (vers le jaune ou le pêche) plutôt que de les laisser purement gris. Cela crée une signature visuelle riche.
+• Le contrôle des valeurs extrêmes : Évitez le noir pur (#000000) et le blanc pur (#FFFFFF) sauf pour de minuscules reflets spéculaires. Garder de l'information dans les zones sombres donne un aspect plus "cinématographique" et moins agressif pour l'œil.
+• Le vignettage subtil : Assombrir imperceptiblement les coins de l'image aide à contenir le regard à l'intérieur du cadre.
+
+Checklist de Finition Universelle
+
+
+Détail à vérifier	Action correctrice	Impact visuel
+Les points de contact	Ajouter une ombre d'occlusion fine	Supprime l'effet "flottant"
+Les transitions lumière/ombre	Saturer légèrement la frontière (Subsurface scattering)	Donne de la vie et de la chaleur
+La surface globale	Appliquer un grain ou un dégradé de 2 à 5 %	Casse l'aspect "plastique" ou plat
+Le test en niveaux de gris	Passer l'image en noir et blanc à la toute fin	Vérifie que le contraste final est intact
+
+Checklist de Finition UniverselleExporter vers Sheets
+Souhaitez-vous que l'on voie comment automatiser ou appliquer ces finitions sur un outil précis (logiciel de retouche, moteur de rendu, CSS/Figma, ou prompts IA), ou voulez-vous explorer un style esthétique particulier ?
