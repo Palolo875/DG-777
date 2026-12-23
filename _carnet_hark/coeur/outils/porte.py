@@ -3,7 +3,8 @@
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
-              débordements horizontaux tous listés (V1.8 n'en isole qu'un par tour).
+              débordements horizontaux tous listés (V1.8 n'en isole qu'un par tour) ;
+              focus masqué au clavier (WCAG 2.4.11, D62 étape 2) : Tab sur 40 éléments, l'élément focalisé recouvert même en partie par un fixe ou collant étranger.
   ALERTES   = style face aux plafonds, à chaque largeur du mode, PREMIER ÉCRAN, instrument partagé mesure.py :
               > 5 tailles de texte, > 4 couleurs de texte (ou seuils --seuils de medianes.py, axes compris),
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
@@ -243,6 +244,38 @@ def decalage_survol(pg, maxi=30):
     pg.mouse.move(0, 0)
     return out
 
+def focus_masque(pg, maxi=40):
+    """WCAG 2.4.11 (D62 étape 2) : Tab au clavier sur les maxi premiers éléments focalisables ; après le défilement
+    du navigateur, l'élément focalisé ne doit être recouvert, même en partie, par aucun élément fixe ou collant
+    (en-tête, pied, bannière, bouton flottant) qui n'est ni lui ni son ancêtre. Recouvert = un point de l'élément
+    (grille 5×3) renvoie, par elementFromPoint, un élément d'un fixe/collant étranger."""
+    js = r"""() => { const e = document.activeElement; if (!e || e === document.body) return null;
+      const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return {vu: false};
+      const fixe = x => { for (let a = x; a && a !== document.documentElement; a = a.parentElement) {
+        const p = getComputedStyle(a).position; if (p === 'fixed' || p === 'sticky') return a; } return null; };
+      const f0 = fixe(e); let par = null;
+      for (let i = 0; i < 5 && !par; i++) for (let j = 0; j < 3 && !par; j++) {
+        const x = r.left + (i + 0.5) * r.width / 5, y = r.top + (j + 0.5) * r.height / 3;
+        if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+        const h = document.elementFromPoint(x, y); if (!h || h === e || e.contains(h) || h.contains(e)) continue;
+        const f = fixe(h); if (f && f !== f0 && !f.contains(e)) par = f; }
+      if (!par) return {vu: true};
+      const nom = x => x.tagName.toLowerCase() + (x.classList.length ? '.' + x.classList[0] : '');
+      return {vu: true, t: (e.innerText || e.value || e.getAttribute('aria-label') || nom(e)).trim().slice(0, 30), sous: nom(par)}; }"""
+    pg.evaluate("window.scrollTo(0, 0)"); pg.evaluate("() => document.activeElement && document.activeElement.blur()")
+    out, vus = [], set()
+    for _ in range(maxi):
+        pg.keyboard.press("Tab")
+        try:
+            r = pg.evaluate(js)
+        except Exception:
+            continue
+        if r is None:
+            break
+        if r.get("sous") and r["t"] not in vus:
+            vus.add(r["t"]); out.append(f"« {r['t']} » sous {r['sous']}")
+    return out
+
 def mesurer(page, largeurs):
     """Une seule ouverture du navigateur pour toutes les largeurs du mode."""
     from playwright.sync_api import sync_playwright
@@ -273,6 +306,11 @@ def mesurer(page, largeurs):
                     par_largeur[L]["qualite"] = q
                 except Exception as exc:
                     par_largeur[L]["qualite"] = {"erreur": type(exc).__name__}
+                try:  # D62 étape 2 : focus non masqué (2.4.11)
+                    t2 = time.perf_counter(); par_largeur[L]["focus"] = focus_masque(pg)
+                    par_largeur[L]["ms_focus"] = round((time.perf_counter() - t2) * 1000)
+                except Exception:
+                    pass  # absence de "focus" → NON VÉRIFIÉ dans main()
                 pg.close()
                 # résilience (D10) : même largeur, texte doublé et assets retirés ; débordements seulement
                 try:
@@ -461,6 +499,15 @@ def main():
     if flot:  # banc étape 2 (22/12, Junior) : texte ou montant masqué au premier écran (scroll = 0) par un élément fixe ou flottant = bloquant
         bloquants.append({"check": "Texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant",
                           "detail": " ; ".join(list(dict.fromkeys(flot))[:4])})
+    foc, foc_nv = [], []
+    for L, d in m.items():
+        if "focus" not in d: foc_nv.append(f"{L} px")
+        foc += [f"{L} px : {x}" for x in d.get("focus", [])]
+    if foc_nv and m:
+        non_verifie.append("focus non masqué 2.4.11 (" + ", ".join(foc_nv) + ")")
+    if foc:  # D62 étape 2 : élément focalisé au clavier recouvert, même en partie, par un élément fixe ou collant = bloquant
+        bloquants.append({"check": "Focus masqué au clavier (WCAG 2.4.11)",
+                          "detail": " ; ".join(list(dict.fromkeys(foc))[:4]) + " → scroll-padding ou marge sous l'élément fixe"})
     if stat:
         alertes.append("texte collé à un contrôle : " + " ; ".join(list(dict.fromkeys(stat))[:4]))
     # signaux V1.8 branchés (lot 1, 20/12 22h52) : lecture seule ; parcours.py finition, deux gestes seulement
