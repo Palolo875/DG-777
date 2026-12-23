@@ -1,0 +1,11 @@
+{"t0": 1798018641.7479427, "t1": 1798018641.828, "rc": 0, "octets_sortie": 2072, "cmd": "ls -la; ls outils livrable; cat donnees.md; wc -c accueil.html"}
+{"t0": 1798018645.0861409, "t1": 1798018645.203, "rc": 2, "octets_sortie": 778, "cmd": "cat t.sh; cd outils && python3 porte.py ../accueil.html --mode site --v18 2>&1"}
+{"t0": 1798018646.9189968, "t1": 1798018647.035, "rc": 0, "octets_sortie": 1368, "cmd": "python3 porte.py -h; grep -n \"v18\" porte.py | head -40"}
+{"t0": 1798018649.031644, "t1": 1798018689.423, "rc": 1, "octets_sortie": 2530, "cmd": "python3 porte.py ../accueil.html --mode site --v18 . 2>&1"}
+{"t0": 1798018692.2154982, "t1": 1798018692.998, "rc": 0, "octets_sortie": 2373, "cmd": "grep -n -o \".\\{0,200\\}\\(Robusta\\|de Foumbot\\|etiquette\\|Quand\\|position: *fixed\\|position: *sticky\\|padding-bottom\\|#573d1c\\|#8e3320\\).\\{0,200\\}\" accueil.html | cut -c1-500"}
+{"t0": 1798018695.3968859, "t1": 1798018695.475, "rc": 0, "octets_sortie": 13983, "cmd": "sed -n \"1,30p;40,60p;128,145p\" accueil.html | cut -c1-400; sed -n \"236,262p;300,335p;405,440p\" accueil.html | cut -c1-400; grep -n \"fixed\\|\\.btn\\b\\|commander\\|\\.marque\" accueil.html | cut -c1-300"}
+{"t0": 1798018709.4950774, "t1": 1798018709.576, "rc": 0, "octets_sortie": 1823, "cmd": "grep -n -i \"fin de page\\|masqu\" porte.py check_render.py | head -20"}
+{"t0": 1798018711.3268352, "t1": 1798018711.403, "rc": 0, "octets_sortie": 5639, "cmd": "sed -n 135,185p porte.py; sed -n 240,270p porte.py"}
+{"t0": 1798018731.2180266, "t1": 1798018733.106, "rc": 0, "octets_sortie": 968, "cmd": "python3 mes.py"}
+{"t0": 1798018746.3202932, "t1": 1798018785.787, "rc": 0, "octets_sortie": 1232, "cmd": "python3 fix.py && cd outils && python3 porte.py ../accueil.html --mode site --v18 . 2>&1 | head -12"}
+{"t0": 1798018790.8198636, "t1": 1798018796.274, "rc": 0, "octets_sortie": 204, "cmd": "python3 cap.py && rm -f mes.py fix.py && python3 -c \"\nfrom PIL import Image;import glob\n[print(f,Image.open(f).size) for f in sorted(glob.glob(\\\"livrable/*.png\\\"))]\""}

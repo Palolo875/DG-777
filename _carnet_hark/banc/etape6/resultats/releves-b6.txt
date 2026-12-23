@@ -1,0 +1,8 @@
+RELEVÉS NEUTRES (décrivent, ne décident pas) : b6/dg-run/livrable/accueil.html
+- 390 px : police déclarée "BS Display", Impact, sans-serif, rendue titre Big Shoulders Display Thin ExtraBold, texte Archivo SemiBold ; 5 tailles [14, 17, 24, 44, 64], 3 couleur(s) au premier écran ; fond #f3f4ef (quasi blanc chaud : False) ; hero centré False avec 0 action(s) ; grilles de cartes égales 0 (max 0) ; images {'externes': 0, 'exemples_externes': [], 'locales': 0, 'fonds_image': 0, 'emplacement_marque': 1, 'aucune': True}
+- 1440 px : police déclarée "BS Display", Impact, sans-serif, rendue titre Big Shoulders Display Thin ExtraBold, texte Archivo SemiBold ; 4 tailles [14, 24, 44, 150], 3 couleur(s) au premier écran ; fond #f3f4ef (quasi blanc chaud : False) ; hero centré False avec 0 action(s) ; grilles de cartes égales 1 (max 3) ; images {'externes': 0, 'exemples_externes': [], 'locales': 0, 'fonds_image': 0, 'emplacement_marque': 1, 'aucune': True}
+- emojis : aucun
+- signes de preuve (avis, notes, étoiles, ventes) : aucun
+- données présentes : {'prix': ['6 500', '7 000', '4 500', '1 500', '20 000'], 'horaires': ['9 h', '19 h', '8 h', '18 h', '10 h'], 'lieux': ['Bonapriso', 'Njo-Njo', 'Tamdja', 'Bafoussam'], 'contact': ['commandes@kolaetfils.cm', '77 45 12 90']}
+- données absentes : {'prix': [], 'horaires': [], 'lieux': [], 'contact': []}
+- nombres absents de donnees.md : ['1', '2', '3', '4', '2027']

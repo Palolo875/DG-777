@@ -1,10 +1,11 @@
 # REPRISE — DG amélioré (état au 23/12/2026 01h10 WAT)
+- 2026-12-23 13h30 : ÉTAPE 6 FAITE. A6 (modèle seul) > B6 (DG amélioré) en DA, unanime ; B6 échoue D56 (4,76×) ; A6 + porte = 1,75×. Voir banc/etape6/VERDICT.md et carte/propositions-apres-etape6.md (gel et coût : choix de Junior attendu). Gel maintenu.
 Tout le travail est sur la branche carnet-hark, dossier _carnet_hark/. DG (main, V1.8) n'est pas modifié. Sauvegardes figées : tags `sauvegarde-2026-12-21`, `-matin`, `-soir`, `sauvegarde-2026-12-22`, `sauvegarde-2026-12-22-soir`, `sauvegarde-2026-12-23`. Copie de l'espace de travail de Hark : `sauvegarde-hark/` (mémoire projet, bancs locaux, tests bruts).
 
 ## Point du 23/12 09h55 — lot de clôture, GEL
 - GEL jusqu'au résultat de l'étape 6 : aucune règle, alerte ni audit nouveau (Junior 23/12 09h37). SKILL.md 6 998 o.
 - D59 : porte.py 4 alertes (saut de titre, justifié, invisible au repos, décalage au survol), +2,1 s. D60 : banc/etape6/releves.py + recette 24/24.
-- Manques notés, sans fiche : écriture d'interface ; Design Theater (à définir par Junior).
+- Manques notés, sans fiche : écriture d'interface ; Design Theater (défini par Junior le 23/12, voir D61).
 - Suivant : run de l'étape 6 (A6, B6) seulement sur feu vert de Junior.
 
 ## Point du 23/12 02h05 — D58 appliquée

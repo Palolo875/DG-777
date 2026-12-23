@@ -1,0 +1,109 @@
+{
+ "page": "b6/dg-run/livrable/accueil.html",
+ "390": {
+  "tailles": [
+   14,
+   17,
+   24,
+   44,
+   64
+  ],
+  "hero": {
+   "centre": false,
+   "actions": 0,
+   "h1": "Torréfié à Bafoussam"
+  },
+  "grilles": 0,
+  "grilleMax": 0,
+  "fond": {
+   "hex": "#f3f4ef",
+   "quasi_blanc_chaud": false
+  },
+  "declaree": "\"BS Display\", Impact, sans-serif",
+  "police_titre": "Big Shoulders Display Thin ExtraBold",
+  "police_texte": "Archivo SemiBold",
+  "nb_tailles": 5,
+  "nb_couleurs": 3,
+  "images": {
+   "externes": 0,
+   "exemples_externes": [],
+   "locales": 0,
+   "fonds_image": 0,
+   "emplacement_marque": 1,
+   "aucune": true
+  }
+ },
+ "1440": {
+  "tailles": [
+   14,
+   24,
+   44,
+   150
+  ],
+  "hero": {
+   "centre": false,
+   "actions": 0,
+   "h1": "Torréfié à Bafoussam"
+  },
+  "grilles": 1,
+  "grilleMax": 3,
+  "fond": {
+   "hex": "#f3f4ef",
+   "quasi_blanc_chaud": false
+  },
+  "declaree": "\"BS Display\", Impact, sans-serif",
+  "police_titre": "Big Shoulders Display Thin ExtraBold",
+  "police_texte": "Archivo SemiBold",
+  "nb_tailles": 4,
+  "nb_couleurs": 3,
+  "images": {
+   "externes": 0,
+   "exemples_externes": [],
+   "locales": 0,
+   "fonds_image": 0,
+   "emplacement_marque": 1,
+   "aucune": true
+  }
+ },
+ "emojis": [],
+ "preuves": [],
+ "donnees_presentes": {
+  "prix": [
+   "6 500",
+   "7 000",
+   "4 500",
+   "1 500",
+   "20 000"
+  ],
+  "horaires": [
+   "9 h",
+   "19 h",
+   "8 h",
+   "18 h",
+   "10 h"
+  ],
+  "lieux": [
+   "Bonapriso",
+   "Njo-Njo",
+   "Tamdja",
+   "Bafoussam"
+  ],
+  "contact": [
+   "commandes@kolaetfils.cm",
+   "77 45 12 90"
+  ]
+ },
+ "donnees_absentes": {
+  "prix": [],
+  "horaires": [],
+  "lieux": [],
+  "contact": []
+ },
+ "nombres_hors_donnees": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "2027"
+ ]
+}

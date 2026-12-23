@@ -1,0 +1,15 @@
+TEMPS D59 : 4952 ms à 1440 px, dont survol 2600 ms
+PORTE p6-accueil.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (0) : aucun
+ALERTES (7) → contre-version, jamais refus
+- RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 7 débordement(s), ex. div.mouture 445>390 ; a.btn.btn-plein.commander 445>390 ; div.mouture 445>390 → etats-formulaire#troncature, etats-formulaire#mobile
+- Habillage de gabarit (390 px) : 6 points médians entre des mots (« Café de l'Ouest Cameroun · depuis 2019 ») ; 6 sur-titres en capitales espacées au-dessus d'un titre (« Café de l'Ouest Camero → garde la marque qui encode une information du contenu, retire les autres
+- 390 px, premier écran : 10 tailles de texte (plafond 5)
+- 390 px, premier écran : 6 couleurs de texte (plafond 4)
+- 1440 px, premier écran : 10 tailles de texte (plafond 5)
+- 1440 px, premier écran : 7 couleurs de texte (plafond 4)
+- 2 accent(s) sans rôle déclaré : #b4442a, #d9a23e
+À CORRIGER (outil, étape 4, non compté) : Typographie fine (390 px) : 4 × ponctuation haute sans espace insécable (français) (« Livraison à et : 1 500 FCFA ») → étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible

@@ -1,0 +1,119 @@
+{
+ "page": "a6/dg-run/livrable/accueil.html",
+ "390": {
+  "tailles": [
+   10,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   22,
+   24,
+   42
+  ],
+  "hero": {
+   "centre": false,
+   "actions": 2,
+   "h1": "Torréfié à Bafoussam, par lots de 12 kg."
+  },
+  "grilles": 1,
+  "grilleMax": 3,
+  "fond": {
+   "hex": "#f4ecdf",
+   "quasi_blanc_chaud": true
+  },
+  "declaree": "Fraunces, Georgia, \"Times New Roman\", serif",
+  "police_titre": "Fraunces",
+  "police_texte": "Instrument Sans",
+  "nb_tailles": 10,
+  "nb_couleurs": 6,
+  "images": {
+   "externes": 0,
+   "exemples_externes": [],
+   "locales": 0,
+   "fonds_image": 0,
+   "emplacement_marque": 0,
+   "aucune": true
+  }
+ },
+ "1440": {
+  "tailles": [
+   10,
+   12,
+   13,
+   15,
+   16,
+   17,
+   19,
+   24,
+   26,
+   86
+  ],
+  "hero": {
+   "centre": false,
+   "actions": 2,
+   "h1": "Torréfié à Bafoussam, par lots de 12 kg."
+  },
+  "grilles": 0,
+  "grilleMax": 0,
+  "fond": {
+   "hex": "#f4ecdf",
+   "quasi_blanc_chaud": true
+  },
+  "declaree": "Fraunces, Georgia, \"Times New Roman\", serif",
+  "police_titre": "Fraunces",
+  "police_texte": "Instrument Sans",
+  "nb_tailles": 10,
+  "nb_couleurs": 7,
+  "images": {
+   "externes": 0,
+   "exemples_externes": [],
+   "locales": 0,
+   "fonds_image": 0,
+   "emplacement_marque": 0,
+   "aucune": true
+  }
+ },
+ "emojis": [],
+ "preuves": [
+  "vendus"
+ ],
+ "donnees_presentes": {
+  "prix": [
+   "6 500",
+   "7 000",
+   "4 500",
+   "1 500",
+   "20 000"
+  ],
+  "horaires": [
+   "9 h",
+   "19 h",
+   "8 h",
+   "18 h",
+   "10 h"
+  ],
+  "lieux": [
+   "Bonapriso",
+   "Njo-Njo",
+   "Tamdja",
+   "Bafoussam"
+  ],
+  "contact": [
+   "commandes@kolaetfils.cm",
+   "77 45 12 90"
+  ]
+ },
+ "donnees_absentes": {
+  "prix": [],
+  "horaires": [],
+  "lieux": [],
+  "contact": []
+ },
+ "nombres_hors_donnees": [
+  "2",
+  "2027"
+ ]
+}
