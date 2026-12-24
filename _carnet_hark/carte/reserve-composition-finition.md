@@ -60,6 +60,21 @@ Statuts : **machine** (mesurable par outil) · **regard** (œil ou capture) · *
 | 15 recettes (graphique, grand-chiffre, focus double contour, controles, reponse-courriel, agenda, police-variable, moment-orchestre, mouvement-interface, objet-en-scene, fond-perdu, donnees-detail, superposition, decoupe-masque, grille-rompue) | coeur/reserve-v18.md | réserve |
 | parcours.py polices (Fontsource, Google, Fontshare) et mouvement (planche Playwright, garde-fou) | V1.8 scripts/parcours.py ; D58 | machine (hors run par défaut) |
 
+## Tableaux de bord : 4 écrans fournis par Junior (25/12)
+Sans images ; statut « non sourcé » ; toutes les entrées sont des hypothèses.
+| Entrée | Source exacte | Statut |
+|---|---|---|
+| Ce qui demande une action d'abord, avec quantité, conséquence et accès direct | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Ordre à essayer : à faire, état, tendance, détail | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Un chiffre porte sa base ou sa comparaison | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Ligne d'objectif ou de moyenne sur le graphique | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Accent réservé à l'action ou à la donnée clé | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Graphique propre au produit, si les valeurs restent lisibles | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Anti-exemple : Barre à 0 % plus haute qu'à 6 % | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Anti-exemple : Total différent de la somme sans explication | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Anti-exemple : Unité d'axe contraire à la série | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+| Anti-exemple : Hausse annoncée que le graphique contredit | Junior 25/12, 4 écrans fournis (images non conservées), non sourcé | hypothèse |
+
 ## Écartés (pour ne pas y revenir)
 | Entrée | Raison | Source |
 |---|---|---|
