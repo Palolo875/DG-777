@@ -1,0 +1,5 @@
+lot 1
+brief : « Conçois l'écran principal du tableau de bord d'exploitation d'une société de livraison de colis. »
+fichier : tableau-de-bord.html
+porte : --mode site
+captures : captures à 1440 px et à 390 px (premier écran et page entière)

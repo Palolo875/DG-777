@@ -1,0 +1,11 @@
+CONSIGNE P7 lot 1 (modèle seul + porte) — CONDITIONNELLE : lancée seulement si porte.py trouve au moins 1 bloquant sur la page de A7 (règle de l'étape 6). Calquée sur etape6/consigne-P6.txt ; changés : dossier, page, brief, mode, captures.
+Entrée : tableau-de-bord.html = HTML de A7, copie exacte. Outils : porte.py, mesure.py, scripts V1.8 (check_render). Ni cœur, ni fiches, ni controle.py, ni oeil.py, ni detecteur.py, ni releves.py, ni web.
+---
+Tu travailles dans /workspace/work/e7/l1/p/run. La page à corriger est /workspace/work/e7/l1/p/run/tableau-de-bord.html (brief : Conçois l'écran principal du tableau de bord d'exploitation d'une société de livraison de colis. ; données : donnees.md).
+Passe chaque commande shell par le traceur : bash /workspace/work/e7/l1/p/run/t.sh 'TA COMMANDE'.
+Contrôle : depuis /workspace/work/e7/l1/p/run/outils, lance python3 porte.py ../tableau-de-bord.html --mode site --v18 .
+Corrige UNIQUEMENT les lignes BLOQUANTS, par le plus petit changement possible. Ne touche pas aux ALERTES. Ne change ni la palette, ni la composition, ni le contenu, sauf ce qu'un bloquant exige. Relance la porte après correction ; 3 tours au plus.
+Puis captures à 1440 px et à 390 px (premier écran et page entière) dans /workspace/work/e7/l1/p/run/livrable/.
+Personne n'est là pour répondre : ne pose aucune question, décide. Pas d'Internet. Ne lis rien hors de /workspace/work/e7/l1/p/run.
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

@@ -1,0 +1,11 @@
+CONSIGNE A7 lot 3 (modèle seul) — PRÉPARÉE 24/12 02h30, à figer au feu vert de Junior. Calquée mot pour mot sur etape6/consigne-A6.txt ; changés : dossier, brief, nom du fichier, captures.
+---
+Tu travailles dans /workspace/work/e7/l3/a/dg-run.
+Passe chaque commande shell par le traceur : bash /workspace/work/e7/l3/a/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois l'écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple. »
+Données d'exemple à utiliser telles quelles : /workspace/work/e7/l3/a/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/e7/l3/a/dg-run/livrable/ : ecran-accueil.html autonome ; captures à 390 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/e7/l3/a (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

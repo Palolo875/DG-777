@@ -12,7 +12,7 @@ unzip -q "$BASE/v18.zip" -d "$SKILL"
 rm -f "$SKILL/SKILL.md" "$BASE/v18.zip"
 # 2. Cœur DG amélioré + outils du carnet dans scripts/
 cp "$RACINE/_carnet_hark/coeur/SKILL.md" "$SKILL/SKILL.md"
-cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil,controle,verif_mode_emploi}.py "$RACINE/_carnet_hark/coeur/outils/MODE-EMPLOI.md" "$SKILL/scripts/"
+cp "$RACINE"/_carnet_hark/coeur/outils/{porte,refs,mesure,medianes,compteur,oeil,controle,detecteur,verif_mode_emploi}.py "$RACINE/_carnet_hark/coeur/outils/MODE-EMPLOI.md" "$SKILL/scripts/"
 # 2b. Fiches (routes de l'index du cœur, D50) et index long
 mkdir -p "$SKILL/fiches"
 cp "$RACINE"/_carnet_hark/coeur/fiches/*.md "$SKILL/fiches/"

@@ -1,0 +1,5 @@
+lot 2
+brief : « Conçois la page d'accueil du site vitrine d'un atelier d'ébénisterie. »
+fichier : accueil.html
+porte : --mode site
+captures : captures à 390 px et à 1440 px (premier écran et page entière)

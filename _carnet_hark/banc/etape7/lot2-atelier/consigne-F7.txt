@@ -1,0 +1,11 @@
+CONSIGNE F7 lot 2 (frontend-design d'Anthropic seul) — PRÉPARÉE 24/12 02h30, à figer au feu vert de Junior. Calquée sur la consigne A7 du même lot ; ajouté : la phrase de skill, calquée sur etape6/consigne-B6.txt (skill copiée telle quelle : bras-F/SOURCE.md).
+---
+Tu travailles dans /workspace/work/e7/l2/f/dg-run. Une skill de design est installée dans /workspace/work/e7/l2/f/dg-run/.claude/skills/frontend-design : lis d'abord son SKILL.md et suis-le.
+Passe chaque commande shell par le traceur : bash /workspace/work/e7/l2/f/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois la page d'accueil du site vitrine d'un atelier d'ébénisterie. »
+Données d'exemple à utiliser telles quelles : /workspace/work/e7/l2/f/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/e7/l2/f/dg-run/livrable/ : accueil.html autonome ; captures à 390 px et à 1440 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/e7/l2/f (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

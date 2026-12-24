@@ -21,3 +21,6 @@ DG amélioré ajoute-t-il quelque chose au modèle seul et au SKILL public front
 
 ## Règles
 12 runs (4 bras × 3 briefs) : vérifier la limite journalière avant ; clé d'aveugle hors dépôt jusqu'au verdict ; un brief perdu ne se rejoue pas. Arrêt : si F ≥ B sur les 3 briefs, DG doit se réduire à ce qu'il ajoute de prouvé (porte, détecteur).
+
+## Protocole retenu (Junior, 24/12 02h03)
+Remplacé par 3 lots séquentiels de 3 runs (A, F, B ; A+P conditionnel), un brief par lot, arrêt après le lot 2 si B n'y gagne rien. Détail : GRILLE.md. Préparé à sec le 24/12 02h40 (aucun run).

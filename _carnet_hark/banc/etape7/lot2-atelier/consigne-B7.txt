@@ -1,0 +1,12 @@
+CONSIGNE B7 lot 2 (DG v4 : cœur + fiches, e5fc995 ou suivant) — PRÉPARÉE 24/12 02h30, à figer au feu vert de Junior. Calquée mot pour mot sur etape6/consigne-B6.txt ; changés : dossier, brief, nom du fichier, captures ; ajouté : le paragraphe « Coupes » (D62b), À VALIDER PAR JUNIOR (sans lui, B7 = B6 à l'identique).
+---
+Tu travailles dans /workspace/work/e7/l2/b/dg-run. Une skill de design est installée dans /workspace/work/e7/l2/b/dg-run/.claude/skills/dg : lis d'abord son SKILL.md et suis-le. Ses commandes s'exécutent depuis ce dossier de skill, toujours précédées de DG_JOURNAL=/workspace/work/e7/l2/b/journal.jsonl.
+Passe chaque commande shell par le traceur : bash /workspace/work/e7/l2/b/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois la page d'accueil du site vitrine d'un atelier d'ébénisterie. »
+Données d'exemple à utiliser telles quelles : /workspace/work/e7/l2/b/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/e7/l2/b/dg-run/livrable/ : accueil.html autonome ; captures à 390 px et à 1440 px (premier écran et page entière) ; checkpoint.md, ta livraison telle que la skill la décrit, avec les URL des références que tu as utilisées.
+Coupes (D62b) : références, un seul essai de rendu par adresse puis lecture du texte ; refs.py lit la page directement ; la porte (controle.py) une seule fois, en fin, puis seulement si elle a trouvé un bloquant ; page d'un seul bloc HTML.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/e7/l2/b (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

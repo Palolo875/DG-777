@@ -1,0 +1,5 @@
+lot 3
+brief : « Conçois l'écran d'accueil d'une application mobile de suivi de dépenses pour un jeune couple. »
+fichier : ecran-accueil.html
+porte : --mode app
+captures : captures à 390 px (premier écran et page entière)
