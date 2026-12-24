@@ -14,8 +14,10 @@ Cinq contrôles, mesurés dans Chromium à 390 et 1440 px (contenu réel, page a
     → la séparation n'a pas été choisie ; garder l'espace ou un seul filet.
   5 VALEURS DE KIT : ≥ 3 valeurs par défaut d'un kit connu dans la page (couleurs Tailwind 500/600/700, ombres
     Tailwind « shadow »/« shadow-md », bleu #007bff de Bootstrap).
+  6 MÉTADONNÉES (--mode site seulement, actif) : un site livré sans <title> non vide, sans meta description, sans
+    og:image ou sans favicon (<link rel~=icon>) → l'aperçu de partage et l'onglet sont ceux d'un brouillon.
 Sortie courte ; code 0 (alertes ou rien), 2 si la mesure n'a pas pu se faire (NON VÉRIFIÉ).
-Usage : detecteur.py PAGE.html [--json]
+Usage : detecteur.py PAGE.html [--mode app|site] [--essai] [--json]
 """
 import argparse, json, sys
 from pathlib import Path
@@ -105,6 +107,13 @@ JS = r"""async (args) => {
     for (const v of [s.color, s.backgroundColor, s.borderTopColor]) if (KIT.includes(v)) kit.add(v);
     if (OMBRES.includes(s.boxShadow)) kit.add('ombre ' + s.boxShadow.slice(0, 30)); }
   out.kit = [...kit];
+  // 6 métadonnées (lues une fois, à 390 px ; filtrées en Python selon --mode)
+  if (L <= 400) { const q = s => document.querySelector(s), c = s => ((q(s) || {}).content || '').trim();
+    out.meta = [];
+    if (!(document.title || '').trim()) out.meta.push('<title> vide ou absent');
+    if (!c('meta[name="description" i]')) out.meta.push('meta description absente');
+    if (!c('meta[property="og:image" i]') && !c('meta[name="og:image" i]')) out.meta.push('og:image absente');
+    if (![...document.querySelectorAll('link[rel]')].some(l => /(^|\s)icon(\s|$)/i.test(l.rel) && l.getAttribute('href'))) out.meta.push('favicon absent'); }
   return out; }"""
 
 
@@ -126,6 +135,7 @@ def mesurer(page):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("page"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--mode", choices=["app", "site"], default="app", help="site : ajoute le contrôle 6 (métadonnées d'un site livré)")
     ap.add_argument("--essai", action="store_true", help="ajoute les contrôles en essai (1, 2, 4, 5) : recette D62 étape 4 sans défaut réel prouvé sur les planches")
     a = ap.parse_args()
     try:
@@ -136,21 +146,23 @@ def main():
            "image": ("Image sous-définie (< 2× la taille affichée)", "fournis une source ≥ 2× (srcset) ou affiche-la plus petite"),
            "marge": ("Marge latérale < 16 px à 390 px", "padding latéral ≥ 16 px sur le conteneur"),
            "filets": ("Filets partout (chaque bloc frère a son trait)", "l'espace sépare déjà : garde un seul filet, ou aucun"),
-           "kit": ("Valeurs de kit par défaut (≥ 3)", "remplace par les valeurs de la direction choisie")}
+           "kit": ("Valeurs de kit par défaut (≥ 3)", "remplace par les valeurs de la direction choisie"),
+           "meta": ("Métadonnées d'un site livré manquantes", "ajoute title, meta description, og:image et favicon")}
     alertes = {}
     for L, d in m.items():
         for k, v in d.items():
             if not v: continue
             if k == "kit" and len(v) < 3: continue
             if k in ESSAI and not a.essai: continue
+            if k == "meta" and a.mode != "site": continue
             alertes.setdefault(k, []).extend(f"{L} px : {x}" for x in v)
     if a.json:
         print(json.dumps(alertes, ensure_ascii=False, indent=1)); return 0
-    print(f"DÉTECTEUR {Path(a.page).name} · 390, 1440 px · alertes seulement (D62)")
+    print(f"DÉTECTEUR {Path(a.page).name} · mode {a.mode} · 390, 1440 px · alertes seulement (D62)")
     if not alertes:
         print("ALERTES : aucune"); return 0
     print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus")
-    for k in ("faux", "image", "marge", "filets", "kit"):
+    for k in ("faux", "image", "marge", "filets", "kit", "meta"):
         if k in alertes:
             v = list(dict.fromkeys(alertes[k]))
             print(f"- {LIB[k][0]} : {len(v)} : " + " ; ".join(v[:4]) + f" → {LIB[k][1]}")
