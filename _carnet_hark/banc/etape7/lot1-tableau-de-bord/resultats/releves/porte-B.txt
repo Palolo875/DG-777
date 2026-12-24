@@ -1,0 +1,10 @@
+TEMPS D59 : 1475 ms à 1440 px, dont survol 651 ms
+PORTE tableau-de-bord.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (0) : aucun
+ALERTES (2) → contre-version, jamais refus
+- RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 1 débordement(s), ex. em 481>390 → etats-formulaire#troncature, etats-formulaire#mobile
+- Habillage de gabarit (390 px) : 8 points médians entre des mots (« Exploitation · Douala ») → garde la marque qui encode une information du contenu, retire les autres
+RÔLES : #0b5f73 → marque ; #2e7d4f → statut ; #b86e00 → statut ; #c4352b → statut
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible

@@ -1,0 +1,5 @@
+DÉTECTEUR tableau-de-bord.html · mode site · 390, 1440 px · alertes seulement (D62)
+ALERTES (3) → contre-version, jamais refus
+- Marge latérale < 16 px à 390 px : 8 : 390 px : « Jeudi 24 décembre · journée en » à 14 px du bord gauche ; 390 px : « Depuis 6 h · 38 livreurs à mot » à 14 px du bord gauche ; 390 px : « À traiter maintenant » à 14 px du bord gauche ; 390 px : « 3 points, du plus urgent au mo » à 14 px du bord gauche → padding latéral ≥ 16 px sur le conteneur
+- Filets partout (chaque bloc frère a son trait) : 5 : 390 px : section.alerts : 3 enfants (article.alert) tous à filet ; 390 px : section.grid : 6 enfants (article.card) tous à filet ; 1440 px : div.scope : 3 enfants (button.chip) tous à filet ; 1440 px : section.alerts : 3 enfants (article.alert) tous à filet → l'espace sépare déjà : garde un seul filet, ou aucun
+- Métadonnées d'un site livré manquantes : 3 : 390 px : meta description absente ; 390 px : og:image absente ; 390 px : favicon absent → ajoute title, meta description, og:image et favicon

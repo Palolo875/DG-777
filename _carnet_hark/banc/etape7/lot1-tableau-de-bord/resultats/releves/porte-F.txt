@@ -1,0 +1,15 @@
+TEMPS D59 : 2670 ms à 1440 px, dont survol 1766 ms
+PORTE tableau-de-bord.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (2)
+- Contraste du texte sur fond uni : p.foot #5e706d sur #e8edeb = 4.42:1 (seuil 4.5:1, 13.5 px, « Données arrêtées le jeudi 24 décembre 20 ») ; 390 px : 100 texte(s) évalué(s), 104 candidat(s), 2 exclu(s) ; 1440 px : 101 texte(s) évalué(s), 104 candidat(s), 1 exclu(s)
+- Contraste du texte sur fond en image ou en dégradé (capture) : b « Pluie annoncée » : pire 3.12:1, médian 3.92:1 (seuil 4.5:1, 13 px)
+ALERTES (5) → contre-version, jamais refus
+- 390 px, premier écran : 8 tailles de texte (plafond 5)
+- 390 px, premier écran : 6 couleurs de texte (plafond 4)
+- 1440 px, premier écran : 10 tailles de texte (plafond 5)
+- 1440 px, premier écran : 6 couleurs de texte (plafond 4)
+- 3 accent(s) sans rôle déclaré : #3f6e94, #b5362a, #f2c318
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible
+→ corrige, recapture, relance la porte.

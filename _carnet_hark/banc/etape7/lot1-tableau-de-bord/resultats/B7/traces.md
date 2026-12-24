@@ -1,0 +1,3 @@
+Références : https://support.onfleet.com/hc/en-us/articles/35183133144980-Command-Center ; https://help.bringg.com/v1/docs/monitor-routes ; https://help.getcircuit.com/en/articles/6206833-how-to-track-your-drivers
+Typo : police système (Segoe UI sous Windows, Roboto sous Android) — tient des chiffres serrés en tabulaires, accents complets, aucun téléchargement sur un poste d'exploitation ; comparée par écrit à IBM Plex Sans et Atkinson Hyperlegible sur le vrai titre « Exploitation du jour », non rendue côte à côte (coupe : un seul rendu).
+Capture : page-entiere-1440px.png — l'axe « 18 h » se coupe sur deux lignes et le trait « 10 h 40 » traverse l'étiquette « Panne moto · 9 h 55 » ; à 390 px la carte Livreurs reste seule sur une demi-largeur.

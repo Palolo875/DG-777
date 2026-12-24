@@ -1,3 +1,8 @@
+## POINT 25/12 00h50 — lot 1 du banc 7 jugé et révélé
+- Verdict Junior (aveugle) K > L > M ; clé K = A7, L = F7, M = B7 : le modèle seul gagne, frontend-design 2e, DG v4 dernier. B : 0 lot sur 1.
+- La porte donnait B7 à 0 bloquant : elle ne voit ni les barres fausses (flex-shrink), ni les unités coupées, ni les cartes orphelines. Détail : banc/etape7/lot1-tableau-de-bord/resultats/RESULTATS.md.
+- Prochaine action : Junior décide du lot 2 (si B ne le gagne pas : arrêt) et de la piste « barre ∝ valeur / unité coupée ».
+
 ## POINT 24/12 12h52 — lot 1 du banc 7 joué
 - Règle de victoire ajoutée (2 juges sur 3, sinon égalité ; pas une victoire de B) ; lot 3 non inédit (b4ab292).
 - Lot 1 joué en séquentiel A, P (1 bloquant sur A), F, B. Planche K/L/M envoyée à Junior ; clé, relevés (porte, détecteur) et durées dans /workspace/work/e7/hors-depot/ (hors dépôt jusqu'aux verdicts ; copie de sécurité à faire après).

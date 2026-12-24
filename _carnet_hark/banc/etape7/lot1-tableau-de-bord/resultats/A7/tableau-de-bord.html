@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploitation · Mbolo Express — jeudi 24 décembre 2026</title>
+<style>
+  :root{
+    --bg:#f4f3ef; --surface:#ffffff; --ink:#1b1d1f; --ink-2:#4a4f55; --ink-3:#6b7178;
+    --line:#e2e0da; --brand:#0f5d5e; --brand-soft:#e3efee;
+    --ok:#1f7a4a; --ok-soft:#e5f2ea;
+    --warn:#9a5a00; --warn-soft:#fbf0dc;
+    --crit:#b3261e; --crit-soft:#fbe7e5;
+    --info:#2b5a9c; --info-soft:#e6eefa;
+    --pending:#a7adb3;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg); color:var(--ink);
+    font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1360px; margin:0 auto; padding:0 32px 48px}
+
+  /* En-tête */
+  header.top{background:var(--surface); border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex; align-items:center; gap:24px; padding-top:14px; padding-bottom:14px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.01em}
+  .brand .mark{width:30px; height:30px; border-radius:8px; background:var(--brand); color:#fff;
+    display:grid; place-items:center; font-size:14px; font-weight:800}
+  .brand small{display:block; font-weight:500; color:var(--ink-3); font-size:12px}
+  nav.tabs{display:flex; gap:4px; margin-left:16px}
+  nav.tabs a{text-decoration:none; padding:7px 12px; border-radius:8px; color:var(--ink-2); font-size:14px}
+  nav.tabs a[aria-current]{background:var(--brand-soft); color:var(--brand); font-weight:600}
+  .fresh{margin-left:auto; display:flex; align-items:center; gap:14px; font-size:13px; color:var(--ink-2)}
+  .fresh .live{display:inline-flex; align-items:center; gap:6px}
+  .fresh .live::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--ok)}
+  .user{display:flex; align-items:center; gap:8px}
+  .avatar{width:30px; height:30px; border-radius:50%; background:#d9e6e5; color:var(--brand);
+    display:grid; place-items:center; font-weight:700; font-size:12px}
+
+  /* Titre de page */
+  .pagehead{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:26px 0 16px}
+  .pagehead h1{margin:0; font-size:26px; letter-spacing:-.02em; line-height:1.15}
+  .pagehead p{margin:4px 0 0; color:var(--ink-2)}
+  .scope{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; font-size:13px; color:var(--ink-2)}
+  .chip[aria-pressed=true]{border-color:var(--brand); color:var(--brand); background:var(--brand-soft); font-weight:600}
+
+  /* Bandeau "À traiter" */
+  .section-title{display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap; margin:6px 0 10px}
+  .section-title h2{margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-2)}
+  .section-title span{font-size:13px; color:var(--ink-3)}
+  .alerts{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:12px; margin-bottom:22px}
+  .alert{background:var(--surface); border:1px solid var(--line); border-left:5px solid; border-radius:var(--radius);
+    padding:14px 16px 14px 16px; display:flex; flex-direction:column; gap:8px}
+  .alert.crit{border-left-color:var(--crit)}
+  .alert.warn{border-left-color:var(--warn)}
+  .alert.info{border-left-color:var(--info)}
+  .tag{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em}
+  .tag svg{flex:none}
+  .crit .tag{color:var(--crit)} .warn .tag{color:var(--warn)} .info .tag{color:var(--info)}
+  .alert h3{margin:0; font-size:17px; line-height:1.3}
+  .alert p{margin:0; color:var(--ink-2); font-size:14px}
+  .alert .actions{display:flex; gap:8px; margin-top:auto; padding-top:4px; flex-wrap:wrap}
+  .btn{font:inherit; font-size:13px; font-weight:600; border-radius:8px; padding:7px 12px; cursor:pointer;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+  .btn.primary{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .btn:focus-visible,.chip:focus-visible,nav a:focus-visible{outline:3px solid #7fb3b4; outline-offset:2px}
+
+  /* Grille */
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:12px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; min-width:0}
+  .card h2{margin:0 0 2px; font-size:14px; font-weight:600; color:var(--ink-2)}
+  .card .sub{font-size:12.5px; color:var(--ink-3); margin:0}
+  .span-4{grid-column:span 4} .span-3{grid-column:span 3} .span-5{grid-column:span 5}
+  .span-6{grid-column:span 6} .span-7{grid-column:span 7} .span-8{grid-column:span 8} .span-12{grid-column:span 12}
+  .big{font-size:34px; font-weight:700; letter-spacing:-.02em; line-height:1.1; margin:10px 0 2px}
+  .big small{font-size:15px; font-weight:500; color:var(--ink-3); letter-spacing:0}
+  .status{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; padding:3px 8px; border-radius:6px}
+  .status.ok{background:var(--ok-soft); color:var(--ok)}
+  .status.warn{background:var(--warn-soft); color:var(--warn)}
+  .status.crit{background:var(--crit-soft); color:var(--crit)}
+
+  /* Flux du jour */
+  .flow{display:flex; height:22px; border-radius:6px; overflow:hidden; margin:14px 0 12px; gap:2px}
+  .flow span{display:block}
+  .legend{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .legend div{font-size:13px; color:var(--ink-2)}
+  .legend b{display:block; font-size:20px; color:var(--ink); letter-spacing:-.01em}
+  .sw{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:0}
+
+  /* Bullet retard */
+  .bullet{position:relative; height:26px; margin:14px 0 4px}
+  .bullet .track{position:absolute; inset:7px 0; border-radius:4px;
+    background:linear-gradient(90deg,#eceae4 0 62.5%,#f6dcd9 62.5% 100%)}
+  .bullet .val{position:absolute; left:0; top:9px; height:8px; border-radius:3px; background:var(--ink)}
+  .bullet .target{position:absolute; top:0; bottom:0; width:3px; background:var(--crit); border-radius:2px}
+  .scale{display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-3)}
+
+  /* Petites barres */
+  .rows{display:flex; flex-direction:column; gap:9px; margin-top:12px}
+  .row{display:grid; grid-template-columns:128px 1fr 56px; align-items:center; gap:10px; font-size:13.5px}
+  .row .bar{height:10px; background:#eceae4; border-radius:5px; position:relative; overflow:visible}
+  .row .bar i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--ink-2)}
+  .row .n{text-align:right; font-weight:600}
+
+  /* Livreurs */
+  .units{display:grid; grid-template-columns:repeat(19,1fr); gap:4px; margin:14px 0 12px}
+  .units span{aspect-ratio:1; border-radius:3px; background:var(--ok)}
+  .units .pause{background:var(--pending)}
+  .units .panne{background:var(--crit); box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--crit)}
+
+  /* Entrepôts */
+  .depots{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+  .depot{border:1px solid var(--line); border-radius:10px; padding:12px 14px}
+  .depot.hot{border-color:#e8b4af; background:#fffafa}
+  .depot h3{margin:0; font-size:15px}
+  .depot .big{font-size:28px; margin:6px 0 2px}
+  .depot p{margin:6px 0 0; font-size:13px; color:var(--ink-2)}
+
+  /* Quartiers */
+  .qrow{display:grid; grid-template-columns:120px 1fr 64px; align-items:center; gap:10px; font-size:13.5px}
+  .qbars{position:relative; display:flex; flex-direction:column; gap:10px; margin-top:14px; padding-bottom:22px}
+  .qrow .bar{height:14px; background:#eceae4; border-radius:4px; position:relative}
+  .qrow .bar i{position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--warn)}
+  .avgline{position:absolute; top:-4px; bottom:18px; border-left:2px dashed var(--ink-2)}
+  .avglabel{position:absolute; bottom:0; transform:translateX(-50%); font-size:11.5px; color:var(--ink-2); white-space:nowrap}
+
+  /* Semaine */
+  .week{display:grid; grid-template-columns:1fr; gap:4px; margin-top:8px}
+  .week svg{width:100%; height:auto; display:block}
+  .axis{font-size:12px; fill:var(--ink-3)}
+  .lbl{font-size:13px; fill:var(--ink); font-weight:600}
+
+  .note{font-size:12.5px; color:var(--ink-3); margin-top:10px}
+  footer{margin-top:22px; font-size:12px; color:var(--ink-3); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+  /* Tablette */
+  @media (max-width:1100px){
+    .alerts{grid-template-columns:1fr 1fr}
+    .alerts .alert:first-child{grid-column:span 2}
+    .span-3,.span-4{grid-column:span 6}
+    .span-5,.span-7,.span-6,.span-8{grid-column:span 12}
+    nav.tabs{display:none}
+  }
+  /* Mobile */
+  @media (max-width:640px){
+    body{font-size:14.5px}
+    .wrap{padding:0 14px 32px}
+    header.top .wrap{gap:10px; padding-top:10px; padding-bottom:10px}
+    .brand small{display:none}
+    .fresh .live span.long, .user .name{display:none}
+    .pagehead{flex-direction:column; align-items:flex-start; padding:18px 0 12px}
+    .pagehead h1{font-size:21px}
+    .alerts{grid-template-columns:1fr}
+    .alerts .alert:first-child{grid-column:auto}
+    .grid{gap:10px}
+    .span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+    .big{font-size:30px}
+    .depots{grid-template-columns:1fr 1fr; gap:8px}
+    .depot{padding:10px}
+    .depot .big{font-size:24px}
+    .row{grid-template-columns:110px 1fr 40px}
+    .qrow{grid-template-columns:100px 1fr 56px}
+    .units{grid-template-columns:repeat(19,1fr); gap:3px}
+    .scope .chip:nth-child(n+2){display:none}
+    .axis{font-size:16px} .lbl{font-size:17px}
+    .section-title span{flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">MX</span><span>Mbolo Express<small>Exploitation · Douala</small></span></div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#" aria-current="page">Vue du jour</a>
+      <a href="#">Tournées</a>
+      <a href="#">Entrepôts</a>
+      <a href="#">Encaissements</a>
+      <a href="#">Incidents</a>
+    </nav>
+    <div class="fresh">
+      <span class="live">Données à 10&nbsp;h&nbsp;40<span class="long">&nbsp;· jeu. 24/12/2026</span></span>
+      <span class="user"><span class="avatar" aria-hidden="true">CN</span><span class="name">Clarisse Ndongo</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="pagehead">
+    <div>
+      <h1>Jeudi 24 décembre · journée en cours</h1>
+      <p>Depuis 6&nbsp;h · 38 livreurs à moto · entrepôts Akwa et Bonabéri</p>
+    </div>
+    <div class="scope" role="group" aria-label="Périmètre">
+      <button class="chip" aria-pressed="true">Toute la ville</button>
+      <button class="chip" aria-pressed="false">Akwa</button>
+      <button class="chip" aria-pressed="false">Bonabéri</button>
+    </div>
+  </div>
+
+  <!-- 1. Ce qui demande une décision maintenant -->
+  <div class="section-title"><h2>À traiter maintenant</h2><span>3 points, du plus urgent au moins urgent</span></div>
+  <section class="alerts" aria-label="Alertes">
+    <article class="alert crit">
+      <span class="tag"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 14H1z" fill="currentColor"/><path d="M8 6v4M8 11.6v.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Critique · Entrepôt Akwa</span>
+      <h3>Quai saturé depuis 10&nbsp;h&nbsp;10 — 71 colis en attente</h3>
+      <p>Akwa porte la plus grosse file des deux entrepôts. Chaque colis qui attend ici risque de partir sous la pluie de l’après-midi.</p>
+      <div class="actions"><button class="btn primary">Réaffecter des livreurs à Akwa</button><button class="btn">Voir la file</button></div>
+    </article>
+    <article class="alert warn">
+      <span class="tag"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4M8 10.8v.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>À suivre · Bonabéri</span>
+      <h3>1 moto en panne depuis 9&nbsp;h&nbsp;55</h3>
+      <p>Sa tournée est à reprendre : 54 colis attendent déjà au dépôt de Bonabéri.</p>
+      <div class="actions"><button class="btn primary">Reprendre la tournée</button><button class="btn">Détails</button></div>
+    </article>
+    <article class="alert info">
+      <span class="tag"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 9.5a3 3 0 0 1 .6-5.9 4 4 0 0 1 7.6 1.2A2.4 2.4 0 0 1 12 9.5z" fill="currentColor"/><path d="M5 11.5l-1 2.5M8 11.5l-1 2.5M11 11.5l-1 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Prévision · Météo Cameroun</span>
+      <h3>Pluie annoncée de 14&nbsp;h à 17&nbsp;h</h3>
+      <p>247 colis en cours et 125 au dépôt : faire partir un maximum avant 14&nbsp;h et prévenir les clients des quartiers lents.</p>
+      <div class="actions"><button class="btn primary">Prioriser les départs avant 14 h</button></div>
+    </article>
+  </section>
+
+  <!-- 2. Les indicateurs du jour -->
+  <div class="section-title"><h2>Aujourd’hui depuis 6&nbsp;h</h2></div>
+  <section class="grid" aria-label="Indicateurs du jour">
+
+    <article class="card span-5">
+      <h2>Colis pris en charge</h2>
+      <p class="big">1&#8239;284 <small>colis</small></p>
+      <div class="flow" role="img" aria-label="912 livrés, 247 en cours, 125 en attente au dépôt">
+        <span style="flex:912; background:var(--ok)"></span>
+        <span style="flex:247; background:var(--info)"></span>
+        <span style="flex:125; background:var(--warn)"></span>
+      </div>
+      <div class="legend">
+        <div><b>912</b><span class="sw" style="background:var(--ok)"></span>livrés</div>
+        <div><b>247</b><span class="sw" style="background:var(--info)"></span>en cours</div>
+        <div><b>125</b><span class="sw" style="background:var(--warn)"></span>en attente au dépôt</div>
+      </div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Livrés hors créneau</h2>
+      <p class="big">4,5&nbsp;% <small>41 colis sur 912 livrés</small></p>
+      <span class="status ok">✓ Sous l’objectif de 5&nbsp;%</span>
+      <div class="bullet" role="img" aria-label="4,5 % pour un objectif inférieur à 5 %">
+        <div class="track"></div>
+        <div class="val" style="width:56.25%"></div>
+        <div class="target" style="left:62.5%"></div>
+      </div>
+      <div class="scale"><span>0&nbsp;%</span><span style="margin-left:52%">objectif 5&nbsp;%</span><span>8&nbsp;%</span></div>
+      <p class="note">Marge faible : hier, 5,6&nbsp;%.</p>
+    </article>
+
+    <article class="card span-3">
+      <h2>Échecs de livraison</h2>
+      <p class="big">18</p>
+      <div class="rows">
+        <div class="row" style="grid-template-columns:1fr 70px 28px"><span>Client absent</span><span class="bar"><i style="width:100%"></i></span><span class="n">11</span></div>
+        <div class="row" style="grid-template-columns:1fr 70px 28px"><span>Adresse introuvable</span><span class="bar"><i style="width:45.5%"></i></span><span class="n">5</span></div>
+        <div class="row" style="grid-template-columns:1fr 70px 28px"><span>Refus</span><span class="bar"><i style="width:18.2%"></i></span><span class="n">2</span></div>
+      </div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Livreurs</h2>
+      <p class="big">34 <small>en tournée sur 38</small></p>
+      <div class="units" role="img" aria-label="34 en tournée, 3 en pause, 1 en panne">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span class="pause"></span><span class="pause"></span><span class="pause"></span>
+        <span class="panne"></span>
+      </div>
+      <div class="legend">
+        <div><b>34</b><span class="sw" style="background:var(--ok)"></span>en tournée</div>
+        <div><b>3</b><span class="sw" style="background:var(--pending)"></span>en pause</div>
+        <div><b>1</b><span class="sw" style="background:var(--crit)"></span>en panne</div>
+      </div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Entrepôts · colis en attente</h2>
+      <div class="depots">
+        <div class="depot hot">
+          <h3>Akwa</h3>
+          <p class="big">71</p>
+          <span class="status crit">▲ Quai saturé</span>
+          <p>depuis 10&nbsp;h&nbsp;10</p>
+        </div>
+        <div class="depot">
+          <h3>Bonabéri</h3>
+          <p class="big">54</p>
+          <span class="status warn">● 1 moto en panne</span>
+          <p>depuis 9&nbsp;h&nbsp;55</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card span-4">
+      <h2>Encaissements à la livraison</h2>
+      <p class="sub">Espèces et Mobile Money</p>
+      <p class="big">3&#8239;486&#8239;500 <small>FCFA encaissés</small></p>
+      <div style="margin-top:12px; padding:10px 12px; border-radius:8px; background:var(--warn-soft); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+        <span style="color:var(--warn); font-weight:600; font-size:13.5px">● À rapprocher</span>
+        <b style="font-size:18px">612&#8239;000 FCFA</b>
+      </div>
+      <p class="note"><a href="#">Ouvrir le rapprochement</a></p>
+    </article>
+
+  </section>
+
+  <!-- 3. Contexte : où ça ralentit, et la semaine -->
+  <div class="section-title" style="margin-top:22px"><h2>Pour comprendre</h2></div>
+  <section class="grid" aria-label="Contexte">
+
+    <article class="card span-6">
+      <h2>Quartiers les plus lents aujourd’hui</h2>
+      <p class="sub">Temps moyen de livraison, comparé à la moyenne de la ville</p>
+      <div class="qbars">
+        <div class="qrow"><span>Bonamoussadi</span><span class="bar"><i style="width:92.5%"></i></span><b style="text-align:right">74 min</b></div>
+        <div class="qrow"><span>Logbessou</span><span class="bar"><i style="width:86.25%"></i></span><b style="text-align:right">69 min</b></div>
+        <div class="qrow"><span>Ndokoti</span><span class="bar"><i style="width:72.5%"></i></span><b style="text-align:right">58 min</b></div>
+        <div class="qavg" aria-hidden="true" style="position:absolute; inset:0 calc(64px + 10px) 0 calc(120px + 10px)">
+          <span class="avgline" style="left:52.5%"></span>
+          <span class="avglabel" style="left:52.5%">moyenne ville 42 min</span>
+        </div>
+      </div>
+      <p class="note">Ces trois quartiers sont les premiers à prévenir avant la pluie de 14&nbsp;h.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px"><button class="btn">Prévenir les clients de ces quartiers</button><button class="btn">Voir tous les quartiers</button></div>
+    </article>
+
+    <article class="card span-6">
+      <h2>Cette semaine</h2>
+      <p class="sub">Du lundi 21 au jeudi 24 décembre · jeudi en cours</p>
+      <div class="week">
+        <svg viewBox="0 0 600 176" role="img" aria-label="Colis livrés par jour : lundi 3 410, mardi 3 655, mercredi 3 902, jeudi 912 en cours">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#e3efee"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0f5d5e" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <text x="0" y="13" class="axis">Colis livrés par jour</text>
+          <line x1="0" y1="158" x2="600" y2="158" stroke="#cfccc4"/>
+          <rect x="47"  y="47.2" width="56" height="110.8" rx="3" fill="#0f5d5e"/>
+          <rect x="197" y="39.2" width="56" height="118.8" rx="3" fill="#0f5d5e"/>
+          <rect x="347" y="31.2" width="56" height="126.8" rx="3" fill="#0f5d5e"/>
+          <rect x="497" y="128.4" width="56" height="29.6" rx="3" fill="url(#hatch)" stroke="#0f5d5e"/>
+          <text x="75"  y="41"  text-anchor="middle" class="lbl">3 410</text>
+          <text x="225" y="33"  text-anchor="middle" class="lbl">3 655</text>
+          <text x="375" y="25"  text-anchor="middle" class="lbl">3 902</text>
+          <text x="525" y="122" text-anchor="middle" class="lbl">912 · en cours</text>
+        </svg>
+        <svg viewBox="0 0 600 122" role="img" aria-label="Taux de retard : lundi 3,9 %, mardi 4,2 %, mercredi 5,6 % au-dessus de l'objectif, jeudi 4,5 %">
+          <text x="0" y="13" class="axis">Taux de retard · objectif sous 5 %</text>
+          <rect x="0" y="20" width="600" height="21.7" fill="#fbe7e5"/>
+          <line x1="0" y1="41.7" x2="600" y2="41.7" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="598" y="36" text-anchor="end" class="axis" style="fill:#b3261e">5 %</text>
+          <polyline points="75,71 225,63 375,25.7 525,55" fill="none" stroke="#1b1d1f" stroke-width="2"/>
+          <circle cx="75" cy="71" r="4.5" fill="#1b1d1f"/>
+          <circle cx="225" cy="63" r="4.5" fill="#1b1d1f"/>
+          <path d="M375 19.7 l6 10.5 h-12z" fill="#b3261e"/>
+          <circle cx="525" cy="55" r="4.5" fill="#fff" stroke="#1b1d1f" stroke-width="2"/>
+          <text x="75" y="90" text-anchor="middle" class="lbl">3,9 %</text>
+          <text x="225" y="82" text-anchor="middle" class="lbl">4,2 %</text>
+          <text x="390" y="20" class="lbl" style="fill:#b3261e">5,6 % · au-dessus</text>
+          <text x="525" y="74" text-anchor="middle" class="lbl">4,5 %</text>
+          <text x="75" y="116" text-anchor="middle" class="axis">Lun. 21</text>
+          <text x="225" y="116" text-anchor="middle" class="axis">Mar. 22</text>
+          <text x="375" y="116" text-anchor="middle" class="axis">Mer. 23</text>
+          <text x="525" y="116" text-anchor="middle" class="axis">Jeu. 24</text>
+        </svg>
+      </div>
+    </article>
+
+  </section>
+
+  <footer>
+    <span>Mbolo Express · tableau de bord d’exploitation · données d’exemple</span>
+    <span>Mise à jour : jeudi 24/12/2026, 10&nbsp;h&nbsp;40 (heure de Douala)</span>
+  </footer>
+</main>
+</body>
+</html>

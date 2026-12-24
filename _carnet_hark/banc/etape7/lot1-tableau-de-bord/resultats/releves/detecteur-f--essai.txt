@@ -1,0 +1,5 @@
+DÉTECTEUR tableau-de-bord.html · mode site · 390, 1440 px · alertes seulement (D62)
+ALERTES (3) → contre-version, jamais refus
+- Marge latérale < 16 px à 390 px : 4 : 390 px : « Aujourd'hui » à 14 px du bord gauche ; 390 px : « Encaissements » à -91 px du bord droit ; 390 px : « Clarisse Ndongo » à 14 px du bord gauche ; 390 px : « Données arrêtées le jeudi 24 d » à 14 px du bord gauche → padding latéral ≥ 16 px sur le conteneur
+- Filets partout (chaque bloc frère a son trait) : 4 : 390 px : ol : 5 enfants (li.item) tous à filet ; 390 px : ul.fails-l : 3 enfants (li) tous à filet ; 1440 px : ol : 5 enfants (li.item) tous à filet ; 1440 px : ul.fails-l : 3 enfants (li) tous à filet → l'espace sépare déjà : garde un seul filet, ou aucun
+- Métadonnées d'un site livré manquantes : 3 : 390 px : meta description absente ; 390 px : og:image absente ; 390 px : favicon absent → ajoute title, meta description, og:image et favicon

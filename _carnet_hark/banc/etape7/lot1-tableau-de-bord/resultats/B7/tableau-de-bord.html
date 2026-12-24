@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploitation du jour — Mbolo Express</title>
+<meta name="description" content="Tableau de bord d'exploitation de Mbolo Express, livraison de colis à moto à Douala : alertes, colis du jour, retards, livreurs, entrepôts et encaissements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5f73'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --fond:#f2f4f6; --surface:#ffffff; --encre:#15202b; --sourd:#56636f; --filet:#dbe1e6;
+  --marque:#0b5f73;
+  --rouge:#c4352b; --rouge-fond:#fbe9e7;
+  --ambre:#b86e00; --ambre-fond:#fdf1dc;
+  --vert:#2e7d4f; --vert-fond:#e5f3ea;
+  --donnee:#3d5a73; --donnee-clair:#b9c8d5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--fond);color:var(--encre);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.page{max-width:1360px;margin:0 auto;padding:0 24px 32px}
+header.barre{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--filet);margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo i{display:inline-block;width:24px;height:24px;border-radius:5px;background:var(--marque)}
+.barre .ou{color:var(--sourd);font-size:14px}
+.barre .qui{margin-left:auto;color:var(--sourd);font-size:14px;text-align:right}
+.barre .qui b{color:var(--encre);font-weight:600}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.titre{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.titre p{color:var(--sourd);font-size:14px}
+h2{font-size:14px;font-weight:700;margin-bottom:12px}
+.carte{background:var(--surface);border:1px solid var(--filet);border-radius:8px;padding:16px}
+.sourd{color:var(--sourd)}
+.petit{font-size:12px}
+
+/* À traiter */
+.traiter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.alerte{display:flex;flex-direction:column;gap:8px;border-radius:8px;padding:14px 16px;border:1px solid var(--filet);border-left-width:4px;background:var(--surface)}
+.alerte.rouge{border-left-color:var(--rouge);background:var(--rouge-fond)}
+.alerte.ambre{border-left-color:var(--ambre);background:var(--ambre-fond)}
+.alerte .etiq{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.alerte .quoi{font-size:16px;font-weight:600}
+.alerte .detail{font-size:14px;color:var(--encre)}
+.alerte button{align-self:flex-start;margin-top:auto;font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--encre);border:0;border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+.alerte button.discret{background:transparent;color:var(--encre);border:1px solid var(--encre)}
+button:focus-visible{outline:3px solid var(--marque);outline-offset:2px}
+
+/* chiffres */
+.chiffres{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.grand{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.unite{font-size:14px;font-weight:600;color:var(--sourd)}
+.libelle{font-size:14px;color:var(--sourd);margin-bottom:4px}
+.pile{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:12px 0 10px;background:var(--filet)}
+.pile span{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.pt{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.jauge{position:relative;height:8px;background:var(--filet);border-radius:2px;margin:12px 0 6px}
+.jauge .val{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.jauge .obj{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--encre)}
+.lignes{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:14px}
+.lignes li{display:flex;justify-content:space-between;gap:8px}
+.lignes b{font-weight:600}
+
+/* bas */
+.bas{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.journee{position:relative;height:118px;margin-top:8px}
+.axe{position:absolute;left:0;right:0;bottom:0;height:20px;border-top:1px solid var(--filet);font-size:12px;color:var(--sourd)}
+.axe span{position:absolute;top:4px;transform:translateX(-50%)}
+.axe span:first-child{transform:none}
+.axe span:last-child{transform:translateX(-100%)}
+.passe{position:absolute;left:0;bottom:20px;height:8px;background:var(--donnee-clair)}
+.maint{position:absolute;top:0;bottom:20px;width:2px;background:var(--encre)}
+.maint em{position:absolute;top:0;left:6px;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap}
+.evt{position:absolute;height:22px;border-radius:3px;font-size:12px;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;color:var(--encre)}
+.pluie{position:absolute;top:0;bottom:20px;background:repeating-linear-gradient(135deg,var(--ambre-fond) 0 6px,#f7e3bf 6px 12px)}
+.pluie em{position:absolute;top:4px;left:6px;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+
+.semaine{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:130px;margin-top:8px;border-bottom:1px solid var(--filet)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:4px}
+.col .b{background:var(--donnee);border-radius:2px 2px 0 0}
+.col .b.encours{background:repeating-linear-gradient(135deg,var(--donnee) 0 4px,var(--donnee-clair) 4px 8px)}
+.col .n{font-size:12px;text-align:center;font-weight:600}
+.jours{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px;font-size:12px;text-align:center}
+.jours .r{display:block;font-weight:600;margin-top:2px}
+.jours .r.hors{color:var(--rouge)}
+
+.quartiers{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.quartiers .tete{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.quartiers .tete b{font-weight:600}
+.rail{position:relative;height:10px;background:var(--fond);border-radius:2px}
+.rail .v{position:absolute;left:0;top:0;bottom:0;background:var(--donnee);border-radius:2px}
+.rail .moy{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--encre)}
+.argent{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pied{font-size:12px;color:var(--sourd);padding-top:12px;border-top:1px solid var(--filet);margin-top:8px}
+
+@media (max-width:1100px){
+  .chiffres{grid-template-columns:1fr 1fr}
+  .bas{grid-template-columns:1fr 1fr}
+  .bas .journee-carte{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .page{padding:0 16px 24px}
+  header.barre{padding:12px 0;gap:4px 12px;margin-bottom:16px}
+  .barre .qui{margin-left:0;text-align:left;width:100%}
+  .traiter{grid-template-columns:1fr}
+  .chiffres{grid-template-columns:1fr 1fr}
+  .chiffres .colis{grid-column:1/-1}
+  .bas{grid-template-columns:1fr}
+  .argent{grid-template-columns:1fr}
+  .grand{font-size:22px}
+  .chiffres .colis .grand{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="barre">
+  <div class="logo"><i data-accent-role="marque" aria-hidden="true"></i>Mbolo Express</div>
+  <span class="ou">Exploitation · Douala</span>
+  <div class="qui"><b>Clarisse Ndongo</b>, responsable d'exploitation<br>Jeudi 24/12/2026, 10 h 40</div>
+</header>
+
+<div class="titre">
+  <h1>Exploitation du jour</h1>
+  <p>Depuis 6 h · 38 livreurs à moto · entrepôts Akwa et Bonabéri</p>
+</div>
+
+<section aria-labelledby="t-traiter">
+  <h2 id="t-traiter">À traiter maintenant</h2>
+  <div class="traiter">
+    <article class="alerte ambre" data-accent-role="statut">
+      <span class="etiq">Entrepôt Akwa</span>
+      <span class="quoi">Quai saturé depuis 10 h 10</span>
+      <span class="detail">71 colis en attente au dépôt, plus de la moitié des 125 en attente aujourd'hui.</span>
+      <button type="button">Ouvrir la file d'Akwa</button>
+    </article>
+    <article class="alerte rouge" data-accent-role="statut">
+      <span class="etiq">Livreur immobilisé</span>
+      <span class="quoi">1 moto en panne à Bonabéri</span>
+      <span class="detail">Depuis 9 h 55. Ses colis sont à répartir entre les 34 livreurs en tournée.</span>
+      <button type="button">Réaffecter ses colis</button>
+    </article>
+    <article class="alerte ambre" data-accent-role="statut">
+      <span class="etiq">Météo</span>
+      <span class="quoi">Pluie annoncée de 14 h à 17 h</span>
+      <span class="detail">Source : Météo Cameroun. Le créneau de l'après-midi est à risque de retard.</span>
+      <button type="button" class="discret">Prévenir les livreurs</button>
+    </article>
+  </div>
+</section>
+
+<section class="chiffres" aria-label="Chiffres du jour">
+  <div class="carte colis">
+    <div class="libelle">Colis pris en charge depuis 6 h</div>
+    <div class="grand">1 284</div>
+    <div class="pile" role="img" aria-label="912 livrés, 247 en cours, 125 en attente au dépôt">
+      <span style="width:71.03%;background:var(--donnee)" data-accent-role="donnee"></span>
+      <span style="width:19.24%;background:var(--donnee-clair)" data-accent-role="donnee"></span>
+      <span style="width:9.73%;background:var(--ambre)" data-accent-role="statut"></span>
+    </div>
+    <div class="leg">
+      <span><i class="pt" style="background:var(--donnee)" data-accent-role="donnee"></i><b>912</b> livrés</span>
+      <span><i class="pt" style="background:var(--donnee-clair)" data-accent-role="donnee"></i><b>247</b> en cours</span>
+      <span><i class="pt" style="background:var(--ambre)" data-accent-role="statut"></i><b>125</b> en attente au dépôt (Akwa 71, Bonabéri 54)</span>
+    </div>
+  </div>
+
+  <div class="carte">
+    <div class="libelle">Livrés hors créneau</div>
+    <div class="grand">4,5 %</div>
+    <div class="jauge" role="img" aria-label="4,5 % pour un objectif inférieur à 5 %">
+      <span class="val" style="width:45%;background:var(--vert)" data-accent-role="statut"></span>
+      <span class="obj" style="left:50%"></span>
+    </div>
+    <div class="petit sourd">41 colis sur 912 livrés · objectif &lt; 5 % (repère noir, échelle 0 à 10 %)</div>
+  </div>
+
+  <div class="carte">
+    <div class="libelle">Échecs de livraison</div>
+    <div class="grand">18</div>
+    <ul class="lignes">
+      <li><span>Client absent</span><b>11</b></li>
+      <li><span>Adresse introuvable</span><b>5</b></li>
+      <li><span>Refus</span><b>2</b></li>
+    </ul>
+  </div>
+
+  <div class="carte">
+    <div class="libelle">Livreurs</div>
+    <div class="grand">34 <span class="unite">en tournée sur 38</span></div>
+    <div class="pile" role="img" aria-label="34 en tournée, 3 en pause, 1 en panne">
+      <span style="width:89.47%;background:var(--vert)" data-accent-role="statut"></span>
+      <span style="width:7.89%;background:var(--donnee-clair)" data-accent-role="statut"></span>
+      <span style="width:2.64%;background:var(--rouge)" data-accent-role="statut"></span>
+    </div>
+    <div class="leg">
+      <span><i class="pt" style="background:var(--donnee-clair)" data-accent-role="statut"></i>3 en pause</span>
+      <span><i class="pt" style="background:var(--rouge)" data-accent-role="statut"></i>1 en panne</span>
+    </div>
+  </div>
+</section>
+
+<section class="bas">
+  <div class="carte journee-carte">
+    <h2>Fil de la journée</h2>
+    <div class="journee" role="img" aria-label="Panne de moto depuis 9 h 55, quai d'Akwa saturé depuis 10 h 10, il est 10 h 40, pluie de 14 h à 17 h">
+      <div class="pluie" style="left:66.67%;width:25%" data-accent-role="statut"><em>Pluie 14 h – 17 h</em></div>
+      <div class="passe" style="width:38.89%"></div>
+      <div class="evt" style="left:32.64%;top:30px;background:var(--rouge-fond);border-left:3px solid var(--rouge)" data-accent-role="statut">Panne moto · 9 h 55</div>
+      <div class="evt" style="left:34.72%;top:58px;background:var(--ambre-fond);border-left:3px solid var(--ambre)" data-accent-role="statut">Quai Akwa saturé · 10 h 10</div>
+      <div class="maint" style="left:38.89%"><em>10 h 40</em></div>
+      <div class="axe"><span style="left:0">6 h</span><span style="left:33.33%">10 h</span><span style="left:66.67%">14 h</span><span style="left:100%">18 h</span></div>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h2>Semaine · colis livrés et retard</h2>
+    <div class="semaine" role="img" aria-label="Colis livrés : lundi 3 410, mardi 3 655, mercredi 3 902, jeudi 912 en cours">
+      <div class="col"><span class="n">3 410</span><span class="b" style="height:85.25%"></span></div>
+      <div class="col"><span class="n">3 655</span><span class="b" style="height:91.38%"></span></div>
+      <div class="col"><span class="n">3 902</span><span class="b" style="height:97.55%"></span></div>
+      <div class="col"><span class="n">912</span><span class="b encours" style="height:22.8%"></span></div>
+    </div>
+    <div class="jours">
+      <span>Lun. 21/12<span class="r">3,9 %</span></span>
+      <span>Mar. 22/12<span class="r">4,2 %</span></span>
+      <span>Mer. 23/12<span class="r hors" data-accent-role="statut">5,6 %</span></span>
+      <span>Jeu. 24/12 · en cours<span class="r">4,5 %</span></span>
+    </div>
+    <p class="petit sourd" style="margin-top:8px">Barres depuis zéro (échelle 4 000). Pourcentage : taux de retard du jour, objectif &lt; 5 %.</p>
+  </div>
+
+  <div class="carte">
+    <h2>Quartiers les plus lents aujourd'hui</h2>
+    <ul class="quartiers">
+      <li><div class="tete"><span>Bonamoussadi</span><b>74 min</b></div><div class="rail"><span class="v" style="width:92.5%" data-accent-role="donnee"></span><span class="moy" style="left:52.5%"></span></div></li>
+      <li><div class="tete"><span>Logbessou</span><b>69 min</b></div><div class="rail"><span class="v" style="width:86.25%" data-accent-role="donnee"></span><span class="moy" style="left:52.5%"></span></div></li>
+      <li><div class="tete"><span>Ndokoti</span><b>58 min</b></div><div class="rail"><span class="v" style="width:72.5%" data-accent-role="donnee"></span><span class="moy" style="left:52.5%"></span></div></li>
+    </ul>
+    <p class="petit sourd" style="margin-top:12px">Temps moyen de livraison. Repère noir : moyenne de la ville, 42 min (échelle 0 à 80 min).</p>
+  </div>
+</section>
+
+<section class="carte" aria-labelledby="t-argent" style="margin-bottom:12px">
+  <h2 id="t-argent">Encaissements à la livraison · espèces et Mobile Money</h2>
+  <div class="argent">
+    <div><div class="libelle">Encaissés aujourd'hui</div><div class="grand">3 486 500 <span class="unite">FCFA</span></div></div>
+    <div><div class="libelle">À rapprocher</div><div class="grand">612 000 <span class="unite">FCFA</span></div><p class="petit sourd">Montant non encore rapproché avec les reçus des livreurs.</p></div>
+  </div>
+</section>
+
+<p class="pied">Données d'exemple (Mbolo Express, jeudi 24/12/2026 à 10 h 40), sans flux réel ; boutons non reliés. Prévision de pluie : Météo Cameroun, telle que fournie.</p>
+</div>
+</body>
+</html>

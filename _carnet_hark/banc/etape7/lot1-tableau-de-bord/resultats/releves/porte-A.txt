@@ -1,0 +1,17 @@
+TEMPS D59 : 3106 ms à 1440 px, dont survol 2178 ms
+PORTE tableau-de-bord.html · mode site · 390, 1440 px · tour 2/3
+BLOQUANTS (1)
+- Contraste du texte sur fond uni : span #6b7178 sur #f4f3ef = 4.44:1 (seuil 4.5:1, 13 px, « 3 points, du plus urgent au moins urgent ») ; span #6b7178 sur #f4f3ef = 4.44:1 (seuil 4.5:1, 12 px, « Mbolo Express · tableau de bord d’exploi ») ; 390 px : 91 texte(s) évalué(s), 116 candidat(s), 10 exclu(s) ; 1440 px : 101 texte(s) évalué(s
+ALERTES (7) → contre-version, jamais refus
+- Habillage de gabarit (390 px) : 8 points médians entre des mots (« Jeudi 24 décembre · journée en cours ») ; 3 sur-titres en capitales espacées au-dessus d'un titre (« Critique · Entrepôt Akwa → garde la marque qui encode une information du contenu, retire les autres
+- 390 px, premier écran : 6 tailles de texte (plafond 5)
+- 390 px, premier écran : 8 couleurs de texte (plafond 4)
+- 1440 px, premier écran : 10 tailles de texte (plafond 5)
+- 1440 px, premier écran : 9 couleurs de texte (plafond 4)
+- 2 rayon(s) emboîté(s) faux sur ~2 contrôlé(s) (R intérieur ≈ R extérieur − écart) : div.depot.hot 10px dans article.card.span-4 12px, écart 19 → attendu ~0 (390 px) ; div.depot 10px dans article.card.span-4 12px, écart 19 → attendu ~0 (390 px)
+- 6 accent(s) sans rôle déclaré : #0f5d5e, #1f7a4a, #2b5a9c, #9a5a00, #b3261e
+À CORRIGER (outil, étape 4, non compté) : Typographie fine (390 px) : 4 × ponctuation haute sans espace insécable (français) (« Sa tournée est à reprendre : 5 ») → étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible
+→ corrige, recapture, relance la porte.

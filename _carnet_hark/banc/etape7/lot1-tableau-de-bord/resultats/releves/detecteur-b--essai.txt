@@ -1,0 +1,4 @@
+DÉTECTEUR tableau-de-bord.html · mode site · 390, 1440 px · alertes seulement (D62)
+ALERTES (2) → contre-version, jamais refus
+- Filets partout (chaque bloc frère a son trait) : 6 : 390 px : div.traiter : 3 enfants (article.alerte) tous à filet ; 390 px : section.chiffres : 4 enfants (div.carte) tous à filet ; 390 px : section.bas : 3 enfants (div.carte) tous à filet ; 1440 px : div.traiter : 3 enfants (article.alerte) tous à filet → l'espace sépare déjà : garde un seul filet, ou aucun
+- Métadonnées d'un site livré manquantes : 1 : 390 px : og:image absente → ajoute title, meta description, og:image et favicon
