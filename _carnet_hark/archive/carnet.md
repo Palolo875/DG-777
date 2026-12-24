@@ -1,7 +1,7 @@
 # Carnet DG — vision d'ensemble (tenu par Hark, hors dépôt)
 
 ## Promesse (VALIDÉE par Junior 2026-12-20 02h05)
-Obtenir d'un agent IA, avec des moyens limités, des interfaces qui passent pour le travail d'un bon studio sans que Junior ait à tout corriger : dès la première proposition, un rendu juste (vrai, adapté, accessible) et désirable (finition, singularité), qui dit ce qui est prouvé et ce qui ne l'est pas. Toute règle, étape ou outil doit servir l'une de ces exigences, à un coût que ses moyens permettent.
+Obtenir d'un agent IA, avec des moyens limités, des interfaces qui passent pour le travail d'un bon studio sans que Junior ait à tout corriger : dès la première proposition, un rendu juste (vrai, adapté, accessible) et désirable (finition, singularité), singulier d'un sujet à l'autre et meilleur que le modèle seul à coût permis (complément D62 (7), 23/12/2026), qui dit ce qui est prouvé et ce qui ne l'est pas. Toute règle, étape ou outil doit servir l'une de ces exigences, à un coût que ses moyens permettent.
 - « Première passe » : lecture B défendue par Hark = jugeable sans réparation (les demandes suivantes sont des choix, pas des corrections).
 - Critères dérivés : juste = 0 défaut bloquant ; désirable = choix à l'aveugle par paires ; sans tout corriger = 0 demande de réparation ; moyens = plafond de coût par run (à fixer par Junior).
 

@@ -1,5 +1,5 @@
 # charpente — étapes 2 et 3 (nommer la structure d'une direction)
-Fiche v3 (D41, D42, D44, D46), sur le modèle de brief.md. Vocabulaire pour écrire la charpente des directions (cœur, étape 3), jamais une liste à piocher (D41). Trois niveaux d'une même charpente : le champ (où la page vit), la grille (comment l'œil circule), la route (comment la promesse devient page) (D44). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v4 (D41, D42, D44, D46, D62), sur le modèle de brief.md. Vocabulaire pour écrire la charpente des directions (cœur, étape 3), jamais une liste à piocher (D41). Trois niveaux d'une même charpente : le champ (où la page vit), la grille (comment l'œil circule), la route (comment la promesse devient page) (D44). v4 : tables réduites à une ligne chacune, ordre de composition et contrat de style ajoutés (D62). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
 
 ## filtre
 **Signal.** Avant de nommer la charpente d'une direction, ou de lire une des tables de cette fiche (D41, D44).
@@ -22,42 +22,28 @@ Source : design/formes/choisir.md · SELECT (l. 132), Test de trame (l. 256), DE
 **Condition.** Un signal déclenche une reprise de l'objet ou de la charpente ; il ne justifie pas l'ajout mécanique d'une nouvelle section (D44). Une ligne vaut aussi en partie (double bouton sans image) (D44). Garde la composition quand la question de reprise reçoit une réponse tirée du produit (D44). Table pensée pour les pages de présentation ; en app ou tableau de bord, les signaux sont plutôt des cartes blanches identiques empilées, une barre fixe trop haute, des jauges sans repère (coeur/fiches/i3-studio.md) (D44). La diversité crédible vient de la relation entre contenu réel, mécanisme de preuve, geste, contrainte et structure, et non d'un changement de nom ou de peau.
 Source : design/formes/choisir.md · Signaux de convergence structurelle (l. 231-249).
 
+## ordre
+**Signal.** Composition nouvelle, avant de construire : la charpente de chaque direction est écrite (D62).
+**Geste.** Compose dans l'ordre de V1.8 : intention → tension (le contraste que la page assume) → foyer (le point où l'œil arrive d'abord) → masse → rythme → matière et type → contenu réel → états → résolution → retenue (D62). Matière d'abord : l'objet, l'image ou la donnée qui porte la page est choisi avant la boîte qui l'accueille ; jamais de cadre vide (D62).
+Contrat de style, écrit avant le rendu et tenu jusqu'à lui : 4 à 6 couleurs nommées par rôle, une police et sa raison, l'intention de surface en une phrase ; à la fin, compare le rendu au contrat ; une valeur qui a dérivé est corrigée ou le contrat est réécrit et dit (D62).
+Prompt voisin : réponds au même brief changé d'un mot (autre ville, autre métier) ; si tu arrives à la même charpente, à la même palette ou au même objet, révise (D62).
+**Condition.** Hypothèses à éprouver au banc 7, pas des règles : un point de vue par sacrifice (une idée porte le premier écran) ; une tension assumée (vide et dense, clair et sombre, rigueur et humanité, monumental et fin) ; une surface achevée ; un soin qui tient à la loupe (D62). Retirées si le bras qui les porte perd le banc 7 (D62).
+Source : agent/chemins.md (l. 133) ; carte/recherche-da-polish-2026-12-23.md (contrat de style, prompt voisin) (D62).
+
 ## supports
 **Signal.** Écrire où la page vit : le champ qui précède les composants (air, limites, navigation) (D44).
-**Geste.** Choisis le champ par la tâche (D44) :
-| Champ | Choisir lorsque | Éviter lorsque |
-|---|---|---|
-| `SUPPORT/FREE_FIELD` : grand champ sans châssis apparent (D44) | une promesse, une illustration ou un geste de marque doit prendre l'espace avant la preuve détaillée | comparaison dense, tâche opérationnelle ou contexte critique exigent des repères continus |
-| `SUPPORT/ARCHITECTED_FRAME` : zone active encadrée dans un espace plus calme (D44) | des repères visibles (bordures, axes, filets) doivent ranger l'usage ou la preuve (D44) | la tâche exige spontanéité, intimité ou récit organique refroidi par un châssis (D44) |
-| `SUPPORT/OPERATIONAL_CANVAS` : surface continue et instrumentée (D44) | le travail consiste à observer, analyser, comparer, administrer ou décider | projection émotionnelle, manifeste ou pièce média unique constitue la tâche dominante |
-| `SUPPORT/COLLECTION_PLINTH` : pièces dans un vide généreux (D44) | collection, portfolio, cas d'usage ou média doivent se distinguer et être retenus comme pièces distinctes | les éléments doivent être comparés à grande vitesse ou manipulés avec forte densité |
+**Geste.** Choisis le champ par la tâche (D44), en une ligne (D62) : grand champ libre (`SUPPORT/FREE_FIELD`) quand une promesse ou un geste de marque prend l'espace avant la preuve ; zone encadrée (`SUPPORT/ARCHITECTED_FRAME`) quand des repères visibles rangent l'usage ; surface instrumentée (`SUPPORT/OPERATIONAL_CANVAS`) pour observer, comparer, décider ; pièces dans le vide (`SUPPORT/COLLECTION_PLINTH`) pour une collection à retenir pièce par pièce (D62).
 **Condition.** Écris d'abord la charpente en mots simples depuis le brief ; les codes servent à la contrôler, pas à l'assembler (D44). En `DIRECTION`, chaque esquisse diffère de la modale et des autres par l'ordre ou l'objet qui organise la page ; changer seulement le nom du champ, de la grille ou de la route ne suffit pas (D1, D46). La modale prend le champ que le genre attend (D44). Test, sur la capture sans texte d'`oeil.py` après le rendu : si texte, données et images sont masqués, cadre, vide, axes et point d'attention indiquent encore un choix de composition (D44).
 Source : design/formes/catalogue.md · SUPPORT (l. 5-48).
 
 ## grilles
 **Signal.** Écrire comment le regard circule dans la page (D44).
-**Geste.** Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté après les composants. Schéma, proportions et mobile : `python3 scripts/parcours.py recette NOM` (paquet V1.8) (D44).
-| Grille | Choisir lorsque | Recette |
-|---|---|---|
-| `GRID/MODULAR` | collection, plans, cartes, dashboard, archive ou système avec plusieurs éléments de poids proche | grille-modulaire |
-| `GRID/COLUMN` | lecture éditoriale, contenu dense, responsive ou guidage de plusieurs sections | grille-colonnes |
-| `GRID/RADIAL` | choix, signal, communauté, produit ou action doivent devenir centre de gravité | grille-radiale |
-| `GRID/HIERARCHICAL` | page narrative, annonce, pièce forte ou relation promesse/artefact/preuve | grille-hierarchique |
-| `GRID/BASELINE` | lecture, langage type et précision éditoriale portent l'identité | grille-ligne-de-base |
-| `GRID/AXIAL` | le produit ou la marque raconte une progression, un déplacement ou une force | grille-axiale |
-**Condition.** Une grille principale par direction ; `GRID/BASELINE` n'est jamais seule pour ranger les zones : c'est la cadence du texte, ajoutée à une grille spatiale (D44). NOM = colonne Recette (D44). Les cellules créent rythme et priorité ; elles ne forment pas une galerie de boîtes équivalentes.
+**Geste.** Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté après les composants. Une grille principale par direction (D44), en une ligne (D62) : modulaire pour des éléments de poids proche, colonnes pour la lecture dense, radiale pour un centre de gravité, hiérarchique pour promesse, artefact et preuve, axiale pour une progression ; la ligne de base n'est jamais seule, c'est la cadence du texte (D44, D62). Schéma et mobile : `python3 scripts/parcours.py recette NOM` avec NOM = grille-modulaire, grille-colonnes, grille-radiale, grille-hierarchique, grille-ligne-de-base ou grille-axiale (paquet V1.8) (D44).
+**Condition.** Les cellules créent rythme et priorité ; elles ne forment pas une galerie de boîtes équivalentes.
 Source : design/formes/catalogue.md · GRID (l. 57-119).
 
 ## scenes
 **Signal.** Écrire comment la promesse devient une page : relation entre promesse, contenu, média, preuve et action (D44).
-**Geste.**
-| Route | Choisir lorsque | Éviter lorsque |
-|---|---|---|
-| `SCENE/INSTRUMENT` | signaux, scores, états, risques ou décisions doivent être compris comme lecture concrète | l'image ne ferait qu'habiller une carte sans donnée, statut ou geste réel |
-| `SCENE/EDITORIAL_FIELD` | projection émotionnelle ou culturelle précède une preuve produit ultérieure | prix, capacités ou données doivent être comparés immédiatement |
-| `SCENE/FRAMED_PRODUCT` | qualité de produit, confiance ou expérience intégrée doivent être perçues avant l'explication | le châssis ne hiérarchise ni contenu ni interaction |
-| `SCENE/OPERATING_GRID` | plusieurs modules de même rang (cellules nommées, métriques) doivent se lire côte à côte (D44) | sujet sensible, narratif ou singulier serait aplati par une grille bureaucratique |
-| `SCENE/SPLIT_PROOF` | une idée peut être prouvée par un artefact concret unique | le produit exige démonstration large ou que le split force un 50/50 artificiel |
-| `SCENE/PRODUCT_NARRATIVE` | interaction réelle (assistant, analyse, collaboration) constitue la preuve la plus forte (D44) | fenêtre générique, trop petite ou sans réponse au titre |
+**Geste.** En une ligne (D62) : instrument quand signaux, états ou décisions se lisent comme une lecture concrète ; champ éditorial quand l'émotion précède la preuve ; produit encadré quand la qualité doit se sentir avant l'explication ; grille d'exploitation pour des modules de même rang ; preuve partagée quand un artefact unique prouve l'idée ; récit produit quand l'interaction réelle est la preuve (`SCENE/INSTRUMENT`, `EDITORIAL_FIELD`, `FRAMED_PRODUCT`, `OPERATING_GRID`, `SPLIT_PROOF`, `PRODUCT_NARRATIVE`) (D62).
 **Condition.** Écris d'abord la charpente en mots simples depuis le brief ; les codes servent à la contrôler, pas à l'assembler (D44). Quelle que soit la route, l'action principale reste au premier écran (coeur/fiches/brief.md, premier-objet) (D44). Une route se choisit pour ce qu'elle rend possible qu'une autre ne rend pas (D44). Deux directions qui ne diffèrent que par la route nommée, sans autre ordre ni autre objet, ne sont pas deux charpentes (D46).
 Source : design/formes/catalogue.md · SCENE (l. 155-222).

@@ -34,5 +34,6 @@ Source : design/produit/finition.md · Passe de finition (l. 57) ; design/savoir
 ## parties-ordinaires
 **Signal.** Navigation, bouton, onglets, champ ou pied de page semblent venir d'un gabarit, ou au contraire crient plus fort que l'objet de preuve (D44).
 **Geste.** Chaque partie ordinaire garde son comportement conventionnel et emprunte à la direction une seule propriété : la voix typographique, le bord, la couleur par rôle, l'alignement sur la grille ou les mots du sujet (D44). Une propriété, pas un motif : un ornement autour d'un contrôle brouille ce qui se clique. L'intensité suit le moment : premier écran, accueil, état vide et succès portent davantage ; un formulaire long, un tableau ou une confirmation de risque restent sobres.
+Écriture (D62) : un bouton nomme l'action et le canal (« Commander sur WhatsApp », pas « En savoir plus ») ; sur mobile, le prix ou le montant qui décide est visible au premier écran ou à un défilement près ; le registre choisi, tu ou vous, est tenu partout, boutons, erreurs et pied compris (D62).
 **Condition.** Test : logo et titre masqués, la navigation, le bouton et le pied appartiennent-ils encore à cette page ? Non : emprunte une propriété (D44). Le contrôle ne devient jamais une tache plus forte que l'objet de preuve (D44).
 Source : design/formes/catalogue.md · Parties ordinaires (l. 515).

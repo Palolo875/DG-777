@@ -7,3 +7,8 @@
 - choisir · Signaux : 2 lignes coupées (capture produit décorative ; plan ou schéma pour un sujet d'envie) ; la seconde est à rouvrir si le banc montre des schémas en objet principal.
 - catalogue · SUPPORT/GRID/SCENE : lignes « Preuve » et types (PERCEPTUAL, USER/TASK) coupés ; distinctions support/scène réduites à l'en-tête (3 niveaux) ; tableau de compatibilités (l. 548-557) non repris ; GRID sans « Éviter lorsque » dans V1.8.
 - catalogue · OBJECT, MICRO, MODIFIER, COMPONENT : autres fiches (i3-studio, donnees-micro, atelier-finition) ou hors run.
+
+## v4 (D62 étape 5, 2026-12-24) — tables réduites
+- supports, grilles, scenes : les tables « Choisir lorsque / Éviter lorsque » (4 champs, 6 grilles, 6 routes) deviennent une ligne en français simple par section ; codes et noms de recette gardés pour la couverture. Les colonnes « Éviter lorsque » sont coupées : texte intégral dans V1.8 design/formes/catalogue.md (l. 5-48, 57-119, 155-222) et dans la v3 (commit 1756962).
+- Ajout : section « ordre » (ordre V1.8 agent/chemins.md l. 133, matière d'abord, contrat de style, prompt voisin ; 4 invariants en hypothèses du banc 7, retirés si le bras perd).
+- Taille : 9 382 → environ 9 000 o ; chaque section < 2 048 o ; fiches.py 0 défaut.
