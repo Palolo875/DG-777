@@ -35,7 +35,8 @@ KIT = {  # Tailwind v3 (500, 600, 700) des teintes les plus courantes + Bootstra
     "rgb(15, 23, 42)", "rgb(17, 24, 39)",                             # slate-900, gray-900
     "rgb(0, 123, 255)",                                               # Bootstrap 4 primary
 }
-ESSAI = {"faux", "image", "filets", "kit"}  # recette du 24/12 : seul 3 (marge) a trouvé un défaut réel (Contact à 6 px, A6/P6)
+ESSAI = {"faux", "image", "filets", "kit", "barre", "coupe"}  # barre et coupe : ajoutés 25/12 (banc 7 lot 1), en essai jusqu'à décision de Junior
+_ESSAI_ANCIEN = {"faux", "image", "filets", "kit"}  # recette du 24/12 : seul 3 (marge) a trouvé un défaut réel (Contact à 6 px, A6/P6)
 OMBRES_KIT = ("rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
               "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px")
 
@@ -107,6 +108,42 @@ JS = r"""async (args) => {
     for (const v of [s.color, s.backgroundColor, s.borderTopColor]) if (KIT.includes(v)) kit.add(v);
     if (OMBRES.includes(s.boxShadow)) kit.add('ombre ' + s.boxShadow.slice(0, 30)); }
   out.kit = [...kit];
+  // 7 barre ≠ sa valeur (banc 7 lot 1, 25/12) : longueur déclarée en % (style en ligne, direct ou par variable CSS) contre longueur rendue
+  out.barre = []; out.coupe = [];
+  const regles = [];  // {sel, ax, nom} : règles qui posent height/width par une variable CSS (pseudo-éléments exclus)
+  const lire = rules => { for (const r of rules) { if (r.cssRules) lire(r.cssRules); if (!r.style || !r.selectorText || r.selectorText.includes('::')) continue;
+    for (const [pr, ax] of [['height','height'],['width','width'],['block-size','height'],['inline-size','width']]) {
+      const v = r.style.getPropertyValue(pr); const m = v && v.match(/^\s*var\(\s*(--[\w-]+)\s*\)\s*$/); if (m) regles.push({sel: r.selectorText, ax, nom: m[1]}); } } };
+  for (const sh of document.styleSheets) { try { lire(sh.cssRules); } catch (e) {} }
+  const cands = new Map();  // élément → {ax, pc}
+  for (const e of document.querySelectorAll('[style]')) { const st = e.style;
+    for (const a of ['height','width']) { const v = st.getPropertyValue(a).trim(); if (/^[\d.]+%$/.test(v)) cands.set(e, {ax: a, pc: parseFloat(v)}); } }
+  for (const rg of regles) { let els; try { els = document.querySelectorAll(rg.sel); } catch (x) { continue; }
+    for (const e of els) { if (cands.has(e)) continue; const v = getComputedStyle(e).getPropertyValue(rg.nom).trim();
+      if (/^[\d.]+%$/.test(v)) cands.set(e, {ax: rg.ax, pc: parseFloat(v)}); } }
+  const groupes = new Map();
+  for (const [e, c] of cands) { if (!vis(e)) continue; const ax = c.ax, pc = c.pc;
+    const cs = getComputedStyle(e), abs = cs.position === 'absolute' || cs.position === 'fixed';
+    const ref = abs ? e.offsetParent : e.parentElement; if (!ref) continue; const rs = getComputedStyle(ref);
+    const base = ax === 'height' ? (abs ? ref.clientHeight : ref.clientHeight - parseFloat(rs.paddingTop) - parseFloat(rs.paddingBottom))
+                                 : (abs ? ref.clientWidth : ref.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight));
+    if (base < 20) continue;
+    const r = e.getBoundingClientRect(), rendu = ax === 'height' ? r.height : r.width, attendu = base * pc / 100;
+    const cle = (e.className || e.tagName) + '|' + ax; if (!groupes.has(cle)) groupes.set(cle, []);
+    groupes.get(cle).push({pc, rendu, attendu, lib: txt(ref)}); }
+  for (const [cle, g] of groupes) { if (g.length < 3) continue;  // une série (≥ 3 barres de même classe), pas un élément isolé
+    const faux = g.filter(x => Math.abs(x.rendu - x.attendu) > 3 && Math.abs(x.rendu - x.attendu) > 0.1 * x.attendu);
+    if (faux.length) out.barre.push(`${cle.split('|')[0].toString().split(' ')[0] || 'barre'} (${cle.split('|')[1]}) : ` +
+      faux.slice(0, 3).map(x => `${x.pc} % déclaré, ${Math.round(x.rendu)} px rendus pour ${Math.round(x.attendu)} px attendus`).join(' ; ')); }
+  // 8 nombre ou unité coupés en fin de ligne (« 18 / h », « < 5 / % », « 3 / 410 »)
+  const RX = /\d(?:[\d\u00a0\u202f ,.]*\d)?\s*(?:%|‰|FCFA|XAF|€|\$|km|kg|min|h\b|\/\s*[a-zà-ÿ%]+)/gi;
+  const tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const vusC = new Set();
+  while (tw2.nextNode()) { const t = tw2.currentNode, e = t.parentElement; if (!e || !vis(e) || !t.textContent.trim()) continue;
+    if (e.closest('svg,[aria-hidden=true]')) continue;
+    for (const m of t.textContent.matchAll(RX)) { const rg = document.createRange(); rg.setStart(t, m.index); rg.setEnd(t, m.index + m[0].length);
+      const tops = [...rg.getClientRects()].filter(q => q.width > 0).map(q => q.top);
+      if (tops.length < 2) continue; const lh = parseFloat(getComputedStyle(e).fontSize) * 0.6;
+      if (Math.max(...tops) - Math.min(...tops) > lh && !vusC.has(m[0])) { vusC.add(m[0]); out.coupe.push(`« ${m[0].replace(/\s+/g, ' ')} »`); } } }
   // 6 métadonnées (lues une fois, à 390 px ; filtrées en Python selon --mode)
   if (L <= 400) { const q = s => document.querySelector(s), c = s => ((q(s) || {}).content || '').trim();
     out.meta = [];
@@ -147,6 +184,8 @@ def main():
            "marge": ("Marge latérale < 16 px à 390 px", "padding latéral ≥ 16 px sur le conteneur"),
            "filets": ("Filets partout (chaque bloc frère a son trait)", "l'espace sépare déjà : garde un seul filet, ou aucun"),
            "kit": ("Valeurs de kit par défaut (≥ 3)", "remplace par les valeurs de la direction choisie"),
+           "barre": ("Barre de graphique ≠ sa valeur déclarée (longueur rendue ≠ %)", "la longueur rendue doit suivre la valeur : flex-shrink: 0, ou hauteur posée sur un conteneur sans libellé"),
+           "coupe": ("Nombre ou unité coupés en fin de ligne", "espace insécable entre le nombre et son unité (U+00A0), ou nowrap"),
            "meta": ("Métadonnées d'un site livré manquantes", "ajoute title, meta description, og:image et favicon")}
     alertes = {}
     for L, d in m.items():
@@ -162,7 +201,7 @@ def main():
     if not alertes:
         print("ALERTES : aucune"); return 0
     print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus")
-    for k in ("faux", "image", "marge", "filets", "kit", "meta"):
+    for k in ("faux", "image", "marge", "filets", "kit", "barre", "coupe", "meta"):
         if k in alertes:
             v = list(dict.fromkeys(alertes[k]))
             print(f"- {LIB[k][0]} : {len(v)} : " + " ; ".join(v[:4]) + f" → {LIB[k][1]}")
