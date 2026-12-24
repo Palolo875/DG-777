@@ -1,3 +1,8 @@
+## POINT 24/12 12h52 — lot 1 du banc 7 joué
+- Règle de victoire ajoutée (2 juges sur 3, sinon égalité ; pas une victoire de B) ; lot 3 non inédit (b4ab292).
+- Lot 1 joué en séquentiel A, P (1 bloquant sur A), F, B. Planche K/L/M envoyée à Junior ; clé, relevés (porte, détecteur) et durées dans /workspace/work/e7/hors-depot/ (hors dépôt jusqu'aux verdicts ; copie de sécurité à faire après).
+- Prochaine action : verdicts des 3 juges (temps 1 puis classement), révéler la clé, pousser lot1/RESULTATS.md ; lot 2 seulement sur feu vert.
+
 ## REPRISE RAPIDE (2026-12-24 03h00 WAT) — lire d'abord
 1. État : branche carnet-hark, tag `sauvegarde-2026-12-24-nuit`. Retour avant D62 : tag `avant-d62`. main intouché ; SKILL.md 6 998 o.
 2. Fait le 24/12 (D62, étapes 2 à 5) : porte.py 5.5 (focus 2.4.11 bloquant ; barres fixes opaques seulement) ; detecteur.py (marge < 16 px active, métadonnées en --mode site, 4 contrôles en --essai ; recette : coeur/outils/RECETTE-DETECTEUR.md) ; charpente v4 (ordre V1.8, contrat de style, prompt voisin, 4 invariants en hypothèses) ; écriture dans atelier-finition ; promesse D0 complétée ; réserve non routée carte/reserve-composition-finition.md. Détail : carte/decisions.md (sections « D62 étape … ») et fin de journal-projet.md.
