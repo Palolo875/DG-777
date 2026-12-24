@@ -9,6 +9,10 @@
 | 3 | app mobile de dépenses d'un jeune couple (reprise Run 26, étape 2) | ecran-accueil.html | --mode app (390) | lot3-finance-mobile/donnees.md |
 Lot 2 : l'atelier plutôt que le café, pour ne pas rejouer le sujet de l'étape 6 sur lequel B v4 a été corrigé. Lot 3 seulement si B est encore compétitif après les lots 1 et 2 : si B n'est premier dans aucun des deux (0 sur 2), arrêt, lot 3 économisé.
 
+## Règle de victoire (Junior 24/12 12h31, figée avant le lot 1)
+Un bras remporte un lot s'il est classé premier par au moins 2 juges sur 3. Sinon : égalité, qui ne compte pas comme une victoire de B (arrêt après le lot 2 si B n'a remporté aucun lot).
+Lot 3 consigné comme non inédit : brief repris (Run 26, étape 2 ; sujet proche de l'étape 4), donc déjà vu par DG ; un résultat sur ce lot ne vaut pas preuve sur un sujet neuf.
+
 ## Déroulé d'un lot
 1. `bash _carnet_hark/banc/etape7/preparer.sh N` (dossiers /workspace/work/e7/lN/{a,f,b}, traceurs, skills ; garde-fous).
 2. Runs en séquentiel : A, puis F, puis B, chacun avec sa consigne figée (lotN/consigne-*.txt), un sous-agent neuf par run.
