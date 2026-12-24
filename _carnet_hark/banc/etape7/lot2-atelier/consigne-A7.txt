@@ -1,4 +1,4 @@
-CONSIGNE A7 lot 2 (modèle seul) — PRÉPARÉE 24/12 02h30, à figer au feu vert de Junior. Calquée mot pour mot sur etape6/consigne-A6.txt ; changés : dossier, brief, nom du fichier, captures.
+CONSIGNE A7 lot 2 (modèle seul) — FIGÉE 24/12 02h15 (validée par Junior 02h10 ; lancement sur son message après la remise du quota). Calquée mot pour mot sur etape6/consigne-A6.txt ; changés : dossier, brief, nom du fichier, captures.
 ---
 Tu travailles dans /workspace/work/e7/l2/a/dg-run.
 Passe chaque commande shell par le traceur : bash /workspace/work/e7/l2/a/dg-run/t.sh 'TA COMMANDE'.

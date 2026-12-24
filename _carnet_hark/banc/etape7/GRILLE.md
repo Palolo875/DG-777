@@ -32,7 +32,10 @@ Temps 2 : classement des pages du lot, et une phrase par page sur ce qui décide
 - Un brief perdu ne se rejoue pas. Aucun run sans feu vert de Junior pour le lot ; limite journalière vérifiée avant chaque lot (billing_status).
 - Fin : si F ≥ B sur les lots joués, DG se réduit à ce qu'il ajoute de prouvé (porte, détecteur) (PROPOSITION.md).
 
-## À valider par Junior avant le lot 1
+## Validé par Junior (24/12 02h10)
+Briefs : oui (lot 1 = tableau de bord pro). Coupes D62b dans B7 : oui (un essai de rendu de références puis texte, une passe de porte en fin, refs.py direct, page d'un bloc, un seul rendu final). Lancement : pas programmé ; sur message de Junior après la remise du quota, vérifiée à la main (billing_status).
+
+## Ce qui était à valider (historique)
 - Les 3 briefs et leurs données (lotN/donnees.md).
 - Le paragraphe « Coupes » (D62b) de consigne-B7 : sans accord, il est retiré et B7 = B6 à l'identique.
 - F lit le SKILL frontend-design tel quel ; sa consigne reprend celle de A plus une phrase d'installation (calquée sur B6).

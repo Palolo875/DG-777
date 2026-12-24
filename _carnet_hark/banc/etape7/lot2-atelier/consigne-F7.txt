@@ -1,4 +1,4 @@
-CONSIGNE F7 lot 2 (frontend-design d'Anthropic seul) — PRÉPARÉE 24/12 02h30, à figer au feu vert de Junior. Calquée sur la consigne A7 du même lot ; ajouté : la phrase de skill, calquée sur etape6/consigne-B6.txt (skill copiée telle quelle : bras-F/SOURCE.md).
+CONSIGNE F7 lot 2 (frontend-design d'Anthropic seul) — FIGÉE 24/12 02h15 (validée par Junior 02h10 ; lancement sur son message après la remise du quota). Calquée sur la consigne A7 du même lot ; ajouté : la phrase de skill, calquée sur etape6/consigne-B6.txt (skill copiée telle quelle : bras-F/SOURCE.md).
 ---
 Tu travailles dans /workspace/work/e7/l2/f/dg-run. Une skill de design est installée dans /workspace/work/e7/l2/f/dg-run/.claude/skills/frontend-design : lis d'abord son SKILL.md et suis-le.
 Passe chaque commande shell par le traceur : bash /workspace/work/e7/l2/f/dg-run/t.sh 'TA COMMANDE'.
