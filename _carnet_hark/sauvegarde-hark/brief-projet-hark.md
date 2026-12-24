@@ -29,3 +29,11 @@ Detailed history of past sessions: memory/journal-hark-dg.md.
 - 22/12 22h10: Hark's non-blind opinion sent M > N (key M=A_frais, N=B3, not revealed); waiting Junior's blind verdict on M/N, then push key /workspace/work/c4/cle-planche-A-frais-B3.txt.
 - 22/12 22h27 (e911dc7): Junior verdict M > N non aveugle (M = A frais); key pushed. Proposed bras « modèle seul + porte » (M.html, porte.py bloquants only, no cœur/fiches/web, consigne to freeze in banc/etape4/consigne-porte.txt); asked Junior which 2 accessibility defects of M. No run until feu vert.
 - 22/12 22h45: étape 4 bras porte réussi (59.7 s, 10 appels, 1.4× with A frais); planche P/Q, KEY /workspace/work/d4/cle-planche-etape4.txt not pushed.
+- 22/12 23h15 (8faafef): sauvegarde à jour (sauvegarde-hark/bancs-locaux-2026-12-22, brief+journal Hark), tag sauvegarde-2026-12-22-soir; REPRISE point 23h15 with exact resume steps. P/Q key still local only.
+- 23/12 23h58: repo read (public clone, GitHub connector disconnected → reconnect before push). Head b4938ba: D62 plan (carte/plan-d62-2026-12-23.md), étape 1 done (e139766), next étape 2 porte.py focus 2.4.11; banc 7 not launched. Étape 6: A6 > B6, B6 4.76×.
+- 24/12 00h20 (44757fd): D62 étape 2 done (porte.py focus 2.4.11 bloquant, fixtures focus-masque/visible, 33 fixtures unchanged, +54 ms). Next étape 3 backlog porte. 1.4.11 (plan table) not yet done. Test harness: /tmp/banc_fix.sh runs porte on all fixtures (--mode site).
+- 24/12 00h37: D62 étape 3 pushed (backlog porte + releves vendus). Next étape 4 détecteur v0.
+- 24/12 00h55: D62 étape 4 pushed (detecteur.py; marge default, 4 en --essai; RECETTE-DETECTEUR.md). Next étape 5 texte. Open for Junior: kit values on A frais = défaut?
+- 24/12 02h20: dc1141f réserve composition-finition; 2nd commit clôture étape 4 (meta --mode site; 1 500 + foyer unique écartés). Next étape 5 (charpente, écriture, contrat de style).
+- 24/12 02h45: D62 étape 5 pushed (charpente v4, écriture, promesse). Next: banc 7 only after Junior OK + daily limit check.
+- 24/12 02h50: banc 7 prepared dry (banc/etape7/GRILLE.md; lots: 1 dashboard Mbolo, 2 ébénisterie, 3 finance; F=frontend-design 719bc4d Apache). Lot1 dirs ready /workspace/work/e7/l1; keys hors dépôt /workspace/work/e7/hors-depot. Waiting Junior: validate briefs + Coupes D62b, feu vert lot 1.

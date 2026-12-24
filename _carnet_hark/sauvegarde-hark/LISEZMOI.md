@@ -10,3 +10,9 @@ Pour reprendre : lire `REPRISE.md` (bloc « État actuel » en tête).
 - `bancs-locaux-2026-12-22/` : harnais, traces et scripts des bancs étapes 3 et 4 (voir son LISEZMOI).
 - `brief-projet-hark-2026-12-22.md` et `journal-hark-dg.md` : brief et journal de travail de Hark, copiés tels quels.
 - Tag `sauvegarde-2026-12-22-soir` sur ce commit.
+
+## Mise à jour du 24/12/2026 03h00 WAT
+- `brief-projet-hark.md` (remplace brief-projet-hark-2026-12-22.md) et `journal-hark-dg.md` : brief et journal de Hark, à jour.
+- `banc_fixtures_porte.sh` : passe porte.py sur toutes les fixtures (non-régression avant/après une modification de la porte).
+- Les dossiers de run du banc 7 (/workspace/work/e7) ne sont pas copiés : `banc/etape7/preparer.sh` les refait à l'identique. Aucune clé aveugle n'existe encore.
+- Tag `sauvegarde-2026-12-24-nuit`.

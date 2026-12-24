@@ -1,11 +1,12 @@
-## REPRISE RAPIDE (2026-12-23 17h40) — lire d'abord
-1. État : branche carnet-hark, tag `sauvegarde-2026-12-23-nuit`. Retour avant D62 : tag `avant-d62`.
-2. Décisions du jour : carte/decisions.md D62, D62b (Junior a délégué ; gel levé sous non-régression ; STANDARD = modèle + porte).
-3. Plan en cours : carte/plan-d62-2026-12-23.md (+ compléments 1 et 2). Fait : étape 1 (media-image#routes, e139766), étape 2 (porte.py focus 2.4.11 bloquant, 24/12 00h20 ; 1.4.11 pas encore traité). étape 3 (backlog porte + releves.py « vendus », 24/12 00h37). étape 4 (detecteur.py : marge active, 4 contrôles en --essai, coeur/outils/RECETTE-DETECTEUR.md ; 24/12 00h55). Clôture étape 4 (métadonnées --mode site ; « 1 500 » et foyer unique écartés après mesure ; 24/12 02h20) et réserve carte/reserve-composition-finition.md (non routée). Étape 5 faite (charpente v4, écriture, promesse ; 24/12 02h45). Banc 7 préparé à sec (banc/etape7/GRILLE.md, 24/12 02h50). Suivant : lot 1 (3 runs séquentiels A, F, B ; P si bloquant), seulement au feu vert de Junior et après billing_status. À trancher par Junior : valeurs de kit sur A frais = défaut ?
-4. Résumé des discussions : carte/resume-depuis-etape6-2026-12-23.md ; détail : carte/discussion-pipeline-composition-2026-12-23.md ; recherche : carte/recherche-da-polish-2026-12-23.md ; corrections de Junior : carte/corrections-junior.md.
-5. Banc 7 : banc/etape7/PROPOSITION.md, rien lancé ; prévenir Junior et vérifier la limite journalière avant.
-6. Outils : V1.8 = `git show origin/claude/chat-session-bfv0no:Design_Governance_V1_GITHUB_R2026-11-25k.zip`, dézippé dans /tmp/v18z, symlink /tmp/v18 (fiches.py, porte.py). Contrôles : `python3 coeur/outils/fiches.py fiches/X.md`, `python3 coeur/outils/couverture.py`.
-7. Mémoire Hark du projet copiée : sauvegarde-hark/memoire-projet-hark.md.
+## REPRISE RAPIDE (2026-12-24 03h00 WAT) — lire d'abord
+1. État : branche carnet-hark, tag `sauvegarde-2026-12-24-nuit`. Retour avant D62 : tag `avant-d62`. main intouché ; SKILL.md 6 998 o.
+2. Fait le 24/12 (D62, étapes 2 à 5) : porte.py 5.5 (focus 2.4.11 bloquant ; barres fixes opaques seulement) ; detecteur.py (marge < 16 px active, métadonnées en --mode site, 4 contrôles en --essai ; recette : coeur/outils/RECETTE-DETECTEUR.md) ; charpente v4 (ordre V1.8, contrat de style, prompt voisin, 4 invariants en hypothèses) ; écriture dans atelier-finition ; promesse D0 complétée ; réserve non routée carte/reserve-composition-finition.md. Détail : carte/decisions.md (sections « D62 étape … ») et fin de journal-projet.md.
+3. En cours : banc 7 préparé à sec, AUCUN run (banc/etape7/GRILLE.md). 3 lots séquentiels A, F, B (+ P si bloquant sur A) : lot 1 tableau de bord, lot 2 ébénisterie, lot 3 finance mobile (seulement si B gagne au moins un des lots 1-2).
+4. Prochaine action exacte : attendre Junior — (a) valider les 3 briefs (banc/etape7/lot*/donnees.md) et le paragraphe « Coupes » D62b de consigne-B7 (sinon B7 = B6 mot pour mot) ; (b) feu vert du lot 1, avant ou après la remise du quota (13h30 WAT) ; vérifier billing_status avant.
+5. Lancer un lot : `bash _carnet_hark/banc/etape7/preparer.sh N`, puis un sous-agent neuf par consigne (A, puis F, puis B, jamais en parallèle) ; porte sur A ; `preparer.sh N --p` si bloquant ; `planche.py N …` (clé dans /workspace/work/e7/hors-depot, jamais poussée avant les verdicts).
+6. À trancher aussi par Junior : valeurs de kit Tailwind sur A frais = défaut ? ; geste pour « 1 500 » (chiffres tabulaires ?) ; 1.4.11 contraste non textuel (pas encore fait).
+7. Outils : V1.8 = `git show origin/claude/chat-session-bfv0no:Design_Governance_V1_GITHUB_R2026-11-25k.zip`, dézippé dans /tmp/v18z, symlink /tmp/v18 ; `pip install numpy pillow playwright scipy` ; `python3 -m playwright install --with-deps chromium`. Contrôles : fiches.py, couverture.py (61/61), banc des fixtures de la porte : sauvegarde-hark/banc_fixtures_porte.sh.
+8. Copies de Hark : sauvegarde-hark/ (brief-projet-hark.md, journal-hark-dg.md, memoire-projet-hark.md, bancs locaux).
 
 # REPRISE — DG amélioré (état au 23/12/2026 13h40 WAT)
 ## Reprendre en 5 minutes (n'importe quelle session)
