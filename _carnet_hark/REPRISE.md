@@ -1,3 +1,7 @@
+## POINT 25/12 01h25 — lot 2 du banc 7 joué
+- Lot 2 (atelier d'ébénisterie) joué A, P (2 bloquants sur A), F, B. Planche K/L/M envoyée ; clé et relevés hors dépôt jusqu'aux verdicts. Contrôles 7-8 en essai, détecteur de B figé au lot 1.
+- Règle : si B ne remporte pas ce lot (2 juges sur 3), arrêt, lot 3 économisé.
+
 ## POINT 25/12 00h50 — lot 1 du banc 7 jugé et révélé
 - Verdict Junior (aveugle) K > L > M ; clé K = A7, L = F7, M = B7 : le modèle seul gagne, frontend-design 2e, DG v4 dernier. B : 0 lot sur 1.
 - La porte donnait B7 à 0 bloquant : elle ne voit ni les barres fausses (flex-shrink), ni les unités coupées, ni les cartes orphelines. Détail : banc/etape7/lot1-tableau-de-bord/resultats/RESULTATS.md.
