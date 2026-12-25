@@ -1,0 +1,11 @@
+CONSIGNE A8 (modèle seul) — FIGÉE 25/12 23h20 par Hark (brief choisi par Hark sur « À toi le choix » de Junior, 23h10). Calquée mot pour mot sur consigne-A7 du lot 2 ; changés : dossier, brief.
+---
+Tu travailles dans /workspace/work/e8/a/dg-run.
+Passe chaque commande shell par le traceur : bash /workspace/work/e8/a/dg-run/t.sh 'TA COMMANDE'.
+Brief : « Conçois la page d'accueil du site d'un petit festival de musique à Douala. »
+Données d'exemple à utiliser telles quelles : /workspace/work/e8/a/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/e8/a/dg-run/livrable/ : accueil.html autonome ; captures à 390 px et à 1440 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/e8/a (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---

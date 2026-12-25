@@ -11,7 +11,7 @@ Origine : carte de Junior (carte-DG-V1.8-R2026-11-25k.html, 25/12 23h05) : noyau
   Pas de F : F a déjà été battu par A au lot 1 et n'est pas la question ici.
 
 ## Brief (Junior choisit ; inédit, jamais vu par DG ni par les juges)
-- Option 1 (singulier, marque) : page d'accueil d'un petit festival de musique à Douala. Touche identite + goût.
+- CHOISI (Hark, 25/12 23h20, sur « À toi le choix ») — Option 1 (singulier, marque) : page d'accueil d'un petit festival de musique à Douala. Touche identite + goût.
 - Option 2 (outil) : écran de réservation d'un salon de coiffure de quartier. Touche contexte + typographie + finition.
 - Un seul brief : si G ne gagne pas (2 juges sur 3), on arrête et on relit ce que G a lu (trace) avant tout autre essai.
 
@@ -21,5 +21,5 @@ Jugement en deux temps (GRILLE banc 7), planche aveugle K/L (A ou A+P, G), clé 
 
 ## Avant le lancement
 1. Junior : choix du brief (1 ou 2) ; Hark écrit donnees.md et lot.txt.
-2. Junior valide consigne-G8 et bras-G/SKILL.md.
+2. Consignes figées par Hark (lot/consigne-A8, G8, P8) ; Junior peut les relire et bras-G/SKILL.md.
 3. billing_status vérifié ; runs en séquentiel A, (P), G.
