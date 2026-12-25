@@ -1,0 +1,14 @@
+TEMPS D59 : 4391 ms à 1440 px, dont survol 2314 ms
+PORTE accueil.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (2)
+- Chevauchement et troncature de texte : 390 px : « Mbalmayo » et « Schéma ouest-est, distances appr » (20×4 px); 1440 px : « Mbalmayo » et « Schéma ouest-est, distances appr » (36×8 px) ; texte SVG compris, calques fixes ou collants exclus
+- Contraste du texte sur fond uni : span.tampon #28190f sur #3b2a1d = 1.25:1 (seuil 3:1, 25.6 px, « Iroko ») ; span.tampon #28190f sur #3b2a1d = 1.25:1 (seuil 3:1, 37.44 px, « Iroko ») ; 390 px : 66 texte(s) évalué(s), 80 candidat(s), 5 exclu(s) ; 1440 px : 71 texte(s) évalué(s), 80 candidat(s), 0 exclu(s) ; 390 px : texte non évalué 
+ALERTES (3) → contre-version, jamais refus
+- texte collé à un contrôle : 390 px : (WhatsApp) ↔ a.lien ; 1440 px : (WhatsApp) ↔ a.lien
+- 1440 px, premier écran : 7 tailles de texte (plafond 5)
+- 1 accent(s) sans rôle déclaré : #1e4a3d
+À CORRIGER (outil, étape 4, non compté) : Typographie fine (390 px) : 1 × ponctuation haute sans espace insécable (français) (« Vous avez une autre pièce en t ») → étape 4 : `parcours.py typo PAGE --corriger` (la porte ne réécrit jamais la page)
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible
+→ corrige, recapture, relance la porte.

@@ -1,0 +1,11 @@
+TEMPS D59 : 1684 ms à 1440 px, dont survol 526 ms
+PORTE accueil.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (0) : aucun
+ALERTES (3) → contre-version, jamais refus
+- RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 8 débordement(s), ex. h3 401>390 ; div.essence 401>390 ; div 401>390 → etats-formulaire#troncature, etats-formulaire#mobile
+- Habillage de gabarit (390 px) : 19 libellés décoratifs en police à chasse fixe (« Photo à fournir ») → garde la marque qui encode une information du contenu, retire les autres
+- 1 accent(s) sans rôle déclaré : #1f4d36
+RÔLES : #1f4d36 → marque ; #6a2e2b → donnee ; #7b3f2a → donnee ; #a8792f → donnee
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : à déclencher en STANDARD (≥2 alertes) ; toujours en DIRECTION et sur flux sensible

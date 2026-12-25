@@ -1,0 +1,4 @@
+DÉTECTEUR accueil.html · mode site · 390, 1440 px · alertes seulement (D62)
+ALERTES (2) → contre-version, jamais refus
+- Filets partout (chaque bloc frère a son trait) : 4 : 390 px : ul.releve : 3 enfants (li.piece) tous à filet ; 390 px : ol.etapes : 4 enfants (li) tous à filet ; 1440 px : ul.releve : 3 enfants (li.piece) tous à filet ; 1440 px : ol.etapes : 4 enfants (li) tous à filet → l'espace sépare déjà : garde un seul filet, ou aucun
+- Métadonnées d'un site livré manquantes : 2 : 390 px : og:image absente ; 390 px : favicon absent → ajoute title, meta description, og:image et favicon
