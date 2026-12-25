@@ -43,3 +43,6 @@ Briefs : oui (lot 1 = tableau de bord pro). Coupes D62b dans B7 : oui (un essai 
 - Les 3 briefs et leurs données (lotN/donnees.md).
 - Le paragraphe « Coupes » (D62b) de consigne-B7 : sans accord, il est retiré et B7 = B6 à l'identique.
 - F lit le SKILL frontend-design tel quel ; sa consigne reprend celle de A plus une phrase d'installation (calquée sur B6).
+
+## Choix de Hark avant le lot 2 (Junior : « À toi le choix », 25/12 01h02)
+Contrôles 7 (barre) et 8 (coupe) du détecteur : restent en essai. Raison : changer l'outil entre deux lots changerait le bras B en cours de banc. Pour le lot 2, le paquet de B garde detecteur.py tel qu'au lot 1 (commit 01793eb), recopié après preparer.sh ; les relevés hors planche passent les contrôles 7 et 8 sur toutes les pages.
