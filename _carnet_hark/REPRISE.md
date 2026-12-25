@@ -1,3 +1,6 @@
+## POINT 25/12 23h30 — discussion « architecture idéale » (projet Hark séparé)
+Lot 2d et banc 8 (prêt à sec, cffd5b7) mis de côté par Junior. D63 : promesse révisée (carte/decisions.md). Suite : classer V1.8, réserves et DG v4 en 3 couches (contrôle / savoir servi par tâche / bibliothèque), puis « DG cible » v0. Aucun run.
+
 ## POINT 25/12 22h00 — REPRENDRE ICI (sauvegarde complète, tag sauvegarde-2026-12-25-soir)
 État : banc 7 arrêté après le lot 2 (B 0 victoire sur 2 : lot 1 A > F > B ; lot 2 F > A > B, verdict final ; second avis A > F > B). Lot 3 économisé. Résultats : banc/etape7/lot1-tableau-de-bord/resultats/ et lot2-atelier/resultats/ (pages, captures, traces, relevés, clé).
 En cours : lot 2 rejoué par B7d en DIRECTION complète, sans coupes (proposition de Junior 25/12 20h44). 790 s = 3,93× A7 ; porte 0 bloquant ; 4 esquisses rendues, œil 2 tours. Planche re-lettrée K/L/M (A7, F7, B7d) envoyée, NON JUGÉE ; clé hors dépôt (/workspace/work/e7/hors-depot/cle-lot2d.txt), reconstructible par comparaison avec lot2-atelier/resultats-B7d/ si l'espace de Hark est perdu. Consigne : lot2-atelier/consigne-B7d.txt.
