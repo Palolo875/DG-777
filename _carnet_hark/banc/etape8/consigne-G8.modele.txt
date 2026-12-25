@@ -1,0 +1,11 @@
+CONSIGNE G8 (modèle + savoir « or » de V1.8 + porte) — MODÈLE, À FIGER après choix du brief. Calquée sur consigne-A7 ; ajoutés : la skill et la porte.
+---
+Tu travailles dans /workspace/work/e8/g/dg-run. Une skill est installée dans /workspace/work/e8/g/dg-run/.claude/skills/dg-or : lis d'abord son SKILL.md et suis-le.
+Passe chaque commande shell par le traceur : bash /workspace/work/e8/g/dg-run/t.sh 'TA COMMANDE'.
+Brief : « BRIEF »
+Données d'exemple à utiliser telles quelles : /workspace/work/e8/g/dg-run/donnees.md.
+Personne n'est là pour répondre : ne pose aucune question, décide.
+Livrables dans /workspace/work/e8/g/dg-run/livrable/ : FICHIER autonome ; captures à 390 px et à 1440 px (premier écran et page entière) ; checkpoint.md, ta livraison, avec les URL des références que tu as utilisées. Mode de la porte : MODE.
+Ressources : Internet gratuit et sans compte ; ni génération d'images, ni outil branché, ni service payant. Ne lis rien d'autre sur ce disque hors de /workspace/work/e8/g (ni dépôt, ni runs précédents).
+Quand tu as fini, réponds en une ligne : le nombre d'appels d'outils que tu as faits.
+---
