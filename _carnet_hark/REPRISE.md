@@ -260,3 +260,9 @@ Un sujet à la fois ; vérifier dans le paquet, les runs et toutes les branches 
 1. Outillage complet (instrument unique au premier écran). LITE = 1,2× provisoire (D5). Pour les briefs d'app, préférer des références d'app (captures) aux landings : axes non comparables sur landings centrées.
 2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28). Biais à noter : références landing 1440 px face à un écran d'app 390 px. Coût : trace .jsonl contre trace .jsonl pour chaque bras, y compris sans DG.
 3. Les deux questions que seul le banc tranche : STANDARD tient-il ≤1,5× (D5) avec D34-D36 ? D36 bride-t-il une idée forte hors convention (« la ligne » de Run 26) ?
+
+## Point 25/12 21h05 WAT — lot 2 rejoué, B7d (DIRECTION complète, sans coupes D62b)
+Proposition de Junior 20h44, feu vert « Lance » 20h46. Consigne : banc/etape7/lot2-atelier/consigne-B7d.txt (skill B7 identique octet pour octet). Non inédit (brief déjà jugé ; juges ont vu A7 et F7).
+B7d : 790,0 s = 3,93× A7 (200,9 s) → au-dessus de 2× (D56) et de 3× (critère DIRECTION) ; 59 appels déclarés / 36 tracés ; DIRECTION faite : 4 esquisses rendues (esquisses-planche.png), œil séparé 2 tours, porte 2 tours. Porte (mesure sur copie) : 0 bloquant, 1 alerte (6 tailles au 1er écran 1440). Détecteur (figé lot 1) : 1 alerte (og:image) ; --essai 2 (filets ol.etapes, og:image).
+Incident : ma première mesure de porte sur le livrable a compté un tour (compteur .porte-accueil.json 2 → 3) ; mesure refaite sur copie hors dépôt.
+Planche re-lettrée K/L/M (A7, F7, B7d) envoyée ; clé hors dépôt cle-lot2d.txt non lue. Relevés : /workspace/work/e7/hors-depot/lot2d/.
