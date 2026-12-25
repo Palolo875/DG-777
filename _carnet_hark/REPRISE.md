@@ -1,3 +1,15 @@
+## POINT 25/12 22h00 — REPRENDRE ICI (sauvegarde complète, tag sauvegarde-2026-12-25-soir)
+État : banc 7 arrêté après le lot 2 (B 0 victoire sur 2 : lot 1 A > F > B ; lot 2 F > A > B, verdict final ; second avis A > F > B). Lot 3 économisé. Résultats : banc/etape7/lot1-tableau-de-bord/resultats/ et lot2-atelier/resultats/ (pages, captures, traces, relevés, clé).
+En cours : lot 2 rejoué par B7d en DIRECTION complète, sans coupes (proposition de Junior 25/12 20h44). 790 s = 3,93× A7 ; porte 0 bloquant ; 4 esquisses rendues, œil 2 tours. Planche re-lettrée K/L/M (A7, F7, B7d) envoyée, NON JUGÉE ; clé hors dépôt (/workspace/work/e7/hors-depot/cle-lot2d.txt), reconstructible par comparaison avec lot2-atelier/resultats-B7d/ si l'espace de Hark est perdu. Consigne : lot2-atelier/consigne-B7d.txt.
+Prochaine action : verdicts sur la planche lot 2d → révéler → lot2-atelier/resultats-B7d/RESULTATS.md. Question : la DIRECTION complète change-t-elle le classement de B, et à quel coût (> 3×) ?
+Ouvert (Junior tranche) : réduction de DG à porte + détecteur refusée pour l'instant (25/12 11h27) ; D62 (3)(4) options A et B mises dans B7 et perdantes → retrait prévu par D62, ou resserrer « jamais de cadre vide » ; router 6 entrées des réserves (surface achevée, écriture d'interface, trait parasite, détail signature, recette graphique, contrat de style) ; copie de reserve-v18.md dans le dossier skill par banc/palier1/preparer.sh l.20 (garder ou retirer) ; contrôles 7-8 du détecteur : défaut ou essai.
+Inédits restants (carnet relu 25/12) : F + porte, contrat de style vérifié au rendu, détail signature au checkpoint.
+Sandbox : playwright, numpy, pillow à réinstaller si absents ; porte : DG_V18_SCRIPTS=<scripts V1.8 dézippés du zip R2026-11-25k> ; mesurer la porte sur une COPIE de la page (le compteur de tours est dans le dossier du livrable).
+Détail du rejeu : Proposition de Junior 20h44, feu vert « Lance » 20h46. Consigne : banc/etape7/lot2-atelier/consigne-B7d.txt (skill B7 identique octet pour octet). Non inédit (brief déjà jugé ; juges ont vu A7 et F7).
+B7d : 790,0 s = 3,93× A7 (200,9 s) → au-dessus de 2× (D56) et de 3× (critère DIRECTION) ; 59 appels déclarés / 36 tracés ; DIRECTION faite : 4 esquisses rendues (esquisses-planche.png), œil séparé 2 tours, porte 2 tours. Porte (mesure sur copie) : 0 bloquant, 1 alerte (6 tailles au 1er écran 1440). Détecteur (figé lot 1) : 1 alerte (og:image) ; --essai 2 (filets ol.etapes, og:image).
+Incident : ma première mesure de porte sur le livrable a compté un tour (compteur .porte-accueil.json 2 → 3) ; mesure refaite sur copie hors dépôt.
+Planche re-lettrée K/L/M (A7, F7, B7d) envoyée ; clé hors dépôt cle-lot2d.txt non lue. Relevés : /workspace/work/e7/hors-depot/lot2d/.
+
 ## POINT 25/12 01h25 — lot 2 du banc 7 joué
 - Lot 2 (atelier d'ébénisterie) joué A, P (2 bloquants sur A), F, B. Planche K/L/M envoyée ; clé et relevés hors dépôt jusqu'aux verdicts. Contrôles 7-8 en essai, détecteur de B figé au lot 1.
 - Règle : si B ne remporte pas ce lot (2 juges sur 3), arrêt, lot 3 économisé.
@@ -260,9 +272,3 @@ Un sujet à la fois ; vérifier dans le paquet, les runs et toutes les branches 
 1. Outillage complet (instrument unique au premier écran). LITE = 1,2× provisoire (D5). Pour les briefs d'app, préférer des références d'app (captures) aux landings : axes non comparables sur landings centrées.
 2. Banc final D6, 3 bras (sans DG / V1.8 / DG amélioré), palier 1 : brief Run 26 + atelier vélo + un petit brief de retouche ; paires anonymisées, ≥2 juges sur le désirable (D28). Biais à noter : références landing 1440 px face à un écran d'app 390 px. Coût : trace .jsonl contre trace .jsonl pour chaque bras, y compris sans DG.
 3. Les deux questions que seul le banc tranche : STANDARD tient-il ≤1,5× (D5) avec D34-D36 ? D36 bride-t-il une idée forte hors convention (« la ligne » de Run 26) ?
-
-## Point 25/12 21h05 WAT — lot 2 rejoué, B7d (DIRECTION complète, sans coupes D62b)
-Proposition de Junior 20h44, feu vert « Lance » 20h46. Consigne : banc/etape7/lot2-atelier/consigne-B7d.txt (skill B7 identique octet pour octet). Non inédit (brief déjà jugé ; juges ont vu A7 et F7).
-B7d : 790,0 s = 3,93× A7 (200,9 s) → au-dessus de 2× (D56) et de 3× (critère DIRECTION) ; 59 appels déclarés / 36 tracés ; DIRECTION faite : 4 esquisses rendues (esquisses-planche.png), œil séparé 2 tours, porte 2 tours. Porte (mesure sur copie) : 0 bloquant, 1 alerte (6 tailles au 1er écran 1440). Détecteur (figé lot 1) : 1 alerte (og:image) ; --essai 2 (filets ol.etapes, og:image).
-Incident : ma première mesure de porte sur le livrable a compté un tour (compteur .porte-accueil.json 2 → 3) ; mesure refaite sur copie hors dépôt.
-Planche re-lettrée K/L/M (A7, F7, B7d) envoyée ; clé hors dépôt cle-lot2d.txt non lue. Relevés : /workspace/work/e7/hors-depot/lot2d/.

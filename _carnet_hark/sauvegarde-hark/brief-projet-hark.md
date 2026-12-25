@@ -1,39 +1,45 @@
-# Projet : Dépôt GitHub DG-777
+# Projet : Dépôt GitHub DG-777 (DG amélioré)
+Goal: improve Design Governance (DG) V1.8 into "DG amélioré", proven on a blind bench vs model alone and V1.8. Repo https://github.com/Palolo875/DG-777 (public; GitHub connected 2026-12-20).
+Branches: main/DG-SCRATCH (V1 zip), claude/chat-session-bfv0no (V1.8, zip R2026-11-25k), carnet-hark (living work, _carnet_hark/; never modify main/DG).
+Rules:
+- Start every session from _carnet_hark/REPRISE.md on carnet-hark (git fetch first). Local clone: /workspace/work/DG-777.
+- Junior's workflow: one subject at a time; verify in package, runs and all branches; dated targeted research; propose in plain French with a refutation test; Junior decides; log in carte/decisions.md + journal-projet.md + carnet.md; push to carnet-hark.
+- Never open Carnet_de_gout.md.
+- Reply in French.
+Push: git with credentials github, author Palolo875 <216696607+Palolo875@users.noreply.github.com>; V1.8 scripts extracted at /tmp/v18x/scripts (DG_V18_SCRIPTS); playwright installed in sandbox (may need reinstall).
+Done 20/12 18h35: commit 988b76f (refs.py fixes, porte.py nested radii, compteur.py D5).
+Done 18h45: commit f7d5547 (refs.py fond de page ≥80% + grid fallback; D5 amended LITE 1.2x provisional, bench jsonl vs jsonl).
+Done 19h00: commit 809738a (medianes.py D16 + porte.py --seuils). Sandbox setup: decompose.py at /tmp/reverse2/, numpy+pillow.
+Done 19h10: commit eeda1f7 (mesure.py shared first-screen instrument; tooling complete).
+Done 19h20: commit d86c71e banc/palier1/preparer.sh + protocole.md (smoke test: 1 DG amélioré STANDARD run, brief Run 26). Junior runs it in Claude Code (quotas tight, économe mode); then I analyse results; step 2 = témoin modèle seul jsonl; then ITER retouche.
+Later: bench D6 palier 1 (app Run 26, landing vélo type Run 25, petite retouche ITER, jsonl vs jsonl).
+Junior often relays an external reviewer's feedback as pasted text; verify each claim in code before applying. Open offers: mini-benches every ~10 decisions; tag D0-D36 fact vs hypothesis.
 
-Goal: help Helios (« Junior » in the carnet; GitHub login Palolo875) improve Design Governance (DG) on https://github.com/Palolo875/DG-777. Conversation in French.
+Smoke test run in Hark 20/12 19h09 (commit a9646b4, banc/palier1/dg-hark/). Blind verdict 19h25 (1 AI judge relayed): Z (DG amélioré) > X (Run 26) >> Y (sans DG); key revealed, commit 1c0aac3. Candidate D20 check: homogeneous thousands separator (fr-FR toLocaleString skips 4-digit grouping). Offered: témoin sans DG run in Hark (declared counts); true D5 needs both arms in Claude Code; D28 needs Junior's own judgment. To fix in cœur: cost line must say 'non mesuré sans témoin'. Hark subagents see user context (Cameroon) → note as bias.
 
-Access: GitHub connector; Hark App installed on Palolo875 (all repos), read + write. Load _system/github-cli.
-Branches: main (DG V1.8, never touch), DG-SCRATCH, carnet-hark (all our work, under _carnet_hark/), claude/chat-session-bfv0no (V1.8 zip: Design_Governance_V1_GITHUB_R2026-11-25k.zip).
-
-## How to resume (ALWAYS first)
-- Work also happens in other sessions. Before any status answer: clone/pull carnet-hark and read _carnet_hark/REPRISE.md (top « Point du … ») and the tail of _carnet_hark/journal-projet.md.
-- Registre: _carnet_hark/carte/decisions.md (D0-D46 as of 21/12 14h). Cœur: _carnet_hark/coeur/SKILL.md (≤ 7 Ko). Fiches: _carnet_hark/coeur/fiches/. Outils: _carnet_hark/coeur/outils/ (porte.py, refs.py, oeil.py, mesure.py, medianes.py, compteur.py, fiches.py, couverture.py). Tag sauvegarde-2026-12-21.
-- V1.8 for tools: unzip the zip to /tmp/v18. Playwright+Chromium: pip install playwright; playwright install chromium; install-deps.
-
-## Method (Junior's workflow)
-- One subject/fiche at a time; verify in the package before claiming (workflow step 4); Junior decides; writes/pushes only on explicit request.
-- After each decision: decisions.md + journal-projet.md (+ carnet.md) on carnet-hark, with time, then push.
-- Fiches: model brief.md — Signal/Geste/Condition/Source, ≤ 2048 o per section, fiches.py exit 0, jargon V1.8 clarified (D44), sentences absent from V1.8 marked (Dxx), coupes in carte/coupes-<fiche>.md, test agent neuf (sub-agent, cœur + one section) max 2 tests, last pass without retest (D45), log in carte/test-agent-neuf-<fiche>.md.
-
-## State / next (21/12 ~14h)
-- Done fiches: brief.md (model), direction.md v2 (D46), i3-studio.md v2 (c370de2, 21/12 14h). Cœur gap noted twice: « modale », « marqueur de vague » undefined for a fresh agent.
-- 21/12 15h00 charpente v3 + sequence-sections v2 done; next donnees-micro. 14h45 charpente v2. 14h40 D47: Z + I3 verdict B > A (key revealed), porte 4e tour refusé, cœur defs done (6952 o). Next: 9 fiches, charpente first; keep pépites clavier/mouvement/optique for etats-formulaire, techniques, atelier-finition; CONVERGENCE review before 2027-01.
-
-Detailed history of past sessions: memory/journal-hark-dg.md.
-- 22/12 15h10 (7dc7432): D55 plancher désirabilité (traces.md Références/Typo/Capture, controle.py --niveau/--traces, test_controle_traces.py 15/15) + D56 (STANDARD ≤ 2× durée, compteur.py). Cœur 6 998 o. Waiting Junior contre-relecture + feu vert for étape 2 (one B run, web allowed, blind planche A/B2/B3, key after verdicts).
-- 22/12 15h25 (6e2aa3a): contre-relecture D55/D56 integrated (constat concret, --niveau default standard, tokens control); traces 18/18; still waiting feu vert étape 2; open: typo absence refusée?
-- 22/12 15h25 (271543c): étape 3 run done, consigne reconstruite banc/etape3/consigne.txt; new B 29 calls/7.85 min = 6.5x durée → échec sur le coût. Planche X/Y/Z pushed; KEY in /workspace/work/b4/cle-etape3.txt (not pushed until verdict); new B relevés (refs Honeydue/Spendee/Splitwise App Store, Figtree, constat) to push with key.
-- 22/12 15h50 (7d5d7dc): étape 3 verdict Z>Y>X = nouveau B > B2 > A; key pushed; cost breakdown in banc/etape3/RESULTATS.md (refs 29% incl 91s parcours.py references timeout; œil same agent 13%). Next: Junior decides cost levers / fresh témoin A with web.
-- 22/12 20h56: témoin A frais 19 appels/2,43 min; B3/A = 3,2× durée → échec coût; backlog projection rythme (fixes vs variables). Next: Junior decides.
-- 22/12 22h05: planche M/N (B3 vs A frais) pushed banc/etape3/aveugle-A-frais/; KEY /workspace/work/c4/cle-planche-A-frais-B3.txt not pushed until Junior's verdict.
-- 22/12 22h10: Hark's non-blind opinion sent M > N (key M=A_frais, N=B3, not revealed); waiting Junior's blind verdict on M/N, then push key /workspace/work/c4/cle-planche-A-frais-B3.txt.
-- 22/12 22h27 (e911dc7): Junior verdict M > N non aveugle (M = A frais); key pushed. Proposed bras « modèle seul + porte » (M.html, porte.py bloquants only, no cœur/fiches/web, consigne to freeze in banc/etape4/consigne-porte.txt); asked Junior which 2 accessibility defects of M. No run until feu vert.
-- 22/12 22h45: étape 4 bras porte réussi (59.7 s, 10 appels, 1.4× with A frais); planche P/Q, KEY /workspace/work/d4/cle-planche-etape4.txt not pushed.
-- 22/12 23h15 (8faafef): sauvegarde à jour (sauvegarde-hark/bancs-locaux-2026-12-22, brief+journal Hark), tag sauvegarde-2026-12-22-soir; REPRISE point 23h15 with exact resume steps. P/Q key still local only.
-- 23/12 23h58: repo read (public clone, GitHub connector disconnected → reconnect before push). Head b4938ba: D62 plan (carte/plan-d62-2026-12-23.md), étape 1 done (e139766), next étape 2 porte.py focus 2.4.11; banc 7 not launched. Étape 6: A6 > B6, B6 4.76×.
-- 24/12 00h20 (44757fd): D62 étape 2 done (porte.py focus 2.4.11 bloquant, fixtures focus-masque/visible, 33 fixtures unchanged, +54 ms). Next étape 3 backlog porte. 1.4.11 (plan table) not yet done. Test harness: /tmp/banc_fix.sh runs porte on all fixtures (--mode site).
-- 24/12 00h37: D62 étape 3 pushed (backlog porte + releves vendus). Next étape 4 détecteur v0.
-- 24/12 00h55: D62 étape 4 pushed (detecteur.py; marge default, 4 en --essai; RECETTE-DETECTEUR.md). Next étape 5 texte. Open for Junior: kit values on A frais = défaut?
-- 24/12 02h20: dc1141f réserve composition-finition; 2nd commit clôture étape 4 (meta --mode site; 1 500 + foyer unique écartés). Next étape 5 (charpente, écriture, contrat de style).
-- 24/12 02h45: D62 étape 5 pushed (charpente v4, écriture, promesse). Next: banc 7 only after Junior OK + daily limit check.
-- 24/12 02h50: banc 7 prepared dry (banc/etape7/GRILLE.md; lots: 1 dashboard Mbolo, 2 ébénisterie, 3 finance; F=frontend-design 719bc4d Apache). Lot1 dirs ready /workspace/work/e7/l1; keys hors dépôt /workspace/work/e7/hors-depot. Waiting Junior: validate briefs + Coupes D62b, feu vert lot 1.
+État 21/12 18h46 : origin/carnet-hark = 2c0432b (D0-D47, tri V1.8 clos lots 1-5, 5/12 micro-fiches dans coeur/fiches : brief, direction, i3-studio, charpente, sequence-sections ; reste 7 : donnees-micro, typo, etats-formulaire, techniques, media-image, atelier-finition, identite). Cœur 6 952 o. D47 : Z+I3 > Z, pas niveau studio ; pas de run sans témoin. Local resynced to origin; stale local commit 6af5770 kept on branch sauvegarde-6af5770 (not pushed). Sandbox lacks playwright/scipy (reinstall before tools).
+21/12 19h10: sequence-sections v3 (5e7f3c8), donnees-micro v2 (993114a). Waiting on Junior: D48 brand-colour role A (add 'marque' to cœur + porte.py ROLES) or B (no role). Remaining 6 fiches: typo, etats-formulaire, techniques, media-image, atelier-finition, identite.
+21/12 19h18: D48 = A (marque role, 1 teinte/page) commit 6a8f5b3; typo.md v2 commit 4893a38. Remaining 5 fiches: etats-formulaire, techniques, media-image, atelier-finition, identite. Asked Junior to confirm 3 additions in typo (grotesque neutre D47, app title = screen name D46, caps tracking) and go on etats-formulaire.
+21/12 19h40: commit 43386a7 (D48 amended OKLCH ±15°, typo v3). Junior validated typo 3 additions; cœur frozen 6 994 o. Asked: micro-libellés/troncature → typo or etats-formulaire. Do not start etats-formulaire without Junior's go.
+21/12 19h55: commit c517d73 (D49, typo micro-libellés, etats-formulaire v2). Remaining 4 fiches: techniques, media-image, atelier-finition, identite. Asked Junior: rewire cœur index to coeur/fiches/ now or after all 12 (index currently points only to V1.8 codes; cœur frozen 6 994 o).
+21/12 20h20: commit 29dd056 (etats-formulaire v3 close, D50, techniques v2, D51 proposé print/présentation awaiting Junior). Index rebranch to coeur/fiches/ once after 12 fiches (D50). Remaining: media-image, atelier-finition, identite.
+21/12 20h35: backup commit 31b869b + tag sauvegarde-2026-12-21-soir; _carnet_hark/sauvegarde-hark/ holds Hark-only files (raw tests, tri, blind-judgment boards, project notes). REPRISE.md now opens with 'État actuel' block. Branch sauvegarde-6af5770 pushed. D51 still awaiting Junior.
+21/12 20h36: commits c843b52+c8ce770 (D51 validated, techniques v3 close, media-image v2). 10/12 fiches; remaining atelier-finition, identite. Next: atelier-finition on Junior's go.
+22/12 23h15: synced to origin 8faafef (D0-D56+, 12/12 fiches, bancs étapes 2-4). Waiting Junior's blind P/Q ranking (banc/etape4/aveugle). Key file /workspace/work/d4 lost with sandbox; key reconstructible from HTML colours (do not reveal before verdict).
+22/12 23h25: commits 63a8aee + REPRISE. Étape 4 verdict Q>P (blind Junior), P=Q (other). Cap: porte = socle, rest in reserve. Étape 5 proposed in banc/etape5 (music-school 3-step form, A5 then P5, 15 hors-porte checks); next on go: write verif_etape5.py + test on 2 trap pages before any run.
+22/12 23h40: commit étape 5 instrument (verif_etape5.py + recette réussie). Waiting Junior's review of script+consigne, then go for run A5. Open: controls 3 and 10 are common practice not strict WCAG (Junior decides).
+23/12 00h10: A5 run measured (commit above). Ask Junior: #11 WCAG spacing exception? #13 composite opacity? before P5 run.
+23/12 00h25: étape 5 closed without P5 (A5 12/12, porte 0 bloquant). Next: Junior picks a more discriminating brief or other lever.
+23/12 00h55: chantier B done (commit above). Waiting Junior: D57, 11 pépites/garde-fous icones+mouvement, recettes.md exploitation, étape 6 proposal (then write neutral-relevés script + recette before run).
+23/12 01h10: backup commit 6e87457 + tag sauvegarde-2026-12-23 (bancs-locaux-2026-12-23/a5, mémoire). REPRISE top block 'État actuel 23/12 01h10'.
+24/12 12h30: synced to origin d8abb3f (étape 6 A6>B6, D58-D62, porte 5.5, detecteur.py, charpente v4, banc 7 prepared dry, consignes frozen). Next: Junior's go after quota reset 13h30, check billing_status, lot 1 A→F→B sequential. main/V1.8 untouched.
+24/12 12h52: banc 7 lot 1 played (A 204s/16 calls, P 110s, F 258s/21, B 307s/20; porte: A 1 bloq, F 2 bloq, B 0, P 0). Planche K/L/M sent; key /workspace/work/e7/hors-depot/cle-lot1.txt not revealed. Commit 01793eb. Next: 3 judges' verdicts, reveal, push RESULTATS; lot 2 on go.
+25/12 00h50: lot 1 revealed K=A7>L=F7>M=B7; commit pushed; next: Junior decides lot 2 + porte blind spots (bars ∝ values, cut units).
+25/12 00h55: detecteur 7 barre + 8 coupe in --essai (commit above). Junior to decide: default or essai; then lot 2.
+25/12 01h25: lot 2 played (A 201s/17, P 158s, F 327s/24, B 287s/16; porte A 2 bloq, F 2, B 0, P 0; detecteur 7-8: none). Planche K/L/M sent, key hors-depot/cle-lot2.txt unread. Commit b033bf1.
+25/12 11h30: lot 2 revealed L=F7 > K=A7 > M=B7 (2nd opinion K>L>M, B last both). B 0/2 → banc 7 stopped, lot 3 saved. Commit cc50580. Next: Junior decides DG reduction to porte+détecteur (GRILLE/PROPOSITION.md), contrôles 7-8 status.
+25/12 11h27: Junior said NO to opening DG reduction (porte+détecteur) for now. Do not start it unprompted.
+25/12 20h35: verified reserve-v18 (refs exact, 409/416 verbatim, but copied into B skill by palier1/preparer.sh l.20; asked Junior keep/remove) and reserve-composition (clean). Brainstorm sent: 7 pistes (lever coupes DIRECTION, substitut au vide, F+porte, reproches juges→contrôles, détecteur slop 2026, pipeline idée/parcours/honnêteté, cœur court); recommended 4+5 (zero quota). Awaiting Junior's pick.
+25/12 20h45: Junior asked to ground brainstorm in previous docs. Mapped 7 pistes: most already in carnet (convergence.md, D62(3)(4), discussion-pipeline 23/12, recherche-da-polish A-G). Inédits: F+porte, contrat de style E, détail signature. D62 says rules in B that lose are withdrawn (options A+B composition); B read 'jamais cadre vide' as silhouette placeholder. Asked Junior: apply withdrawal or tighten rule first. LESSON: read carnet docs before brainstorming.
+25/12 20h50: mapped B's lot 1-2 defects to reserve entries (surface achevée, écriture interface, trait parasite, détail signature, recette graphique, contrat de style). Gap: no recipe for missing photo. Proposed: route these 6 into a final B pass, recette on lots 1-2 pages, then blind test on new brief (D62). Awaiting Junior.
+25/12 21h05: lot 2 replayed B7d (DIRECTION complète, no coupes) on Junior's go: 790 s = 3.93× A, porte 0 bloq. Planche K/L/M re-lettered (A7, F7, B7d) sent; key /workspace/work/e7/hors-depot/cle-lot2d.txt unread. Commit de8e0c5. Next: verdicts, reveal, RESULTATS lot2d.

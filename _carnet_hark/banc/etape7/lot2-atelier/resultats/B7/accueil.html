@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ébénisterie Essomba — meubles en bois massif à Ndogbong, Douala</title>
+<meta name="description" content="Atelier d'ébénisterie à Ndogbong, Douala : meubles sur mesure en iroko, sapelli et bubinga, restauration de meubles anciens. Devis gratuit à domicile.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f4d36'/%3E%3Cpath d='M9 8h14v3H13v3.5h8v3h-8V21h10v3H9z' fill='%23eef0eb'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fond:#eef0eb; --papier:#f7f8f5; --encre:#17211c; --gris:#4d5a52; --filet:#c9cfc8;
+  --marque:#1f4d36; --sur-marque:#eef0eb;
+  --iroko:#a8792f; --sapelli:#7b3f2a; --bubinga:#6a2e2b;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --marge: clamp(20px, 5vw, 72px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 1rem/1.55 var(--sans)}
+a{color:inherit}
+.enveloppe{max-width:1296px;margin:0 auto;padding:0 var(--marge)}
+.mono{font-family:var(--mono);font-size:.8125rem;letter-spacing:.02em}
+.ex{font-family:var(--mono);font-size:.8125rem;color:var(--gris);font-weight:400}
+
+/* En-tête */
+header{border-bottom:1px solid var(--filet)}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}
+.nom{font-weight:700;font-size:1rem;letter-spacing:.01em;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--gris)}
+nav a:hover{color:var(--encre);text-decoration:underline;text-underline-offset:4px}
+.tel-haut{font-family:var(--mono);font-size:.8125rem;color:var(--encre)}
+
+/* Ouverture */
+.ouverture{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:end;padding-top:72px;padding-bottom:64px}
+h1{font-size:clamp(2.5rem,5.4vw,4.75rem);line-height:1.02;letter-spacing:-.025em;font-weight:700;margin:0 0 28px;text-wrap:balance;max-width:13ch}
+.appui{font-size:1.25rem;line-height:1.45;color:var(--gris);max-width:36ch;margin:0 0 40px}
+.action{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.bouton{display:inline-flex;flex-direction:column;gap:2px;background:var(--marque);color:var(--sur-marque);padding:16px 22px;border-radius:4px}
+.bouton strong{font-size:1rem}
+.bouton span{font-family:var(--mono);font-size:.8125rem}
+.action p{margin:0;color:var(--gris);max-width:28ch}
+
+/* Emplacements photo */
+figure{margin:0}
+.cadre{position:relative;background:#d9ddd5;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cadre svg{width:72%;height:auto;stroke:#7f8a82;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cadre .marque-photo{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:.8125rem;color:var(--gris)}
+figcaption{font-size:.8125rem;color:var(--gris);margin-top:10px;line-height:1.45}
+.r45{aspect-ratio:4/5}.r32{aspect-ratio:3/2}.r43{aspect-ratio:4/3}
+
+/* Fiche matière */
+.fiche{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--encre);border-bottom:1px solid var(--filet)}
+.fiche div{padding:18px 24px 20px 0}
+.fiche div+div{padding-left:24px;border-left:1px solid var(--filet)}
+.fiche dt{font-family:var(--mono);font-size:.8125rem;color:var(--gris);margin-bottom:4px}
+.fiche dd{margin:0;font-weight:700}
+
+/* Sections */
+section{padding-top:96px}
+.tete{display:grid;grid-template-columns:4fr 8fr;gap:56px;margin-bottom:36px;align-items:baseline}
+h2{font-size:2rem;line-height:1.1;letter-spacing:-.015em;margin:0;font-weight:700;text-wrap:balance}
+.tete p{margin:0;color:var(--gris);max-width:52ch}
+
+/* Registre des pièces */
+.registre{list-style:none;margin:0;padding:0;border-top:1px solid var(--encre)}
+.piece{display:grid;grid-template-columns:200px 1.6fr 1fr .8fr 1fr;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--filet)}
+.piece .cadre svg{width:80%}
+.piece h3{font-size:1.25rem;line-height:1.25;margin:0;font-weight:700}
+.piece .libelle{display:block;font-family:var(--mono);font-size:.8125rem;color:var(--gris);margin-bottom:4px}
+.essence{display:flex;align-items:center;gap:10px}
+.pastille{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
+.prix{font-size:1.25rem;font-weight:700;white-space:nowrap}
+.registre-note{margin:14px 0 0;color:var(--gris);font-size:.8125rem}
+
+/* Sur mesure : moment fort */
+.mesure{background:var(--marque);color:var(--sur-marque);margin-top:96px;padding:88px 0 96px}
+.mesure h2{font-size:clamp(2rem,4vw,3.25rem);max-width:16ch}
+.mesure .tete p{color:#c8d6cd}
+.etapes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);counter-reset:e}
+.etapes li{position:relative;padding:28px 24px 0 0;border-top:2px solid #6f9480}
+.etapes li::before{counter-increment:e;content:counter(e,decimal-leading-zero);position:absolute;top:-13px;left:0;background:var(--marque);padding-right:10px;font-family:var(--mono);font-size:.8125rem;color:#c8d6cd}
+.etapes strong{display:block;font-size:1.25rem;line-height:1.25;margin-bottom:8px}
+.etapes span{color:#c8d6cd}
+.etapes li.cle{border-top-color:var(--sur-marque)}
+.etapes li.cle strong{font-size:2rem;letter-spacing:-.01em}
+
+/* Restauration */
+.resto{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.resto .texte p{color:var(--gris);max-width:44ch;margin:20px 0 0}
+.resto .encadre{margin-top:28px;border-left:3px solid var(--marque);padding:4px 0 4px 18px}
+.resto .encadre strong{display:block;font-size:1.25rem}
+
+/* Atelier */
+.atelier{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.coord{border-top:1px solid var(--encre)}
+.coord div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--filet)}
+.coord dt{font-family:var(--mono);font-size:.8125rem;color:var(--gris);padding-top:3px}
+.coord dd{margin:0;font-weight:700}
+.coord dd span{display:block;font-weight:400;color:var(--gris)}
+.fin{margin-top:28px}
+.fin p{font-size:1.25rem;margin:0 0 20px;max-width:30ch}
+
+footer{margin-top:112px;border-top:1px solid var(--filet);padding:28px 0 48px;color:var(--gris);font-size:.8125rem}
+footer .enveloppe{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:0;max-width:70ch}
+
+@media (max-width:960px){
+  nav{display:none}
+  .ouverture{grid-template-columns:1fr;gap:40px;padding-top:44px}
+  .tete{grid-template-columns:1fr;gap:12px}
+  .piece{grid-template-columns:120px 1fr;gap:10px 20px}
+  .piece figure{grid-row:span 4}
+  .etapes{grid-template-columns:1fr;gap:0}
+  .etapes li{padding:22px 0 28px 0}
+  .resto,.atelier{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:560px){
+  .tel-haut{display:none}
+  .appui{font-size:1.0625rem}
+  .fiche{grid-template-columns:1fr}
+  .fiche div,.fiche div+div{padding:14px 0;border-left:0}
+  .fiche div+div{border-top:1px solid var(--filet)}
+  section{padding-top:72px}
+  .mesure{margin-top:72px;padding:64px 0 56px}
+  .piece{grid-template-columns:96px 1fr}
+  .coord div{grid-template-columns:1fr;gap:2px}
+  .r45{aspect-ratio:1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="enveloppe barre">
+    <a class="nom" href="#haut">Ébénisterie Essomba</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#pieces">Pièces</a></li>
+      <li><a href="#sur-mesure">Sur mesure</a></li>
+      <li><a href="#restauration">Restauration</a></li>
+      <li><a href="#atelier">L'atelier</a></li>
+    </ul></nav>
+    <span class="tel-haut">WhatsApp +237 6 99 21 08 47</span>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="enveloppe">
+    <div class="ouverture">
+      <div>
+        <h1>Meubles en bois massif, faits à Ndogbong depuis 1998.</h1>
+        <p class="appui">Tables, lits et bancs sur mesure en iroko, sapelli et bubinga, et restauration de vos meubles anciens. Brigitte Essomba et quatre artisans, à Douala.</p>
+        <div class="action">
+          <div class="bouton" data-accent-role="marque"><strong>Demander un devis sur WhatsApp</strong><span>+237 6 99 21 08 47</span></div>
+          <p>Visite à domicile et devis gratuits à Douala.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="cadre r45" role="img" aria-label="Photo à fournir : une table en iroko dans la salle d'exposition de l'atelier, lumière naturelle latérale">
+          <span class="marque-photo">Photo à fournir</span>
+          <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 46h160M24 46v4h152v-4M38 50l-6 58M162 50l6 58M50 50l-2 44M150 50l2 44"/><path d="M70 30h60"/></svg>
+        </div>
+        <figcaption>Table six places en iroko, salle d'exposition de la rue des Écoles. Lumière naturelle, de côté, plateau de trois quarts.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="fiche">
+      <div><dt>Bois massif</dt><dd>Iroko, sapelli, bubinga</dd></div>
+      <div><dt>Provenance</dt><dd>Deux scieries agréées du Centre : Mbalmayo et Akonolinga</dd></div>
+      <div><dt>Livraison</dt><dd>Comprise à Douala</dd></div>
+    </dl>
+
+    <section id="pieces" aria-labelledby="t-pieces">
+      <div class="tete">
+        <h2 id="t-pieces">Nos pièces courantes</h2>
+        <p>Chaque pièce est faite à la commande, à vos dimensions. Les prix sont des prix de départ, livraison à Douala comprise ; le devis donne le prix exact.</p>
+      </div>
+      <ol class="registre">
+        <li class="piece">
+          <figure><div class="cadre r43" role="img" aria-label="Photo à fournir : table à manger en iroko"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 46h160M24 46v4h152v-4M38 50l-6 58M162 50l6 58"/></svg></div></figure>
+          <h3>Table à manger 6 places</h3>
+          <div class="essence"><span class="pastille" style="background:var(--iroko)" data-accent-role="donnee"></span><div><span class="libelle">Essence</span>Iroko</div></div>
+          <div><span class="libelle">Délai</span>4 à 5 semaines</div>
+          <div><span class="libelle">À partir de</span><span class="prix">380 000 FCFA</span></div>
+        </li>
+        <li class="piece">
+          <figure><div class="cadre r43" role="img" aria-label="Photo à fournir : lit deux places en sapelli avec tête de lit"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M24 104V34h22v40M46 52h0M24 74h152v30M176 74V60M24 92h152M46 74V40"/></svg></div></figure>
+          <h3>Lit 2 places avec tête de lit</h3>
+          <div class="essence"><span class="pastille" style="background:var(--sapelli)" data-accent-role="donnee"></span><div><span class="libelle">Essence</span>Sapelli</div></div>
+          <div><span class="libelle">Délai</span>3 à 4 semaines</div>
+          <div><span class="libelle">À partir de</span><span class="prix">290 000 FCFA</span></div>
+        </li>
+        <li class="piece">
+          <figure><div class="cadre r43" role="img" aria-label="Photo à fournir : banc d'entrée en bubinga"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 64h140v8H30zM44 72v32M156 72v32M44 92h112"/></svg></div></figure>
+          <h3>Banc d'entrée</h3>
+          <div class="essence"><span class="pastille" style="background:var(--bubinga)" data-accent-role="donnee"></span><div><span class="libelle">Essence</span>Bubinga</div></div>
+          <div><span class="libelle">Délai</span>2 semaines</div>
+          <div><span class="libelle">À partir de</span><span class="prix">95 000 FCFA</span></div>
+        </li>
+      </ol>
+      <p class="registre-note">Pastilles : teinte indicative de chaque essence, pas un échantillon. Photos des pièces à fournir.</p>
+    </section>
+  </div>
+
+  <section id="sur-mesure" class="mesure" aria-labelledby="t-mesure">
+    <div class="enveloppe">
+      <div class="tete">
+        <h2 id="t-mesure">Un meuble à vos mesures, de la visite à la livraison</h2>
+        <p>Pour une pièce qui n'est pas dans la liste, ou une pièce courante à d'autres dimensions, on commence chez vous.</p>
+      </div>
+      <ol class="etapes">
+        <li><strong>Visite à domicile</strong><span>À Douala : on mesure la pièce et on parle de l'usage.</span></li>
+        <li class="cle"><strong>Devis gratuit</strong><span>Essence, dimensions, prix et délai, par écrit.</span></li>
+        <li><strong>Acompte de 40 %</strong><span>À la commande. Le solde à la livraison.</span></li>
+        <li><strong>Fabrication à l'atelier</strong><span>À Ndogbong, par Brigitte Essomba et ses artisans.</span></li>
+        <li><strong>Livraison</strong><span>Comprise à Douala.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="enveloppe">
+    <section id="restauration" aria-labelledby="t-resto">
+      <div class="resto">
+        <div class="texte">
+          <h2 id="t-resto">Restauration de meubles anciens</h2>
+          <p>Une armoire de famille, des chaises qui bougent, un plateau abîmé : apportez le meuble, ou une photo, et on vous dit ce qui peut être réparé.</p>
+          <div class="encadre"><strong>Diagnostic gratuit à l'atelier</strong>du lundi au vendredi</div>
+        </div>
+        <figure>
+          <div class="cadre r32" role="img" aria-label="Photo à fournir : un meuble ancien en cours de restauration sur l'établi, gros plan sur les mains et l'outil">
+            <span class="marque-photo">Photo à fournir</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M60 20h80v84H60zM100 20v84M90 58v8M110 58v8M60 104l-4 8M140 104l4 8"/></svg>
+          </div>
+          <figcaption>Un meuble ancien sur l'établi, en cours de reprise. Cadrage serré sur les mains et l'outil, lumière de l'atelier.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="atelier" aria-labelledby="t-atelier">
+      <div class="atelier">
+        <figure>
+          <div class="cadre r32" role="img" aria-label="Photo à fournir : la salle d'exposition de la rue des Écoles, vue depuis l'entrée">
+            <span class="marque-photo">Photo à fournir</span>
+            <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 104h172M30 104V40l70-24 70 24v64M80 104V64h40v40"/></svg>
+          </div>
+          <figcaption>La salle d'exposition vue depuis la rue, portes ouvertes, en fin de matinée.</figcaption>
+        </figure>
+        <div>
+          <h2 id="t-atelier">Passez voir les bois à l'atelier</h2>
+          <dl class="coord" style="margin-top:28px">
+            <div><dt>Adresse</dt><dd>Rue des Écoles, Ndogbong<span>Douala, atelier et salle d'exposition</span></dd></div>
+            <div><dt>Horaires</dt><dd>Lundi au samedi, 8 h-17 h 30</dd></div>
+            <div><dt>WhatsApp</dt><dd>+237 6 99 21 08 47</dd></div>
+            <div><dt>Courriel</dt><dd>contact@ebenisterie-essomba.cm</dd></div>
+          </dl>
+          <div class="fin">
+            <p>Un meuble en tête ? Envoyez une photo ou des mesures, on vous rappelle pour la visite.</p>
+            <div class="bouton" data-accent-role="marque"><strong>Écrire sur WhatsApp</strong><span>+237 6 99 21 08 47</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="enveloppe">
+    <p><strong>Ébénisterie Essomba</strong>, fondée en 1998 par Paul Essomba. Rue des Écoles, Ndogbong, Douala.</p>
+    <p>Page de démonstration : nom, histoire, prix, délais, adresse et contacts sont des contenus d'exemple à confirmer ; les photos sont à fournir. Contacts non cliquables tant qu'ils ne sont pas confirmés.</p>
+  </div>
+</footer>
+</body>
+</html>

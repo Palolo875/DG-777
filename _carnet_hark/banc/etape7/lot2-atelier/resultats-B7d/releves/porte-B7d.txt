@@ -1,0 +1,9 @@
+TEMPS D59 : 4008 ms à 1440 px, dont survol 1833 ms
+PORTE accueil.html · mode site · 390, 1440 px · tour 1/3
+BLOQUANTS (0) : aucun
+ALERTES (1) → contre-version, jamais refus
+- 1440 px, premier écran : 6 tailles de texte (plafond 5)
+RÔLES : #5e2629 → donnee ; #7d3a26 → donnee ; #a05c28 → donnee
+NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple
+PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.
+ŒIL SÉPARÉ : non déclenché (0-1 alerte) ; toujours en DIRECTION et sur flux sensible

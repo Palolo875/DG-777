@@ -1,0 +1,3 @@
+DÉTECTEUR accueil.html · mode site · 390, 1440 px · alertes seulement (D62)
+ALERTES (1) → contre-version, jamais refus
+- Métadonnées d'un site livré manquantes : 1 : 390 px : og:image absente → ajoute title, meta description, og:image et favicon

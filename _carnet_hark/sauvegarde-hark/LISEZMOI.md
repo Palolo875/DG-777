@@ -16,3 +16,8 @@ Pour reprendre : lire `REPRISE.md` (bloc « État actuel » en tête).
 - `banc_fixtures_porte.sh` : passe porte.py sur toutes les fixtures (non-régression avant/après une modification de la porte).
 - Les dossiers de run du banc 7 (/workspace/work/e7) ne sont pas copiés : `banc/etape7/preparer.sh` les refait à l'identique. Aucune clé aveugle n'existe encore.
 - Tag `sauvegarde-2026-12-24-nuit`.
+
+## Mise à jour du 25/12/2026 22h00 WAT
+- `brief-projet-hark.md` et `journal-hark-dg.md` à jour.
+- Banc 7 : pages, captures, traces et relevés du lot 2 (A7, F7, B7, P7) et du rejeu B7d sont maintenant dans banc/etape7/lot2-atelier/ (resultats/ et resultats-B7d/). Seule la clé de la planche lot 2d reste hors dépôt jusqu'aux verdicts.
+- Tag `sauvegarde-2026-12-25-soir`. Reprendre : REPRISE.md, premier bloc.
