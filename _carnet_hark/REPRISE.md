@@ -1,3 +1,6 @@
+## POINT 26/12 01h45 — DG cible v0 (projet Hark séparé, zéro run)
+D64 : trois couches validées par Junior (carte/couches-v0.md) ; charpente/séquence : règle en couche 2, divergence en couche 3 ; mode simple = couches 1 + 2. DG cible v0 écrit : carte/dg-cible-v0.md (deux modes, déroulé en 8 étapes, budget de lecture, bancs qui décident). Prochaine action : Junior relit DG cible v0 ; bancs possibles : banc 8 (couche 2), verdict lot 2d (pistes), détecteur 7-8 sans run de modèle.
+
 ## POINT 25/12 23h30 — discussion « architecture idéale » (projet Hark séparé)
 Lot 2d et banc 8 (prêt à sec, cffd5b7) mis de côté par Junior. D63 : promesse révisée (carte/decisions.md). Suite : classer V1.8, réserves et DG v4 en 3 couches (contrôle / savoir servi par tâche / bibliothèque), puis « DG cible » v0. Aucun run.
 
