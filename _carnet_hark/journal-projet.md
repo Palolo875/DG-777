@@ -181,3 +181,4 @@ Toujours considérer toutes les branches, pas seulement main (demande explicite 
 - 2026-12-24 02h15 WAT : Junior valide les 3 briefs (lot 1 = tableau de bord pro) et les Coupes D62b de B7 ; consignes du banc 7 figées ; lancement non programmé, sur son message après la remise du quota (13h30 WAT), billing_status vérifié avant.
 - 2026-12-26 01h45 WAT : D64 (trois couches, validé par Junior 01h31) ; carte/couches-v0.md et carte/dg-cible-v0.md écrits ; aucun run.
 - 2026-12-26 02h10 WAT : détecteur 9 (ordre des barres) et 10 (total ≠ somme) en essai ; recette sur 40 pages ; proposition 7-8 par défaut ; résultat B7d scellé hors dépôt.
+- 2026-12-26 02h15 WAT : D65, détecteur 7-8 par défaut, 9-10 en essai.

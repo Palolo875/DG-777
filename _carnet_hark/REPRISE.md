@@ -1,3 +1,5 @@
+## POINT 26/12 02h15 — D65 : détecteur 7 et 8 par défaut, 9-10 en essai (délégué par Junior)
+
 ## POINT 26/12 02h10 — détecteur : contrôles 9-10 en essai, 7-8 à trancher
 9 ordre des barres et 10 total ≠ somme écrits (essai), fixtures 4/4 ; corpus 40 pages : 0 alerte. 7 : 2 défauts réels, 0 faux positif ; 8 : B7 lot 1 + 3 pages à retours réels. Proposition : 7 et 8 par défaut. Page B7d : résultat scellé hors dépôt (/workspace/work/e7/hors-depot/detecteur-B7d-scelle.txt) jusqu'aux verdicts lot 2d. Junior tranche.
 

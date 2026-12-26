@@ -41,3 +41,5 @@ Fixtures : det-ordre-faux / det-ordre-propre, det-total-faux / det-total-propre 
 Corpus : 40 pages de banc/ (planches exclues). 9 et 10 : 0 alerte (0 faux positif, 0 défaut réel trouvé ; 10 exercé sur des listes à ligne Total, ex. étape 3 Z). → restent en essai, faute de défaut réel dans le corpus.
 Lot 2 (pages jamais vues par 7-8) : A7, B7, F7, P7 : ni barre ni coupe. Page B7d : résultat scellé hors dépôt jusqu'aux verdicts de la planche lot 2d.
 Bilan 7 : 2 défauts réels (F7, B7 lot 1, confirmés par les juges), 0 faux positif sur 40 pages. Bilan 8 : B7 lot 1 (confirmé), plus 3 pages à retours réels non jugés défauts à l'époque (remesure-B étape 2, recette étape 6 ×2). Proposition de Hark : 7 et 8 par défaut (alerte, jamais bloquant). Junior tranche.
+
+**Décision D65 (26/12 02h15) :** 7 et 8 par défaut ; 9 et 10 en essai.

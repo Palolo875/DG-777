@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Détecteur v0 « personne n'a choisi » (D62 étape 4, 2026-12-24). ALERTES seulement, jamais bloquant, séparé de porte.py.
-Par défaut : contrôle 3 seul. Les contrôles 1, 2, 4, 5 sont en essai (--essai) : recette sur 22 planches (banc/) sans défaut
+Par défaut : contrôles 3, 7 et 8 (D65, 26/12). Les contrôles 1, 2, 4, 5 sont en essai (--essai) : recette sur 22 planches (banc/) sans défaut
 réel prouvé (1, 2 : aucune occurrence ; 4 : signale aussi A6 gagnante ; 5 : seulement la famille A frais, à juger par Junior).
 
 Cinq contrôles, mesurés dans Chromium à 390 et 1440 px (contenu réel, page au repos) :
@@ -37,7 +37,7 @@ KIT = {  # Tailwind v3 (500, 600, 700) des teintes les plus courantes + Bootstra
     "rgb(15, 23, 42)", "rgb(17, 24, 39)",                             # slate-900, gray-900
     "rgb(0, 123, 255)",                                               # Bootstrap 4 primary
 }
-ESSAI = {"faux", "image", "filets", "kit", "barre", "coupe", "ordre", "total"}  # barre et coupe : ajoutés 25/12 (banc 7 lot 1), en essai jusqu'à décision de Junior
+ESSAI = {"faux", "image", "filets", "kit", "ordre", "total"}  # D65 (26/12) : barre (7) et coupe (8) passent par défaut ; ordre (9) et total (10) en essai
 _ESSAI_ANCIEN = {"faux", "image", "filets", "kit"}  # recette du 24/12 : seul 3 (marge) a trouvé un défaut réel (Contact à 6 px, A6/P6)
 OMBRES_KIT = ("rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
               "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px")
