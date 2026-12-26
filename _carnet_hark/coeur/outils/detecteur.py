@@ -16,6 +16,8 @@ Cinq contrôles, mesurés dans Chromium à 390 et 1440 px (contenu réel, page a
     Tailwind « shadow »/« shadow-md », bleu #007bff de Bootstrap).
   6 MÉTADONNÉES (--mode site seulement, actif) : un site livré sans <title> non vide, sans meta description, sans
     og:image ou sans favicon (<link rel~=icon>) → l'aperçu de partage et l'onglet sont ceux d'un brouillon.
+  9 ORDRE DES BARRES (essai, 26/12) : une valeur plus petite porte une barre plus longue.
+  10 TOTAL ≠ SOMME (essai, 26/12) : ligne « Total » différente de la somme des lignes sœurs, sans explication.
 Sortie courte ; code 0 (alertes ou rien), 2 si la mesure n'a pas pu se faire (NON VÉRIFIÉ).
 Usage : detecteur.py PAGE.html [--mode app|site] [--essai] [--json]
 """
@@ -35,7 +37,7 @@ KIT = {  # Tailwind v3 (500, 600, 700) des teintes les plus courantes + Bootstra
     "rgb(15, 23, 42)", "rgb(17, 24, 39)",                             # slate-900, gray-900
     "rgb(0, 123, 255)",                                               # Bootstrap 4 primary
 }
-ESSAI = {"faux", "image", "filets", "kit", "barre", "coupe"}  # barre et coupe : ajoutés 25/12 (banc 7 lot 1), en essai jusqu'à décision de Junior
+ESSAI = {"faux", "image", "filets", "kit", "barre", "coupe", "ordre", "total"}  # barre et coupe : ajoutés 25/12 (banc 7 lot 1), en essai jusqu'à décision de Junior
 _ESSAI_ANCIEN = {"faux", "image", "filets", "kit"}  # recette du 24/12 : seul 3 (marge) a trouvé un défaut réel (Contact à 6 px, A6/P6)
 OMBRES_KIT = ("rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
               "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px")
@@ -154,6 +156,46 @@ JS = r"""async (args) => {
   return out; }"""
 
 
+JS2 = r"""() => {
+  // 9 ordre des barres (26/12, D64) et 10 total ≠ somme (26/12) — anti-exemples tableaux de bord de Junior (25/12), en essai
+  const out = {ordre: [], total: []};
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0.05; };
+  const NUM = /-?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|-?\d+(?:[.,]\d+)?/g;
+  const nb = t => { const m = (t || '').match(NUM); return m ? m.map(x => parseFloat(x.replace(/[ \u00a0\u202f]/g, '').replace(',', '.'))) : []; };
+  // 9 : série de ≥ 3 barres (même classe, sans texte, fond plein ; ou rect SVG d'un même parent) ; libellé = 1er nombre de l'ancêtre propre
+  const series = new Map();
+  for (const e of document.querySelectorAll('body *')) { if (!vis(e)) continue;
+    let cle;
+    if (e.tagName.toLowerCase() === 'rect') { const p = e.parentNode; cle = 'svg:' + (e.getAttribute('class') || '') + ':' + [...document.querySelectorAll('svg *')].indexOf(p); }
+    else { if (e.closest('svg') || (e.textContent || '').trim() || e.children.length || !e.className || typeof e.className !== 'string') continue;
+      const bg = getComputedStyle(e).backgroundColor, bi = getComputedStyle(e).backgroundImage;
+      if ((bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') && bi === 'none') continue; cle = 'html:' + e.className; }
+    if (!series.has(cle)) series.set(cle, []); series.get(cle).push(e); }
+  for (const [cle, g] of series) { if (g.length < 3) continue;
+    const rs = g.map(e => e.getBoundingClientRect()), H = rs.map(r => r.height), W = rs.map(r => r.width);
+    const ec = a => Math.max(...a) - Math.min(...a); const ax = ec(H) >= ec(W) ? 'height' : 'width';
+    const L = ax === 'height' ? H : W; if (ec(L) < 4) continue;
+    const vals = g.map(e => { let a = e.parentElement;  // l'ancêtre le plus proche qui a un nombre et ne contient qu'une barre de la série
+      for (let i = 0; i < 4 && a; i++, a = a.parentElement) { if (g.filter(x => a.contains(x)).length > 1) return null; const v = nb(a.textContent); if (v.length) return v[0]; }
+      return null; });
+    if (vals.filter(v => v !== null).length < 3) continue;
+    const faux = [];
+    for (let i = 0; i < g.length; i++) for (let j = 0; j < g.length; j++) {
+      if (vals[i] === null || vals[j] === null || !(vals[i] < vals[j])) continue;
+      if (L[i] > L[j] + 2) faux.push(`${vals[i]} → ${Math.round(L[i])} px, ${vals[j]} → ${Math.round(L[j])} px`); }
+    if (faux.length) out.ordre.push(`${cle.split(':')[1].split(' ')[0] || 'barre'} (${ax}) : ` + faux.slice(0, 2).join(' ; ')); }
+  // 10 : ligne « Total » (tr, li, div, dt/dd…) dont le nombre ≠ somme des lignes sœurs qui la précèdent
+  for (const e of document.querySelectorAll('tr, li, div, p, dl > div')) { if (!vis(e)) continue;
+    const t = (e.innerText || '').trim(); if (!/^\s*(sous-)?total(?![a-zà-ÿ])/i.test(t) || t.length > 120) continue;
+    if (/\b(dont|hors|arrondi|estim|moyenne)\b|\*/i.test(t)) continue;
+    const vt = nb(t); if (!vt.length) continue; const tot = vt[vt.length - 1];
+    const sœurs = []; let s = e.previousElementSibling;
+    while (s && s.tagName === e.tagName) { if (/^\s*(sous-)?total(?![a-zà-ÿ])/i.test(s.innerText || '')) break; const v = nb(s.innerText); if (v.length) sœurs.push(v[v.length - 1]); s = s.previousElementSibling; }
+    if (sœurs.length < 2) continue; const somme = sœurs.reduce((a, b) => a + b, 0);
+    if (Math.abs(somme - tot) > Math.max(1, 0.005 * Math.abs(tot))) out.total.push(`« ${t.replace(/\s+/g, ' ').slice(0, 50)} » : total ${tot}, somme des ${sœurs.length} lignes ${Math.round(somme * 100) / 100}`); }
+  return out; }"""
+
+
 def mesurer(page):
     from playwright.sync_api import sync_playwright
     res = {}
@@ -163,7 +205,7 @@ def mesurer(page):
             for L, H in ((390, 844), (1440, 900)):
                 pg = b.new_page(viewport={"width": L, "height": H}, device_scale_factor=1)
                 pg.goto(Path(page).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(600)
-                res[L] = pg.evaluate(JS, [L, sorted(KIT), list(OMBRES_KIT)])
+                res[L] = pg.evaluate(JS, [L, sorted(KIT), list(OMBRES_KIT)]); res[L].update(pg.evaluate(JS2))
                 pg.close()
         finally:
             b.close()
@@ -186,6 +228,8 @@ def main():
            "kit": ("Valeurs de kit par défaut (≥ 3)", "remplace par les valeurs de la direction choisie"),
            "barre": ("Barre de graphique ≠ sa valeur déclarée (longueur rendue ≠ %)", "la longueur rendue doit suivre la valeur : flex-shrink: 0, ou hauteur posée sur un conteneur sans libellé"),
            "coupe": ("Nombre ou unité coupés en fin de ligne", "espace insécable entre le nombre et son unité (U+00A0), ou nowrap"),
+           "ordre": ("Barres dans le désordre (plus longue pour une valeur plus petite)", "la longueur doit suivre la valeur affichée : vérifie l'échelle et la donnée de chaque barre"),
+           "total": ("Total ≠ somme des lignes affichées", "corrige le total, ou dis pourquoi il diffère (lignes masquées, arrondi)"),
            "meta": ("Métadonnées d'un site livré manquantes", "ajoute title, meta description, og:image et favicon")}
     alertes = {}
     for L, d in m.items():
@@ -201,7 +245,7 @@ def main():
     if not alertes:
         print("ALERTES : aucune"); return 0
     print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus")
-    for k in ("faux", "image", "marge", "filets", "kit", "barre", "coupe", "meta"):
+    for k in ("faux", "image", "marge", "filets", "kit", "barre", "ordre", "coupe", "total", "meta"):
         if k in alertes:
             v = list(dict.fromkeys(alertes[k]))
             print(f"- {LIB[k][0]} : {len(v)} : " + " ; ".join(v[:4]) + f" → {LIB[k][1]}")

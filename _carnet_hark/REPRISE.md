@@ -1,3 +1,6 @@
+## POINT 26/12 02h10 — détecteur : contrôles 9-10 en essai, 7-8 à trancher
+9 ordre des barres et 10 total ≠ somme écrits (essai), fixtures 4/4 ; corpus 40 pages : 0 alerte. 7 : 2 défauts réels, 0 faux positif ; 8 : B7 lot 1 + 3 pages à retours réels. Proposition : 7 et 8 par défaut. Page B7d : résultat scellé hors dépôt (/workspace/work/e7/hors-depot/detecteur-B7d-scelle.txt) jusqu'aux verdicts lot 2d. Junior tranche.
+
 ## POINT 26/12 01h45 — DG cible v0 (projet Hark séparé, zéro run)
 D64 : trois couches validées par Junior (carte/couches-v0.md) ; charpente/séquence : règle en couche 2, divergence en couche 3 ; mode simple = couches 1 + 2. DG cible v0 écrit : carte/dg-cible-v0.md (deux modes, déroulé en 8 étapes, budget de lecture, bancs qui décident). Prochaine action : Junior relit DG cible v0 ; bancs possibles : banc 8 (couche 2), verdict lot 2d (pistes), détecteur 7-8 sans run de modèle.
 

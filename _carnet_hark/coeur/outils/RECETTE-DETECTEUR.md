@@ -32,3 +32,12 @@ Lot 1 : A7 rien ; F7 barre (vol 87,4 / 93,7 / 100 % → 118 px tous) ; B7 barre 
 Faux positif corrigé pendant la recette : variable héritée par un enfant (F7 .line --p, barre réelle = .line i) ; on lit désormais la règle qui pose la longueur.
 Limites : barres SVG et barres sans % déclaré non contrôlées (A7, SVG, n'est pas vérifié par ce contrôle) ; seuil 10 % laisse passer un aplatissement plus faible.
 Décision à prendre par Junior : rester en essai, ou passer par défaut (alerte) ; jamais bloquant sans nouveau banc.
+
+## Contrôles 9 « ordre des barres » et 10 « total ≠ somme » (2026-12-26 02h05 WAT, Junior : « Vas y ») — EN ESSAI (--essai)
+Origine : anti-exemples des 4 tableaux de bord de Junior (25/12) : « barre à 0 % plus haute qu'à 6 % », « total différent de la somme sans explication ». Les deux autres (unité d'axe contraire, hausse contredite) restent au regard.
+- 9 ordre : série de ≥ 3 barres (même classe, sans texte, fond plein ; ou rect SVG d'un même parent) ; valeur = 1er nombre de l'ancêtre propre (≤ 4 niveaux, une seule barre de la série) ; alerte si une valeur plus petite a une barre plus longue de > 2 px. Couvre aussi les barres SVG et sans % déclaré, hors de portée du 7.
+- 10 total : ligne (tr, li, div, p) qui commence par « Total » ou « Sous-total », sans « dont / hors / arrondi / estim / moyenne / * » ; total = dernier nombre ; somme des lignes sœurs de même balise qui la précèdent (≥ 2) ; alerte si l'écart > max(1, 0,5 %).
+Fixtures : det-ordre-faux / det-ordre-propre, det-total-faux / det-total-propre : 4/4 ; fixtures 7 et 8 inchangées (4/4).
+Corpus : 40 pages de banc/ (planches exclues). 9 et 10 : 0 alerte (0 faux positif, 0 défaut réel trouvé ; 10 exercé sur des listes à ligne Total, ex. étape 3 Z). → restent en essai, faute de défaut réel dans le corpus.
+Lot 2 (pages jamais vues par 7-8) : A7, B7, F7, P7 : ni barre ni coupe. Page B7d : résultat scellé hors dépôt jusqu'aux verdicts de la planche lot 2d.
+Bilan 7 : 2 défauts réels (F7, B7 lot 1, confirmés par les juges), 0 faux positif sur 40 pages. Bilan 8 : B7 lot 1 (confirmé), plus 3 pages à retours réels non jugés défauts à l'époque (remesure-B étape 2, recette étape 6 ×2). Proposition de Hark : 7 et 8 par défaut (alerte, jamais bloquant). Junior tranche.

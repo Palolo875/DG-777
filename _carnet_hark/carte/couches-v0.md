@@ -4,7 +4,7 @@ Sources classées : V1.8 R2026-11-25k (164 fichiers, statuts de carte/inventaire
 ## Couche 1 — Contrôle (toujours, ≤ 2× ; D63)
 - DG v4 actif : outils/porte.py, detecteur.py, controle.py, carte/asserts.md (tests tirés du brief, D20), refs.py (alerte seulement), compteur.py + mesure.py + medianes.py (mesure du coût).
 - V1.8 : scripts/check_render.py (outil gardé), scripts/read_route.py (trace de lecture des routes), gouvernance/statuts.md (PASS / NON VÉRIFIÉ, à réduire à quelques lignes), produit/preuve-visuelle.md.
-- Réserve → candidats détecteur (alerte d'abord) : 1.4.11 contraste non textuel ; demi-pixels, padding asymétrique, zone cliquable < taille visible ; cibles ≥ 24 px ; anti-exemples tableaux de bord (barre 0 % > 6 %, total ≠ somme, unité d'axe contraire, hausse contredite) = contrôles 7–8 possibles.
+- Réserve → candidats détecteur (alerte d'abord) : 1.4.11 contraste non textuel ; demi-pixels, padding asymétrique, zone cliquable < taille visible ; cibles ≥ 24 px ; anti-exemples tableaux de bord (barre 0 % > 6 %, total ≠ somme, unité d'axe contraire, hausse contredite) = candidats 9 (ordre des barres) et 10 (total ≠ somme), écrits en essai le 26/12 ; 7 (barre ≠ valeur) et 8 (coupe) existent déjà en essai.
 - Essai (detecteur --essai) : faux gras/italique, image < 2×, filets partout, valeurs de kit.
 
 ## Couche 2 — Savoir (servi par tâche, sans style imposé)
