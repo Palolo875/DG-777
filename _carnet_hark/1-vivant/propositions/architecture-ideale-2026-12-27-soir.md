@@ -65,6 +65,14 @@ Alternatives : une seule direction (frontend-design) = moins cher, converge ; di
 Risque : 3 variantes cosmétiques du même parti. Garde-fou : un œil neuf doit nommer en une phrase l'idée de chaque esquisse ; deux phrases identiques = une esquisse à refaire.
 Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-juges, et nombre de réparations.
 
+### Pièce 3 — retouches de Junior (20h14), adoptées → FIGÉE
+- Mode simple : 3 concepts en texte, on garde celui que le fait du sujet porte le mieux (vérifiable par le test « fait visible »), on ne dessine que lui. Retiré : « le plus éloigné de la modale » (récompense l'étrange, et l'agent jugerait la distance).
+- Divergence : sur ≥ 2 des 7 dimensions, dont au moins une de structure (composition, hiérarchie ou parcours).
+- Garde-fou anti-cosmétique : phrases-idées différentes ET esquisses comparées en niveaux de gris, même contenu ; si elles se ressemblent, en refaire une.
+- Test (banc) : témoin = modèle seul avec 3 essais et le même choix par la personne ; plusieurs juges ; nombre de réparations.
+- Vocabulaire : témoignages, prix et chiffres supposés ne passent jamais par ILLUSTRATIVE : emplacement vide et visible.
+- La modale écrite en pièce 3 sert de liste de clichés déclarée d'avance pour le test de la pièce 2.
+
 ## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
 - Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
 - Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
@@ -79,4 +87,4 @@ Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-ju
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièce 3 proposée (20h05), en attente de l'avis de Junior ; ensuite pièce 4 (tribunal).
+Pièces 1 (à revalider avec D66), 2 et 3 figées ; prochaine : pièce 4 (tribunal).
