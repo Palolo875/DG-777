@@ -73,6 +73,14 @@ Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-ju
 - Vocabulaire : témoignages, prix et chiffres supposés ne passent jamais par ILLUSTRATIVE : emplacement vide et visible.
 - La modale écrite en pièce 3 sert de liste de clichés déclarée d'avance pour le test de la pièce 2.
 
+### Pièce 4 — Tribunal (proposé 20h18, retouches de Junior 20h21 adoptées → FIGÉE)
+1. Machine (porte, détecteur, asserts « script ») : bloquant non négociable, 3 tours au plus. Sortie : encore bloquant après 3 tours → livré avec ÉCHEC déclaré. Faux positif : seule la personne accorde une exception, notée, et le détecteur est corrigé.
+2. Œil neuf (autre agent, n'a pas construit) : reçoit captures couleur, gris, sans texte, le contrat et la liste de clichés, pas le raisonnement du constructeur ; répond d'abord « qu'enlèverais-tu ? » et « qu'est-ce qui est propre à ce sujet ? » ; rend AU PLUS 3 défauts localisés avec geste, « rien à signaler » explicitement permis ; ne note pas, ne compare pas.
+3. Machine repasse après les corrections de l'œil (une retouche de hiérarchie peut casser le mobile).
+4. Personne : choisit le parti, voit défaut et contre-version côte à côte et tranche ; absente → version du constructeur gardée, désaccord déclaré. Chaque demande comptée : choix ou réparation.
+Appui externe, écrit comme extrapolation : VAB (COLM 2026) porte sur art, photo, illustration, pas sur des interfaces ; meilleur et pire d'un lot : 26,5 % contre 68,9 % ; sur deux images : 47,3 % contre 87,1 % (chiffres vérifiés par Junior). Les VLM sont stables mais sans direction (étude 2026).
+Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas (deux foyers, hiérarchie plate, rythme cassé) + vrais défauts relevés par Junior, mêlées à des pages propres ; l'auto-critique reçoit les mêmes captures et la même consigne ; mesurer défauts trouvés et fausses alertes sur pages propres ; puis avant / après à l'aveugle : la page corrigée selon l'œil est-elle préférée ? Sinon l'œil sort.
+
 ## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
 - Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
 - Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
@@ -87,4 +95,4 @@ Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-ju
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièces 1 (à revalider avec D66), 2 et 3 figées ; prochaine : pièce 4 (tribunal).
+Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; prochaine : pièce 5 (finition).
