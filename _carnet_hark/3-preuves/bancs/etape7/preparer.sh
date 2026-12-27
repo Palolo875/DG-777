@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Banc 7 : prépare UN lot (A, F, B ; P seulement avec --p après la porte sur A). Aucun agent lancé ici.
-# Usage (racine du dépôt, branche carnet-hark) : bash _carnet_hark/banc/etape7/preparer.sh N [--p]   (N = 1, 2 ou 3)
+# Usage (racine du dépôt, branche carnet-hark) : bash _carnet_hark/3-preuves/bancs/etape7/preparer.sh N [--p]   (N = 1, 2 ou 3)
 set -euo pipefail
-RACINE=$(git rev-parse --show-toplevel); E7="$RACINE/_carnet_hark/banc/etape7"
+RACINE=$(git rev-parse --show-toplevel); E7="$RACINE/_carnet_hark/3-preuves/bancs/etape7"
 N=${1:?numéro de lot}; LOT=$(ls -d "$E7"/lot"$N"-* | head -1); W=/workspace/work/e7/l$N
 mkdir -p /workspace/work/e7/hors-depot   # clé aveugle et relevés : jamais dans le dépôt avant les verdicts
 traceur() {  # $1 = dossier de travail de l'agent ; trace.jsonl à côté
@@ -20,7 +20,7 @@ if [ "${2:-}" = "--p" ]; then
   cp "$W/a/dg-run/livrable/$FIC" "$P/$FIC"; cp "$LOT/donnees.md" "$P/"; traceur "$P"
   git -C "$RACINE" show origin/claude/chat-session-bfv0no:Design_Governance_V1_GITHUB_R2026-11-25k.zip > /tmp/e7v18.zip
   rm -rf /tmp/e7v18 && unzip -q /tmp/e7v18.zip -d /tmp/e7v18 && cp /tmp/e7v18/scripts/*.py "$P/outils/"
-  cp "$RACINE"/_carnet_hark/coeur/outils/{porte,mesure}.py "$P/outils/"
+  cp "$RACINE"/_carnet_hark/1-vivant/dg-v4/outils/{porte,mesure}.py "$P/outils/"
   echo "Prêt : P (lot $N) dans $P"; exit 0
 fi
 rm -rf "$W"; mkdir -p "$W"
@@ -29,7 +29,7 @@ for b in a f b; do mkdir -p "$W/$b/dg-run/livrable"; cp "$LOT/donnees.md" "$W/$b
 mkdir -p "$W/f/dg-run/.claude/skills/frontend-design"; cp "$E7"/bras-F/{SKILL.md,LICENSE.txt} "$W/f/dg-run/.claude/skills/frontend-design/"
 ( cd "$E7/bras-F" && sed -n 's/^\([0-9a-f]\{64\}\)  bras-F\//\1  /p' SOURCE.md | sha256sum -c --quiet ) || { echo "bras F modifié : ARRÊT"; exit 1; }
 # B : paquet DG v4 par le préparateur du palier 1 (mêmes garde-fous ; il copie detecteur.py depuis le 24/12)
-bash "$RACINE/_carnet_hark/banc/palier1/preparer.sh" "$W/b-prep" > "$W/preparer-b.log" 2>&1 || { tail -3 "$W/preparer-b.log"; echo "paquet DG : ARRÊT"; exit 1; }
+bash "$RACINE/_carnet_hark/3-preuves/bancs/palier1/preparer.sh" "$W/b-prep" > "$W/preparer-b.log" 2>&1 || { tail -3 "$W/preparer-b.log"; echo "paquet DG : ARRÊT"; exit 1; }
 mv "$W/b-prep/dg-run/.claude" "$W/b/dg-run/"; rm -rf "$W/b-prep"
 python3 "$W/b/dg-run/.claude/skills/dg/scripts/verif_mode_emploi.py" "$W/b/dg-run/.claude/skills/dg/scripts" >/dev/null || { echo "MODE-EMPLOI désynchronisé : ARRÊT"; exit 1; }
 # Garde-fous communs : aucun dossier ne voit le dépôt ni un run précédent ; consignes présentes

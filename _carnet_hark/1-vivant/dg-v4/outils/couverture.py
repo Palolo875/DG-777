@@ -5,9 +5,9 @@ chaque propriétaire est connu ; signale les NON TRIÉ ; liste les fiches prévu
 Code 0 = aucune ancre orpheline et aucun NON TRIÉ ; 1 = trou."""
 import re, sys
 from pathlib import Path
-R = Path(__file__).resolve().parents[2]
-idx = (R/'coeur/index.txt').read_text(encoding='utf-8')
-cov = (R/'carte/couverture-fiches.md').read_text(encoding='utf-8')
+R = Path(__file__).resolve().parents[3]
+idx = (R/'1-vivant/dg-v4/index.txt').read_text(encoding='utf-8')
+cov = (R/'2-sources/couverture-fiches.md').read_text(encoding='utf-8')
 FICHES = "brief direction charpente i3-studio sequence-sections donnees-micro typo etats-formulaire techniques media-image atelier-finition identite".split()
 AUTRES = {"cœur","porte","oeil.py","refs.py","outil V1.8","NON TRIÉ"}
 ancres=set()
@@ -37,7 +37,7 @@ trou=0
 def _fiche_ok(a):
     if '#' in a:
         f,sec=a.split('#',1)
-        q=R/'coeur/fiches'/f'{f}.md'
+        q=R/'1-vivant/dg-v4/fiches'/f'{f}.md'
         return q.exists() and re.search(r'^## '+re.escape(sec)+r'\s*$',q.read_text(encoding='utf-8'),re.M) is not None
     return a in FICHES
 orph=[a for a in sorted(ancres) if a not in tableA and not _fiche_ok(a) and not a.endswith('.py') and not a.startswith(('parcours ','scripts/','outils/'))]
@@ -50,7 +50,7 @@ for n,route in redir:
         r=r.strip()
         if r and not _fiche_ok(r): print('REDIRECTION CASSÉE :',n,'→',r); trou=1
 print(f'anciens codes redirigés : {len(redir)}')
-d=R/'coeur/fiches'
+d=R/'1-vivant/dg-v4/fiches'
 manq=[f for f in FICHES if not (d/f'{f}.md').exists()]
 print(f'ancres : {len(ancres)} ; couvertes : {len(ancres)-len(orph)} ; règles tracées : {sum(1 for s,_,_ in proprios if s=="B")}')
 print('fiches à écrire :',' '.join(manq) if manq else 'aucune')

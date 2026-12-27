@@ -1,0 +1,32 @@
+# Lire ici : où est quoi (tri du 27/12/2026, branche tri-depot)
+Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleure version de DG. Rien n'est supprimé : tout a été déplacé (git mv), l'historique suit (`git log --follow`).
+
+## 1-vivant/ : ce qu'on lit pour avancer
+- REPRISE.md (point de reprise), carnet.md, decisions.md (registre D1-D65)
+- ideal.md, couches-v0.md, dg-cible-v0.md (architecture)
+- asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md (future mémoire de goût)
+- dg-v4/ : l'ancien coeur/ (SKILL, 12 fiches, outils, 75 fixtures)
+
+## 2-sources/ : la matière où l'on puise
+- Design_Governance_V1_LOCAL_R2026-11-25k.zip (V1.8, copié depuis claude/livraison) et Design_Governance_V1_GITHUB_R2026-11-15k.zip (V1)
+- reserve-composition-finition.md (et dg-v4/reserve-v18.md), sources-junior/, recherche-2026.md
+- tri-v18.md, inventaire-v18.md, inventaire-reste-23-12.md, couverture-fiches.md, phrases-dxx.md
+- I3-studio, I9-apprendre, revue-convergence, discussion-pipeline-composition, recherche-da-polish, vercel-command
+
+## 3-preuves/ : ce qui a été mesuré
+- RESULTATS-bancs.md : un banc par ligne
+- bancs/ (l'ancien banc/), microtest/, jugement-aveugle/
+
+## 4-archives/ : fini, gardé
+- carte/ : coupes-*, test-agent-neuf-*, verif-*, relecture-129, plan-d62, propositions, écarts, anciens index, notes et audits
+- historique/ : journal-projet.md, archive/, sauvegarde-hark/ (contient des copies en double : dg_carnet/ = vieilles versions du carnet ; bancs-locaux-* = copies de bancs/etape4-6)
+
+## Le meilleur pour DG
+- Contrôle : dg-v4/outils/detecteur.py, porte.py, fixtures/ ; 1-vivant/asserts.md
+- Dans le zip V1.8 : parcours.py, references/recettes.md (25 recettes), principes.py + 6 PNG (exemples annotés)
+- dg-v4/reserve-v18.md, 1-vivant/corrections-junior.md, 2-sources/recherche-2026.md, 2-sources/sources-junior/
+- 3-preuves/RESULTATS-bancs.md
+
+## Chemins changés
+- coeur/ → 1-vivant/dg-v4/ ; banc/ → 3-preuves/bancs/ ; carte/ → éclaté (voir ci-dessus).
+- Les scripts (preparer.sh, couverture.py) ont été mis à jour. Les chemins cités dans les textes (REPRISE, carnet, décisions) gardent les anciens noms : lire avec la table ci-dessus.
