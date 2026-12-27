@@ -1,3 +1,11 @@
+## POINT 27/12 13h20 — tri du dépôt + sauvegarde (projet Hark « Inventaire du dépôt DG »)
+Dépôt trié en 4 tas (e77e79a, validé par Junior 13h14) : 1-vivant (ex-coeur/ → 1-vivant/dg-v4/), 2-sources (zip V1.8 LOCAL R2026-11-25k copié de claude/livraison), 3-preuves (ex-banc/ → 3-preuves/bancs/, RESULTATS-bancs.md), 4-archives. Index : _carnet_hark/00-LIRE-ICI.md. Les chemins cités plus bas dans ce fichier sont les ANCIENS : lire avec la table de 00-LIRE-ICI.
+Discussion d'architecture du jour : 1-vivant/propositions/architecture-2026-12-27.md + schéma (non tranchée, mise de côté).
+Mis de côté par Junior : banc 8, planche K/L/M (lot 2d), relecture de DG cible v0, schéma du 27/12.
+Hors dépôt (espace Hark) : detecteur-B7d-scelle.txt seul, volontairement non versé (scellé jusqu'au verdict lot 2d) ; cle-lot2d.txt perdue, reconstructible depuis 3-preuves/bancs/etape7/lot2-atelier/resultats-B7d/.
+Petite dette : couches-v0.md dit encore « 7–8 » pour les anti-exemples (lire 9-10).
+Pour reprendre : lire 00-LIRE-ICI.md, puis ce point, puis 1-vivant/decisions.md (D63-D65).
+
 ## POINT 26/12 02h15 — D65 : détecteur 7 et 8 par défaut, 9-10 en essai (délégué par Junior)
 
 ## POINT 26/12 02h10 — détecteur : contrôles 9-10 en essai, 7-8 à trancher
