@@ -12,7 +12,7 @@ Continuer le travail sur DG-777 (Design Governance) avec Junior, sur la branche 
 ## Compétences
 - `_system/github-cli` pour lire/pousser.
 ## Fils ouverts
-- Discussion « architecture idéale » pas à pas (27/12 soir), sauvegardée dans `_carnet_hark/1-vivant/propositions/architecture-ideale-2026-12-27-soir.md` (dernier commit 7dc2402). D66 : deux piliers égaux Gouvernance + Design. Pièces 2-5 figées avec les retouches de Junior ; pièce 1 à revalider avec D66 ; pièce 6 figée 21h15. Reste : pièce 1 avec D66, puis assemblage.
+- Discussion « architecture idéale » pas à pas (27/12 soir), sauvegardée dans `_carnet_hark/1-vivant/propositions/architecture-ideale-2026-12-27-soir.md` (dernier commit 7dc2402). D66 : deux piliers égaux Gouvernance + Design. Pièces 2-5 figées avec les retouches de Junior ; pièce 1 à revalider avec D66 ; pièce 6 figée 21h15. Constitution v0 poussée (e2f7794, tag sauvegarde-2026-12-27-nuit), en attente de Junior ; puis assemblage.
 - Format qui marche : je propose une pièce (ce que c'est, pourquoi, gains, alternatives, risque, test), Junior renvoie une critique, j'adopte/conteste, je fige et pousse.
 - Abandonné : modèle du goût de Junior (19h18). Erreurs corrigées : Sketch2Code surinterprété, Choubey 2026 mal cité, VAB = art/photo (extrapolation).
 - Jetons mensuels de l'utilisateur bas (~10 % le 27/12) : réponses sobres.

@@ -10,7 +10,7 @@ Vise le travail d'un bon studio avec des moyens limités : juste, fait pour ce s
 
 **Choisis un chemin et annonce-le, avec son coût d'après les mesures fournies, ou « non mesuré ».**
 
-- **Retouche** (tu modifies) : change le minimum, garde la direction, vérifie que rien d’autre ne casse.
+- **Retouche** (tu modifies) : change le minimum, garde la direction, vérifie que rien d’autre ne casse. Le niveau se tient sans élargir le changement.
 - **Simple** (tu crées) : pars du sujet, écris trois concepts en une phrase, dont la solution ordinaire. Construis celui qui sert le mieux le sujet et dis pourquoi, même si c’est l’ordinaire.
 - **Pistes** (la personne veut choisir) : montre trois premiers écrans de structures différentes, dont la solution ordinaire bien faite. Elle choisit.
 
