@@ -12,5 +12,7 @@ Continuer le travail sur DG-777 (Design Governance) avec Junior, sur la branche 
 ## Compétences
 - `_system/github-cli` pour lire/pousser.
 ## Fils ouverts
-- 27/12 soir : discussion d'architecture idéale pas à pas, hors du seul dépôt (Junior veut contestation, sources externes, innovation, pas seulement se plier aux bancs). Tranché 19h18 : pas le goût perso de Junior. Piste proposée : générer large, filtrer par la porte, pré-trier par un modèle de goût, choix humain 1/3 + commentaire, apprendre ; réutiliser les planches aveugles comme données de préférences.
-- Voir REPRISE.md (point 27/12 13h20) : rien de lancé, plusieurs chantiers mis de côté.
+- Discussion « architecture idéale » pas à pas (27/12 soir), sauvegardée dans `_carnet_hark/1-vivant/propositions/architecture-ideale-2026-12-27-soir.md` (dernier commit 7dc2402). D66 : deux piliers égaux Gouvernance + Design. Pièces 2-5 figées avec les retouches de Junior ; pièce 1 à revalider avec D66 ; pièce 6 figée 21h15. Reste : pièce 1 avec D66, puis assemblage.
+- Format qui marche : je propose une pièce (ce que c'est, pourquoi, gains, alternatives, risque, test), Junior renvoie une critique, j'adopte/conteste, je fige et pousse.
+- Abandonné : modèle du goût de Junior (19h18). Erreurs corrigées : Sketch2Code surinterprété, Choubey 2026 mal cité, VAB = art/photo (extrapolation).
+- Jetons mensuels de l'utilisateur bas (~10 % le 27/12) : réponses sobres.

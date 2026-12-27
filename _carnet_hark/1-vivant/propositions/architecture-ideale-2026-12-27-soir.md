@@ -113,4 +113,4 @@ Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; pièces 2 à 6 figées (21h15) ; reste : revalider la pièce 1 (constitution) avec D66, puis assembler l'architecture complète.
+Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; pièces 2 à 6 figées (21h15) ; pièce 1 réécrite avec D66 : 1-vivant/propositions/constitution-v0.md (1,4 Ko, 21h50), en attente de Junior (garder ou non « dès la première proposition » et « bon studio ») ; puis assembler l'architecture complète.
