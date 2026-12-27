@@ -1,10 +1,12 @@
-# Lire ici : où est quoi (tri du 27/12/2026, branche tri-depot)
+# Lire ici : où est quoi (tri du 27/12/2026)
+Pour reprendre : ce fichier, puis le premier POINT de 1-vivant/REPRISE.md, puis 1-vivant/decisions.md.
 Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleure version de DG. Rien n'est supprimé : tout a été déplacé (git mv), l'historique suit (`git log --follow`).
 
 ## 1-vivant/ : ce qu'on lit pour avancer
 - REPRISE.md (point de reprise), carnet.md, decisions.md (registre D1-D65)
 - ideal.md, couches-v0.md, dg-cible-v0.md (architecture)
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md (future mémoire de goût)
+- propositions/ : architecture du 27/12 (texte + schéma), non tranchée
 - dg-v4/ : l'ancien coeur/ (SKILL, 12 fiches, outils, 75 fixtures)
 
 ## 2-sources/ : la matière où l'on puise
