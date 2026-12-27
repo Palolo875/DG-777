@@ -81,6 +81,15 @@ Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-ju
 Appui externe, écrit comme extrapolation : VAB (COLM 2026) porte sur art, photo, illustration, pas sur des interfaces ; meilleur et pire d'un lot : 26,5 % contre 68,9 % ; sur deux images : 47,3 % contre 87,1 % (chiffres vérifiés par Junior). Les VLM sont stables mais sans direction (étude 2026).
 Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas (deux foyers, hiérarchie plate, rythme cassé) + vrais défauts relevés par Junior, mêlées à des pages propres ; l'auto-critique reçoit les mêmes captures et la même consigne ; mesurer défauts trouvés et fausses alertes sur pages propres ; puis avant / après à l'aveugle : la page corrigée selon l'œil est-elle préférée ? Sinon l'œil sort.
 
+### Pièce 5 — Finition (proposée 20h25, retouches de Junior 20h36 adoptées → FIGÉE)
+- Tour unique = choix de prudence et de coût, PAS appuyé sur Choubey 2026 (référence mal citée par Hark, voir plus haut).
+- Avant le tribunal (pas du polish) : états vide / erreur / chargement et mouvement réduit ; un état manquant est un défaut.
+- Détail signature : poussé au bout, jamais touché par la finition sauf pour l'intensifier. Test : on le retire et l'œil neuf nomme l'idée de la page ; s'il la retrouve encore, ce n'était pas la signature.
+- Survie de l'idée : l'œil neuf nomme l'idée avant et après finition, en gris ET en couleur.
+- Finition de métier par lots, au symptôme (recettes V1.8, signaux parcours.py), plus une courte passe systématique pour la micro-copie et l'optique (sans symptôme mesurable).
+- Un lot qui casse quelque chose est annulé ; « rien à retirer » et « aucun mouvement » sont permis. La machine repasse.
+- Test (banc) : avant / après à l'aveugle, plusieurs juges ; témoin = même page, même budget, seule consigne « améliore-la » ; et l'appariement page / atelier doit encore réussir.
+
 ## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
 - Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
 - Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
@@ -91,8 +100,8 @@ Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas
 ## Idées neuves à garder (non tranchées)
 - Les planches aveugles passées sont un jeu de données de préférences.
 - Protocole d'admission d'un signal (Choubey et al. 2026) : d'accord avec des juges, sensible à la cause, impossible à tricher, stable.
-- Divergence avant la boucle : les boucles de correction homogénéisent.
+- Divergence avant la boucle : choix de prudence. CORRIGÉ 20h36 (Junior) : Choubey et al. 2026 ne prouve pas que les boucles homogénéisent ; chez eux la boucle apporte l'essentiel du gain et la singularité ne baisse que légèrement (modèle 4B entraîné par RL, récompense de juges IA).
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; prochaine : pièce 5 (finition).
+Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; pièce 5 figée (20h36) ; prochaine : pièce 6 (jurisprudence).
