@@ -90,6 +90,15 @@ Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas
 - Un lot qui casse quelque chose est annulé ; « rien à retirer » et « aucun mouvement » sont permis. La machine repasse.
 - Test (banc) : avant / après à l'aveugle, plusieurs juges ; témoin = même page, même budget, seule consigne « améliore-la » ; et l'appariement page / atelier doit encore réussir.
 
+### Pièce 6 — Jurisprudence (proposée 20h58, retouches de Junior 21h15 adoptées → FIGÉE)
+- Hors run. Un cas = une demande de réparation (pas un choix), un défaut de l'œil neuf confirmé, ou un faux positif. Noté : brief, capture avant / après, la demande en mots, qui, catégorie (juste, métier, contexte, goût) ; l'agent propose la catégorie, la personne la confirme.
+- Promotion selon la catégorie : « juste » (prix inventé, bouton cassé), reproductible une fois → candidat aussitôt ; métier / contexte → au moins 3 cas, 2 briefs et 2 personnes ; goût → jamais promu (témoin de divergence pour la pièce 3).
+- Contrôle (mesurable) : écrit sur des cas connus, admis sur un cas caché + zéro faux positif sur le corpus de pages propres ; en alerte d'abord (comme 7-8, D65). Une fausse alerte → on corrige et reteste ; archivé seulement s'il recommence.
+- Exemple annoté (non mesurable) : entre seulement s'il améliore le rendu au banc ; appelé par le type de défaut que signale l'œil neuf.
+- Expiration : jamais pour les règles « juste » (rare mais grave) ; vise ce qui coûte de l'attention (prose, exemples) qui n'a servi à rien en 20 runs.
+- Les choix de la personne sont notés aussi (peu coûteux, vérité pour les bancs, permet de revenir sur l'abandon du modèle de goût) ; aucun juge prédictif de ses choix.
+- Test (rejeu, zéro run neuf) : corrections existantes séparées en deux : celles qui servent à écrire les règles, et des pages tenues à part pour les juger. Trop peu de cas → conclure « pas encore démontré », pas « ça n'apprend rien ».
+
 ## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
 - Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
 - Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
@@ -104,4 +113,4 @@ Test (banc) : pages existantes avec défauts plantés que la machine ne voit pas
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; pièce 5 figée (20h36) ; prochaine : pièce 6 (jurisprudence).
+Pièces 1 (à revalider avec D66), 2 et 3 figées ; pièce 4 figée (20h21) ; pièces 2 à 6 figées (21h15) ; reste : revalider la pièce 1 (constitution) avec D66, puis assembler l'architecture complète.
