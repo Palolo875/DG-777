@@ -1,0 +1,64 @@
+# Architecture idéale de DG — discussion du 27/12/2026 soir (projet Hark « Architecture DG »)
+Discussion pas à pas entre Junior et Hark, 19h05–20h00 WAT. Aucun run, aucune modification de DG (main, V1.8). Sources externes : 2-sources/sources-comparatif-2026-12-27.md.
+
+## Consignes de Junior pour cette discussion
+- 19h11 : ne pas se reposer seulement sur le dépôt ni sur les bancs ; être malin, rigoureux, contester, confronter aux ressources externes, innover. « On discute. »
+- 19h16 : relire la PROMESSE d'origine (carnet.md, 20/12 02h05), pas seulement D63.
+- 19h18 : DG ne doit PAS servir le goût personnel de Junior.
+- 19h41 : ne pas suivre la seule voie « gouvernance » en laissant le design ou le goût de côté ; ne pas être aveuglé par les bancs.
+- 19h44 : architecture à deux piliers égaux VALIDÉE (« Ça me va ») → D66.
+
+## Lecture de la promesse (carnet.md, 20/12 02h05)
+- D63 a retiré « dès la première proposition » et « niveau studio » : Hark juge que la cible a été baissée pour coller à des bancs ratés.
+- Critère déjà présent dans la promesse et peu utilisé : « sans tout corriger » = zéro demande de réparation (une demande de choix n'est pas une réparation).
+- « La personne » reste (pas le goût de Junior, 19h18).
+- Proposition de réécriture (non tranchée) : « … DG apprend de chacun de ses choix. Une règle qui ne se prouve pas sort. »
+
+## « Désirable » sans goût personnel (proposé, non tranché)
+1. Métier de consensus (ce sur quoi les bons designers s'accordent) : en partie mesurable.
+2. Justesse au contexte du brief (public, usage, lieu) : le « situé » de V1.8.
+3. Parti pris singulier : là où les goûts divergent légitimement (α = 0,25 entre designers, Peng et al. 2026) ; DG montre des pistes, la personne qui commande choisit.
+Conséquence pour les bancs : plusieurs juges, ne compter que leurs accords ; un désaccord relève de l'étage 3.
+
+## D66 — deux piliers à égalité (validé 19h44)
+- Gouvernance (le cadre) : vérité, preuve, coût annoncé, qui juge quoi ; le constructeur ne se juge jamais lui-même.
+- Design (le cœur) : méthode de studio — comprendre le sujet, références réelles, un concept, esquisses divergentes, critique de designer, détail signature, finition de métier.
+- Forme du savoir : des gestes (quoi faire, à quel moment) et des exemples annotés (avant / après, pourquoi), servis au moment où le geste compte ; jamais de la prose lue d'office. La méthode et les recettes de V1.8 sont la matière première du pilier design.
+- Correction de Hark : B7 a perdu peut-être parce que le savoir était mal servi (Design Theater), pas parce que le design est inutile ; frontend-design 91,9 contre 85,8 sans skill sur 5 briefs (Rams) ; critiques de designers → modèles meilleurs que GPT-5 (CHI 2026).
+
+## Les six pièces (ordre de discussion)
+1. Constitution (vue, à revalider avec D66)
+2. Comprendre le sujet + contrat de brief (révisée après critique, 19h58)
+3. Direction artistique : sujet → références → concepts → esquisses (PROCHAINE)
+4. Tribunal : machine + critique de designer (œil neuf) + la personne
+5. Finition : détail signature, métier
+6. Jurisprudence hors run : réparations → contrôles ou exemples annotés, protocole d'admission, clause d'expiration
+
+### Pièce 1 — Constitution (≤ 2 Ko, toujours lue)
+Promesse en 2 phrases ; 5 invariants (jamais faux ; dire prouvé / non ; jamais d'avis, chiffre ou client inventé ; le constructeur ne se déclare pas réussi ; mode et coût annoncés) ; déroulé en une ligne ; deux modes et leur prix. Avec D66 : elle porte aussi l'ambition de design (concept, singularité, détail signature).
+Alternatives : modèle seul (écarté : invente, se juge) ; persona frontend-design 9 Ko (meilleure rivale : emprunter sa liste des défauts IA comme contrôles) ; noyau compilé V1.8 33 Ko (écarté) ; liste de règles Vercel / Impeccable (à transformer en contrôles).
+Test : modèle seul contre modèle + constitution ; si elle dégrade le rendu à l'aveugle ou ne réduit pas les faits inventés, elle ne sert à rien.
+
+### Pièce 2 — Sujet + contrat (révisée)
+1. Fouille du sujet (matière, vocabulaire, lieu concret, objet de preuve, inventaire du plus au moins évident), chaque fait marqué fourni / sourcé / supposé (réutiliser OBSERVED / ILLUSTRATIVE de V1.8) ; un supposé n'est jamais publié comme vrai ; emplacements visibles pour prix, témoignages, chiffres absents.
+2. Contrat de 5 lignes (public, usage dominant, contexte, asserts, interdits) ; chaque assert classé script / œil / invérifiable (l'invérifiable sort NON VÉRIFIÉ).
+3. Une question au plus, sous forme de choix avec défaut, seulement si la réponse change le concept (Sketch2Code : 7 praticiens sur 8 préfèrent un agent qui questionne, mais les questions des agents y sont souvent inefficaces).
+4. Exigence : au moins un fait visible, qui change le design si on le retire ; l'œil neuf doit le pointer sur la capture.
+5. Lieu par le concret (langue, FCFA, WhatsApp, connexion), lui aussi marqué supposé ; pas de carte postale.
+Test : appariement de pages et de briefs sur 4 ateliers (hasard 1/24 pour un appariement complet), + préférence, + zéro cliché relevé par l'œil neuf.
+
+## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
+- Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
+- Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
+- Le marché converge vers « texte court + vérificateur » (Impeccable 63 règles + hook + CI ; Taste contrôle navigateur ; Vercel 100+ règles).
+- Ce que personne n'a : juge séparé du constructeur, choix humain structuré entre partis, apprentissage des réparations, coût mesuré contre le modèle seul.
+- Où DG est en retard : outillage (hook, CI), nombre de contrôles (10).
+
+## Idées neuves à garder (non tranchées)
+- Les planches aveugles passées sont un jeu de données de préférences.
+- Protocole d'admission d'un signal (Choubey et al. 2026) : d'accord avec des juges, sensible à la cause, impossible à tricher, stable.
+- Divergence avant la boucle : les boucles de correction homogénéisent.
+- Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
+
+## Reprendre ici
+Pièce 3 (direction artistique), même format : ce que c'est, pourquoi, apport, attendu, gains, alternatives, risque, test.
