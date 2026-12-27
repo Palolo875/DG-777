@@ -47,6 +47,24 @@ Test : modèle seul contre modèle + constitution ; si elle dégrade le rendu à
 5. Lieu par le concret (langue, FCFA, WhatsApp, connexion), lui aussi marqué supposé ; pas de carte postale.
 Test : appariement de pages et de briefs sur 4 ateliers (hasard 1/24 pour un appariement complet), + préférence, + zéro cliché relevé par l'œil neuf.
 
+
+### Pièce 2 — retouches de Junior (20h02), adoptées
+- Test d'appariement : masquer noms, logos et lieux ; 4 ateliers du même métier.
+- Œil neuf non complaisant : lui demander d'abord, sans la fiche, ce qui est propre à cet atelier ; ou lui présenter le vrai fait mêlé à deux faux.
+- Liste des clichés du métier écrite AVANT de générer.
+- Le test à 4 briefs va au banc (modèle seul en témoin), hors du déroulé ; le déroulé = points 1 à 4.
+- Vocabulaire : deux axes distincts. Provenance d'un fait (interne) : fourni / sourcé / supposé. Ce qu'affiche la page (V1.8, TRUTH/*) : OBSERVED ou ILLUSTRATIVE ; dans V1.8, ILLUSTRATIVE = fiction AFFICHÉE et dite visiblement (« données d'exemple »), glossaire l. 46, diriger l. 177. Règle : un supposé peut guider le design sans être affiché ; s'il est affiché, il est ILLUSTRATIVE et marqué visiblement, jamais OBSERVED ; seul un fourni ou un sourcé peut être OBSERVED.
+
+### Pièce 3 — Direction artistique (proposée 20h05, à discuter)
+1. Références : 2-3 travaux réels de haut niveau du genre, vus en image, qui fixent la barre (finition), jamais la composition (D2).
+2. Version modale écrite d'abord : ce que n'importe quelle IA ferait (prompt voisin), et sa liste de clichés.
+3. Concepts : 3 partis, chacun = une phrase-idée + le fait du sujet qui le porte + ce qu'il sacrifie ; divergents sur ≥ 2 des 7 dimensions (D46).
+4. Esquisses : premier écran brut de chaque parti (390 et 1440), pas une page finie.
+5. Choix : mode Pistes, la personne choisit sur planche ; mode simple, l'agent garde le parti le plus éloigné de la modale qui passe la porte, et le dit.
+Alternatives : une seule direction (frontend-design) = moins cher, converge ; direction tirée d'une bibliothèque (Taste) = singularité de catalogue ; 5 directions + 3 esquisses (V1.8) = complet mais lourd ; best-of-N avec juge IA (WebGen-Agent) = l'IA juge mal le beau.
+Risque : 3 variantes cosmétiques du même parti. Garde-fou : un œil neuf doit nommer en une phrase l'idée de chaque esquisse ; deux phrases identiques = une esquisse à refaire.
+Test (banc) : la piste choisie contre le premier rendu du modèle seul, multi-juges, et nombre de réparations.
+
 ## Comparatif (résumé ; chiffres et sources dans 2-sources/sources-comparatif-2026-12-27.md)
 - Lu d'office : V1.8 DIRECTION ≈ 138 k car. ; DG v4 7 Ko + fiches ; frontend-design ≈ 9 Ko ; Taste 4 683 mots (39 Mo au total) ; Impeccable 1 729 mots + références ; UI UX Pro Max 2 476 mots.
 - Rams (vendeur, scripts coupés, note le code pas le look, 2 briefs) : UI UX Pro Max 95, Impeccable 88,5, frontend-design 88,2, sans skill 87,2, Taste 81,3 ; hors pages plafonnées, tous entre 92,5 et 95.
@@ -61,4 +79,4 @@ Test : appariement de pages et de briefs sur 4 ateliers (hasard 1/24 pour un app
 - Mesurer la qualité par minute d'attention de la personne, pas seulement en × le modèle seul.
 
 ## Reprendre ici
-Pièce 3 (direction artistique), même format : ce que c'est, pourquoi, apport, attendu, gains, alternatives, risque, test.
+Pièce 3 proposée (20h05), en attente de l'avis de Junior ; ensuite pièce 4 (tribunal).

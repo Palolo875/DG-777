@@ -1,6 +1,6 @@
 ## POINT 27/12 20h05 — discussion « architecture idéale » (projet Hark « Architecture DG »), zéro run
 Tout est dans 1-vivant/propositions/architecture-ideale-2026-12-27-soir.md (consignes de Junior, lecture de la promesse, D66, pièces 1-2, comparatif, idées neuves). D66 ajoutée à decisions.md : deux piliers égaux, Gouvernance + Design ; DG ne sert pas le goût personnel de Junior. Sources externes : 2-sources/sources-comparatif-2026-12-27.md ; carte V1.8 de Junior : 2-sources/carte-DG-V1.8-R2026-11-25k.html.
-Prochaine action : pièce 3 (direction artistique), même format. Non tranchés : réécriture de la promesse, « désirable » en 3 étages, constitution à revalider avec D66.
+Pièce 2 figée avec les retouches de Junior (20h02). Pièce 3 proposée (20h05), avis de Junior attendu ; puis pièce 4 (tribunal). Non tranchés : réécriture de la promesse, « désirable » en 3 étages, constitution à revalider avec D66.
 
 ## POINT 27/12 13h20 — tri du dépôt + sauvegarde (projet Hark « Inventaire du dépôt DG »)
 Dépôt trié en 4 tas (e77e79a, validé par Junior 13h14) : 1-vivant (ex-coeur/ → 1-vivant/dg-v4/), 2-sources (zip V1.8 LOCAL R2026-11-25k copié de claude/livraison), 3-preuves (ex-banc/ → 3-preuves/bancs/, RESULTATS-bancs.md), 4-archives. Index : _carnet_hark/00-LIRE-ICI.md. Les chemins cités plus bas dans ce fichier sont les ANCIENS : lire avec la table de 00-LIRE-ICI.
