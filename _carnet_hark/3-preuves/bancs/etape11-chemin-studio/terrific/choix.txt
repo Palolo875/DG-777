@@ -1,0 +1,12 @@
+Choix de la personne (28/12, 14h49) : aucune piste telle quelle. Construire une page dans cet ordre :
+1. ouverture sur la récolte (l'image la plus forte de la matière) ;
+2. les cafés en paquet, avec leurs prix ;
+3. Melong et Babadjou côte à côte (l'idée de la piste B) ;
+4. les comptoirs et leur état ouvert / fermé à l'heure de Douala (l'idée de la piste C) ;
+5. les professionnels.
+
+Remarques sur les esquisses (ce qui ne va pas ; la solution est à toi) :
+- Le premier écran est trop chargé : il ne fait pas haut de gamme.
+- Le produit est absent : aucune esquisse ne montre un paquet de café.
+- Le rouge et la police « machine à écrire » sont trop présents.
+Les polices sont ton choix ; écris dans journal.md la raison de chacune, liée au sujet.

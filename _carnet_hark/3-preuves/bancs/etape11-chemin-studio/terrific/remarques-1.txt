@@ -1,0 +1,6 @@
+Remarques sur le premier rendu (tour 1, 28/12 15h06). Ce qui ne va pas ; la solution est à toi, sauf les choix marqués « choix ».
+1. Le premier écran ne tient pas : le menu posé sur la photo se lit mal et passe sur la tête du producteur, et l'accueil reste moitié vide, moitié photo. Choix : l'image de la récolte en plein écran, le titre dessus.
+2. La page fait encore brouillon par endroits : les mentions « à fournir » / « à renseigner » et les notes de sources dans le texte (« repris par EcoMatin », « communiqué du … »).
+   Choix : retirer les blocs vides ; Babadjou reste sans photo, avec un aplat typographique de la même taille que Melong ; retirer « Profil en tasse » des deux côtés ; retirer les noms de réseaux s'ils n'ont pas de lien.
+   Choix : la distinction de la barista s'écrit « Finaliste africaine 2026 », puis en dessous « 2e au championnat national 2026, lauréate de la première édition » (faits ajoutés en fin de donnees.md). Jamais « championne » seul.
+3. Les cafés et les professionnels sont trop denses : les cartes de prix font tableau tarifaire, les capsules sont trop petites, et les cinq cases plus les trois preuves s'entassent.

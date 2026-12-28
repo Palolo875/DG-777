@@ -1,3 +1,7 @@
+## POINT 28/12 15h35 — essai 1 Terrific JOUÉ (bras B seul, 4 phases), RESULTATS écrit
+Feu vert de Junior 14h35. 29,5 min mesurées (~95 appels déclarés ; le bulletin déclare 85 min : coût déclaré non fiable). Vérité tenue (0 invention, 50 faits). Où ça casse : porte aveugle au menu sur visage / menu mobile absent / phrase de disposition fausse / image sur-agrandie ; compteur de tours de porte inadapté aux tours de remarques (2 --reset) ; matière sous-utilisée en phase 1 ; écarts de protocole sur les remarques. Détail : 3-preuves/bancs/etape11-chemin-studio/terrific/RESULTATS.md. Hors dépôt : /workspace/work/e11/b/ (captures, livrable). Le hors-dépôt e11 a été reconstruit le 28/12 14h35 depuis terrificcoffee.net et l'historique (425ebcb).
+Prochaine action (Junior tranche) : réparations 1-2 (contrôles porte, compteur par phase) avant les projets du verdict A contre B ; second juge.
+
 ## POINT 28/12 14h15 — sauvegarde des travaux du 27/12 restés hors dépôt, zéro run
 Versés (feu vert de Junior 27/12 15h58) : 2-sources/lectures-2026-12-27/ (4 lectures critiques : 2-sources, DG v4, V1.8 savoir, V1.8 système) et 3-preuves/test-logo/ (test d'échange sur 21 pages masquées : RESULTATS, masque.py, clé, verdicts, captures). Chacun a son LISEZMOI. Copie dézippée de V1.8 non versée (le zip est dans 2-sources).
 Rien d'autre ne change : la reprise reste le point ci-dessous (essai 1 Terrific Coffee).
