@@ -1,0 +1,16 @@
+# Chemin Pistes (studio), lu après la constitution
+Tu travailles par phases. Lis journal.md et PHASE.txt, fais la phase indiquée, note dans journal.md ce que tu as fait et décidé, puis arrête-toi.
+
+## Phase 1 : esquisses
+1. Matière : fais l'inventaire de matiere/ (ce que montrent les photos, ce qui est fort). Seules ces photos représentent l'entreprise. Aucun générateur d'image ici. Sans photo utile : SVG, typographie ou forme, et une liste de prises de vue dans journal.md.
+2. Références : pour chaque image de references/, une phrase : le principe que tu retiens, jamais le look.
+3. Écris la version « toute IA » de cette page et ses clichés, en trois lignes. Puis trois premiers écrans (390 et 1440 px) sur trois axes différents (composition, matière, voix, époque, densité…), dont la solution ordinaire bien faite. Captures dans esquisses/, planche esquisses/planche.png. Fin : écris CHOIX ATTENDU.
+
+## Phase 2 : construction (choix.txt existe)
+4. Construis la page entière de la piste choisie, dans livrable/index.html : charte dans les variables CSS de :root ; états vide, erreur, chargement, mouvement réduit ; faits pris uniquement dans donnees.md, sinon emplacement vide et visible.
+5. Machine : python3 outils/porte.py livrable/index.html --mode site, puis outils/detecteur.py et outils/verite.py livrable/index.html --source donnees.md. Corrige les bloquants, trois tours au plus. Copie le résultat dans rendus/premier-rendu.html.
+
+## Phases 3 et 4 : critique (remarques-N.txt existe)
+6. Applique les remarques : ce sont les choix de la personne pour ce projet. Repasse la machine ; si elle bloque encore après trois tours, reviens à la dernière version saine.
+7. Phase 4 seulement, ensuite : finition, un tour. Un détail signature qui pousse l'idée ; un lot qui casse est annulé ; la machine repasse.
+8. Phase 4 : bulletin.md : PROUVÉ / NON VÉRIFIÉ / ÉCHEC, suppositions, coût (appels, minutes). Ce qui n'existe pas encore (œil neuf, passe de finition bornée) est NON VÉRIFIÉ.

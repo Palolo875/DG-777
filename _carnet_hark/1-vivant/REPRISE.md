@@ -1,3 +1,8 @@
+## POINT 28/12 11h40 — étape 11 (chemin studio) préparée à sec, D69, zéro run
+3-preuves/bancs/etape11-chemin-studio/ : PROTOCOLE.md, consigne-pistes.md (2 035 o), consigne-temoin-A.md, preparer.sh, verifier-phase.sh (essai à sec du preparer réussi). D69 : essai 1 = réparation, bras B seul ; verdict sur ≥ 3 projets A contre B, même déroulé pour A, aveugle avec une personne qui n'a rien vu.
+Quota (billing 11h17) : journalier 72 % (remise 29/12 03h32), mensuel 14 % (remise 28/01/2027) → runs à partir du 29/12.
+En attente de Junior : choix de l'entreprise (Douala, bonnes photos publiques) ; second juge pour les projets du verdict ; feu vert du run.
+
 ## POINT 28/12 11h30 — portee.py versé (D68), recette réussie, zéro run
 1-vivant/dg-v4/outils/portee.py + test_portee.py + 3 fixtures + RECETTE-PORTEE.md. Hors zone non déclaré = bloquant, déclaré = alerte. Étape 10 : L1 A et L2 A propres ; L2 C : 19 changements hors zone, 15 reliés au bulletin, 4 décrits en mots seulement (footer) → bloquants. À ajouter au mini-contrat de Retouche (proposition) : déclarer chaque changement hors zone avec son sélecteur ou sa valeur.
 Suite fixée : 3) un seul essai du chemin studio sur une vraie entreprise avec photos.
