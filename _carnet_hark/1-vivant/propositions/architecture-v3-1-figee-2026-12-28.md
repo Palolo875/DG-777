@@ -9,7 +9,7 @@ Cible élargie (Junior 10h09) : rendus de haut niveau (DA, créativité, polish,
 2. **Nouvelle étape « Matière + références » (S, P).** Photos fournies → au centre de l'idée. Absentes → matière honnête (SVG sur mesure, typo, image générée **marquée**) et liste de prises de vue livrée au client. 3 à 5 références montrées, choisies pour le sujet (bibliothèque : `2-sources/references/`).
 3. **Direction (S, P).** P : 3 premiers écrans **rendus** sur 3 axes différents, dont la solution ordinaire bien faite ; la personne choisit sur rendu.
 4. **Construction.** Contrat de style tenu dans les variables CSS de la page, sans fichier de plus. À tester avec et sans ; il mesure la cohérence, pas le fini.
-5. **Tribunal : machine renforcée.** + **contrôle de vérité** : chaque prix, chiffre, nom ou avis affiché est retrouvé dans le brief ou une source, jamais dans un fichier écrit par l'agent ; une affirmation reformulée reste NON VÉRIFIÉ. + **contrôle de portée** en Retouche (avant / après). `verite.py` versé le 28/12 (dg-v4/outils, recette RÉUSSIE, voir RECETTE-VERITE.md) ; portée à écrire.
+5. **Tribunal : machine renforcée.** + **contrôle de vérité** : chaque prix, chiffre, nom ou avis affiché est retrouvé dans le brief ou une source, jamais dans un fichier écrit par l'agent ; une affirmation reformulée reste NON VÉRIFIÉ. + **contrôle de portée** en Retouche (avant / après). `verite.py` versé le 28/12 (dg-v4/outils, recette RÉUSSIE, voir RECETTE-VERITE.md) ; `portee.py` versé le 28/12 (recette RÉUSSIE, voir RECETTE-PORTEE.md).
 6. **Nouvelle étape « Critique de DA », 2 tours (P).** La personne qui commande dit ce qui est faible, tiède ou de trop : ce sont des choix, pas des réparations. **La machine repasse après chaque tour ; on garde la dernière version saine.** **Sans personne : les tours sont sautés et le goût est déclaré NON VÉRIFIÉ** ; l'œil neuf ne joue pas le directeur artistique.
 7. **Finition (S, P).** Savoir tiré au symptôme + une courte passe bornée (liste fixe) pour les défauts sans symptôme.
 8. **Repli.** La machine bloque au contrôle final → retour à la **dernière version saine vue par la machine** ; bloque encore → ÉCHEC déclaré.
@@ -24,5 +24,6 @@ Cible élargie (Junior 10h09) : rendus de haut niveau (DA, créativité, polish,
 ## Ce qui existe / ce qui reste à écrire
 - Existe : porte.py, detecteur.py, asserts, compteur ; constitution v1.2 ; 2-sources/references (9) et v18-plafond.
 - Versé : verite.py brouillon 2 (valeur liée à son unité), recette test_verite.py.
-- À écrire : contrôle de portée ; œil neuf ; liste des déclencheurs du savoir servi ; passe bornée de finition ; fiches de référence.
+- Versé : portee.py brouillon 1, recette test_portee.py.
+- À écrire : œil neuf ; liste des déclencheurs du savoir servi ; passe bornée de finition ; fiches de référence.
 - À tester : contrat de style (variables CSS, avec / sans) ; ambition dans la constitution (ablation).

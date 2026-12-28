@@ -1,3 +1,7 @@
+## POINT 28/12 11h30 — portee.py versé (D68), recette réussie, zéro run
+1-vivant/dg-v4/outils/portee.py + test_portee.py + 3 fixtures + RECETTE-PORTEE.md. Hors zone non déclaré = bloquant, déclaré = alerte. Étape 10 : L1 A et L2 A propres ; L2 C : 19 changements hors zone, 15 reliés au bulletin, 4 décrits en mots seulement (footer) → bloquants. À ajouter au mini-contrat de Retouche (proposition) : déclarer chaque changement hors zone avec son sélecteur ou sa valeur.
+Suite fixée : 3) un seul essai du chemin studio sur une vraie entreprise avec photos.
+
 ## POINT 28/12 11h05 — verite.py versé (D68), recette réussie, zéro run
 1-vivant/dg-v4/outils/verite.py (brouillon 2 : valeur liée à son unité) + test_verite.py + fixtures/verite-piege-l2.html + RECETTE-VERITE.md. Piège : 8 bloquants sur 10 inventions, les 2 autres (citation, nom) en NON VÉRIFIÉ ; 0 faux bloquant sur 6 pages réelles.
 Suite fixée avec Junior (une chose à la fois) : 2) contrôle de portée en retouche ; 3) un seul essai du chemin studio sur une vraie entreprise avec photos.
