@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.5, 2026-12-24 (D62 : focus 2.4.11 bloquant ; barre fixe exemptée seulement si opaque : dégradé opaque, opacité × alpha) ; 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés en alertes ; 320 px sur contenu réel en bloquant ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
+"""Porte de fin du cœur DG amélioré (D10, D30, D33, D34). Brouillon 5.6, 2026-12-28 (essai 11 : --etape, menu absent, image agrandie, menu sur photo ; RECETTE-PORTE-ESSAI11.md) ; 5.5, 2026-12-24 (D62 : focus 2.4.11 bloquant ; barre fixe exemptée seulement si opaque : dégradé opaque, opacité × alpha) ; 5.4, 2026-12-22 (résilience D10 : texte doublé, assets retirés en alertes ; 320 px sur contenu réel en bloquant ; portée HON-07 ; rayons emboîtés ; tailles/couleurs au premier écran par mesure.py ; milliers D20/D32, unités et exclusions de Junior ; gabarit et typo fine de V1.8 branchés ; collisions texte-contrôle).
 
 Appelle check_render.py de V1.8 sans le modifier, puis trie :
   BLOQUANTS = cassé mécanique : tout RETURN de check_render (contraste, test littéral, JS, structure...) ;
@@ -178,6 +178,40 @@ JS_COLLISION = r"""() => {
   return res; }"""
 
 
+# Essai 1 Terrific (28/12) : trois défauts vus par Junior, pas par la porte.
+JS_ESSAI11 = r"""() => {
+  const vw = innerWidth, vh = innerHeight, out = {liens: 0, bascule: false, agrandies: [], nav_photo: []};
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.right > 0 && r.left < vw; };
+  const navs = [...document.querySelectorAll('header nav, nav, [role=navigation]')];
+  const liens = new Set();
+  navs.forEach(n => n.querySelectorAll('a[href]').forEach(a => { if (vis(a) && a.getBoundingClientRect().top < vh) liens.add(a); }));
+  out.liens = liens.size;
+  const zone = [...document.querySelectorAll('header, nav, [role=navigation], [role=banner]')];
+  out.bascule = zone.some(z => [...z.querySelectorAll('button, summary, [aria-expanded], [aria-controls], label[for]')].some(vis))
+             || [...document.querySelectorAll('button[aria-expanded], [aria-controls]')].some(b => vis(b) && b.getBoundingClientRect().top < 120);
+  const ecran = vw * vh;
+  document.querySelectorAll('img').forEach(im => {
+    if (!im.complete || !im.naturalWidth || !vis(im) || /blur\(/.test(getComputedStyle(im).filter)) return;  // fond flouté exprès : exclu
+    const r = im.getBoundingClientRect(), s = getComputedStyle(im), fx = r.width / im.naturalWidth, fy = r.height / im.naturalHeight;
+    const k = s.objectFit === 'cover' ? Math.max(fx, fy) : s.objectFit === 'contain' || s.objectFit === 'scale-down' ? Math.min(fx, fy) : Math.max(fx, fy);
+    const aire = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh * 3) - Math.max(r.top, 0));
+    if (k > 1.25) out.agrandies.push({src: (im.getAttribute('src') || '').split('/').pop().slice(0, 40), k: +k.toFixed(2),
+      grande: aire >= 0.25 * ecran, nat: im.naturalWidth + '×' + im.naturalHeight, rendu: Math.round(r.width) + '×' + Math.round(r.height)});
+  });
+  const transparent = e => { for (let x = e; x && x !== document.documentElement; x = x.parentElement) {
+      const s = getComputedStyle(x); if (s.backgroundImage !== 'none') return false;
+      const m = s.backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.6)) return false;
+      if (s.backdropFilter && s.backdropFilter !== 'none') return false; }
+    return true; };
+  const photos = [...document.querySelectorAll('img')].filter(i => vis(i) && !/blur\(/.test(getComputedStyle(i).filter) && i.getBoundingClientRect().width * i.getBoundingClientRect().height > 0.15 * ecran);
+  liens.forEach(a => { const r = a.getBoundingClientRect(); if (r.top > vh) return;
+    if (photos.some(i => { const q = i.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; }))
+      out.nav_photo.push((a.textContent || '').trim().slice(0, 24) + (transparent(a) ? ' (sans fond)' : ' (pastille)')); });
+  return out;
+}"""
+
+
 def teinte_oklch(hexa):
     """Angle de teinte OKLCH (degrés) d'une couleur #rrggbb (OKLab, Björn Ottosson 2020)."""
     import math
@@ -312,6 +346,11 @@ def mesurer(page, largeurs):
                     par_largeur[L]["qualite"] = q
                 except Exception as exc:
                     par_largeur[L]["qualite"] = {"erreur": type(exc).__name__}
+                try:  # essai 11 : menu, images agrandies, menu posé sur une photo (scroll 0)
+                    pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(150)
+                    par_largeur[L]["essai11"] = pg.evaluate(JS_ESSAI11)
+                except Exception:
+                    pass  # absence → NON VÉRIFIÉ dans main()
                 try:  # D62 étape 2 : focus non masqué (2.4.11)
                     t2 = time.perf_counter(); par_largeur[L]["focus"] = focus_masque(pg)
                     par_largeur[L]["ms_focus"] = round((time.perf_counter() - t2) * 1000)
@@ -369,6 +408,7 @@ def main():
     ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", str(ici) if (ici / "check_render.py").exists() else "/tmp/v18/scripts"))
     ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
     ap.add_argument("--reset", action="store_true", help="remet le compteur de tours à zéro pour cette page")
+    ap.add_argument("--etape", help="étape du travail (ex. construction, remarques-1) : 3 tours par page ET par étape ; un nouveau tour de remarques est une nouvelle étape, jamais un --reset")
     a = ap.parse_args()
 
     global PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES
@@ -377,7 +417,8 @@ def main():
         PLAFOND_TAILLES, PLAFOND_COULEURS = v[0], v[1]
         PLAFOND_AXES = v[2] if len(v) > 2 else None
     page = Path(a.page).resolve()
-    compteur = page.parent / f".porte-{page.stem}.json"
+    etiq = "".join(c for c in (a.etape or "") if c.isalnum() or c in "-_")[:40]
+    compteur = page.parent / (f".porte-{page.stem}-{etiq}.json" if etiq else f".porte-{page.stem}.json")
     if a.reset and compteur.exists():
         compteur.unlink()
     deja = json.loads(compteur.read_text())["tour"] if compteur.exists() else 0
@@ -573,7 +614,31 @@ def main():
         marques = sorted(k for k, r in roles_vus.items() if "marque" in r)
         alertes.append(f"{len(teintes)} teintes déclarées marque (une seule par page, D48) : {', '.join(marques[:5])}")
 
-    print(f"PORTE {page.name} · mode {a.mode} · {', '.join(map(str, largeurs))} px · tour {tour}/3")
+    # essai 11 (28/12) : menu présent à chaque largeur (site), image agrandie, menu posé sur une photo sans fond
+    e11 = {L: d.get("essai11") for L, d in m.items()}
+    if m and any(v is None for v in e11.values()):
+        non_verifie.append("menu, images agrandies (essai 11) à " + ", ".join(f"{L} px" for L, v in e11.items() if v is None))
+    vus_e = {L: v for L, v in e11.items() if v}
+    if a.mode == "site" and vus_e and max(v["liens"] for v in vus_e.values()) >= 2:
+        for L, v in sorted(vus_e.items()):
+            if v["liens"] < 2 and not v["bascule"]:
+                bloquants.append({"check": "Menu absent (essai 11)", "detail": f"{L} px : {v['liens']} lien de navigation visible au premier écran et aucun bouton pour l'ouvrir, alors qu'une autre largeur en montre {max(x['liens'] for x in vus_e.values())}"})
+    ag = {}
+    for L, v in vus_e.items():
+        for x in v["agrandies"]:
+            k = (x["src"], x["grande"] and x["k"] > 1.6)
+            ag.setdefault(k, f"{x['src']} ×{x['k']} à {L} px ({x['nat']} → {x['rendu']})")
+    fortes = [s for (src, f), s in ag.items() if f]
+    faibles = [s for (src, f), s in ag.items() if not f and not any(src == s2 for (s2, f2) in ag if f2)]
+    if fortes:
+        bloquants.append({"check": "Image agrandie au-delà de sa taille (floue, essai 11)", "detail": " ; ".join(fortes[:3]) + " → image source plus grande, ou cadre plus petit"})
+    if faibles:
+        alertes.append("IMAGE AGRANDIE (> ×1,25, essai 11) : " + " ; ".join(faibles[:3]))
+    nph = sorted({f"{L} px : {x}" for L, v in vus_e.items() for x in v["nav_photo"]})
+    if nph:
+        alertes.append(f"MENU POSÉ SUR UNE PHOTO (essai 11) : {len(nph)} lien(s), ex. " + " ; ".join(nph[:3]) + " → vérifier à l'œil qu'il ne couvre ni visage ni sujet ; sinon barre pleine largeur ou voile")
+
+    print(f"PORTE {page.name} · mode {a.mode} · {', '.join(map(str, largeurs))} px · tour {tour}/3" + (f" · étape {etiq}" if etiq else ""))
     print(f"BLOQUANTS ({len(bloquants)})" + ("" if bloquants else " : aucun"))
     for c in bloquants:
         print(f"- {c['check']} : {c['detail'][:300]}")

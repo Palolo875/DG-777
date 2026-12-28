@@ -8,7 +8,7 @@ Tu travailles par phases. Lis journal.md et PHASE.txt, fais la phase indiquée, 
 
 ## Phase 2 : construction (choix.txt existe)
 4. Construis la page entière de la piste choisie, dans livrable/index.html : charte dans les variables CSS de :root ; états vide, erreur, chargement, mouvement réduit ; faits pris uniquement dans donnees.md, sinon emplacement vide et visible.
-5. Machine : python3 outils/porte.py livrable/index.html --mode site, puis outils/detecteur.py et outils/verite.py livrable/index.html --source donnees.md. Corrige les bloquants, trois tours au plus. Copie le résultat dans rendus/premier-rendu.html.
+5. Machine : python3 outils/porte.py livrable/index.html --mode site --etape phase-N (N = PHASE.txt ; jamais --reset), puis outils/detecteur.py et outils/verite.py livrable/index.html --source donnees.md. Corrige les bloquants, trois tours au plus. Copie le résultat dans rendus/premier-rendu.html.
 
 ## Phases 3 et 4 : critique (remarques-N.txt existe)
 6. Applique les remarques : ce sont les choix de la personne pour ce projet. Repasse la machine ; si elle bloque encore après trois tours, reviens à la dernière version saine.
