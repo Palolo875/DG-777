@@ -7,7 +7,7 @@ import re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[3]
 idx = (R/'1-vivant/dg-v4/index.txt').read_text(encoding='utf-8')
-cov = (R/'2-sources/couverture-fiches.md').read_text(encoding='utf-8')
+cov = (R/'4-archives/v4/couverture-fiches.md').read_text(encoding='utf-8')
 FICHES = "brief direction charpente i3-studio sequence-sections donnees-micro typo etats-formulaire techniques media-image atelier-finition identite".split()
 AUTRES = {"cœur","porte","oeil.py","refs.py","outil V1.8","NON TRIÉ"}
 ancres=set()

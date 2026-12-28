@@ -1,4 +1,4 @@
-# Lire ici : où est quoi (tri du 27/12/2026)
+# Lire ici : où est quoi (tri du 27/12/2026, retri du 28/12/2026)
 Pour reprendre : ce fichier, puis le premier POINT de 1-vivant/REPRISE.md, puis 1-vivant/decisions.md.
 Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleure version de DG. Rien n'est supprimé : tout a été déplacé (git mv), l'historique suit (`git log --follow`).
 
@@ -12,7 +12,9 @@ Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleur
 ## 2-sources/ : la matière où l'on puise
 - Design_Governance_V1_LOCAL_R2026-11-25k.zip (V1.8, copié depuis claude/livraison) et Design_Governance_V1_GITHUB_R2026-11-15k.zip (V1)
 - reserve-composition-finition.md (et dg-v4/reserve-v18.md), sources-junior/, recherche-2026.md
-- tri-v18.md, inventaire-v18.md, inventaire-reste-23-12.md, couverture-fiches.md, phrases-dxx.md
+- tri-v18.md, inventaire-v18.md, inventaire-reste-23-12.md
+- references/ (9 références de Junior, 28/12, avec lecture) ; v18-plafond/ (extrait V1.8 : recettes, principes PNG, images-et-sources, formes, finition)
+- notes-integrite.md, contre-verification-2026-12-23.md, audit-sources-2026-12-23.md (remontés des archives le 28/12)
 - I3-studio, I9-apprendre, revue-convergence, discussion-pipeline-composition, recherche-da-polish, vercel-command
 
 ## 3-preuves/ : ce qui a été mesuré
@@ -21,7 +23,7 @@ Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleur
 
 ## 4-archives/ : fini, gardé
 - carte/ : coupes-*, test-agent-neuf-*, verif-*, relecture-129, plan-d62, propositions, écarts, anciens index, notes et audits
-- historique/ : journal-projet.md, archive/, sauvegarde-hark/ (contient des copies en double : dg_carnet/ = vieilles versions du carnet ; bancs-locaux-* = copies de bancs/etape4-6)
+- historique/ : journal-projet.md, archive/, sauvegarde-hark/ (PAS un doublon : 47 fichiers sur 85 sont uniques, dont les prompts A4 et A5 ; ne rien retirer) ; v4/ : phrases-dxx.md, couverture-fiches.md (28/12)
 
 ## Le meilleur pour DG
 - Contrôle : dg-v4/outils/detecteur.py, porte.py, fixtures/ ; 1-vivant/asserts.md

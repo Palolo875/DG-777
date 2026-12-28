@@ -1,6 +1,6 @@
 # Proposition : retri de 2-sources et 4-archives selon l'architecture du 27/12 (Hark, 27/12/2026 23h58)
 
-Statut : PROPOSITION, rien n'est déplacé. Junior (23h58) : « Écris et pousse ta proposition mais ne modifie pas encore. »
+Statut : APPLIQUÉE le 28/12/2026 (feu vert de Junior 10h27), avec corrections : I3-studio reste en 2-sources ; section 3 REFUSÉE (voir plus bas) ; ajouts 2-sources/references/ et 2-sources/v18-plafond/. Tag de retour : avant-retri-2026-12-28. Ancien statut : PROPOSITION, rien n'est déplacé. Junior (23h58) : « Écris et pousse ta proposition mais ne modifie pas encore. »
 Base lue : carnet-hark 54fa625. Critère du tri d'origine (Junior 27/12 13h06) : utile pour bâtir la meilleure version de DG. Constat : le tri d'origine suit encore DG v4 ; l'architecture du soir (D66, pièces 1 à 6) déplace ce qui est utile.
 
 ## 1. Monter de 4-archives vers 2-sources
@@ -30,3 +30,7 @@ Restent en 2-sources (avis : bien placés) : les deux zips V1.8 et V1, carte-DG-
 
 ## 5. Après accord
 1. Tag de retour. 2. `git mv` des sections 1 et 2 (historique suivi). 3. Chemins des scripts (couverture.py, preparer.sh) vérifiés. 4. Section 3 seulement sur accord séparé. 5. 00-LIRE-ICI.md et REPRISE mis à jour.
+
+## Correction du 28/12/2026 (Hark)
+La section 3 était fausse : sauvegarde-hark/ n'est pas un doublon. Comparaison md5 : 38 fichiers sur 85 seulement se retrouvent à l'identique dans 3-preuves. Uniques : bancs-locaux-2026-12-22/a4/prompt.txt et bancs-locaux-2026-12-23/a5/prompt.txt (prompts des bras A4 et A5), a5/test_shots.py, etape6/RESULTATS-provisoire.md, b6/page.py, captures a6 et p6 ; consigne-A6.txt et consigne-B6.txt diffèrent de 3-preuves/bancs/etape6/. Rien n'est retiré.
+Fait : notes-integrite, contre-verification-2026-12-23, audit-sources-2026-12-23 → 2-sources/ ; phrases-dxx, couverture-fiches → 4-archives/v4/ (couverture.py mis à jour, 61/61, code 0).
