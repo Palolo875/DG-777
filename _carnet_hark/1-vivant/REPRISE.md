@@ -1,3 +1,8 @@
+## POINT 28/12 01h40 — architecture v3 FIGÉE, premier run à décider (zéro run)
+Base : 1-vivant/propositions/architecture-v3-figee-2026-12-28.md (+ architecture-v3-figee.png / .py). Trois modes (Retouche / Simple / Pistes), repli et sortie ÉCHEC, règle de fond « chaque pièce avec et sans elle, modèle seul témoin de l'ensemble » (D67).
+En attente de Junior : (1) premier run proposé : modèle seul vs constitution + machine, 6 retouches avec piège de fait, 12 runs, pages des bancs 6-7 ; (2) amender D66 en « deux piliers, la vérité prime » ; (3) retri sources / archives (propositions/retri-sources-archives-2026-12-27.md, rien déplacé) ; (4) banc 9 : questions ouvertes (placebo, effet plancher, 24 runs), désormais après le premier run.
+Prochaine action : feu vert de Junior → billing_status → choisir les 6 pages et écrire les pièges → run.
+
 ## POINT 27/12 22h30 — constitution v1.1 + banc 9 préparé à sec (zéro run)
 Base actuelle : 1-vivant/propositions/constitution-v1.1.md (Junior v1 22h18 + retouches 22h26 + demi-phrase Retouche 22h30). Banc 9 : 3-preuves/bancs/etape9-constitution/PROTOCOLE.md (bras A / C / P placebo, 6 briefs, ablation par groupes). Discussion complète : 1-vivant/propositions/architecture-ideale-2026-12-27-soir.md. Junior : niveau visé haut (DA, craft, polish), pas un rendu de base.
 Prochaine action : écrire le placebo, figer les 6 briefs, recetter le relevé des faits inventés ; run seulement sur feu vert après billing_status.
