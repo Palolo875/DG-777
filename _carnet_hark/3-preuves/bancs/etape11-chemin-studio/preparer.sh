@@ -11,7 +11,7 @@ test -s "$SRC/donnees.md" || { echo "donnees.md absent : ARRÊT"; exit 1; }
 ls "$SRC"/matiere/* >/dev/null 2>&1 || { echo "matiere/ vide : ARRÊT"; exit 1; }
 rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus}
 cp "$SRC/donnees.md" "$W/"; cp "$SRC"/matiere/* "$W/matiere/"
-for r in "$@"; do cp "$C/2-sources/references/$r" "$W/references/"; done
+REFS=${DG_REFS:-/workspace/work/e11/references-junior}; for r in "$@"; do cp "$REFS/$r" "$W/references/"; done
 echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"
 if [ "$BRAS" = "B" ]; then
   python3 - "$C/1-vivant/propositions/constitution-v1.2.md" "$W/constitution.md" <<'PY'

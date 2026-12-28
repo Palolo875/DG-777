@@ -1,3 +1,8 @@
+## POINT 28/12 11h40 (fin de séance) — REPRENDRE ICI
+- Fait aujourd'hui : v3.1 figée (D68) ; verite.py et portee.py versés (recettes réussies) ; étape 11 préparée (D69) ; essai 1 = Terrific Coffee, préparé à sec.
+- Hors dépôt (dépôt public), dans l'espace de travail Hark : /workspace/work/e11/terrific/ (photos, page actuelle) ; /workspace/work/e11/references-junior/ (les 9 références, retirées du dépôt le 28/12, encore dans l'historique git).
+- Prochaine action, après feu vert de Junior et quota remis à zéro : bash 3-preuves/bancs/etape11-chemin-studio/preparer.sh /workspace/work/e11/terrific /workspace/work/e11/b B setter-marque.jpg arab-daily-affiche.jpg nexora-landing.jpg peloton-inscription.jpg, puis phase 1 (voir PROTOCOLE.md).
+
 ## POINT 28/12 12h00 — essai 1 préparé : Terrific Coffee, zéro run
 Entreprise choisie par Junior (11h27) : Terrific Coffee. 3-preuves/bancs/etape11-chemin-studio/terrific/ : donnees.md + PREPARATION.md. Photos et page actuelle hors dépôt (dépôt public) : /workspace/work/e11/terrific/. verite.py corrigé (une fausse année passait en NON VÉRIFIÉ) ; page réelle 0 bloquant, faux prix et fausse année bloquent.
 À signaler : le dépôt est public ; les 9 références de Junior (2-sources/references/) y sont, licences non vérifiées.

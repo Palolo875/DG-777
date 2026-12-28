@@ -1,5 +1,5 @@
 # Références apportées par Junior (28/12/2026 10h14)
-Junior : « parmi tant d'autres », sans imposer de style ni de goût. Images reçues dans le projet Hark « Architecture v3 retouche », renommées ici. Auteurs et licences non vérifiés (seul nom lisible : « shalom mayer » sur l'affiche) : usage d'étude interne, jamais copié dans un rendu.
+Junior : « parmi tant d'autres », sans imposer de style ni de goût. Images reçues dans le projet Hark « Architecture v3 retouche ». **Retirées du dépôt le 28/12 (dépôt public, licences non vérifiées)** ; copie hors dépôt : /workspace/work/e11/references-junior/ (espace de travail Hark). Elles restent dans l'historique git avant ce commit. Auteurs et licences non vérifiés (seul nom lisible : « shalom mayer » sur l'affiche) : usage d'étude interne, jamais copié dans un rendu.
 Lecture de Hark (28/12), à relire par Junior. Sortes : **idée** (on retient le principe, jamais le look) · **recette** (reproductible en code, nourrit la boîte à outils) · **savoir-faire** (plancher de finition d'interface). « Mode » = tendance datée, à suivre dans la veille de convergence.
 
 | Fichier | Sorte | Ce qui marche | Ce qui se transpose | Mode (12-2026) |
