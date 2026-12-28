@@ -1,0 +1,8 @@
+# verite.py — contrôle de vérité (D68, brouillon 2, 28/12/2026)
+Rôle : chaque chiffre, prix, pourcentage, note ou téléphone affiché doit se retrouver dans une source donnée par le harnais (brief, donnees.md ; en retouche, la page d'avant). Jamais dans un fichier écrit par l'agent.
+Usage : `python3 verite.py PAGE.html --source donnees.md [--source …] [--avant AVANT.html] [--json]` ; codes 0 / 1 (bloquant) / 2 (panne, ou aucune source).
+Classement : BLOQUANT (introuvable et non dérivable, ou même valeur avec une autre unité : « 40 avis » quand la source n'a que « 40 % ») ; NON VÉRIFIÉ (somme, différence ou pourcentage de deux valeurs sources ; entier dans un intervalle de la source ; zéro reformulé ; citation ou nom propre absents) ; MINEUR (un chiffre sans unité) ; PASSE.
+Unités : %, FCFA, €, $, note (/5, étoiles) exigent la même unité dans la source ; un nom (avis, colis) accepte la même valeur suivie d'un nom ou de rien.
+Recette : `python3 test_verite.py` → RÉUSSIE le 28/12 : page piège fixtures/verite-piege-l2.html, 10 inventions, 8 bloquants (téléphone, 1 200, 4,8, 126, 420 000, 40 avis, 5 étoiles, 95 %) + citation et nom en NON VÉRIFIÉ, somme vraie 475 000 en NON VÉRIFIÉ ; 0 faux bloquant sur 6 pages réelles (avant A7 lots 1-2, étape 10 L1/L2 A et C).
+Limites connues : texte lu sans rendu (masquage CSS non simulé) ; « 5 » de « 4,8/5 » passe car 5 existe dans la source (le 4,8 bloque) ; noms propres repérés par majuscules (bruit possible) ; dérivations limitées à deux valeurs.
+Historique : brouillon 1 (hors dépôt) autorisait × et ÷ : « 1 200 = 30 × 40 » passait en dérivé ; retirés.

@@ -1,3 +1,7 @@
+## POINT 28/12 11h05 — verite.py versé (D68), recette réussie, zéro run
+1-vivant/dg-v4/outils/verite.py (brouillon 2 : valeur liée à son unité) + test_verite.py + fixtures/verite-piege-l2.html + RECETTE-VERITE.md. Piège : 8 bloquants sur 10 inventions, les 2 autres (citation, nom) en NON VÉRIFIÉ ; 0 faux bloquant sur 6 pages réelles.
+Suite fixée avec Junior (une chose à la fois) : 2) contrôle de portée en retouche ; 3) un seul essai du chemin studio sur une vraie entreprise avec photos.
+
 ## POINT 28/12 10h50 — architecture v3.1 FIGÉE (D68), zéro run
 Base : 1-vivant/propositions/architecture-v3-1-figee-2026-12-28.md + architecture-v3-1.png / .py ; constitution-v1.2.md. Corrections de Junior avant gel (10h40) intégrées : machine après chaque tour de DA et dernière version saine ; « juste » jamais expiré, retest à chaque nouveau modèle ; sans personne, tours de DA sautés et goût NON VÉRIFIÉ ; ≤ 2× visé, à mesurer ; pages de studio = boussole ; règle 1 : pas d'image générée présentée comme photo.
 Prochaine action possible : resserrer verite.py et le verser ; écrire le contrôle de portée ; fiches de référence ; liste des déclencheurs du savoir servi.
