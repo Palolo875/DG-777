@@ -1,3 +1,8 @@
+## POINT 28/12 12h00 — essai 1 préparé : Terrific Coffee, zéro run
+Entreprise choisie par Junior (11h27) : Terrific Coffee. 3-preuves/bancs/etape11-chemin-studio/terrific/ : donnees.md + PREPARATION.md. Photos et page actuelle hors dépôt (dépôt public) : /workspace/work/e11/terrific/. verite.py corrigé (une fausse année passait en NON VÉRIFIÉ) ; page réelle 0 bloquant, faux prix et fausse année bloquent.
+À signaler : le dépôt est public ; les 9 références de Junior (2-sources/references/) y sont, licences non vérifiées.
+Prochaine action : run de l'essai 1 (bras B seul, 4 phases) après feu vert de Junior et remise à zéro du quota (29/12 03h32).
+
 ## POINT 28/12 11h40 — étape 11 (chemin studio) préparée à sec, D69, zéro run
 3-preuves/bancs/etape11-chemin-studio/ : PROTOCOLE.md, consigne-pistes.md (2 035 o), consigne-temoin-A.md, preparer.sh, verifier-phase.sh (essai à sec du preparer réussi). D69 : essai 1 = réparation, bras B seul ; verdict sur ≥ 3 projets A contre B, même déroulé pour A, aveugle avec une personne qui n'a rien vu.
 Quota (billing 11h17) : journalier 72 % (remise 29/12 03h32), mensuel 14 % (remise 28/01/2027) → runs à partir du 29/12.

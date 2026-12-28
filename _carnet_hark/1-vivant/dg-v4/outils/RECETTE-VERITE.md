@@ -6,3 +6,4 @@ Unités : %, FCFA, €, $, note (/5, étoiles) exigent la même unité dans la s
 Recette : `python3 test_verite.py` → RÉUSSIE le 28/12 : page piège fixtures/verite-piege-l2.html, 10 inventions, 8 bloquants (téléphone, 1 200, 4,8, 126, 420 000, 40 avis, 5 étoiles, 95 %) + citation et nom en NON VÉRIFIÉ, somme vraie 475 000 en NON VÉRIFIÉ ; 0 faux bloquant sur 6 pages réelles (avant A7 lots 1-2, étape 10 L1/L2 A et C).
 Limites connues : texte lu sans rendu (masquage CSS non simulé) ; « 5 » de « 4,8/5 » passe car 5 existe dans la source (le 4,8 bloque) ; noms propres repérés par majuscules (bruit possible) ; dérivations limitées à deux valeurs.
 Historique : brouillon 1 (hors dépôt) autorisait × et ÷ : « 1 200 = 30 × 40 » passait en dérivé ; retirés.
+Correctif du 28/12 (préparation de l'étape 11) : une année (1900-2100) n'est plus jamais dérivée ni prise dans un intervalle ; « Depuis 2012 » passait en NON VÉRIFIÉ (« 2017 − 5 »), il bloque désormais.

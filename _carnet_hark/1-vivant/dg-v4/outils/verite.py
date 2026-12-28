@@ -215,8 +215,9 @@ def main():
         elif typ is None and isinstance(v, float) and v.is_integer() and 0 <= v <= 9:
             res["MINEUR"].append((brut, "un chiffre sans unité", ctx))
         else:
-            d = derive(v, set(v_src)) if isinstance(v, float) and v != 0 else None
-            dans = [r for r in iv if isinstance(v, float) and v.is_integer() and r[0] < v < r[1]]
+            annee = isinstance(v, float) and v.is_integer() and 1900 <= v <= 2100
+            d = derive(v, set(v_src)) if isinstance(v, float) and v != 0 and not annee else None
+            dans = [r for r in iv if not annee and isinstance(v, float) and v.is_integer() and r[0] < v < r[1]]
             if v == 0:
                 res["NON VÉRIFIÉ"].append((brut, "zéro : reformulation possible (gratuit, aucun)", ctx))
             elif dans:
