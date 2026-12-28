@@ -1,3 +1,7 @@
+## POINT 28/12 23h40 — constitution v1.3 (D70), zéro run
+Revue de l'architecture v3.1 pièce par pièce avec Junior (rôle, apport, attendu, gains, pourquoi ce choix, alternatives). Pièce 1 (constitution) validée avec corrections → 1-vivant/propositions/constitution-v1.3.md (D70). Ablation règle par règle abandonnée.
+Prochaine action : pièce 2, les trois modes (puis sujet + contrat, matière + références, direction, construction, tribunal, critique de DA, finition/contrôle final/repli/livraison, savoir servi + jurisprudence). Rejeu Essomba à lancer après feu vert et quota (remise 29/12 03h32).
+
 ## POINT 28/12 15h55 — porte 5.6 (réparations 1-2 de l'essai 1), zéro run d'agent
 Feu vert de Junior 15h37. porte.py : --etape (compteur par page et par étape), menu absent (bloquant), image agrandie (bloquant > ×1,6 sur grande image, alerte > ×1,25), menu posé sur une photo (alerte). Recette : 1-vivant/dg-v4/outils/RECETTE-PORTE-ESSAI11.md (attrape les 3 défauts vus par Junior, finale à 0 bloquant ; 61 fixtures sans changement de code). consigne-pistes.md : porte avec --etape phase-N, jamais --reset. Non couvert : phrase de disposition fausse (œil).
 Prochaine action (Junior tranche) : projets du verdict A contre B (≥ 3 entreprises, second juge) ou autre réparation (matière sous-utilisée en phase 1).
