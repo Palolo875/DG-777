@@ -17,8 +17,11 @@ Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleur
 - notes-integrite.md, contre-verification-2026-12-23.md, audit-sources-2026-12-23.md (remontés des archives le 28/12)
 - I3-studio, I9-apprendre, revue-convergence, discussion-pipeline-composition, recherche-da-polish, vercel-command
 
+- lectures-2026-12-27/ : 4 lectures critiques du 27/12 (2-sources, DG v4, V1.8 savoir et système)
+
 ## 3-preuves/ : ce qui a été mesuré
 - RESULTATS-bancs.md : un banc par ligne
+- test-logo/ : test d'échange du 27/12 (21 pages masquées, masque.py)
 - bancs/ (l'ancien banc/), microtest/, jugement-aveugle/
 
 ## 4-archives/ : fini, gardé

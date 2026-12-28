@@ -1,3 +1,7 @@
+## POINT 28/12 14h15 — sauvegarde des travaux du 27/12 restés hors dépôt, zéro run
+Versés (feu vert de Junior 27/12 15h58) : 2-sources/lectures-2026-12-27/ (4 lectures critiques : 2-sources, DG v4, V1.8 savoir, V1.8 système) et 3-preuves/test-logo/ (test d'échange sur 21 pages masquées : RESULTATS, masque.py, clé, verdicts, captures). Chacun a son LISEZMOI. Copie dézippée de V1.8 non versée (le zip est dans 2-sources).
+Rien d'autre ne change : la reprise reste le point ci-dessous (essai 1 Terrific Coffee).
+
 ## POINT 28/12 11h40 (fin de séance) — REPRENDRE ICI
 - Fait aujourd'hui : v3.1 figée (D68) ; verite.py et portee.py versés (recettes réussies) ; étape 11 préparée (D69) ; essai 1 = Terrific Coffee, préparé à sec.
 - Hors dépôt (dépôt public), dans l'espace de travail Hark : /workspace/work/e11/terrific/ (photos, page actuelle) ; /workspace/work/e11/references-junior/ (les 9 références, retirées du dépôt le 28/12, encore dans l'historique git).
