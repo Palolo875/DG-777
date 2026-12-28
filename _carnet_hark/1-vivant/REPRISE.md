@@ -1,3 +1,8 @@
+## POINT 28/12 23h55 — constitution v1.4 + architecture v3.2 (D71), zéro run
+DG termine seul ; Pistes → Studio autonome (consigne Studio à part) ; critique sans personne par agent séparé, goût NON VÉRIFIÉ ; matière nommée par écran ; page finie + note (manques en tête). Fichiers : 1-vivant/propositions/constitution-v1.4.md, architecture-v3-2-2026-12-28.md (dessin v3.1 à redessiner).
+Revue pièce par pièce : 1 constitution et 2 modes faites. Suite : 3 sujet + contrat.
+À trancher : le test autonome s'ajoute-t-il au verdict A contre B de D69 ou le remplace-t-il ? À écrire : agent critique séparé. Runs (rejeu Essomba, Studio autonome) après feu vert et quota (remise 29/12 03h32).
+
 ## POINT 28/12 23h40 — constitution v1.3 (D70), zéro run
 Revue de l'architecture v3.1 pièce par pièce avec Junior (rôle, apport, attendu, gains, pourquoi ce choix, alternatives). Pièce 1 (constitution) validée avec corrections → 1-vivant/propositions/constitution-v1.3.md (D70). Ablation règle par règle abandonnée.
 Prochaine action : pièce 2, les trois modes (puis sujet + contrat, matière + références, direction, construction, tribunal, critique de DA, finition/contrôle final/repli/livraison, savoir servi + jurisprudence). Rejeu Essomba à lancer après feu vert et quota (remise 29/12 03h32).
