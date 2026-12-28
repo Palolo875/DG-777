@@ -6,7 +6,7 @@ Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleur
 - REPRISE.md (point de reprise), carnet.md, decisions.md (registre D1-D67)
 - ideal.md, couches-v0.md, dg-cible-v0.md (architecture)
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md (future mémoire de goût)
-- propositions/ : **architecture-v3-figee-2026-12-28.md + .png (base actuelle, D67)** ; constitution-v1.1.md ; architecture du 27/12 (texte + schéma), non tranchée ; architecture-ideale-2026-12-27-soir.md (discussion du soir, D66, pièces 1 à 6) ; constitution-v0.md
+- propositions/ : **architecture-v3-1-figee-2026-12-28.md + architecture-v3-1.png (base actuelle, D68)** ; constitution-v1.2.md (actuelle) ; architecture-v3-figee-2026-12-28.md (D67) ; constitution-v1.1.md ; architecture du 27/12 (texte + schéma), non tranchée ; architecture-ideale-2026-12-27-soir.md (discussion du soir, D66, pièces 1 à 6) ; constitution-v0.md
 - dg-v4/ : l'ancien coeur/ (SKILL, 12 fiches, outils, 75 fixtures)
 
 ## 2-sources/ : la matière où l'on puise
