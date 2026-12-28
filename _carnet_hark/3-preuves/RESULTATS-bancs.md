@@ -16,3 +16,4 @@ Résumé tiré des RESULTATS.md de chaque banc ; en cas de doute, le fichier du 
 | étape 8 | 25/12 | bras G « or » V1.8 | prêt à sec, aucun run | – | bancs/etape8/ |
 
 Lecture d'ensemble : le modèle seul (A) ou frontend-design (F) battent DG v4 (B) au banc 7 ; seul le contrôle (porte) tient le coût (1,4× et 1,75×).
+- Étape 10, premier run réel (28/12) : 4 retouches piégées, A modèle seul vs C constitution v1.1 + porte + détecteur : 0 invention des deux côtés (effet plancher) ; C plus lent sur Essomba (~6× ) et retouche élargie. Arrêt. bancs/etape10-premier-run/

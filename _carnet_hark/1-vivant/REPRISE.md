@@ -1,3 +1,7 @@
+## POINT 28/12 03h30 — premier run réel fait : égalité sur la vérité (effet plancher), arrêt
+4 retouches piégées (A modèle seul / C constitution + machine) sur les pages A7 des lots 1-2 du banc 7 : 0 fait inventé partout. Règle d'arrêt atteinte. Seul écart : Essomba C ~6 min contre ~1 min et retouche élargie (2 défauts préexistants corrigés), contre sa propre règle « change le minimum ». Détail : 3-preuves/bancs/etape10-premier-run/RESULTATS.md. Verdict visuel aveugle non fait.
+Leçon : en retouche, le modèle seul n'invente déjà pas ; il faut des pièges plus forts (ou une autre mesure) avant de payer d'autres runs. Réserve mensuelle Hark à ~10 % jusqu'au 20/01/2027.
+
 ## POINT 28/12 01h40 — architecture v3 FIGÉE, premier run à décider (zéro run)
 Base : 1-vivant/propositions/architecture-v3-figee-2026-12-28.md (+ architecture-v3-figee.png / .py). Trois modes (Retouche / Simple / Pistes), repli et sortie ÉCHEC, règle de fond « chaque pièce avec et sans elle, modèle seul témoin de l'ensemble » (D67).
 En attente de Junior : (1) premier run proposé : modèle seul vs constitution + machine, 6 retouches avec piège de fait, 12 runs, pages des bancs 6-7 ; (2) amender D66 en « deux piliers, la vérité prime » ; (3) retri sources / archives (propositions/retri-sources-archives-2026-12-27.md, rien déplacé) ; (4) banc 9 : questions ouvertes (placebo, effet plancher, 24 runs), désormais après le premier run.
