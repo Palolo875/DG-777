@@ -79,5 +79,6 @@
 |---|---|---|
 | 0 Ménage | fait (D75) : donnees.md hors dépôt, preparer.sh réparé et testé à sec, consigne-studio, contre-versions retirées, 00-LIRE-ICI réécrit ; recettes porte/détecteur à rejouer quand le navigateur est disponible (libellés seuls changés) | 29/12 |
 | 1 Constitution | fait (D76) : v1.6 + annexe raisons/preuves, corrigée par Junior | 29/12 |
-| 2-10 | à faire | |
+| 2 Modes | fait (D77) : v1.7, couts.md, test à 8 demandes dont 2 pièges | 29/12 |
+| 3-10 | à faire | |
 | 11 Épreuves | après 0-10 | |

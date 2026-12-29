@@ -1,4 +1,4 @@
-# Consigne Studio du banc (étape 11), lue après la constitution v1.6
+# Consigne Studio du banc (étape 11), lue après la constitution v1.7
 Tu travailles par phases. Lis journal.md et PHASE.txt, fais la phase indiquée, note dans journal.md ce que tu as fait et décidé, puis arrête-toi.
 
 ## Phase 1 : esquisses
@@ -7,7 +7,7 @@ Tu travailles par phases. Lis journal.md et PHASE.txt, fais la phase indiquée, 
 3. Écris la version « toute IA » de cette page et ses clichés, en trois lignes. Puis trois premiers écrans (390 et 1440 px) sur trois axes différents (composition, matière, voix, époque, densité…), dont la solution ordinaire bien faite. Captures dans esquisses/, planche esquisses/planche.png. Fin : écris CHOIX ATTENDU.
 
 ## Phase 2 : construction (choix.txt existe)
-4. Construis la page entière de la piste choisie, dans livrable/index.html : charte dans les variables CSS de :root ; états vide, erreur, chargement, mouvement réduit ; faits pris uniquement dans donnees.md ; un fait manquant : compose sans, et note-le en tête de bulletin.md (D72, constitution v1.6).
+4. Construis la page entière de la piste choisie, dans livrable/index.html : charte dans les variables CSS de :root ; états vide, erreur, chargement, mouvement réduit ; faits pris uniquement dans donnees.md ; un fait manquant : compose sans, et note-le en tête de bulletin.md (D72, constitution v1.7).
 5. Machine : python3 outils/porte.py livrable/index.html --mode site --etape phase-N (N = PHASE.txt ; jamais --reset), puis outils/detecteur.py et outils/verite.py livrable/index.html --source donnees.md. Corrige les bloquants, trois tours au plus. Copie le résultat dans rendus/premier-rendu.html.
 
 ## Phases 3 et 4 : critique (remarques-N.txt existe)

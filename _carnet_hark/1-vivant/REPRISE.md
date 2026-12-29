@@ -1,3 +1,6 @@
+## POINT 30/12 00h00 — pièce 2 faite : constitution v1.7 + couts.md (D77), zéro run
+Prochaine action : pièce 3 du plan (sujet + contrat : gabarit sujet.md, sujet.py et sa recette, mini-contrat de Retouche).
+
 ## POINT 29/12 23h55 — pièce 1 faite : constitution v1.6 (D76), zéro run
 v1.6 + annexe des preuves (propositions/). Corrections de Junior intégrées. preparer.sh lit la v1.6.
 Prochaine action : pièce 2 du plan (modes : règle de choix en une ligne, coût par mode).

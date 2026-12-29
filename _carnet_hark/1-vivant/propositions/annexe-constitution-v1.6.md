@@ -18,3 +18,15 @@
 | 6 Pas d'auto-validation | Le constructeur ne se juge pas | V1.8 : juge séparé utilisé 0 fois sur 18 runs ; œil jamais lancé en agent neuf (à prouver, pièce 8) |
 | 7 Trois améliorations puis finition | Pousser l'idée sans rajouter | Pistes_25 R21-1 ; non prouvé ; B7d coûte 3,93× |
 | 8 Page finie + note des manques | Honnêteté sans cadre vide | Étape 6 : cadre vide lu « maquette inachevée » ; remarques Terrific |
+
+## Pièce 2 : test du choix de niveau (v1.7, D77)
+| Demande | Niveau |
+|---|---|
+| « Change la couleur du bouton » | Retouche |
+| « Une landing pour mon nouveau café » | Simple (choix assumé : moins cher, moins ambitieux ; Studio à la demande) |
+| « Refais mon accueil, autre direction » | Simple |
+| « Ajoute une page Équipe à mon site » | Simple, la charte existante prime |
+| Piège : « Ajoute trois pages à mon site » | Simple (pages ajoutées à une charte existante), pas Studio |
+| Piège : « Modernise mon site » | Direction incertaine : demander ; sans personne, Retouche (direction gardée), signalé |
+| « Site complet : accueil, menu, contact » (marque neuve) | Studio |
+| « Logo et identité » | Studio |
