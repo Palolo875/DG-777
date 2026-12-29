@@ -642,7 +642,7 @@ def main():
     print(f"BLOQUANTS ({len(bloquants)})" + ("" if bloquants else " : aucun"))
     for c in bloquants:
         print(f"- {c['check']} : {c['detail'][:300]}")
-    print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus" if alertes else "ALERTES : aucune")
+    print(f"ALERTES ({len(alertes)}) → corriger ou justifier en une ligne, jamais refus" if alertes else "ALERTES : aucune")
     for x in alertes:
         print(f"- {x}")
     for x in a_corriger:

@@ -16,7 +16,7 @@ Source : design/savoir/identite.md · Construire le signe (l. 25-31).
 ## diverger
 **Signal.** Plusieurs pistes de signe existent, ou une seule s'impose trop vite (D44).
 **Geste.** Pose les esquisses en noir, au même niveau, sur une même planche, à côté de la version que tout agent ferait pour ce brief : l'initiale dans un cercle, le pictogramme littéral, le dégradé à la mode (D44). Compare-les à taille réelle, en grand puis à 32 px (D44).
-**Condition.** La planche d'atelier compare toutes les pistes au repère attendu ; la personne, au checkpoint, ne voit que la version principale et au plus deux contre-versions (D3, D44). Une esquisse ne l'emporte qu'en battant la version attendue à la vue, et à 32 px comme en grand (D44). La version attendue sert de repère ; une piste littérale, même préférée, affronte les autres repères attendus (initiale dans un cercle, dégradé à la mode) et des pistes non littérales et ne reste que si elle bat les autres sur la planche, pas par une phrase (D44). Personne absente : choisis sur la planche et dis pourquoi (D11, D44).
+**Condition.** La planche d'atelier compare toutes les pistes au repère attendu ; la personne, au checkpoint, ne voit que la version principale (D3, D44, D72). Une esquisse ne l'emporte qu'en battant la version attendue à la vue, et à 32 px comme en grand (D44). La version attendue sert de repère ; une piste littérale, même préférée, affronte les autres repères attendus (initiale dans un cercle, dégradé à la mode) et des pistes non littérales et ne reste que si elle bat les autres sur la planche, pas par une phrase (D44). Personne absente : choisis sur la planche et dis pourquoi (D11, D44).
 Source : design/savoir/identite.md · Diverger (l. 33).
 
 ## epreuves

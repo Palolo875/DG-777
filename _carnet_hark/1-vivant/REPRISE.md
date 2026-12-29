@@ -1,3 +1,7 @@
+## POINT 29/12 23h55 — étape 0 du plan faite (D75), zéro run
+donnees.md hors dépôt ; preparer.sh réparé et testé à sec ; consigne-studio.md ; contre-versions retirées ; 00-LIRE-ICI réécrit. Recettes porte/détecteur à rejouer quand un navigateur est disponible (libellés seuls changés).
+Prochaine action : pièce 1 du plan (relecture de la constitution v1.5 ligne à ligne, raisons et preuves en annexe).
+
 ## POINT 29/12 23h40 — plan de travail v3.2 (D74), zéro run
 1-vivant/plan-v3-2.md : étapes 0 (ménage) à 11 (épreuves). En attente de la validation de Junior. Prochaine action : étape 0 (ménage), puis pièce 1.
 

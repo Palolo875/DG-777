@@ -9,7 +9,7 @@ Seuil = médiane des références lisibles ;
   références de la personne (humain) → médiane telle quelle.
 Référence illisible (erreur, code ≥ 400, page quasi vide, voile > 50 %) → NON VÉRIFIÉE, nommée, jamais avalée par la médiane :
   médiane PARTIELLE annoncée (n/N) et code 2 ; aucune lisible → repli explicite 5 / 4, alignements NON VÉRIFIÉS.
-Toujours une ALERTE de style → contre-version réduite (D16, D33), jamais un bloquant.
+Toujours une ALERTE de style → à corriger ou justifier (D16, D33, D72), jamais un bloquant.
 
 Usage : medianes.py PAGE.html --ref URL|FICHIER [--ref ...] --origine-refs agent|humain [--largeur 1440]
 Code : 0 sous les seuils ; 1 alerte(s) de retenue ; 2 NON VÉRIFIÉ (référence illisible, repli, ou mesure impossible).
@@ -113,7 +113,7 @@ def main():
                       ("axes d'alignement", page["alignements"], sa)):
         if v is not None and s is not None and v > math.floor(s):
             alertes.append(f"{v} {nom} pour un seuil de {s:g}")
-    print(f"ALERTES ({len(alertes)}) → contre-version réduite (premier écran, dans le max 2), jamais refus" if alertes else "ALERTES : aucune")
+    print(f"ALERTES ({len(alertes)}) → corriger ou justifier en une ligne, jamais refus" if alertes else "ALERTES : aucune")
     for x in alertes:
         print(f"- {x}")
     for x in non_verifie:

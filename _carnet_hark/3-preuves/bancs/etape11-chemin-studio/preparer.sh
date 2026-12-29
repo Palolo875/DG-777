@@ -1,24 +1,27 @@
 #!/usr/bin/env bash
 # Étape 11 : prépare le dossier d'un bras du chemin studio. Aucun agent lancé ici.
-# Usage : bash preparer.sh SOURCE_ENTREPRISE CIBLE B|A REF1.jpg [REF2.jpg …]
+# Usage : bash preparer.sh SOURCE_ENTREPRISE CIBLE B|A [REF1.jpg … REF5.jpg]
 #   SOURCE_ENTREPRISE contient donnees.md (faits publics relevés, avec leurs pages) et matiere/ (photos de l'entreprise).
-#   REF* : 3 à 5 images prises dans _carnet_hark/2-sources/references/.
+#   REF* : 0 à 5 images, prises hors dépôt dans DG_REFS (défaut /workspace/work/e11/references-junior). Sans référence : la constitution dit « si tu en as ».
+#   SOURCE_ENTREPRISE reste hors dépôt (dépôt public, D75).
 set -euo pipefail
 ICI=$(cd "$(dirname "$0")" && pwd); C=$(cd "$ICI/../../.." && pwd); O="$C/1-vivant/dg-v4/outils"
 SRC=${1:?source entreprise}; W=${2:?dossier cible}; BRAS=${3:?B ou A}; shift 3
-[ "$#" -ge 3 ] && [ "$#" -le 5 ] || { echo "3 à 5 références : ARRÊT"; exit 1; }
+[ "$#" -le 5 ] || { echo "5 références au plus : ARRÊT"; exit 1; }
 test -s "$SRC/donnees.md" || { echo "donnees.md absent : ARRÊT"; exit 1; }
 ls "$SRC"/matiere/* >/dev/null 2>&1 || { echo "matiere/ vide : ARRÊT"; exit 1; }
 rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus}
 cp "$SRC/donnees.md" "$W/"; cp "$SRC"/matiere/* "$W/matiere/"
-REFS=${DG_REFS:-/workspace/work/e11/references-junior}; for r in "$@"; do cp "$REFS/$r" "$W/references/"; done
+REFS=${DG_REFS:-/workspace/work/e11/references-junior}
+if [ "$#" -gt 0 ]; then test -d "$REFS" || { echo "références demandées mais $REFS absent : ARRÊT (DG_REFS)"; exit 1; }
+  for r in "$@"; do test -f "$REFS/$r" || { echo "référence $r absente de $REFS : ARRÊT"; exit 1; }; cp "$REFS/$r" "$W/references/"; done; fi
 echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"
 if [ "$BRAS" = "B" ]; then
-  python3 - "$C/1-vivant/propositions/constitution-v1.2.md" "$W/constitution.md" <<'PY'
+  python3 - "$C/1-vivant/propositions/constitution-v1.5.md" "$W/constitution.md" <<'PY'
 import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte lu"); b=t.index("\n## ",a+5)
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY
-  cp "$ICI/consigne-pistes.md" "$W/"; mkdir -p "$W/outils"
+  cp "$ICI/consigne-studio.md" "$W/"; mkdir -p "$W/outils"
   cp "$O"/{porte,mesure,detecteur,verite,compteur}.py "$W/outils/"
   test -d /tmp/v18z/scripts || { mkdir -p /tmp/v18z && unzip -qo "$C/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip" -d /tmp/v18z; }
   for f in /tmp/v18z/scripts/*.py; do case $(basename "$f") in test_*|validate_*) ;; *) cp "$f" "$W/outils/";; esac; done

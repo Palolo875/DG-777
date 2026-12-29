@@ -244,7 +244,7 @@ def main():
     print(f"DÉTECTEUR {Path(a.page).name} · mode {a.mode} · 390, 1440 px · alertes seulement (D62)")
     if not alertes:
         print("ALERTES : aucune"); return 0
-    print(f"ALERTES ({len(alertes)}) → contre-version, jamais refus")
+    print(f"ALERTES ({len(alertes)}) → corriger ou justifier en une ligne, jamais refus")
     for k in ("faux", "image", "marge", "filets", "kit", "barre", "ordre", "coupe", "total", "meta"):
         if k in alertes:
             v = list(dict.fromkeys(alertes[k]))

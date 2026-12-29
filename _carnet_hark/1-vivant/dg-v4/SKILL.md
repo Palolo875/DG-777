@@ -4,7 +4,7 @@ description: Concevoir une interface ou une page web de niveau studio, juste et 
 ---
 # DG — cœur
 
-Livre un rendu de niveau studio dès la première proposition et dis ce qui est prouvé. Ordre : juste, puis coût, puis désirable. Le juste se corrige toujours. Le goût ne s'interdit jamais : il se discute par contre-version, deux au plus.
+Livre un rendu de niveau studio dès la première proposition et dis ce qui est prouvé. Ordre : juste, puis coût, puis désirable. Le juste se corrige toujours. Le goût ne s'interdit jamais : il se discute en une ligne dans la note, jamais par une version de plus (D72).
 IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre ton habitude.
 
 ## 1. Lire le brief
@@ -21,7 +21,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - STANDARD : 3 directions écrites, chacune avec palette, typo, objet central, charpente, ce qu'elle refuse ; la modale nommée à part. Rends la convention du genre tirée des références ; les 2 autres peuvent changer de charpente (principale seulement si choisie au checkpoint). Sans 3e vraiment différente : 2, et dis pourquoi.
 - LITE : une direction.
 - Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Sinon, revois le décor.
-- Marqueur de vague (trait daté d'une mode d'IA, liste dans `refs.py`) relevé et absent des références lues (mesuré par `controle.py` ; référence illisible = NON VÉRIFIÉ) : la version alignée sur les références devient la principale ; la version au marqueur devient une contre-version.
+- Marqueur de vague (trait daté d'une mode d'IA, liste dans `refs.py`) relevé et absent des références lues (mesuré par `controle.py` ; référence illisible = NON VÉRIFIÉ) : la version alignée sur les références devient la principale ; le marqueur écarté est noté dans la note (D72).
 
 ## 4. Construire
 - Vrai texte. Typo comparée sur le vrai titre ; note choix et raison (police système permise si justifiée). Contenus d'exemple marqués comme tels. Aucun faux signe de preuve.
@@ -34,7 +34,7 @@ IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre 
 - Rends et capture : 390 px pour un écran d'app ; 390 et 1440 px pour un site ou un dashboard. Regarde-la, note au moins un constat concret (défaut, point vérifié).
 - Hors LITE, ces trois traces (références, typo, capture) vont dans `traces.md` ; manquante sans raison = bloquant.
 - Bloquant = cassé mécanique : débordement, contraste insuffisant, texte masqué, test littéral raté. Corrige, recapture, remesure. Ne conclus pas tant qu'un bloquant reste ; trois tours au plus (`controle.py`, 4e refusé ; usage : `scripts/MODE-EMPLOI.md`, pas le code). Bloquant après trois tours : NON RÉSOLU en tête du checkpoint.
-- Alerte = trop de tailles ou de couleurs de texte (5 et 4 sans références, sinon les leurs), rayons emboîtés faux (intérieur ≠ extérieur − écart), accent sans rôle déclaré. Une alerte appelle une contre-version, jamais un refus.
+- Alerte = trop de tailles ou de couleurs de texte (5 et 4 sans références, sinon les leurs), rayons emboîtés faux (intérieur ≠ extérieur − écart), accent sans rôle déclaré. Une alerte se corrige ou se justifie en une ligne, jamais un refus (D72).
 - Œil séparé : systématique en DIRECTION ; en STANDARD seulement sur 2 alertes ou plus, ou flux sensible. Il lit capture et brief avant tout journal, nomme 3 défauts localisés, puis un verdict fermé, deux tours au plus.
 
 ## 6. Livrer
@@ -43,14 +43,14 @@ Le checkpoint est la livraison, sans attendre de réponse. Dans cet ordre :
 - écarts vérifiés / NON VÉRIFIÉS ;
 - ce qui est vérifié et ce qui ne l'est pas ;
 - œil séparé : déclenché, ou « non déclenché (0-1 alerte) » ;
-- contre-versions (2 au plus) et autres directions, une ligne chacune ;
+- autres directions, une ligne chacune ;
 - coût : `compteur.py` contre le témoin (modèle seul, même brief) : LITE ≤1,2× (provisoire), STANDARD ≤2× la durée (+appels, octets), DIRECTION ≤2-3× si le rendu y gagne ; sans témoin, « non mesuré sans témoin », jamais « dans le budget ».
 Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche, pas nouveau run.
 
 ## Index (lire : `fiches/FICHE.md`, section `## nom` ; chercher : `read_route.py --trouver TERME`)
 |1 brief: vague,commerce sans contenu→brief#external-start|objet de preuve→brief#premier-objet|chiffres,dates,contacts d'exemple→brief#contenu-exemple|santé,argent,solde,accès→brief#fort-enjeu
 |2 regarder: refs→parcours.py references|trame,voisin→charpente#signaux|sujet,idée ouverte→i3-studio#idee
-|3 décider: direction ouverte→direction#modale,direction#diverger|structure→charpente#filtre|contre-version→direction#armes-egales|identité→identite#livrables|gadget→atelier-finition#retrait
+|3 décider: direction ouverte→direction#modale,direction#diverger|structure→charpente#filtre|comparaison→direction#armes-egales|identité→identite#livrables|gadget→atelier-finition#retrait
 |4 construire: titre,typo,mots→typo|couleur,donnée→donnees-micro#palette|texte sur image→media-image#texte-sur-image|ordre de la page→sequence-sections#sequence|section ordinaire→sequence-sections|solde,quota→donnees-micro#valeur|formulaire→etats-formulaire#saisie-erreur|mobile→etats-formulaire#mobile|achat,panier→etats-formulaire#engagement|mouvement→techniques#mouvement
 |4 signaux: image,photo introuvable→media-image#routes|matière→media-image#matiere|état manquant→etats-formulaire#etats|méthode inconnue→techniques#methode
 |5 regarder: défaut dominant→atelier-finition#tour|œil séparé→scripts/oeil.py|finition→atelier-finition#passe|propre mais plat→i3-studio#pousser

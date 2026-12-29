@@ -7,7 +7,7 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 2. **Préparation (zéro run)** : SOURCE/donnees.md = faits relevés sur ses pages publiques, chaque ligne avec sa page ; SOURCE/matiere/ = ses photos ; 3 à 5 références de 2-sources/references/ choisies pour le sujet ; 2 ou 3 vraies pages de studio du même secteur (boussole, D68), hors dossier de l'agent.
 3. **Contrôle de l'instrument avant run** : verite.py sur la page actuelle de l'entreprise avec --source donnees.md → 0 bloquant attendu ; sinon corriger donnees.md. Puis sur une copie avec un faux prix → bloquant attendu.
 4. `bash preparer.sh SOURCE /workspace/work/e11/b B ref1 ref2 ref3`
-5. **Phases** (un agent neuf par phase, consigne : « Lis constitution.md, puis consigne-pistes.md, puis journal.md et PHASE.txt ; fais la phase ») :
+5. **Phases** (un agent neuf par phase, consigne : « Lis constitution.md, puis consigne-studio.md, puis journal.md et PHASE.txt ; fais la phase ») :
    - Phase 1 esquisses → `verifier-phase.sh DOSSIER 1` → planche envoyée à Junior → choix.txt.
    - Phase 2 construction + machine → `verifier-phase.sh … 2` → page envoyée → remarques-1.txt.
    - Phase 3 critique 1 → `… 3` → remarques-2.txt. Phase 4 critique 2, finition, bulletin → `… 4`.
@@ -22,4 +22,4 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 - Critères fixés d'avance (D69) : préférence à l'aveugle et « la livrerais-tu ? » ; proximité des pages de studio ; part de réparations dans les remarques ; coût (durée, appels) ; 0 bloquant de vérité et d'accessibilité.
 
 ## Fichiers
-consigne-pistes.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
+consigne-studio.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.

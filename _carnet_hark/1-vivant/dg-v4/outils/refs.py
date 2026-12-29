@@ -293,7 +293,7 @@ def main():
             print(f"MARQUEUR {k} : absent des {len(lues)} référence(s) lues, {len(illisibles)} illisible(s) → NON VÉRIFIÉ, pas d'inversion")
             code = max(code, 2) if code != 1 else 1
         else:
-            print(f"MARQUEUR {k} : absent des {len(lues)} références → D35 : version des références principale, celle-ci en contre-version")
+            print(f"MARQUEUR {k} : absent des {len(lues)} références → D35 : version des références principale, marqueur noté dans la note (D72)")
             code = 1
     if not any(v or v is None for v in rendu["marqueurs"].values()):
         print("Aucun marqueur mesuré sur le rendu.")

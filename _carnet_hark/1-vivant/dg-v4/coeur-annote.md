@@ -8,7 +8,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
 ## 0. Promesse et ordre
 - Livrer un rendu de niveau studio dès la première proposition, dire ce qui est prouvé et ce qui ne l'est pas. Ordre : juste, puis coût, puis désirable. (D0)
   - Évite : démo ou page déguisée livrée comme produit fini.
-- Le juste se corrige toujours ; le goût ne s'interdit jamais, il se discute par contre-version (max 2). (D3, D33)
+- Le juste se corrige toujours ; le goût ne s'interdit jamais, il se discute en une ligne dans la note, jamais par une version de plus. (D3, D33, D72)
   - Évite : règles de style transformées en refus.
 - Lis la route de l'index avant de suivre ton habitude sur une décision visuelle. (D22, D26)
   - Évite : savoir présent dans le paquet mais jamais ouvert (Run 26 : 1 recette lue sur 25, cible).
@@ -32,7 +32,7 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : 3 variantes de peau sur un même squelette ; un agent qui choisit seul parmi ses idées (MDPI 2026 : recoupement avec l'humain < hasard).
 - Test du décor retiré : sans la métaphore littérale, la page reste-t-elle claire et crédible ? Non → revoir. (D24)
   - Évite : Run 25, ficelle, tampon, étiquettes au premier degré.
-- Marqueur de vague relevé et absent des références (mesuré sur les références capturées) → la version des références devient la principale, la version au marqueur devient la contre-version. (D35, D29)
+- Marqueur de vague relevé et absent des références (mesuré sur les références capturées) → la version des références devient la principale, le marqueur écarté est noté dans la note (D72). (D35, D29)
   - Évite : Run 26, « crème et serif gardés à l'atelier » par l'agent lui-même, alors que V1.8 les nommait.
 
 ## 4. Construire
@@ -49,13 +49,13 @@ Règle d'écriture (D21) : chaque ligne cite sa décision et l'échec observé q
   - Évite : défauts desktop invisibles à 390.
 - Bloquant = cassé mécanique seulement : débordement, contraste, test littéral raté → corrige, recapture, remesure, sans œil séparé. Porte de fin : pas de conclusion tant qu'un bloquant reste, 3 tours max, logique dans l'outil (coeur/outils/porte.py) ; bloquant persistant après 3 tours → NON RÉSOLU en tête du checkpoint. (D10, D30, D33, D34 ; ajout Junior 16h25)
   - Évite : mini-run-01 (Presse Kéro), 3 débordements à 390 livrés (fixture D27).
-- Alerte = tailles (plafond 5, ou T,C de medianes.py), couleurs de texte (4), rayons emboîtés faux, séparateur de milliers quasi invisible, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → contre-version, jamais refus. (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
+- Alerte = tailles (plafond 5, ou T,C de medianes.py), couleurs de texte (4), rayons emboîtés faux, séparateur de milliers quasi invisible, accents sans rôle déclaré (personne, statut, donnée), comparés aux références → corrigée ou justifiée en une ligne, jamais refus (D72). (D16, D33 ; formulation tranchée 16h27, vérifiable par l'outil)
   - Évite : style bloqué à tort ; ou alerte sans conséquence.
 - Œil séparé (écran neuf, capture + brief avant tout journal, 3 défauts localisés avant verdict, verdict fermé ≤2 tours) : systématique en DIRECTION ; en STANDARD sur ≥2 alertes ou flux sensible. (D14, D25, D34)
   - Évite : critique de son propre rendu sans effet ; coût hors D5.
 
 ## 6. Livrer
-- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », contre-versions (max 2), autres directions en une ligne, coût mesuré par compteur.py contre le témoin, sinon « non mesuré sans témoin », jamais « dans le budget » (D5, ajout Junior 16h25, précisé 20/12 22h, défaut du test de fumée). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
+- Le checkpoint est la livraison, sans arrêt : hypothèse porteuse, classement, écarts vérifiés / NON VÉRIFIÉS, vérifié ou pas, œil séparé déclenché ou « non déclenché (0-1 alerte) », autres directions en une ligne (contre-versions retirées, D72), coût mesuré par compteur.py contre le témoin, sinon « non mesuré sans témoin », jamais « dans le budget » (D5, ajout Junior 16h25, précisé 20/12 22h, défaut du test de fumée). Sans réponse, la version principale tient. Choisir une autre esquisse ou direction = retouche. (D7, D11, D18, D20, D34, D36)
   - Évite : traces longues jamais lues ; silence qui laisse croire que le goût a été revu.
 - Budget : coût relatif au modèle seul, LITE ≤1,2× provisoire (D5 amendé 18h31), STANDARD ≤2× la durée du témoin, appels et octets à côté (D56, 22/12, amende D5), DIRECTION ≤2-3× si le rendu gagne. (D5, D56)
 - Plancher de désirabilité hors LITE : 2-3 références lues ou absence + raison ; typo notée avec raison ; capture regardée, un constat ; traces dans traces.md, existence vérifiée par controle.py. (D55)

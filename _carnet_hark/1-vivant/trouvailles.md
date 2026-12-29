@@ -123,6 +123,6 @@ Où trouver :
 | RUN_CARD, statuts, validateurs, lecture d'office (~138 k), icones (60,7 Mo), recettes qui imposent un look | V18 | – | LAISSÉ (Design Theater, coût) |
 
 ## Risques à traiter (dépôt public)
-- 3-preuves/bancs/etape11-chemin-studio/terrific/donnees.md : noms, téléphone et e-mails réels → à retirer (en attente de Junior).
+- terrific/donnees.md : retiré du dépôt le 29/12 (D75), gardé hors dépôt ; encore dans l'historique git (réécriture = décision de Junior).
 - Branche claude/chat-session-bfv0no : claude/suivi/archives/Top20_references/*.jpg, captures probablement tierces.
-- Fixtures à numéros d'apparence réelle (portee-piege-l2.html, verite-piege-l2.html, etape10) : vérifier qu'ils sont inventés.
+- Fixtures à numéros (portee-piege-l2, verite-piege-l2, étapes 6, 7, 10) : marques fictives par construction (« Données d'exemple » : Kola & Fils, Ébénisterie Essomba) ; les numéros au format camerounais ne sont pas réservés, risque faible.
