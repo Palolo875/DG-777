@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Étape 11 : prépare le dossier d'un bras du chemin studio. Aucun agent lancé ici.
-# Usage : bash preparer.sh SOURCE_ENTREPRISE CIBLE B|A [REF1.jpg … REF5.jpg]
+# Usage : bash preparer.sh SOURCE_ENTREPRISE CIBLE B|A [REF1.jpg REF2.jpg]
 #   SOURCE_ENTREPRISE contient donnees.md (faits publics relevés, avec leurs pages) et matiere/ (photos de l'entreprise).
 #   REF* : 0 à 2 images choisies par Junior parmi ses neuf (D81), hors dépôt dans DG_REFS (défaut /workspace/work/e11/references-junior), données aux DEUX bras. Sans référence : « si tu en as ».
 #   SOURCE_ENTREPRISE reste hors dépôt (dépôt public, D75).

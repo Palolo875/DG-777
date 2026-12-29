@@ -1,4 +1,6 @@
-## POINT 30/12 00h50 — pièce 4 close (D79-D81, v1.10), poussée, zéro run
+## POINT 30/12 01h00 — sauvegarde : travaux de Hark copiés dans 1-vivant/travaux-hark/ ; pièce 4 close (D79-D81, v1.10), zéro run
+Pour reprendre en 5 min : 00-LIRE-ICI.md → ce POINT → plan-v3-2.md (tableau Suivi) → decisions.md (D78-D81) → trouvailles.md → travaux-hark/inventaire-pieces-5-6 pour la pièce 5.
+Règles de travail : une pièce à la fois ; chaque pièce est d'abord ENVOYÉE EN REVUE (rôle, apport, attendu, gains, pourquoi, alternatives, avis franc + recherche externe si utile), rien versé avant l'accord de Junior ; zéro run avant l'étape 11.
 Références : 2 par brief au plus, choisies par Junior, aux deux bras (D81). En attente : mesure de Simple après la pièce 7. Prochaine action : pièce 5 (direction), envoyée en revue avec avis, rien versé avant accord. Page Terrific réelle introuvable : le test l'a reproduite.
 
 ## POINT 30/12 00h25 — pièce 4 faite : matière dans sujet.md, sujet.py --page, constitution v1.9 (D79), zéro run
