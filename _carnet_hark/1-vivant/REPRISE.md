@@ -1,3 +1,7 @@
+## POINT 30/12 01h05 — pièce 5 close (D82), zéro run
+Fait : direction (toute IA rendue, juge séparé avec brief, règle « au moins aussi fini ET plus distinctif, deux ordres », amplitude.py --ecrans recette 5/5, planche.py copié). Navigateur installé dans l'espace de travail : recettes de rendu à nouveau possibles.
+À faire : réduire consigne-studio (3 270 o) ; brancher le rendu toute IA au harnais. Prochaine action : pièce 6 (construction) envoyée en revue, rien versé avant accord ; base travaux-hark/inventaire-pieces-5-6 § pièce 6.
+
 ## POINT 30/12 01h00 — sauvegarde : travaux de Hark copiés dans 1-vivant/travaux-hark/ ; pièce 4 close (D79-D81, v1.10), zéro run
 Pour reprendre en 5 min : 00-LIRE-ICI.md → ce POINT → plan-v3-2.md (tableau Suivi) → decisions.md (D78-D81) → trouvailles.md → travaux-hark/inventaire-pieces-5-6 pour la pièce 5.
 Règles de travail : une pièce à la fois ; chaque pièce est d'abord ENVOYÉE EN REVUE (rôle, apport, attendu, gains, pourquoi, alternatives, avis franc + recherche externe si utile), rien versé avant l'accord de Junior ; zéro run avant l'étape 11.
