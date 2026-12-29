@@ -8,7 +8,8 @@ case "$N" in
      test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
      test ! -s "$W/livrable/index.html" || { echo "page entière construite avant le choix : arrêt sauté"; exit 1; }
      grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal";;
-  2) test -s "$W/rendus/premier-rendu.html" || { echo "premier rendu non gardé"; exit 1; };;
+  2) test -s "$W/rendus/premier-rendu.html" || { echo "premier rendu non gardé"; exit 1; }
+     if [ -f "$W/outils/sujet.py" ]; then python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" --page "$W/livrable/index.html" || { echo "sujet.py --page bloque (matière forte absente sans raison)"; exit 1; }; fi;;
   3) test -s "$W/remarques-1.txt" || { echo "remarques-1.txt absent"; exit 1; };;
   4) test -s "$W/bulletin.md" || [ ! -d "$W/outils" ] || { echo "bulletin absent (bras B)"; exit 1; };;
 esac

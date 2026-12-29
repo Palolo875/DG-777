@@ -1,3 +1,6 @@
+## POINT 30/12 00h25 — pièce 4 faite : matière dans sujet.md, sujet.py --page, constitution v1.9 (D79), zéro run
+En attente : la mesure de Simple après la pièce 7 (proposée, non validée). Prochaine action : pièce 5 (direction), avec avis.
+
 ## POINT 30/12 00h15 — pièce 3 faite : sujet.py, gabarits, portee --retouche, constitution v1.8 (D78), zéro run
 Prochaine action : pièce 4 du plan (matière + références : matiere.md, contrôle d'usage de la matière, règle des 2 références).
 

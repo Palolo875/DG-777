@@ -15,6 +15,16 @@ Seuls [fourni] et [sourcé] s'affichent comme vrais. -->
 <!-- Au moins 3 : ce que tout le monde ferait pour ce métier. -->
 - …
 
+## Matière
+<!-- Une ligne par fichier de matiere/ : « nom.jpg : ce qu'elle montre · forte » ou « · faible ».
+Une pièce forte non utilisée dans la page : ajoute « · inutilisée : raison ». Sans matiere/ : « aucune ». -->
+- …
+
+## Références
+<!-- Si tu en as : une ligne par fichier de references/ : « nom : change : … ; ne se transfère pas : … ».
+Le principe, jamais l'effet ni la mise en page. Sans références : « aucune ». -->
+- …
+
 ## Concepts
 - ordinaire : …
 - Sur cette page, [fait] devient [dispositif].

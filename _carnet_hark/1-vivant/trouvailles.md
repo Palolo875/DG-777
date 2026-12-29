@@ -29,12 +29,12 @@ Où trouver :
 | Routes par rôle (le vrai du client vient de FOURNI) | images-et-sources.md:70-94 ; FI/media-image#routes | – | REPRIS (aligné D72) |
 | Recette `matiere` (observé ou dessiné ?) | V18:references/recettes.md:175-201 | – | REPRIS (fiche) |
 | Calibration culturelle, pas de registre régional générique | images-et-sources.md:96 | – | REPRIS (FI/media-image#lot) |
-| Ligne « Change : … ; ne se transfère pas : … » + contrôle | V18:design/direction/standard.md:74 ; V18:scripts/parcours.py:1973-1992 | – | À REPRENDRE (sujet.py) |
+| Ligne « Change : … ; ne se transfère pas : … » + contrôle | V18:design/direction/standard.md:74 ; V18:scripts/parcours.py:1973-1992 | – | REPRIS (sujet.md + sujet.py, alerte, D79) |
 | refs.py : marqueurs de vague absents des références | OUT/refs.py | recette | REPRIS (alerte) |
 | Garde anti-fixation (ce qu'on prend / ce qu'on interdit, varier) | 2-sources/recherche-2026.md:9 | CHI 2024, N=60 | À REPRENDRE |
 | Format de fiche de référence (Sorte / Ce qui marche / Ce qui se transpose) | 2-sources/references/LISEZMOI.md | – | À REPRENDRE |
 | Exemples annotés (question, avant/après, légende) | 2-sources/v18-plafond/principes/ | – | À REPRENDRE (format) |
-| Packshots ignorés en phase 1 (défaut 3) | 3-preuves/bancs/etape11-chemin-studio/terrific/RESULTATS.md:24 | essai 1 | À REPRENDRE (contrôle d'usage de la matière) |
+| Packshots ignorés en phase 1 (défaut 3) | 3-preuves/bancs/etape11-chemin-studio/terrific/RESULTATS.md:24 | essai 1 | REPRIS (sujet.py --page, D79) |
 | Références haut de gamme : 1-5 tailles, 1 famille, 1 couleur de texte ; nos rendus 5-10 | CS/Reverse_2_references_reelles.md ; CS/decompose.py | mesure V1 | À REPRENDRE (seuils porte/contrat.py) |
 | emplacement-photo | V18:references/recettes.md:369 | – | LAISSÉ (contredit v1.5, D72) |
 

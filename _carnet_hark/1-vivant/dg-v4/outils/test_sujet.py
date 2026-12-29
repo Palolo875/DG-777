@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recette de sujet.py : 3 bons, 5 fautifs, contrôle de date, panne.
+"""Recette de sujet.py : 3 bons, 5 fautifs, matière (3 cas, D79), contrôle de date, panne.
 Limite assumée (Junior 29/12) : « banal » passe. Le script vérifie la forme, pas la fouille."""
 import subprocess, sys
 from pathlib import Path
@@ -15,6 +15,11 @@ for d,m,code,motif,*b in cas:
     c,o = run(d,m,*(["--brief",str(H/"fixtures"/"sujet"/b[0])] if b else []))
     bon = c==code and (motif is None or motif in o)
     ok &= bon; print(("OK   " if bon else "ÉCHEC"), d, m, "code", c)
+for d,pg,code,motif in (("matiere-ok","page-sans-produit.html",1,"packshot.jpg est forte mais absente"),("matiere-ok","page-avec-produit.html",0,"torrefaction.jpg forte, inutilisée avec raison"),("matiere-vide",None,1,"section vide alors que matiere/")):
+    x = ["--brief",str(H/"fixtures"/"sujet"/"brief-kola.md")] + (["--page",str(H/"fixtures"/"sujet"/pg)] if pg else [])
+    c,o = run(d,"simple",*x)
+    bon = c==code and motif in o
+    ok &= bon; print(("OK   " if bon else "ÉCHEC"), d, pg or "", "code", c)
 c,o = run("ok-retouche","retouche","--brief",str(H/"fixtures"/"sujet"/"brief-date-fausse.md"))
 bon = c==0 and "dimanche 3 janvier 2027" not in o and "vendredi 9 janvier 2027" in o
 ok &= bon; print(("OK   " if bon else "ÉCHEC"), "date : 3 janv. 2027 vrai dimanche ignoré, 9 janv. 2027 faux vendredi en alerte")

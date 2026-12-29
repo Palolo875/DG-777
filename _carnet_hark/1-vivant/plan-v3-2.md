@@ -38,6 +38,9 @@
 - Livrable : `matiere.md` ; contrôle d'usage (pièce forte utilisée ou justifiée) dans sujet.py ; règle « 2 références sur sources éditées ou absence — raison ».
 - Fin : rejoué à sec sur la page Terrific : les packshots inutilisés sont signalés.
 
+## Proposition en attente (Hark, 30/12 00h04)
+Mesurer Simple juste après la pièce 7 (un brief, A contre Simple, feu vert requis) au lieu d'attendre la fin des dix pièces. Non validée par Junior.
+
 ## 5 · Direction
 - Entrées : modale empirique (Convergences), armes égales (Verif_modale), version toute IA, carte 5 lignes, planche.py, amplitude.py, deux questions du choix.
 - Livrable : consigne Studio 3-4 réécrite ; planche.py et amplitude.py copiés dans outils avec recette.
@@ -81,5 +84,6 @@
 | 1 Constitution | fait (D76) : v1.6 + annexe raisons/preuves, corrigée par Junior | 29/12 |
 | 2 Modes | fait (D77) : v1.7, couts.md, test à 8 demandes dont 2 pièges | 29/12 |
 | 3 Sujet + contrat | fait (D78) : sujet.py + gabarits, recette 11/11, portee --retouche, lancé par le harnais ; v1.8 | 29/12 |
-| 4-10 | à faire | |
+| 4 Matière + références | fait (D79) : section Matière/Références de sujet.md, sujet.py --page (usage de la matière), recherche forcée de références retirée ; v1.9 | 30/12 |
+| 5-10 | à faire | |
 | 11 Épreuves | après 0-10 | |

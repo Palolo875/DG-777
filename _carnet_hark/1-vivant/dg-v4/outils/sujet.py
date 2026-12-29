@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """sujet.py — contrôle du sujet et du contrat, avant le build (pièce 3, D78). 0 jeton.
-Usage : sujet.py DOSSIER --mode simple|studio|retouche [--brief BRIEF.md]
+Usage : sujet.py DOSSIER --mode simple|studio|retouche [--brief BRIEF.md] [--page PAGE.html]
+  --page (D79) : après le build, chaque pièce « forte » de matiere/ doit être dans la page
+    (src, srcset, url(), poster) ou porter « inutilisée : raison ». Sinon BLOQUANT.
   --brief : un fait [fourni] dont un nombre ou un nom propre manque au brief BLOQUE (forme, pas sens).
   simple/studio : lit DOSSIER/sujet.md ; retouche : lit DOSSIER/retouche.md.
   --brief : contrôle de réalité (jour de la semaine ↔ date) sur le brief et sujet.md.
@@ -64,6 +66,48 @@ def absents_du_brief(fait, brief):
     return manque
 
 
+def controle_matiere(D, S, page):
+    bloq, alert = [], []
+    md = D / "matiere"
+    fichiers = sorted(p.name for p in md.iterdir() if p.is_file()) if md.is_dir() else []
+    lignes = remplies(S.get("matière", []))
+    if fichiers and not lignes:
+        bloq.append("matière : section vide alors que matiere/ contient des fichiers")
+    decl = {}
+    for l in lignes:
+        m = re.match(r"^([^\s:]+\.\w+)\s*:\s*(.+)$", l)
+        if m:
+            decl[m.group(1)] = m.group(2).lower()
+    for n in fichiers:
+        if n not in decl:
+            alert.append(f"matière : {n} non inventoriée")
+    fortes = [n for n, d in decl.items() if re.search(r"\bforte\b", d)]
+    if fichiers and not fortes:
+        alert.append("matière : aucune pièce marquée forte")
+    if page:
+        try:
+            html = Path(page).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None, None
+        for n in fortes:
+            if n in html:
+                continue
+            if re.search(r"inutilis[ée]e\s*:\s*\S[^;·]{4,}", decl[n]):
+                alert.append(f"matière : {n} forte, inutilisée avec raison")
+            else:
+                bloq.append(f"matière : {n} est forte mais absente de la page, sans raison")
+    refs = D / "references"
+    rf = sorted(p.name for p in refs.iterdir() if p.is_file()) if refs.is_dir() else []
+    rl = remplies(S.get("références", []))
+    for n in rf:
+        l = next((x for x in rl if x.startswith(n)), None)
+        if l is None:
+            alert.append(f"références : {n} sans ligne")
+        elif not (re.search(r"(?i)change\s*:\s*\S[^;]{3,}", l) and re.search(r"(?i)ne se transf[èe]re pas\s*:\s*\S.{3,}", l)):
+            alert.append(f"références : {n} sans « change : … ; ne se transfère pas : … »")
+    return bloq, alert
+
+
 def controle_dates(texte, nom):
     alertes = []
     motif = re.compile(r"\b(" + "|".join(JOURS) + r")\s+(\d{1,2})(?:er)?\s+(" + "|".join(MOIS) + r")(?:\s+(\d{4}))?", re.I)
@@ -87,6 +131,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dossier"); ap.add_argument("--mode", required=True, choices=["simple", "studio", "retouche"])
     ap.add_argument("--brief")
+    ap.add_argument("--page")
     a = ap.parse_args()
     D = Path(a.dossier)
     bloq, alert = [], []
@@ -134,6 +179,11 @@ def main():
         if not any(l.lower().startswith("choisi") for l in co):
             alert.append("concepts : ligne « choisi » absente")
 
+    if a.mode != "retouche":
+        b2, a2 = controle_matiere(D, S, a.page)
+        if b2 is None:
+            print(f"SUJET : page {a.page} illisible → PANNE"); return 2
+        bloq += b2; alert += a2
     alert += controle_dates(t, f.name)
     brief = None
     if a.brief:
