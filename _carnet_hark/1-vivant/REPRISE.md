@@ -1,3 +1,8 @@
+## POINT 29/12 23h20 — arbitrages D72, constitution v1.5, fiches alignées, zéro run
+Inventaire des pièces 3 à 10 fait (sous-agents, lecture seule ; synthèse envoyée à Junior). Junior a délégué les 12 conflits (23h10) : tranchés dans 1-vivant/propositions/arbitrages-conflits-2026-12-29.md (D72). Constitution v1.5 (texte lu ≈ 3,0 Ko + Studio 1,5 Ko). Fiches alignées sur « compose sans » et l'image générée d'atmosphère : brief, media-image, direction, identite, sequence-sections (fiches.py : 0 défaut) ; consigne-pistes étape 11.
+Branche claude/chat-session-bfv0no : à reprendre Carnet_de_gout (corpus pour juger l'œil), Convergences_observees, Verif_modale_esquissee, Reverse_1/2 (decompose.py), Lot_20, Exploration_systeme, Pistes_innovantes, Pistes_25_novembre (Q1-1, R21-1), Registre_des_runs, noms_interdits. Risque public : archives/Top20_references/*.jpg.
+Reste à faire (D72 point 10) : vocabulaire contre-version dans SKILL.md, coeur-annote, atelier-finition, typo, porte.py, detecteur.py. Toujours en attente : retrait de terrific/donnees.md du dépôt public ; preparer.sh étape 11 ; 00-LIRE-ICI à réécrire. Outils proposés à écrire : sujet.py, contrat.py, fini.py, controle.py unique (tribunal.json), consigne de l'agent critique (3 modes) et son épreuve sur le Carnet de goût.
+
 ## POINT 28/12 23h55 — constitution v1.4 + architecture v3.2 (D71), zéro run
 DG termine seul ; Pistes → Studio autonome (consigne Studio à part) ; critique sans personne par agent séparé, goût NON VÉRIFIÉ ; matière nommée par écran ; page finie + note (manques en tête). Fichiers : 1-vivant/propositions/constitution-v1.4.md, architecture-v3-2-2026-12-28.md (dessin v3.1 à redessiner).
 Revue pièce par pièce : 1 constitution et 2 modes faites. Suite : 3 sujet + contrat.
