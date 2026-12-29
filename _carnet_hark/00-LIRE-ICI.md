@@ -4,7 +4,7 @@ Pour reprendre, dans cet ordre :
 2. **1-vivant/plan-v3-2.md** : le plan de travail (D74), et son tableau « Suivi » ;
 3. le premier POINT de 1-vivant/REPRISE.md (le plus récent en haut) ;
 4. **1-vivant/trouvailles.md** : tout ce qui sert DG, pièce par pièce (où, preuve, statut) (D73) ;
-5. 1-vivant/decisions.md (registre D1-D80) au besoin.
+5. 1-vivant/decisions.md (registre D1-D81) au besoin.
 
 Base actuelle : **constitution v1.10** (D80 ; annexe des preuves ; couts.md fourni à l'agent) et **architecture v3.2** (D71), dans 1-vivant/propositions/.
 Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elles restent hors dépôt, dans l'espace de travail Hark (/workspace/work/e11/).

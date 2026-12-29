@@ -1,5 +1,5 @@
-## POINT 30/12 00h45 — revue pièce 4 appliquée (D80, v1.10), commit LOCAL non poussé, zéro run
-En attente de Junior : pousser D80 ; dossier de références d'office tiré de ses 9 images (avis de Hark : 2 par brief, aux deux bras) ; mesure de Simple après la pièce 7. Page Terrific réelle introuvable : le test l'a reproduite.
+## POINT 30/12 00h50 — pièce 4 close (D79-D81, v1.10), poussée, zéro run
+Références : 2 par brief au plus, choisies par Junior, aux deux bras (D81). En attente : mesure de Simple après la pièce 7. Prochaine action : pièce 5 (direction), envoyée en revue avec avis, rien versé avant accord. Page Terrific réelle introuvable : le test l'a reproduite.
 
 ## POINT 30/12 00h25 — pièce 4 faite : matière dans sujet.md, sujet.py --page, constitution v1.9 (D79), zéro run
 En attente : la mesure de Simple après la pièce 7 (proposée, non validée). Prochaine action : pièce 5 (direction), avec avis.

@@ -2,12 +2,12 @@
 # Étape 11 : prépare le dossier d'un bras du chemin studio. Aucun agent lancé ici.
 # Usage : bash preparer.sh SOURCE_ENTREPRISE CIBLE B|A [REF1.jpg … REF5.jpg]
 #   SOURCE_ENTREPRISE contient donnees.md (faits publics relevés, avec leurs pages) et matiere/ (photos de l'entreprise).
-#   REF* : 0 à 5 images, prises hors dépôt dans DG_REFS (défaut /workspace/work/e11/references-junior). Sans référence : la constitution dit « si tu en as ».
+#   REF* : 0 à 2 images choisies par Junior parmi ses neuf (D81), hors dépôt dans DG_REFS (défaut /workspace/work/e11/references-junior), données aux DEUX bras. Sans référence : « si tu en as ».
 #   SOURCE_ENTREPRISE reste hors dépôt (dépôt public, D75).
 set -euo pipefail
 ICI=$(cd "$(dirname "$0")" && pwd); C=$(cd "$ICI/../../.." && pwd); O="$C/1-vivant/dg-v4/outils"
 SRC=${1:?source entreprise}; W=${2:?dossier cible}; BRAS=${3:?B ou A}; shift 3
-[ "$#" -le 5 ] || { echo "5 références au plus : ARRÊT"; exit 1; }
+[ "$#" -le 2 ] || { echo "2 références au plus (D81) : ARRÊT"; exit 1; }
 test -s "$SRC/donnees.md" || { echo "donnees.md absent : ARRÊT"; exit 1; }
 ls "$SRC"/matiere/* >/dev/null 2>&1 || { echo "matiere/ vide : ARRÊT"; exit 1; }
 rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus}
