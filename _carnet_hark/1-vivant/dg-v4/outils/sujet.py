@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """sujet.py — contrôle du sujet et du contrat, avant le build (pièce 3, D78). 0 jeton.
 Usage : sujet.py DOSSIER --mode simple|studio|retouche [--brief BRIEF.md] [--page PAGE.html]
-  --page (D79) : après le build, chaque pièce « forte » de matiere/ doit être dans la page
-    (src, srcset, url(), poster) ou porter « inutilisée : raison ». Sinon BLOQUANT.
+  --page (D79, Junior 30/12 00h21) : rend la page à 390 px (playwright) et regarde ce qui S'AFFICHE.
+    BLOQUANT : fichier de matiere/ non inventorié ; aucune photo fournie affichée à 120 px ou plus ;
+    pièce « forte » absente, cachée ou en vignette sans « inutilisée : raison ».
+    Nom de base gardé à l'optimisation : packshot.jpg → packshot-800.webp, jamais produit.webp.
+  --note NOTE.md : une photo écartée non nommée dans la note → alerte.
   --brief : un fait [fourni] dont un nombre ou un nom propre manque au brief BLOQUE (forme, pas sens).
   simple/studio : lit DOSSIER/sujet.md ; retouche : lit DOSSIER/retouche.md.
   --brief : contrôle de réalité (jour de la semaine ↔ date) sur le brief et sujet.md.
@@ -66,7 +69,53 @@ def absents_du_brief(fait, brief):
     return manque
 
 
-def controle_matiere(D, S, page):
+LARGEUR_MOBILE, SEUIL_PX = 390, 120
+
+JS_IMAGES = r"""() => {
+  const out = [], W = document.documentElement.scrollWidth;
+  for (const el of document.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1 || r.right + scrollX <= 0 || r.left + scrollX >= W) continue;
+    if (el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
+    const u = [];
+    if (el.tagName === 'IMG') u.push(el.currentSrc || el.getAttribute('src') || '');
+    if (el.tagName === 'VIDEO' && el.poster) u.push(el.poster);
+    for (const m of getComputedStyle(el).backgroundImage.matchAll(/url\(["']?([^"')]+)/g)) u.push(m[1]);
+    for (const x of u) if (x) out.push([x, Math.round(r.width), Math.round(r.height)]);
+  }
+  return out;
+}"""
+
+
+def images_affichees(page):
+    """Images réellement affichées à 390 px : [(nom de base, largeur, hauteur)]. None si rendu impossible."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    try:
+        with sync_playwright() as p:
+            nav = p.chromium.launch()
+            pg = nav.new_page(viewport={"width": LARGEUR_MOBILE, "height": 844})
+            pg.goto(Path(page).resolve().as_uri(), wait_until="load")
+            pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            pg.wait_for_timeout(300)
+            pg.evaluate("window.scrollTo(0, 0)")
+            res = pg.evaluate(JS_IMAGES)
+            nav.close()
+    except Exception as e:
+        print(f"SUJET : rendu de {page} impossible ({e.__class__.__name__})")
+        return None
+    return [(Path(re.sub(r"[?#].*$", "", u)).name.lower(), w, h) for u, w, h in res]
+
+
+def meme_piece(fichier, base_url):
+    """packshot.jpg ↔ packshot.webp, packshot-800.webp, packshot@2x.avif (nom de base gardé)."""
+    tige = Path(fichier).stem.lower()
+    return re.match(re.escape(tige) + r"([-_.@]|$)", Path(base_url).stem) is not None
+
+
+def controle_matiere(D, S, page, note=None):
     bloq, alert = [], []
     md = D / "matiere"
     fichiers = sorted(p.name for p in md.iterdir() if p.is_file()) if md.is_dir() else []
@@ -80,22 +129,32 @@ def controle_matiere(D, S, page):
             decl[m.group(1)] = m.group(2).lower()
     for n in fichiers:
         if n not in decl:
-            alert.append(f"matière : {n} non inventoriée")
+            bloq.append(f"matière : {n} non inventoriée")
     fortes = [n for n, d in decl.items() if re.search(r"\bforte\b", d)]
     if fichiers and not fortes:
         alert.append("matière : aucune pièce marquée forte")
-    if page:
-        try:
-            html = Path(page).read_text(encoding="utf-8", errors="replace")
-        except OSError:
+    if page and fichiers:
+        aff = images_affichees(page)
+        if aff is None:
             return None, None
+        def vue(n):
+            tailles = [w for b, w, h in aff if meme_piece(n, b)]
+            return max(tailles) if tailles else 0
+        vues = {n: vue(n) for n in fichiers}
+        if not any(v >= SEUIL_PX for v in vues.values()):
+            bloq.append(f"matière : aucune photo fournie affichée à {SEUIL_PX} px ou plus (mobile {LARGEUR_MOBILE})")
         for n in fortes:
-            if n in html:
+            if vues.get(n, 0) >= SEUIL_PX:
                 continue
+            etat = "trop petite ou cachée" if vues.get(n, 0) else "absente"
             if re.search(r"inutilis[ée]e\s*:\s*\S[^;·]{4,}", decl[n]):
-                alert.append(f"matière : {n} forte, inutilisée avec raison")
+                alert.append(f"matière : {n} forte, {etat}, avec raison")
             else:
-                bloq.append(f"matière : {n} est forte mais absente de la page, sans raison")
+                bloq.append(f"matière : {n} est forte mais {etat} à l'affichage ({vues.get(n, 0)} px < {SEUIL_PX}), sans raison")
+        texte_note = plat(Path(note).read_text(encoding="utf-8")) if note and Path(note).is_file() else ""
+        for n in fichiers:
+            if vues[n] < SEUIL_PX and n not in fortes and Path(n).stem.lower() not in texte_note:
+                alert.append(f"matière : {n} écartée sans raison dans la note")
     refs = D / "references"
     rf = sorted(p.name for p in refs.iterdir() if p.is_file()) if refs.is_dir() else []
     rl = remplies(S.get("références", []))
@@ -132,6 +191,7 @@ def main():
     ap.add_argument("dossier"); ap.add_argument("--mode", required=True, choices=["simple", "studio", "retouche"])
     ap.add_argument("--brief")
     ap.add_argument("--page")
+    ap.add_argument("--note")
     a = ap.parse_args()
     D = Path(a.dossier)
     bloq, alert = [], []
@@ -180,9 +240,9 @@ def main():
             alert.append("concepts : ligne « choisi » absente")
 
     if a.mode != "retouche":
-        b2, a2 = controle_matiere(D, S, a.page)
+        b2, a2 = controle_matiere(D, S, a.page, a.note)
         if b2 is None:
-            print(f"SUJET : page {a.page} illisible → PANNE"); return 2
+            print(f"SUJET : page {a.page} non rendue (playwright absent ou page illisible) → PANNE"); return 2
         bloq += b2; alert += a2
     alert += controle_dates(t, f.name)
     brief = None

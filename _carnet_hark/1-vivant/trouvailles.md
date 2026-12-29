@@ -129,3 +129,11 @@ Où trouver :
 - terrific/donnees.md : retiré du dépôt le 29/12 (D75), gardé hors dépôt ; encore dans l'historique git (réécriture = décision de Junior).
 - Branche claude/chat-session-bfv0no : claude/suivi/archives/Top20_references/*.jpg, captures probablement tierces.
 - Fixtures à numéros (portee-piege-l2, verite-piege-l2, étapes 6, 7, 10) : marques fictives par construction (« Données d'exemple » : Kola & Fils, Ébénisterie Essomba) ; les numéros au format camerounais ne sont pas réservés, risque faible.
+
+## Recherche externe (30/12/2026, pièce 4)
+| Quoi | Où | Preuve | Statut |
+|---|---|---|---|
+| Photos de produit et de vraies personnes examinées ; décoratives et stock ignorées | nngroup.com/articles/photos-as-web-content (2010) ; NN/G « 7 tips » (2024) | oculométrie | REPRIS en partie (affichage réel, seuil 120 px, D80) ; pièce forte au premier écran → pièce 7. « Forte par défaut » refusé par Junior (photos floues) |
+| Exemples : moins de variété, plus de nouveauté et de qualité ; mieux avec peu d'exemples peu communs | Sio, Kotovsky, Cagan, Design Studies 39 (2015), méta-analyse 43 études | externe | REPRIS (consigne Studio v1.10, D80) |
+| Images générées par IA en idéation : plus de fixation, moins d'originalité | CHI 2024 (N=60) | externe | REPRIS (consigne Studio v1.10, D80) |
+| Agents : copient palette (92) et mise en page (83), mal le caractère (59) ; adapter < copier | RefCraft, ICLR 2027 (300 tâches, 9 modèles, meilleur 52/100) | externe | REPRIS comme prudence (références non renforcées avant l'étape 11) |

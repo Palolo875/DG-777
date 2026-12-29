@@ -20,11 +20,10 @@
 - serif italique « artisanal »
 ## Matière
 - packshot.jpg : sachet de 250 g sur fond clair · forte
-- torrefaction.jpg : torréfacteur au travail · forte · inutilisée : la page d'accueil montre le produit, la torréfaction est sur la page atelier
-- facade.jpg : façade floue · faible
-- ticket.jpg : ticket de caisse · faible
+- torrefaction.jpg : torréfacteur au travail · forte · inutilisée : la page d'accueil montre le produit, la torréfaction va sur la page atelier
+- facade.jpg : façade de la boutique · faible
 ## Références
-- ref-a.jpg : change : un seul produit en grand ; ne se transfère pas : la palette noire
+- aucune
 ## Concepts
 - ordinaire : accueil produit, trois cafés, bouton commander
 - Sur cette page, la torréfaction du mardi et du vendredi devient un calendrier de fraîcheur.

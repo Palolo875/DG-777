@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recette de sujet.py : 3 bons, 5 fautifs, matière (3 cas, D79), contrôle de date, panne.
+"""Recette de sujet.py : 3 bons, 5 fautifs, matière rendue à 390 px (8 cas, D79), contrôle de date, panne.
 Limite assumée (Junior 29/12) : « banal » passe. Le script vérifie la forme, pas la fouille."""
 import subprocess, sys
 from pathlib import Path
@@ -15,11 +15,22 @@ for d,m,code,motif,*b in cas:
     c,o = run(d,m,*(["--brief",str(H/"fixtures"/"sujet"/b[0])] if b else []))
     bon = c==code and (motif is None or motif in o)
     ok &= bon; print(("OK   " if bon else "ÉCHEC"), d, m, "code", c)
-for d,pg,code,motif in (("matiere-ok","page-sans-produit.html",1,"packshot.jpg est forte mais absente"),("matiere-ok","page-avec-produit.html",0,"torrefaction.jpg forte, inutilisée avec raison"),("matiere-vide",None,1,"section vide alors que matiere/")):
-    x = ["--brief",str(H/"fixtures"/"sujet"/"brief-kola.md")] + (["--page",str(H/"fixtures"/"sujet"/pg)] if pg else [])
-    c,o = run(d,"simple",*x)
+K = H/"fixtures"/"sujet"/"matiere-kola"
+for nom,pg,code,motif,note in (
+    ("phase 1 (packshot caché + vignette 40 px)","phase1.html",1,"packshot.jpg est forte mais trop petite ou cachée",None),
+    ("corrigée (packshot-800.webp)","corrigee.html",0,"torrefaction.jpg forte, absente, avec raison","note.md"),
+    ("renommée (produit-hero.webp)","renommee.html",1,"packshot.jpg est forte mais absente",None),
+    ("texte seul","texte-seul.html",1,"aucune photo fournie affichée",None),
+    ("hors écran (left:-9999px)","hors-ecran.html",1,"packshot.jpg est forte mais absente",None),
+    ("écartée sans note","corrigee.html",0,"ticket.jpg écartée sans raison dans la note",None)):
+    x = ["--brief",str(H/"fixtures"/"sujet"/"brief-kola.md"),"--page",str(K/"livrable"/pg)] + (["--note",str(K/note)] if note else [])
+    c,o = run("matiere-kola","simple",*x)
+    bon = c==code and motif in o and (note is None or "ticket.jpg écartée" not in o)
+    ok &= bon; print(("OK   " if bon else "ÉCHEC"), "matière :", nom, "code", c)
+for d,code,motif in (("matiere-vide",1,"section vide alors que matiere/"),("matiere-non-inventoriee",1,"ticket.jpg non inventoriée")):
+    c,o = run(d,"simple","--brief",str(H/"fixtures"/"sujet"/"brief-kola.md"))
     bon = c==code and motif in o
-    ok &= bon; print(("OK   " if bon else "ÉCHEC"), d, pg or "", "code", c)
+    ok &= bon; print(("OK   " if bon else "ÉCHEC"), d, "code", c)
 c,o = run("ok-retouche","retouche","--brief",str(H/"fixtures"/"sujet"/"brief-date-fausse.md"))
 bon = c==0 and "dimanche 3 janvier 2027" not in o and "vendredi 9 janvier 2027" in o
 ok &= bon; print(("OK   " if bon else "ÉCHEC"), "date : 3 janv. 2027 vrai dimanche ignoré, 9 janv. 2027 faux vendredi en alerte")

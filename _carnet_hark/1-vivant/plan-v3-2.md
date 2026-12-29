@@ -41,6 +41,9 @@
 ## Proposition en attente (Hark, 30/12 00h04)
 Mesurer Simple juste après la pièce 7 (un brief, A contre Simple, feu vert requis) au lieu d'attendre la fin des dix pièces. Non validée par Junior.
 
+## Reporté à la pièce 7 (D80)
+Une pièce forte au premier écran (390 et 1440), mesurée sur le rendu (NN/G : les photos réelles sont regardées, les décoratives ignorées).
+
 ## 5 · Direction
 - Entrées : modale empirique (Convergences), armes égales (Verif_modale), version toute IA, carte 5 lignes, planche.py, amplitude.py, deux questions du choix.
 - Livrable : consigne Studio 3-4 réécrite ; planche.py et amplitude.py copiés dans outils avec recette.
@@ -85,5 +88,6 @@ Mesurer Simple juste après la pièce 7 (un brief, A contre Simple, feu vert req
 | 2 Modes | fait (D77) : v1.7, couts.md, test à 8 demandes dont 2 pièges | 29/12 |
 | 3 Sujet + contrat | fait (D78) : sujet.py + gabarits, recette 11/11, portee --retouche, lancé par le harnais ; v1.8 | 29/12 |
 | 4 Matière + références | fait (D79) : section Matière/Références de sujet.md, sujet.py --page (usage de la matière), recherche forcée de références retirée ; v1.9 | 30/12 |
+| 4 (revue) | D80 : rendu réel à 390 px, non inventorié bloque, nom de base gardé, réf. 1-2 inhabituelles, étape 4 sans référence ; v1.10 | 30/12 |
 | 5-10 | à faire | |
 | 11 Épreuves | après 0-10 | |
