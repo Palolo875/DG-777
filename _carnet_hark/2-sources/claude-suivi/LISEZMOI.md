@@ -1,0 +1,2 @@
+# claude-suivi : extraits utiles de la branche claude/chat-session-bfv0no (V1, nov. 2026)
+Copiés le 29/12/2026 (D73) depuis `claude/suivi/` de cette branche, sans modification, textes et scripts seulement (aucune image, aucune donnée tierce). Ils servent de preuves et d'outils, pas de règles. Rôle de chacun : voir 1-vivant/trouvailles.md. Le reste de la branche : `git show origin/claude/chat-session-bfv0no:claude/suivi/<fichier>`.

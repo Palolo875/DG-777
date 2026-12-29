@@ -1,3 +1,7 @@
+## POINT 29/12 23h35 — registre des trouvailles (D73), zéro run
+1-vivant/trouvailles.md : tout ce qui sert DG, pièce par pièce (où, preuve, statut). 2-sources/claude-suivi/ : 15 extraits de la branche Claude (Carnet de goût, Convergences, Reverse 1-2, Lot 20, Exploration, Pistes, Registre des runs, noms interdits, carte). Règle : chaque trouvaille entre le jour même.
+Prochaine action : vocabulaire contre-version (D72 point 10), puis les lignes À REPRENDRE dans l'ordre des pièces, en commençant par la consigne de l'agent critique et son épreuve sur le Carnet de goût.
+
 ## POINT 29/12 23h20 — arbitrages D72, constitution v1.5, fiches alignées, zéro run
 Inventaire des pièces 3 à 10 fait (sous-agents, lecture seule ; synthèse envoyée à Junior). Junior a délégué les 12 conflits (23h10) : tranchés dans 1-vivant/propositions/arbitrages-conflits-2026-12-29.md (D72). Constitution v1.5 (texte lu ≈ 3,0 Ko + Studio 1,5 Ko). Fiches alignées sur « compose sans » et l'image générée d'atmosphère : brief, media-image, direction, identite, sequence-sections (fiches.py : 0 défaut) ; consigne-pistes étape 11.
 Branche claude/chat-session-bfv0no : à reprendre Carnet_de_gout (corpus pour juger l'œil), Convergences_observees, Verif_modale_esquissee, Reverse_1/2 (decompose.py), Lot_20, Exploration_systeme, Pistes_innovantes, Pistes_25_novembre (Q1-1, R21-1), Registre_des_runs, noms_interdits. Risque public : archives/Top20_references/*.jpg.
