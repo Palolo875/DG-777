@@ -4,16 +4,16 @@ Pour reprendre, dans cet ordre :
 2. **1-vivant/plan-v3-2.md** : le plan de travail (D74), et son tableau « Suivi » ;
 3. le premier POINT de 1-vivant/REPRISE.md (le plus récent en haut) ;
 4. **1-vivant/trouvailles.md** : tout ce qui sert DG, pièce par pièce (où, preuve, statut) (D73) ;
-5. 1-vivant/decisions.md (registre D1-D75) au besoin.
+5. 1-vivant/decisions.md (registre D1-D76) au besoin.
 
-Base actuelle : **constitution v1.5** (D72) et **architecture v3.2** (D71), dans 1-vivant/propositions/.
+Base actuelle : **constitution v1.6** (D76, annexe des preuves) et **architecture v3.2** (D71), dans 1-vivant/propositions/.
 Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elles restent hors dépôt, dans l'espace de travail Hark (/workspace/work/e11/).
 
 ## 1-vivant/ : ce qu'on lit pour avancer
 - plan-v3-2.md, trouvailles.md, REPRISE.md, decisions.md, carnet.md (journal de fond).
 - propositions/ :
-  - actuelles : constitution-v1.5.md, arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
-  - historique : constitution v0 à v1.4, architecture v3 et v3.1 (texte, .png, .py), architecture du 27/12 et idéale du 27/12 au soir (D66), dg-cible-schema, retri-sources-archives.
+  - actuelles : constitution-v1.6.md + annexe-constitution-v1.6.md (D76), arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
+  - historique : constitution v0 à v1.5, architecture v3 et v3.1 (texte, .png, .py), architecture du 27/12 et idéale du 27/12 au soir (D66), dg-cible-schema, retri-sources-archives.
 - dg-v4/ : SKILL.md (cœur v4, modes DIRECTION/STANDARD/LITE = Studio/Simple/Retouche), 12 fiches, index.txt, reserve-v18.md, convergence.md, outils/ (porte, detecteur, verite, portee, oeil, controle, mesure, compteur, medianes, refs, fiches.py) avec fixtures/ et recettes RECETTE-*.md.
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md ; ideal.md, couches-v0.md, dg-cible-v0.md (étapes antérieures de l'architecture).
 

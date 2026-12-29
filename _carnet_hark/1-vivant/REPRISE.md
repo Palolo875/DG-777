@@ -1,3 +1,7 @@
+## POINT 29/12 23h55 — pièce 1 faite : constitution v1.6 (D76), zéro run
+v1.6 + annexe des preuves (propositions/). Corrections de Junior intégrées. preparer.sh lit la v1.6.
+Prochaine action : pièce 2 du plan (modes : règle de choix en une ligne, coût par mode).
+
 ## POINT 29/12 23h55 — étape 0 du plan faite (D75), zéro run
 donnees.md hors dépôt ; preparer.sh réparé et testé à sec ; consigne-studio.md ; contre-versions retirées ; 00-LIRE-ICI réécrit. Recettes porte/détecteur à rejouer quand un navigateur est disponible (libellés seuls changés).
 Prochaine action : pièce 1 du plan (relecture de la constitution v1.5 ligne à ligne, raisons et preuves en annexe).
