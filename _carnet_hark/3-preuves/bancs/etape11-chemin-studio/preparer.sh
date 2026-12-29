@@ -17,12 +17,12 @@ if [ "$#" -gt 0 ]; then test -d "$REFS" || { echo "références demandées mais 
   for r in "$@"; do test -f "$REFS/$r" || { echo "référence $r absente de $REFS : ARRÊT"; exit 1; }; cp "$REFS/$r" "$W/references/"; done; fi
 echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"
 if [ "$BRAS" = "B" ]; then
-  python3 - "$C/1-vivant/propositions/constitution-v1.7.md" "$W/constitution.md" <<'PY'
+  python3 - "$C/1-vivant/propositions/constitution-v1.8.md" "$W/constitution.md" <<'PY'
 import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte lu"); b=t.index("\n## ",a+5)
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY
   cp "$ICI/consigne-studio.md" "$C/1-vivant/couts.md" "$W/"; mkdir -p "$W/outils"
-  cp "$O"/{porte,mesure,detecteur,verite,compteur}.py "$W/outils/"
+  cp "$O"/{porte,mesure,detecteur,verite,compteur,sujet}.py "$W/outils/"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
   test -d /tmp/v18z/scripts || { mkdir -p /tmp/v18z && unzip -qo "$C/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip" -d /tmp/v18z; }
   for f in /tmp/v18z/scripts/*.py; do case $(basename "$f") in test_*|validate_*) ;; *) cp "$f" "$W/outils/";; esac; done
 elif [ "$BRAS" != "A" ]; then echo "bras inconnu : ARRÊT"; exit 1; fi

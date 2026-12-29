@@ -4,7 +4,8 @@
 set -euo pipefail
 W=${1:?dossier}; N=${2:?phase}
 case "$N" in
-  1) test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
+  1) if [ -f "$W/outils/sujet.py" ]; then python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" || { echo "sujet.py bloque : phase 1 incomplète"; exit 1; }; fi
+     test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
      test ! -s "$W/livrable/index.html" || { echo "page entière construite avant le choix : arrêt sauté"; exit 1; }
      grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal";;
   2) test -s "$W/rendus/premier-rendu.html" || { echo "premier rendu non gardé"; exit 1; };;

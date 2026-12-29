@@ -1,3 +1,6 @@
+## POINT 30/12 00h15 — pièce 3 faite : sujet.py, gabarits, portee --retouche, constitution v1.8 (D78), zéro run
+Prochaine action : pièce 4 du plan (matière + références : matiere.md, contrôle d'usage de la matière, règle des 2 références).
+
 ## POINT 30/12 00h00 — pièce 2 faite : constitution v1.7 + couts.md (D77), zéro run
 Prochaine action : pièce 3 du plan (sujet + contrat : gabarit sujet.md, sujet.py et sa recette, mini-contrat de Retouche).
 

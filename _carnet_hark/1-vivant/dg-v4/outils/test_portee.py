@@ -26,6 +26,12 @@ if c != 1 or len(r["BLOQUANT"]) != 2:
 c, r = run(AV2, F / "portee-piege-l2.html", "--declare", F / "portee-declare-complet.md")
 if c != 0 or r["BLOQUANT"] or len(r["ALERTE"]) != 2:
     echecs.append("piège, bulletin complet : attendu 0 bloquant et 2 alertes")
+c, r = run(AV2, F / "portee-piege-l2.html", "--retouche", F / "portee-retouche-vide.md")
+if c != 1 or len(r["BLOQUANT"]) != 2:
+    echecs.append("piège, retouche.md muet : attendu 2 bloquants, obtenu %s" % (r and len(r["BLOQUANT"])))
+c, r = run(AV2, F / "portee-piege-l2.html", "--retouche", F / "portee-retouche-complet.md")
+if c != 0 or r["BLOQUANT"]:
+    echecs.append("piège, retouche.md complet : attendu 0 bloquant, obtenu %s" % (r and r["BLOQUANT"]))
 for nom, av, ap in (("L1 A", AV1, E / "l1-a/tableau-de-bord.html"), ("L2 A", AV2, E / "l2-a/accueil.html")):
     c, r = run(av, ap, "--declare", ap.parent / "checkpoint.md")
     if c != 0 or r["BLOQUANT"] or r["ALERTE"]:
@@ -38,5 +44,5 @@ if not (r and r["BLOQUANT"] and len(r["ALERTE"]) >= 10):
     echecs.append("L2 C : l'élargissement connu n'est pas vu")
 if subprocess.run(V + ["absent.html", str(AV2)], capture_output=True).returncode != 2:
     echecs.append("panne : fichier absent ne rend pas 2")
-print("\n".join(echecs) if echecs else "Recette portee.py RÉUSSIE : piège vu, bulletin pris en compte, étape 10 conforme, panne en code 2.")
+print("\n".join(echecs) if echecs else "Recette portee.py RÉUSSIE : piège vu, bulletin et retouche.md pris en compte, étape 10 conforme, panne en code 2.")
 sys.exit(1 if echecs else 0)

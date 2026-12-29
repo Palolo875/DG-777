@@ -5,7 +5,11 @@ Compare la page d'avant et la page d'apres. Tout changement hors de la zone
 demandee doit etre declare dans le bulletin de l'agent, avec sa raison.
 
 Usage :
-  python3 portee.py AVANT.html APRES.html [--zone "#avis" ...] [--declare checkpoint.md] [--json]
+  python3 portee.py AVANT.html APRES.html [--zone "#avis" ...] [--declare checkpoint.md] [--retouche retouche.md] [--json]
+
+--retouche (D78) : le contrat de Retouche écrit avant le changement. Les id (#…) de sa section
+« Change » deviennent des zones ; le fichier entier sert de bulletin. Un changement imprévu
+s'y ajoute (section Change) avec sa raison, sinon il bloque.
 
 Zone : les blocs donnes par --zone (id ou classe) ; sans --zone, les blocs nouveaux
 et les blocs dont l'ancien contenu reste entier (ajout pur). Un bloc = enfant de
@@ -184,11 +188,19 @@ def main():
     ap.add_argument("apres")
     ap.add_argument("--zone", action="append", default=[])
     ap.add_argument("--declare")
+    ap.add_argument("--retouche")
     ap.add_argument("--json", action="store_true")
     o = ap.parse_args()
     try:
         A, P = lire(o.avant), lire(o.apres)
         decl = norm(open(o.declare, encoding="utf-8").read()).lower() if o.declare else ""
+        if o.retouche:
+            rt = open(o.retouche, encoding="utf-8").read()
+            decl += "\n" + norm(rt).lower()
+            m = re.search(r"^##\s*change\s*$(.*?)(?=^##\s|\Z)", rt, re.I | re.M | re.S)
+            for z in re.findall(r"#[A-Za-z][\w-]*", m.group(1) if m else ""):
+                if not re.fullmatch(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})", z):
+                    o.zone.append(z)
     except (OSError, UnicodeDecodeError) as e:
         print("PANNE : %s" % e, file=sys.stderr)
         return 2

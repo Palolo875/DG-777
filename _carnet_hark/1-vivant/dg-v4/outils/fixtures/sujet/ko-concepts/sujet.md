@@ -1,0 +1,24 @@
+# Sujet
+## Faits
+- [fourni] Kola & Fils, torréfacteur fondé en 2019 à Bafoussam
+- [fourni] Achat direct à trois coopératives : Dschang, Foumbot, Bangangté
+- [fourni] Torréfaction par lots de 12 kg, deux fois par semaine
+- [fourni] Arabica des Bamboutos, 250 g, 6 500 FCFA
+- [fourni] Robusta du Noun, pour le café au lait, 4 500 FCFA
+- [fourni] Boutique rue Njo-Njo à Bonapriso, du mardi au samedi
+- [sourcé https://example.org/cafe-ouest] Les hauts plateaux de l'Ouest dépassent 1 400 m
+- [supposé] Les clients commandent surtout depuis un téléphone
+- [modèle] Le café au lait se boit au petit-déjeuner à Douala
+## Hypothèses
+- public : citadins de Douala qui offrent du café
+- usage : commander un sachet sur mobile
+- situation : soir, en semaine
+- porteuse : usage
+## Clichés
+- grains de café en gros plan
+- tasse fumante sur fond crème
+- serif italique « artisanal »
+## Concepts
+- ordinaire : accueil produit, trois cafés, bouton commander
+- Sur cette page, la torréfaction du mardi et du vendredi devient un calendrier de fraîcheur.
+- choisi : 2
