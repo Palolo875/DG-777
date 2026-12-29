@@ -1,3 +1,6 @@
+## POINT 29/12 23h40 — plan de travail v3.2 (D74), zéro run
+1-vivant/plan-v3-2.md : étapes 0 (ménage) à 11 (épreuves). En attente de la validation de Junior. Prochaine action : étape 0 (ménage), puis pièce 1.
+
 ## POINT 29/12 23h35 — registre des trouvailles (D73), zéro run
 1-vivant/trouvailles.md : tout ce qui sert DG, pièce par pièce (où, preuve, statut). 2-sources/claude-suivi/ : 15 extraits de la branche Claude (Carnet de goût, Convergences, Reverse 1-2, Lot 20, Exploration, Pistes, Registre des runs, noms interdits, carte). Règle : chaque trouvaille entre le jour même.
 Prochaine action : vocabulaire contre-version (D72 point 10), puis les lignes À REPRENDRE dans l'ordre des pièces, en commençant par la consigne de l'agent critique et son épreuve sur le Carnet de goût.

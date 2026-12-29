@@ -3,8 +3,9 @@ Pour reprendre : ce fichier, puis le premier POINT de 1-vivant/REPRISE.md, puis 
 Critère du tri (Junior, 27/12 13h06) : ce qui est utile pour bâtir la meilleure version de DG. Rien n'est supprimé : tout a été déplacé (git mv), l'historique suit (`git log --follow`).
 
 ## 1-vivant/ : ce qu'on lit pour avancer
+- **plan-v3-2.md : plan de travail, pièce par pièce (D74) ; suivre son tableau « Suivi »**
 - **trouvailles.md : registre de tout ce qui sert DG (pièce par pièce, où, preuve, statut), D73**
-- REPRISE.md (point de reprise), carnet.md, decisions.md (registre D1-D73)
+- REPRISE.md (point de reprise), carnet.md, decisions.md (registre D1-D74)
 - ideal.md, couches-v0.md, dg-cible-v0.md (architecture)
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md (future mémoire de goût)
 - propositions/ : **architecture-v3-2-2026-12-28.md (base actuelle, D71, sur la v3.1)** ; architecture-v3-1-figee-2026-12-28.md + architecture-v3-1.png (D68) ; **constitution-v1.5.md (actuelle, D72)** ; arbitrages-conflits-2026-12-29.md (D72) ; constitution-v1.4.md (D71) ; constitution-v1.3.md (D70) ; constitution-v1.2.md ; architecture-v3-figee-2026-12-28.md (D67) ; constitution-v1.1.md ; architecture du 27/12 (texte + schéma), non tranchée ; architecture-ideale-2026-12-27-soir.md (discussion du soir, D66, pièces 1 à 6) ; constitution-v0.md
