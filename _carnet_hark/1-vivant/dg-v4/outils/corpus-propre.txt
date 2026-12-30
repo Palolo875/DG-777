@@ -1,0 +1,20 @@
+# Corpus propre (D88) : pages jugées sans défaut. Candidats : fixtures « propres » d'un contrôle, À VALIDER par Junior.
+# Les 47 pages de 3-preuves/bancs ne sont pas triées. Il faut au moins 20 pages pour passer un contrôle en ALERTE.
+fixtures/contrat-conforme.html
+fixtures/d59-propre.html
+fixtures/det-barre-propre.html
+fixtures/det-coupe-propre.html
+fixtures/det-faux-gras-propre.html
+fixtures/det-filets-choisis.html
+fixtures/det-image-nette.html
+fixtures/det-kit-propre.html
+fixtures/det-marge-propre.html
+fixtures/det-meta-complet.html
+fixtures/det-ordre-propre.html
+fixtures/det-total-propre.html
+fixtures/etats-bon.html
+fixtures/fid-livre-fidele.html
+fixtures/fini-propre.html
+fixtures/focus-visible.html
+fixtures/milliers-corrige.html
+fixtures/piege-mini-run-01-corrige.html

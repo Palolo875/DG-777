@@ -1,0 +1,230 @@
+{
+ "porte|1 accent(s) sans rôle déclaré ": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "porte|1 accent(s) au rôle hors liste (personne, statut, donnee, marque) ": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "etats|sans-js": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "detecteur|meta": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "contrat|police en dur ": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "contrat|couleur en dur ": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "contrat|aucune couleur déclarée dans ": [
+  "ALERTE",
+  "accents.html"
+ ],
+ "verite|introuvable dans les sources": [
+  "BLOQUANT",
+  "barre-degrade-opaque.html"
+ ],
+ "fini|lien ou bouton sans effet visible": [
+  "ALERTE",
+  "barre-degrade-opaque.html"
+ ],
+ "porte|Contraste du texte sur fond en image ou en dégradé (capture)": [
+  "BLOQUANT",
+  "barre-degrade-transparent.html"
+ ],
+ "porte|Texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant": [
+  "BLOQUANT",
+  "barre-degrade-transparent.html"
+ ],
+ "porte|Contraste du texte sur fond uni": [
+  "BLOQUANT",
+  "barre-hsla.html"
+ ],
+ "porte|Texte masqué en fin de page sous un élément fixe": [
+  "BLOQUANT",
+  "collision.html"
+ ],
+ "porte|texte collé à un contrôle ": [
+  "ALERTE",
+  "collision.html"
+ ],
+ "fini|bloc vide": [
+  "ALERTE",
+  "collision.html"
+ ],
+ "porte|3 accent(s) sans rôle déclaré ": [
+  "ALERTE",
+  "contrat-conforme.html"
+ ],
+ "detecteur|marge": [
+  "ALERTE",
+  "contrat-conforme.html"
+ ],
+ "contrat|durée en dur ": [
+  "ALERTE",
+  "contrat-piege.html"
+ ],
+ "contrat|390px ": [
+  "ALERTE",
+  "contrat-piege.html"
+ ],
+ "contrat|police affichée « Liberation Serif » au lieu de « Fraunces »": [
+  "ALERTE",
+  "contrat-piege.html"
+ ],
+ "contrat|1440px ": [
+  "ALERTE",
+  "contrat-piege.html"
+ ],
+ "porte|Structure du document (alt, lang, titre)": [
+  "BLOQUANT",
+  "d59-invisible.html"
+ ],
+ "porte|TEXTE INVISIBLE AU REPOS (opacité, apparition au défilement ratée) (D59) à 390 p": [
+  "ALERTE",
+  "d59-invisible.html"
+ ],
+ "porte|TEXTE JUSTIFIÉ (D59) à 390 px ": [
+  "ALERTE",
+  "d59-justifie.html"
+ ],
+ "porte|SAUT DE TITRE (D59) à 390 px ": [
+  "ALERTE",
+  "d59-saut-titre.html"
+ ],
+ "porte|DÉCALAGE AU SURVOL (le flux bouge) (D59) à 1440 px ": [
+  "ALERTE",
+  "d59-survol.html"
+ ],
+ "detecteur|barre": [
+  "ALERTE",
+  "det-barre-faux.html"
+ ],
+ "detecteur|coupe": [
+  "ALERTE",
+  "det-coupe-faux.html"
+ ],
+ "porte|2 accent(s) sans rôle déclaré ": [
+  "ALERTE",
+  "det-kit.html"
+ ],
+ "contrat|police affichée « Liberation Sans » au lieu de « Arial » (no": [
+  "ALERTE",
+  "etats-bon.html"
+ ],
+ "porte|Débordement horizontal": [
+  "BLOQUANT",
+  "etats-casse.html"
+ ],
+ "porte|Nom accessible des contrôles (candidats DOM)": [
+  "BLOQUANT",
+  "etats-casse.html"
+ ],
+ "porte|Mouvement réduit respecté": [
+  "BLOQUANT",
+  "etats-casse.html"
+ ],
+ "porte|Débordement à 320 px (reflow, zoom 400 %, WCAG 1.4.10)": [
+  "BLOQUANT",
+  "etats-casse.html"
+ ],
+ "porte|RÉSILIENCE (D10) 390 px, texte doublé et images retirées ": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "porte|RÉSILIENCE (D10) 1440 px, texte doublé et images retirées ": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "etats|chargement": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "etats|erreur": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "etats|mouvement": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "etats|contenu-long": [
+  "ALERTE",
+  "etats-casse.html"
+ ],
+ "porte|Images chargées": [
+  "BLOQUANT",
+  "fid-esquisse.html"
+ ],
+ "fini|image cassée": [
+  "BLOQUANT",
+  "fid-esquisse.html"
+ ],
+ "fini|inachevé": [
+  "BLOQUANT",
+  "fini-piege.html"
+ ],
+ "fini|note de source dans le texte": [
+  "ALERTE",
+  "fini-piege.html"
+ ],
+ "fini|titre de plus de 4 lignes": [
+  "ALERTE",
+  "fini-piege.html"
+ ],
+ "fini|phrase spatiale : la mise en page la tient-elle à cette largeur ?": [
+  "QUESTION",
+  "fini-piege.html"
+ ],
+ "porte|Focus masqué au clavier (WCAG 2.4.11)": [
+  "BLOQUANT",
+  "focus-masque.html"
+ ],
+ "porte|Habillage de gabarit (390 px) ": [
+  "ALERTE",
+  "gabarit.html"
+ ],
+ "porte|2 teintes déclarées marque (une seule par page, D48) ": [
+  "ALERTE",
+  "marque.html"
+ ],
+ "porte|Milliers hétérogènes (D20/D32)": [
+  "BLOQUANT",
+  "milliers-unites.html"
+ ],
+ "porte|Menu absent (essai 11)": [
+  "BLOQUANT",
+  "portee-piege-l2.html"
+ ],
+ "porte|390 px, premier écran ": [
+  "ALERTE",
+  "portee-piege-l2.html"
+ ],
+ "porte|1440 px, premier écran ": [
+  "ALERTE",
+  "portee-piege-l2.html"
+ ],
+ "contrat|police affichée « Liberation Serif » au lieu de « Iowan Old ": [
+  "ALERTE",
+  "portee-piege-l2.html"
+ ],
+ "porte|1 rayon(s) emboîté(s) faux sur ~2 contrôlé(s) (R intérieur ≈ R extérieur − écart": [
+  "ALERTE",
+  "rayons.html"
+ ],
+ "porte|Chevauchement et troncature de texte": [
+  "BLOQUANT",
+  "svg-encre-touche.html"
+ ],
+ "porte|Page vide sans JavaScript (D58)": [
+  "BLOQUANT",
+  "vide-sans-js.html"
+ ]
+}

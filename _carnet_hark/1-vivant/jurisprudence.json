@@ -1,0 +1,41 @@
+{
+ "cas": [
+  {
+   "id": "J001",
+   "date": "2026-12-31 00:00 WAT",
+   "quoi": "Terrific essai 1 : « Photo à fournir » et cadres vides visibles, attrapés par aucun contrôle",
+   "qui": "Junior et juges",
+   "categorie": "juste",
+   "empreinte": "fb41682d3c8a5d43",
+   "page": "fixtures/fini-piege.html",
+   "brief": "terrific",
+   "personne": "Junior",
+   "destin": "controle",
+   "statut": "en place : fini.py (D85), bloquant décidé par Junior",
+   "essais": []
+  },
+  {
+   "id": "J002",
+   "date": "2026-12-31 00:00 WAT",
+   "quoi": "Barre aplatie : longueur rendue ≠ valeur (contrôle 7 du détecteur)",
+   "qui": "juges",
+   "categorie": "juste",
+   "empreinte": "1773925ea228fe49",
+   "page": "fixtures/det-barre-faux.html",
+   "brief": null,
+   "personne": null,
+   "destin": "controle",
+   "statut": "alerte (D65, 0 faux positif sur 40 pages de bancs non triées)",
+   "essais": [
+    {
+     "date": "2026-12-31 00:01 WAT",
+     "attrape": true,
+     "faux_positifs": 0,
+     "corpus": 18,
+     "verdict": "reste en essai : corpus trop petit (18 < 20)",
+     "fp": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,3 +1,9 @@
+## POINT 31/12 00h05 — pièce 10 close (D88) ; PIÈCES ARRÊTÉES (Junior 30/12 23h38), zéro run
+Fait : declencheurs.tsv + savoir.py (route et geste sur chaque constat, journal servie/suivie/efficace, tirage par règle et par run), jurisprudence.py (J001 Terrific, J002 D65 rejoué), recette 28/28.
+Décision de Junior : plus de pièce. La suite utile est un run complet sur un vrai projet, qui montrera où le fil casse. L'archive lui est envoyée avant ce run.
+Restent : corpus propre à valider (18 candidats < 20) ; fiche atelier-finition à réduire ; épreuve de l'œil.
+Prochaine action : run complet (étape 11) sur un vrai projet, seulement avec le feu vert de Junior et le quota vérifié (billing_status).
+
 ## POINT 30/12 23h20 — pièce 9 close (D87), zéro run
 Fait : finition.py (lots bornés, bruit, réparation vérifiée, amélioration en proposition avant l'épreuve), note.py (preuve générée, version livrée seulement), constitution v1.12, harnais phase 4 → note.py ; recette 18/18. Dépendances : playwright + chromium, numpy (parcours.py V1.8), /tmp/v18 = zip de main dézippé.
 Restent : réduire la fiche atelier-finition (vocabulaire, chemins) ; épreuve de l'œil ; mesure « après préféré » à l'étape 11 (≥ 8/10 garder, 6-7 remesurer, ≤ 5 retirer).

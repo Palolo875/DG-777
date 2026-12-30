@@ -14,6 +14,7 @@ Sain = zéro bloquant : le livrable et son tribunal sont copiés dans rendus/sai
 Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus/echec-E/, rendus/sain/ revient s'il existe,
 ÉCHEC est écrit en tête de tribunal.md et au bulletin.
 Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : oeil.py et duel.py (pièce 8, D86), lancés par le harnais ; ses QUESTION deviennent ses gros plans.
+Chaque constat porte sa route et son geste (savoir.py, D88) ; sans route : rendus/harnais-journal.md.
 Chaque tour : rendus/versions/ETAPE-TOUR/ ; tribunal.json porte l'empreinte du livrable jugé (D87).
 Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé (4e tour).
 """
@@ -24,6 +25,7 @@ from pathlib import Path
 
 O = Path(__file__).resolve().parent
 PY = sys.executable
+sys.path.insert(0, str(O))
 
 
 def empreinte(dossier):
@@ -145,7 +147,8 @@ def ecrire_md(D, t):
         cs = [c for c in t["constats"] if c["niveau"] == niv]
         if cs:
             L.append(f"\n## {niv}")
-            L += [f"- [{c['statut']}] {c['outil']} · {c['regle']} · {','.join(map(str, c['largeur'])) or '-'} px · {c['ou']}" for c in cs]
+            L += [f"- [{c['statut']}] {c['outil']} · {c['regle']} · {','.join(map(str, c['largeur'])) or '-'} px · {c['ou']}"
+                  + (f"\n  → {c['route']} : {c['geste']}" if c.get("geste") else "") for c in cs]
     if t["disparus"]:
         L.append("\n## Disparus depuis le tour précédent")
         L += [f"- {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in t["disparus"]]
@@ -195,6 +198,11 @@ def main():
     bloq = [c for c in constats if c["niveau"] == "BLOQUANT"]
     t = {"etape": etape, "tour": tour, "date": datetime.now(ZoneInfo("Africa/Douala")).strftime("%Y-%m-%d %H:%M WAT"), "constats": constats,
          "disparus": disparus, "sain": not bloq, "echec": None, "empreinte": empreinte(D / "livrable")}
+    try:  # D88 : savoir servi (route, geste, mesure de l'élément, journal) ; une panne ne touche pas le verdict
+        import savoir; savoir.servir(D, t, avant)
+    except Exception as e:
+        with open(R / "harnais-journal.md", "a", encoding="utf-8") as f:
+            f.write(f"- {t['date']} · savoir.py en panne : {str(e)[:200]}\n")
     V = R / "versions" / f"{etape}-{tour}"  # D87 : chaque tour gardé, pour revenir à n'importe quelle version
     shutil.rmtree(V, ignore_errors=True); shutil.copytree(D / "livrable", V)
     if not bloq:

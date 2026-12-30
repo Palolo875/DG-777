@@ -1,0 +1,51 @@
+# declencheurs.tsv (pièce 10, D88) : outil, motif (regex sur la règle du constat), route (fiche#section), geste.
+# Le geste nomme la relation à corriger, jamais un effet ni une valeur ; seules les normes (contraste 4,5:1 et 3:1, cible 24 px,
+# reflow 320 px) et les seuils maison écrits comme tels ont un nombre. Vérifié par « savoir.py verifier ».
+outil	motif	route	geste
+porte	contraste	typo#lecture-echelle	Rends le texte lisible sur son fond : contraste d'au moins 4,5:1 (3:1 pour un grand texte) ; sur une image ou un dégradé, donne au texte un fond à lui.
+porte	débordement|reflow	etats-formulaire#mobile	Laisse le contenu se replier dans la largeur (reflow 320 px) : une largeur fixe ou un mot trop long ne doivent pas pousser la page.
+porte	focus	etats-formulaire#clavier-focus	Le focus clavier reste visible et passe devant tout élément fixe.
+porte	texte masqué|menu posé|texte collé	etats-formulaire#mobile	Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur.
+porte	image agrandie	media-image#matiere	N'affiche pas une image plus grande que sa source : réduis son cadre ou fournis une source plus grande.
+porte	menu absent	sequence-sections#sections-agir	Donne à chaque largeur un accès visible aux sections et à l'action principale.
+porte	milliers	donnees-micro#valeur	Un seul format de milliers et d'unités sur toute la page.
+porte	vide sans javascript|page vide	etats-formulaire#etats	Le contenu existe dans le HTML ; le script l'enrichit, il ne le crée pas.
+porte	accent	donnees-micro#accent	Chaque accent porte un rôle déclaré, et un rôle garde la même teinte partout.
+porte	teintes déclarées marque	donnees-micro#accent	Une seule teinte de marque par page ; les autres accents prennent un rôle.
+porte	rayon	atelier-finition#passe	Emboîte les rayons : le rayon intérieur suit le rayon extérieur moins l'écart qui les sépare.
+porte	premier écran|texte doublé	atelier-finition#lecture	Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+porte	D59|saut|survol|justifi|invisible	typo#lecture-echelle	Garde une hiérarchie de titres continue et un texte lisible sans dépendre du survol.
+porte	tailles|couleurs|axes	atelier-finition#defaut-geste	Trop de valeurs différentes : regroupe-les sur l'échelle de la charte au lieu d'en inventer.
+detecteur	faux	typo#voix	Charge la graisse ou l'italique que tu affiches, ou n'en mets pas.
+detecteur	image	media-image#matiere	La source de l'image doit être plus nette que son affichage : source plus grande ou cadre plus petit.
+detecteur	marge	etats-formulaire#mobile	Donne au contenu une marge latérale qui l'écarte nettement du bord de l'écran.
+detecteur	filets	charpente#ordre	L'espace sépare déjà les blocs : garde un seul filet là où il porte une rupture, ou aucun.
+detecteur	kit	direction#modale	Remplace les valeurs par défaut du kit par celles de la direction choisie.
+detecteur	barre	donnees-micro#encodage	La longueur rendue de chaque barre doit suivre sa valeur : rien ne doit l'écraser.
+detecteur	coupe	typo#ecriture	Garde le nombre et son unité sur la même ligne (espace insécable).
+detecteur	ordre	donnees-micro#encodage	La longueur des barres suit l'ordre des valeurs : vérifie l'échelle.
+detecteur	total	donnees-micro#valeur	Le total égale la somme affichée, ou la page dit pourquoi il diffère.
+detecteur	meta	brief#contenu-exemple	Un site livré a son titre, sa description, son image de partage et son icône.
+verite	introuvable|absent des sources|autre unité|citation	brief#contenu-exemple	N'affiche comme vrai que ce que les sources disent : reprends la valeur des sources, ou compose sans elle et signale-le dans la note.
+fini	inachevé	brief#contenu-exemple	Aucun mot d'attente sur une page livrée : remplace par le vrai contenu, ou retire le bloc et signale le manque dans la note.
+fini	image cassée	media-image#matiere	Chaque image affichée charge : corrige le chemin, ou retire le cadre.
+fini	sans effet	etats-formulaire#engagement	Un bouton ou un lien qui paraît actif fait quelque chose de visible ; sinon, il ne doit pas en avoir l'air.
+fini	bloc vide	media-image#routes	Un bloc vide ressemble à une image qui n'a pas chargé : donne-lui sa matière ou retire-le.
+fini	titre	typo#titre	Le titre se lit d'un bloc : raccourcis-le ou change sa taille selon la largeur.
+fini	source	brief#contenu-exemple	Une source citée dans le texte doit servir la lecture ; sinon, elle va dans la note.
+contrat	couleur|police|durée|déclarée	identite#seuils	Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+contrat	px	identite#seuils	Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+etats	.	etats-formulaire#etats	L'état demandé doit exister à l'écran : vide, chargement, erreur ou succès, avec un mot qui dit quoi faire.
+fidelite	.	direction#reouvrir	La page livrée s'éloigne de l'écran choisi : rétablis ce qui portait l'idée, ou dis dans la note pourquoi il a changé.
+sujet	fait|faits	brief#external-start	Chaque fait affiché vient du brief ou d'une source citée, marqué comme tel dans sujet.md.
+sujet	matière|photo	media-image#matiere	Inventorie chaque fichier de matiere/ et montre les pièces fortes ; une pièce écartée a sa raison dans la note.
+sujet	références	direction#diverger	Pour chaque référence : ce qu'elle change, et ce qui ne se transfère pas.
+sujet	clichés|concepts	i3-studio#idee	Nomme l'ordinaire et la phrase « Sur cette page, … devient … » avant de construire.
+portee	.	atelier-finition#tour	Un changement hors de la zone demandée se déclare avec sa raison, ou se retire.
+porte	chevauchement|troncature	etats-formulaire#troncature	Le texte ne se chevauche ni ne se coupe : laisse son bloc grandir, ou raccourcis le texte.
+porte	habillage de gabarit	atelier-finition#parties-ordinaires	Les parties ordinaires empruntent une propriété de la direction au lieu de garder l'habit du gabarit.
+porte	images chargées	media-image#matiere	Chaque image référencée charge : corrige le chemin, ou retire-la.
+porte	mouvement réduit	techniques#mouvement	Quand le mouvement réduit est demandé, l'animation s'arrête ou devient un simple fondu.
+porte	nom accessible	techniques#perf-a11y	Chaque contrôle a un nom accessible qui dit son action.
+porte	structure du document	techniques#perf-a11y	Le document déclare sa langue et son titre ; chaque image porteuse a un texte de remplacement.
+fini	phrase spatiale	atelier-finition#lecture	À chaque largeur, la phrase qui situe un élément (ci-dessous, à droite) doit dire vrai.

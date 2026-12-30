@@ -138,3 +138,4 @@ Où trouver :
 | Images générées par IA en idéation : plus de fixation, moins d'originalité | CHI 2024 (N=60) | externe | REPRIS (consigne Studio v1.10, D80) |
 | Agents : copient palette (92) et mise en page (83), mal le caractère (59) ; adapter < copier | RefCraft, ICLR 2027 (300 tâches, 9 modèles, meilleur 52/100) | externe | REPRIS comme prudence (références non renforcées avant l'étape 11) |
 - **Retouches fines sous 0,5 % de pixels** (titre resserré 0,23/0,08 %, bouton recoloré 0,11/0,03 % à 390/1440) · Junior 30/12 22h50 · mesure sur page longue · REPRIS (D87 : arrêt au bruit mesuré, heure et animations figées, bruit 0 % en recette)
+- **0 faux positif sur n pages ne borne le taux réel qu'à ~3/n** (20 pages : ~14 % ; 40 : ~7 %) · Junior 30/12 23h35, règle de trois · calcul · REPRIS (D88 : ALERTE à ≥ 20, BLOQUANT proposable à ≥ 40)
