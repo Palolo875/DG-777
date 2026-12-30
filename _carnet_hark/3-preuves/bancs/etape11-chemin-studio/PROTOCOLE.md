@@ -24,3 +24,4 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 ## Fichiers
 consigne-studio.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
 - Toute IA et témoin : au banc, le rendu « toute IA » sert de premier rendu du bras A (modèle seul) quand le brief et les fichiers sont identiques ; pas de doublon (D82).
+- Choix : quand choix.txt est écrit, le harnais copie l'esquisse choisie en esquisses/choisi.html (fidelite.py la compare au livré) ; le choix revient à la personne, sinon au juge séparé (juge-choix.md) (D83).

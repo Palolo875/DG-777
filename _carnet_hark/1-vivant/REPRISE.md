@@ -1,3 +1,7 @@
+## POINT 30/12 01h45 — pièce 6 close (D83), zéro run
+Fait : contrat.py, etats.py (porte : fin du NON SIMULÉ), fidelite.py, recette 6/6 ; consigne Studio 3 252 o. check_render V1.8 : extrait du zip de main vers /tmp/v18s (DG_V18_SCRIPTS=/tmp/v18s/scripts).
+Prochaine action : pièce 7 (tribunal : controle.py commande unique, fini.py) envoyée en revue, rien versé avant accord ; base travaux-hark/inventaire-pieces-7-8.
+
 ## POINT 30/12 01h05 — pièce 5 close (D82), zéro run
 Fait : direction (toute IA rendue, juge séparé avec brief, règle « au moins aussi fini ET plus distinctif, deux ordres », amplitude.py --ecrans recette 5/5, planche.py copié). Navigateur installé dans l'espace de travail : recettes de rendu à nouveau possibles.
 À faire : réduire consigne-studio (3 270 o) ; brancher le rendu toute IA au harnais. Prochaine action : pièce 6 (construction) envoyée en revue, rien versé avant accord ; base travaux-hark/inventaire-pieces-5-6 § pièce 6.

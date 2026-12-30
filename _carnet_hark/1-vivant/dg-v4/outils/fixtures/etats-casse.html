@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>États cassés</title><style>
+body{margin:0;font-family:sans-serif}.bande{width:620px;white-space:nowrap}
+h1{animation:monte 1s ease infinite alternate}@keyframes monte{to{transform:scale(1.1)}}
+</style></head><body><h1>Café</h1><div id="app"></div><p class="bande">Livraison partout à Douala</p>
+<form id="f"><input type="tel" name="tel"><button>Envoyer</button></form>
+<script>
+document.getElementById('app').innerHTML = '<p>Choisissez votre mouture et laissez-nous votre numéro, nous vous rappelons dans la journée. Melong 250 g, Babadjou 250 g, capsules.</p>';
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); fetch('https://exemple.invalid/x', {method:'POST'}).then(()=>{}).catch(()=>{}); });
+</script></body></html>

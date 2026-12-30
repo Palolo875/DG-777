@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>États bons</title><style>
+:root{--fond:#F3ECE1;--encre:#221A14}
+body{margin:0;padding:16px;background:var(--fond);color:var(--encre);font-family:sans-serif;overflow-wrap:anywhere}
+@media (prefers-reduced-motion: no-preference){h1{animation:monte .6s ease both}@keyframes monte{from{transform:translateY(20px)}}}
+</style></head><body>
+<h1>Commander du café de Melong</h1><p id="intro">Choisissez votre mouture et laissez-nous votre numéro, nous vous rappelons dans la journée.</p>
+<ul id="liste"><li>Melong 250 g</li><li>Babadjou 250 g</li></ul>
+<form id="f"><label>Téléphone <input type="tel" name="tel" required></label><button type="submit">Envoyer</button></form>
+<div id="msg" aria-live="polite"></div>
+<script>
+if (window.__etat === 'vide') { document.getElementById('liste').innerHTML = ''; document.getElementById('intro').textContent = 'Aucun café pour le moment. Revenez lundi ou appelez-nous.'; }
+const f = document.getElementById('f'), m = document.getElementById('msg');
+f.addEventListener('submit', async e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; f.setAttribute('aria-busy','true');
+  try { await fetch('https://exemple.invalid/commande', {method:'POST', body:new FormData(f)}); m.textContent = 'Merci, nous vous rappelons.'; }
+  catch (x) { m.setAttribute('role','alert'); m.innerHTML = 'Envoi impossible. <button type="button" onclick="this.closest(\'div\').textContent=\'\'">Réessayer</button>'; }
+  finally { b.disabled = false; f.removeAttribute('aria-busy'); } });
+</script></body></html>

@@ -652,7 +652,12 @@ def main():
         print("RÔLES : " + " ; ".join(f"{k} → {'/'.join(v)}" for k, v in sorted(declares.items())))
     for x in non_verifie:
         print(f"NON VÉRIFIÉ : {x}")
-    print("NON SIMULÉ : état vide, chargement, erreur, hors ligne → les montrer en vrai (etats-formulaire#etats) ; contenu d'exemple → brief#contenu-exemple")
+    try:  # D83 : états provoqués par le harnais (etats.py), jamais bloquants ; un tour de reprise, puis la note
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); import etats
+        for k, v in etats.mesurer(str(page)).items():
+            print(f"ÉTAT {k} : {v}")
+    except Exception as x:
+        print(f"ÉTATS NON VÉRIFIÉ : etats.py n'a pas tourné ({type(x).__name__})")
     print("PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.")
     print("ŒIL SÉPARÉ : " + ("à déclencher en STANDARD (≥2 alertes)" if len(alertes) >= 2 else "non déclenché (0-1 alerte)")
           + " ; toujours en DIRECTION et sur flux sensible")
