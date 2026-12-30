@@ -17,7 +17,7 @@ if [ "$#" -gt 0 ]; then test -d "$REFS" || { echo "références demandées mais 
   for r in "$@"; do test -f "$REFS/$r" || { echo "référence $r absente de $REFS : ARRÊT"; exit 1; }; cp "$REFS/$r" "$W/references/"; done; fi
 echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"
 if [ "$BRAS" = "B" ]; then
-  python3 - "$C/1-vivant/propositions/constitution-v1.10.md" "$W/constitution.md" <<'PY'
+  python3 - "$C/1-vivant/propositions/constitution-v1.11.md" "$W/constitution.md" <<'PY'
 import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte lu"); b=t.index("\n## ",a+5)
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY

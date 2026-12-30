@@ -5,7 +5,7 @@ Depuis le dossier de la skill (DG_JOURNAL=… si demandé). Code : 0 ok, 1 à co
 - `--assert "document.body.innerText.includes('312 500')"` : faux = bloquant.
 - `read_route.py FICHE#section` : lit une section ; `--trouver TERME` : cherche.
 - `parcours.py typo PAGE --corriger` : typo, avant le contrôle.
-- `oeil.py PAGE --mode app|site --brief "…" --sortie DOSSIER` : œil séparé.
+- `oeil.py preparer PAGE --brief "…" --sortie DOSSIER [--tribunal tribunal.json]`, puis `figer`, puis `clore` : œil neuf en deux appels (D86). `duel.py poser|trancher|choix|trancher-choix` : duel croisé, deux agents.
 - Captures : `check_render.py PAGE --widths 390[,1440] --captures DOSSIER`.
 Aide : `--help`.
 - `detecteur.py PAGE.html` (D62) : alertes « personne n'a choisi », jamais bloquant ; par défaut marge latérale < 16 px à 390 px ; `--essai` ajoute faux gras, image < 2×, filets partout, valeurs de kit (recette : RECETTE-DETECTEUR.md).

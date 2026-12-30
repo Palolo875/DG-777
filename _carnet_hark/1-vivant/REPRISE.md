@@ -1,3 +1,8 @@
+## POINT 30/12 15h45 — pièce 8 close (D86), zéro run
+Fait : oeil.py (libre puis questions, gel), duel.py (deux agents par ordre ; réparation gardée si dans sa zone et sans bloquant), juge-choix.md retiré, constitution v1.11 ; épreuve du juge préparée à sec dans 3-preuves/bancs/etape11-chemin-studio/epreuve-oeil/ (dossiers hors dépôt : /workspace/work/e11/epreuve-oeil). Recettes toutes vertes.
+Restent : jouer l'épreuve (≈ 94 appels, 18 pages à marquer et 12 comparaisons pour Junior ; accord d'abord) ; prix affiché après un clic non vu ; toute-ia/ à déposer.
+Prochaine action : pièce 9 (finition, repli) en revue ; rien versé avant accord.
+
 ## POINT 30/12 09h15 — pièce 7 close (D85), zéro run
 Fait : controle.py (tribunal unique, retour au sain), fini.py, porte (SVG, en-tête collant, --reset retiré, --sortie), vérité (date dérivée, ::before), harnais branché sur controle.py ; recettes vertes.
 Prochaine action : pièce 8 (critique de DA, œil neuf) en revue ; base travaux-hark/inventaire-pieces-7-8 (sections œil et C). Rien versé avant accord.

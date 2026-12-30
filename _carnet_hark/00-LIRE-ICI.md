@@ -12,7 +12,7 @@ Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elle
 ## 1-vivant/ : ce qu'on lit pour avancer
 - plan-v3-2.md, trouvailles.md, couts.md (coûts mesurés, fournis à l'agent), REPRISE.md, decisions.md, carnet.md (journal de fond).
 - propositions/ :
-  - actuelles : constitution-v1.10.md + annexe-constitution-v1.6.md (D76-D77), arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
+  - actuelles : constitution-v1.11.md + annexe-constitution-v1.6.md (D76-D77), arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
   - historique : constitution v0 à v1.9, architecture v3 et v3.1 (texte, .png, .py), architecture du 27/12 et idéale du 27/12 au soir (D66), dg-cible-schema, retri-sources-archives.
 - dg-v4/ : SKILL.md (cœur v4, modes DIRECTION/STANDARD/LITE = Studio/Simple/Retouche), 12 fiches, index.txt, reserve-v18.md, convergence.md, outils/ (sujet + gabarits/, porte, detecteur, verite, portee, oeil, controle, mesure, compteur, medianes, refs, fiches.py) avec fixtures/ et recettes RECETTE-*.md.
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md ; ideal.md, couches-v0.md, dg-cible-v0.md (étapes antérieures de l'architecture).

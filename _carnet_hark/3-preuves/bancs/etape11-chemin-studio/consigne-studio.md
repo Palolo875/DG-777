@@ -1,4 +1,4 @@
-# Consigne Studio du banc (étape 11), lue après la constitution v1.10
+# Consigne Studio du banc (étape 11), lue après la constitution v1.11
 Lis journal.md et PHASE.txt, fais la phase indiquée, note dans journal.md ce que tu as fait et décidé, puis arrête-toi.
 
 ## Phase 1 : esquisses

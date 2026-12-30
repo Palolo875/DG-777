@@ -13,7 +13,7 @@ d'avant (porte, detecteur, fini, contrat) et hors zone devient ALERTE « préexi
 Sain = zéro bloquant : le livrable et son tribunal sont copiés dans rendus/sain/. Un premier rendu qui ment n'est pas sain.
 Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus/echec-E/, rendus/sain/ revient s'il existe,
 ÉCHEC est écrit en tête de tribunal.md et au bulletin.
-Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : NON VÉRIFIÉ jusqu'à la pièce 8.
+Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : oeil.py et duel.py (pièce 8, D86), lancés par le harnais ; ses QUESTION deviennent ses gros plans.
 Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé (4e tour).
 """
 import argparse, json, re, shutil, subprocess, sys, tempfile
@@ -139,7 +139,7 @@ def ecrire_md(D, t):
     if t["disparus"]:
         L.append("\n## Disparus depuis le tour précédent")
         L += [f"- {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in t["disparus"]]
-    L.append("\nŒil neuf (règle 6) : NON VÉRIFIÉ (pièce 8). Sain = zéro bloquant." + (" Ce rendu est gardé comme sain." if t["sain"] else ""))
+    L.append("\nŒil neuf (règle 6) : oeil.py, hors de ce tribunal ; juge non éprouvé tant que l'épreuve n'est pas jouée. Sain = zéro bloquant." + (" Ce rendu est gardé comme sain." if t["sain"] else ""))
     (D / "tribunal.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

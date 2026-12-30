@@ -24,4 +24,10 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 ## Fichiers
 consigne-studio.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
 - Toute IA et témoin : au banc, le rendu « toute IA » sert de premier rendu du bras A (modèle seul) quand le brief et les fichiers sont identiques ; pas de doublon (D82).
-- Choix : quand choix.txt est écrit, le harnais copie l'esquisse choisie en esquisses/choisi.html (fidelite.py la compare au livré) ; le choix revient à la personne, sinon au juge séparé (juge-choix.md) (D83).
+- Choix : quand choix.txt est écrit, le harnais copie l'esquisse choisie en esquisses/choisi.html (fidelite.py la compare au livré) ; le choix revient à la personne, sinon au juge (D86) : `oeil.py preparer --mode choix` (idée de chaque écran, même idée ?) puis `duel.py choix` et `duel.py trancher-choix` (B, C contre A, deux agents par paire, règle D82). juge-choix.md est retiré (D86).
+
+## Œil neuf (pièce 8, D86)
+- Sur chaque page neuve (après les phases 2 et 4), le harnais : `oeil.py preparer livrable/index.html --brief … --sortie oeil/critique-N --tribunal tribunal.json` ; appel 1 (agent neuf, consigne-libre.md) ; `oeil.py figer` ; appel 2 (le même agent, consigne-questions.md) ; `oeil.py clore` → oeil.md.
+- Essai 1 : oeil.md n'est pas donné à l'agent ; il est rangé à côté des remarques de Junior (rappel sur une page réelle) et cité au bulletin. Le juge n'est pas éprouvé : il ne choisit rien.
+- Duels sans personne : `duel.py poser` puis `duel.py trancher --nature gout|reparation` (réparation : défaut cité, portee.py sans rien hors zone, aucun bloquant introduit).
+- Épreuve du juge : epreuve-oeil/ (PROTOCOLE.md, epreuve.py), jouée avant les projets du verdict, feu vert et quota requis. Son juge-statut.json est lu par duel.py.
