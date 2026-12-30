@@ -91,5 +91,6 @@ Une pièce forte au premier écran (390 et 1440), mesurée sur le rendu (NN/G : 
 | 4 (revue) | D80 : rendu réel à 390 px, non inventorié bloque, nom de base gardé, réf. 1-2 inhabituelles, étape 4 sans référence ; v1.10 | 30/12 |
 | 5 Direction | fait (D82) : consigne étape 3 réécrite, juge-choix.md, amplitude.py --ecrans + planche.py dans outils, recette 5/5 ; à brancher au harnais : rendu toute IA (étape 11) ; consigne 3 270 o à réduire | 30/12 |
 | 6 Construction | fait (D83) : contrat.py, etats.py (dans la porte), fidelite.py, recette 6/6, consigne 3 252 o | 30/12 |
-| 7-10 | à faire | |
+| 7 Tribunal (machine) | fait (D85) : controle.py, fini.py, faux bloquants A6 corrigés, recettes 9/9, 6/6, 16/16 ; œil neuf → pièce 8 | 30/12 |
+| 8-10 | à faire | |
 | 11 Épreuves | après 0-10 | |

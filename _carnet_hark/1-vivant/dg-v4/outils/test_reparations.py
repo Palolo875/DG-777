@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recette des réparations (30/12/2026) : pièges et cas légitimes, fixtures générées, puis harnais à blanc."""
-import subprocess, sys, shutil, tempfile
+import re, subprocess, sys, shutil, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw
 O = Path(__file__).resolve().parent; H = O.parent / "harnais" if (O.parent / "harnais").is_dir() else O.parents[2] / "3-preuves/bancs/etape11-chemin-studio"; T = Path(tempfile.mkdtemp()); ok = True
@@ -10,7 +10,7 @@ def run(*a):
 def py(*a): return run(sys.executable, *a)
 def verif(nom, cond, sortie=""):
     global ok; ok &= bool(cond); print("OK   " if cond else "ÉCHEC", nom); 
-    if not cond: print(sortie[-900:])
+    if not cond: print(sortie[-4000:])
 def img(p, c):
     p.parent.mkdir(parents=True, exist_ok=True); im = Image.new("RGB", (800, 600), c)
     ImageDraw.Draw(im).rectangle((100, 100, 500, 400), fill=(240, 230, 210)); im.save(p)
@@ -73,7 +73,7 @@ livre = (W / "esquisses" / y).read_text().replace("2 500 FCFA", "2 500 FCFA et 9
 (W / "livrable/index.html").write_text(livre); shutil.copy(W / "livrable/index.html", W / "rendus/premier-rendu.html")
 c, o = run("bash", H / "verifier-phase.sh", W, 2); al = (W / "alertes.md").read_text() if (W / "alertes.md").is_file() else ""
 verif("phase 2 : choisi.html créé depuis la clé", (W / "esquisses/choisi.html").read_text() == (W / "esquisses" / y).read_text(), o)
-verif("phase 2 : alertes.md signale le faux prix et la couleur", c == 0 and "VÉRITÉ" in al and "couleur en dur" in al, o + al)
+verif("phase 2 : alertes.md signale le faux prix et la couleur", c == 0 and re.search(r"verite · introuvable.*9.900", al) is not None and "couleur en dur" in al, o + al)  # D85 : format du tribunal
 (W / "remarques-1.txt").write_text("tiède"); c, o = run("bash", H / "verifier-phase.sh", W, 3); verif("phase 3 passe", c == 0, o)
 (W / "bulletin.md").write_text("Manque : rien.\n"); c, o = run("bash", H / "verifier-phase.sh", W, 4)
 verif("phase 4 : alertes restantes écrites dans le bulletin", c == 0 and "Alertes restantes" in (W / "bulletin.md").read_text(), o)

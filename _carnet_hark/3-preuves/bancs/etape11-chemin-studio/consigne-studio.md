@@ -10,10 +10,10 @@ Lis couts.md ; annonce le coût prévu dans journal.md.
 
 ## Phase 2 : construction (choix.txt existe)
 4. Avant de coder, une ligne par section dans sujet.md : son rôle, comment l'idée s'y poursuit. Construis la piste choisie dans livrable/index.html. Charte dans :root (couleurs par rôle, polices, tailles, espaces, rayons, durées), rien en dur ailleurs ; une charte existante prime, sinon 4 à 6 couleurs. États qui s'appliquent ; l'état vide lit window.__etat, la page marche sans lui. Sans animation, tout est à sa place. Faits de donnees.md seulement ; un fait manquant : compose sans, note-le en tête de bulletin.md.
-5. Machine : python3 outils/porte.py livrable/index.html --mode site --etape phase-N (N = PHASE.txt ; jamais --reset), puis outils/detecteur.py et outils/verite.py livrable/index.html --source donnees.md. Corrige les bloquants, trois tours au plus. Copie-la dans rendus/premier-rendu.html.
+5. Machine : python3 outils/controle.py . --etape construction (une étape par phase : construction, remarques-1, remarques-2). Lis tribunal.md ; corrige les bloquants, trois tours au plus ; au 3e tour, la machine remet le dernier rendu sain. Copie la page dans rendus/premier-rendu.html.
 
 ## Phases 3 et 4 : critique (remarques-N.txt existe)
 Phase 3 : lis alertes.md, corrige une fois ce qui est juste.
-6. Applique les remarques : ce sont les choix de la personne. Repasse la machine ; bloquée après trois tours : dernière version saine.
+6. Applique les remarques : ce sont les choix de la personne. Repasse la machine (étape remarques-N).
 7. Phase 4, ensuite : finition, un tour. Au plus trois améliorations, dont un détail signature qui pousse l'idée, puis une passe sans ajout ; un lot qui casse est annulé ; la machine repasse.
 8. Phase 4 : bulletin.md commence par ce qui manque, puis PROUVÉ / NON VÉRIFIÉ / ÉCHEC (œil neuf absent : dis-le), suppositions, coût (appels, minutes).

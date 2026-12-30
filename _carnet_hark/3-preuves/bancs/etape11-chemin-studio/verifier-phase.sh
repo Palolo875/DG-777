@@ -12,14 +12,11 @@ choisi() {  # choix.txt (X, Y ou Z) + esquisses/cle.txt -> esquisses/choisi.html
   [ -n "$f" ] && cp "$W/esquisses/$f" "$W/esquisses/choisi.html" || true
 }
 
-alertes() {  # contrôles du harnais : une ligne par alerte ou par panne
-  local o
-  o=$(python3 "$W/outils/verite.py" "$P" --source "$W/donnees.md" 2>&1) && true
-  case $? in 0) ;; 1) echo "VÉRITÉ, chiffre absent des sources :"; echo "$o";; *) echo "PANNE verite.py : NON VÉRIFIÉ";; esac
-  if o=$(python3 "$W/outils/contrat.py" "$P" 2>&1); then echo "$o" | grep '^ALERTE' || true; else echo "PANNE contrat.py : NON VÉRIFIÉ"; fi
-  if [ -f "$W/esquisses/choisi.html" ]; then
-    if o=$(python3 "$W/outils/fidelite.py" "$P" "$W/esquisses/choisi.html" 2>&1); then echo "$o" | grep '^ALERTE' || true; else echo "PANNE fidelite.py : NON VÉRIFIÉ"; fi
-  else echo "Fidélité NON VÉRIFIÉE : choix.txt sans X, Y ou Z, ou clé absente."; fi
+alertes() {  # D85 : la même machine que l'agent (controle.py), étape propre au harnais ; ALERTE, QUESTION et NON VÉRIFIÉ seulement
+  python3 "$W/outils/controle.py" "$W" --etape "harnais-$N" --mode studio > /dev/null 2>&1 || true
+  if [ -f "$W/tribunal.md" ]; then
+    awk '/^## (ALERTE|QUESTION|NON VÉRIFIÉ|BLOQUANT)/{p=1; print; next} /^## /{p=0} p && /^- /' "$W/tribunal.md"
+  else echo "PANNE controle.py : NON VÉRIFIÉ"; fi
 }
 
 case "$N" in

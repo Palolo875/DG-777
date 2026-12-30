@@ -1,6 +1,6 @@
 # Outils — mode d'emploi (lis ceci, pas le code)
 Depuis le dossier de la skill (DG_JOURNAL=… si demandé). Code : 0 ok, 1 à corriger, 2 NON VÉRIFIÉ.
-- `controle.py PAGE --mode app|site [--niveau lite|standard|direction] [--ref URL]… [--assert EXPR]… [--reset]` : porte, refs, médianes, traces ; 1 tour sur 3, 4e refusé (3) ; `--reset` : nouvelle page.
+- `controle.py DOSSIER --etape E [--mode studio|retouche|simple] [--avant PAGE] [--zone Z] [--declare F]` (D85) : le tribunal machine. Porte (états compris), détecteur, vérité, portée (retouche), sujet --page (studio), fini, contrat, fidélité → tribunal.json et tribunal.md (introduit / préexistant / disparu). Sain = zéro bloquant, gardé dans rendus/sain/ ; bloquant au 3e tour de l'étape → retour au sain. 4e tour refusé (3). Plus de `--reset`.
 - Traces hors LITE, `traces.md` près de la page (`controle.py --traces FICHIER`) : « Références : URL ; URL », « Typo : police — raison », « Capture : x.png — constat concret », ou « absence — raison » (sauf Typo). Manquante = bloquant.
 - `--assert "document.body.innerText.includes('312 500')"` : faux = bloquant.
 - `read_route.py FICHE#section` : lit une section ; `--trouver TERME` : cherche.

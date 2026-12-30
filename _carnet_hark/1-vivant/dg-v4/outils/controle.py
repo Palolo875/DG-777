@@ -1,177 +1,208 @@
 #!/usr/bin/env python3
-"""Commande unique de contrôle (C2, 2026-12-22, Junior) : un appel au lieu de trois.
+"""controle.py DOSSIER --etape E [--mode studio|retouche|simple] [--avant PAGE] [--zone Z ...] [--declare F]
+Le tribunal, côté machine (pièce 7, D85). Une commande pour l'agent et pour le harnais, 0 jeton.
 
-Enchaîne, sur la même page et la même largeur :
-  1. medianes.py (si --ref) : seuils de retenue tirés des références (D16), passés à la porte ;
-  2. porte.py : bloquants mécaniques et alertes (compte 1 tour sur 3, comme un appel direct) ;
-  3. refs.py (si --ref) : marqueurs de vague du rendu contre les références (D35).
-Chaque outil garde son verdict, imprimé dans son bloc. refs.py et medianes.py tournent à chaque appel : la page change.
-
-Contrat de sortie des sous-outils (sinon PANNE → NON VÉRIFIÉ, code 2, stderr affiché ; 22/12, Junior) :
-  medianes 0/1/2 avec en-tête « MÉDIANES » et ligne « → porte.py --seuils » ; porte 0/1/2/3 avec en-tête « PORTE » ;
-  refs 0/1/2 avec en-tête « REFS ». Traceback dans stderr, code hors liste, en-tête absent = panne.
-  Une panne n'est jamais lue comme un verdict : pas de code 0, pas de « D35 inversion demandée ».
-  Médianes en panne alors que des références sont données : la porte tourne avec --seuils 5,4 ANNONCÉ, jamais en silence.
-
-Traces du plancher de désirabilité (D55, 22/12) : en STANDARD et DIRECTION, traces.md (à côté de la page, ou --traces)
-  porte trois lignes « Références : », « Typo : », « Capture : ». Seule leur existence est vérifiée, jamais leur qualité.
-  Références : 2 URL ou plus, ou « absence — raison ». Typo : « police — raison » (absence refusée : un choix existe toujours).
-  Capture : « fichier regardé — constat concret » (défaut ou point vérifié ; « RAS », « propre », « ok »… refusés ;
-  fichier .png cité : doit exister), ou « absence — raison ».
-  Ligne manquante ou vide, ou absence sans raison : BLOQUANT. Absence annoncée : passe, affichée au résumé. LITE : non requises.
-
-Usage : controle.py PAGE.html --mode app|site [--niveau lite|standard|direction] [--traces FICHIER] [--ref URL ...] [--origine-refs agent|humain] [--assert EXPR ...] [--reset]
-Largeur des références : 390 en app, 1440 en site.
-Code : 0 rien à corriger ; 1 bloquant (porte ou traces) ; 2 NON VÉRIFIÉ (un outil n'a pas pu mesurer ou est en panne) ; 3 tour refusé.
-La ligne D35 dit si refs.py demande l'inversion (version des références principale) : c'est une décision, pas un bloquant.
+Enchaîne sur DOSSIER/livrable/index.html :
+  porte (états compris, 3 tours par étape, jamais de --reset), detecteur (alertes), verite (sources : donnees.md, et la
+  page d'avant en retouche), portee (retouche), sujet.py --page (studio), fini, contrat, fidelite (si esquisses/choisi.html).
+Écrit DOSSIER/tribunal.json et DOSSIER/tribunal.md. Un constat = outil, règle, niveau (BLOQUANT, ALERTE, QUESTION,
+NON VÉRIFIÉ), largeur, où, clé, statut (introduit, préexistant) ; les constats du tour précédent absents = disparus.
+Clé : outil + règle + largeurs + sélecteurs ; pour la vérité et l'inachevé, la valeur en plus.
+« Préexistant » n'absout rien : un bloquant reste bloquant. En retouche seulement, un bloquant déjà dans la page
+d'avant (porte, detecteur, fini, contrat) et hors zone devient ALERTE « préexistant, hors portée ».
+Sain = zéro bloquant : le livrable et son tribunal sont copiés dans rendus/sain/. Un premier rendu qui ment n'est pas sain.
+Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus/echec-E/, rendus/sain/ revient s'il existe,
+ÉCHEC est écrit en tête de tribunal.md et au bulletin.
+Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : NON VÉRIFIÉ jusqu'à la pièce 8.
+Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé (4e tour).
 """
-import argparse, os, re, subprocess, sys
+import argparse, json, re, shutil, subprocess, sys, tempfile
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
-ICI = Path(os.environ.get("DG_CONTROLE_OUTILS") or Path(__file__).resolve().parent)
-CONTRAT = {"medianes.py": ((0, 1, 2), "MÉDIANES"), "porte.py": ((0, 1, 2, 3), "PORTE"), "refs.py": ((0, 1, 2), "REFS")}
+O = Path(__file__).resolve().parent
+PY = sys.executable
 
 
-def lancer(nom, args):
-    """Renvoie (code, sortie, panne). panne = texte (stderr compris) quand le contrat n'est pas tenu."""
-    codes_ok, entete = CONTRAT[nom]
+def lancer(*args, timeout=600):
     try:
-        r = subprocess.run([sys.executable, str(ICI / nom), *args], capture_output=True, text=True, timeout=300)
-    except Exception as exc:  # outil absent, délai dépassé...
-        return 2, "", f"{nom} n'a pas pu s'exécuter ({type(exc).__name__}: {exc})"
-    out, err = r.stdout.strip(), r.stderr.strip()
-    raison = ("Traceback dans stderr" if "Traceback (most recent call last)" in err
-              else f"code {r.returncode} hors contrat {codes_ok}" if r.returncode not in codes_ok
-              else f"en-tête « {entete} » absent" if not out.startswith(entete) else None)
-    if raison:
-        return 2, out, f"{nom} en PANNE ({raison}, code {r.returncode})" + (f"\nstderr :\n{err}" if err else "\nstderr : vide")
-    if r.returncode == 2 and err:
-        out += "\nstderr :\n" + err
-    return r.returncode, out, None
+        r = subprocess.run([PY, *map(str, args)], capture_output=True, text=True, timeout=timeout)
+        return r.returncode, r.stdout, r.stderr
+    except subprocess.TimeoutExpired:
+        return 99, "", "délai dépassé"
 
 
-SEP = re.compile(r"\s+[—–-]\s+")
-URL = re.compile(r"https?://\S+")
-VAGUE = re.compile(r"(ras|r\.a\.s|rien|rien à signaler|rien à dire|ok|okay|propre|rendu propre|bon|bien|tout va bien|parfait|conforme|aucun (problème|défaut|souci)|vu|regardée?|nickel|correct)", re.I)
+def largeurs_de(txt):
+    return sorted({int(x) for x in re.findall(r"\b(390|1440|320)\s*px", txt)})
 
 
-def verifier_traces(chemin):
-    """Renvoie (bloquants, absences, ok) : listes de textes. Existence seulement (D55)."""
-    chemin = Path(chemin)
-    if not chemin.exists():
-        return [f"traces absentes : {chemin.name} introuvable (Références, Typo, Capture)"], [], []
-    lignes = {}
-    for l in chemin.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s*[-*]?\s*(Références|Typo|Capture)\s*:\s*(.*)$", l, re.I)
-        if m:
-            lignes.setdefault(m.group(1).capitalize().replace("References", "Références"), m.group(2).strip())
-    bloq, abs_, ok = [], [], []
-    for cle in ("Références", "Typo", "Capture"):
-        v = lignes.get(cle, "")
-        if not v:
-            bloq.append(f"{cle} : trace manquante sans explication"); continue
-        if v.lower().startswith("absence"):
-            parts = SEP.split(v, maxsplit=1)
-            if cle == "Typo":
-                bloq.append("Typo : absence refusée (note la police choisie et sa raison ; police système permise si justifiée)")
-            elif len(parts) < 2 or not parts[1].strip():
-                bloq.append(f"{cle} : absence sans raison")
-            else:
-                abs_.append(f"{cle} : {parts[1].strip()}")
-            continue
-        if cle == "Références":
-            n = len(URL.findall(v))
-            (ok if n >= 2 else bloq).append(f"Références : {n} lue(s)" + ("" if n >= 2 else " (2 au moins, ou « absence — raison »)"))
-            continue
-        parts = SEP.split(v, maxsplit=1)
-        if len(parts) < 2 or not parts[0].strip() or not parts[1].strip():
-            bloq.append(f"{cle} : « {'police' if cle == 'Typo' else 'fichier regardé'} — {'raison' if cle == 'Typo' else 'constat'} » attendu"); continue
-        if cle == "Capture" and (VAGUE.fullmatch(re.sub(r"[\s.!…]+$", "", parts[1].strip())) or len(parts[1].strip()) < 12):
-            bloq.append(f"Capture : constat vague « {parts[1].strip()} » (nomme un défaut ou un point vérifié)"); continue
-        if cle == "Capture":
-            png = re.search(r"\S+\.png\b", parts[0])
-            if png and not (chemin.parent / png.group(0)).exists() and not Path(png.group(0)).exists():
-                bloq.append(f"Capture : {png.group(0)} introuvable"); continue
-        ok.append(f"{cle} : {parts[0].strip()}")
-    return bloq, abs_, ok
+def selecteurs(txt):
+    return sorted(set(re.findall(r"\b[a-z0-9]+(?:[.#][\w-]+)+", txt)))[:6]
+
+
+def constat(outil, regle, niveau, ou="", largeur=None, valeur=None):
+    larg = [largeur] if largeur else largeurs_de(ou)
+    cle = "|".join([outil, regle, ",".join(map(str, larg)), ",".join(selecteurs(ou))] + ([str(valeur)] if valeur is not None else []))
+    return {"outil": outil, "regle": regle, "niveau": niveau, "largeur": larg, "ou": ou[:300], "cle": cle}
+
+
+def porte(page, etape, nv):
+    fd = tempfile.NamedTemporaryFile(suffix=".json", delete=False); fd.close()
+    c, out, err = lancer(O / "porte.py", page, "--mode", "site", "--etape", etape, "--sortie", fd.name)
+    if c == 3:
+        return None, out
+    try:
+        d = json.loads(Path(fd.name).read_text(encoding="utf-8"))
+    except Exception:
+        nv.append(constat("porte", "panne", "NON VÉRIFIÉ", (err or out)[-200:])); return [], out
+    finally:
+        Path(fd.name).unlink(missing_ok=True)
+    r = [constat("porte", b["check"], "BLOQUANT", b.get("detail", "")) for b in d["bloquants"]]
+    r += [constat("porte", a.split(":")[0][:80], "ALERTE", a) for a in d["alertes"]]
+    r += [constat("porte", "non vérifié", "NON VÉRIFIÉ", x) for x in d["non_verifie"]]
+    r += [constat("etats", k, "ALERTE", v, 390) for k, v in d.get("etats", {}).items() if str(v).startswith("ÉCHEC")]
+    return r, out
+
+
+def json_outil(nom, args, nv):
+    c, out, err = lancer(O / nom, *args, "--json")
+    try:
+        return json.loads(out), c
+    except Exception:
+        nv.append(constat(nom.replace(".py", ""), "panne", "NON VÉRIFIÉ", (err or out)[-200:] or f"code {c}")); return None, c
+
+
+def tous(D, a, nv):
+    P = D / "livrable" / "index.html"
+    r = []
+    d, _ = json_outil("detecteur.py", [P, "--mode", "site"], nv)
+    for k, v in (d or {}).items():
+        r.append(constat("detecteur", k, "ALERTE", " ; ".join(v[:4])))
+    src = ["--source", D / "donnees.md"] + (["--avant", a.avant] if a.avant else [])
+    d, c = json_outil("verite.py", [P, *src], nv)
+    if d is not None and c in (0, 1):
+        for niv in ("BLOQUANT", "NON VÉRIFIÉ"):
+            for brut, why, ctx in d.get(niv, []):
+                r.append(constat("verite", why, niv, f"{brut} « {ctx.strip()[:80]} »", valeur=brut))
+    elif d is not None:
+        nv.append(constat("verite", "panne", "NON VÉRIFIÉ", f"code {c}"))
+    if a.mode == "retouche" and a.avant:
+        args = [a.avant, P] + sum((["--zone", z] for z in a.zone), []) + (["--declare", a.declare] if a.declare else [])
+        d, _ = json_outil("portee.py", args, nv)
+        for niv in ("BLOQUANT", "ALERTE"):
+            for typ, cle, det in (d or {}).get(niv, []):
+                r.append(constat("portee", typ, niv, f"{cle} {det}", valeur=cle))
+    if a.mode == "studio" and (D / "sujet.md").exists():
+        args = [O / "sujet.py", D, "--mode", "studio", "--brief", D / "donnees.md", "--page", P]
+        if (D / "bulletin.md").exists():
+            args += ["--note", D / "bulletin.md"]
+        c, out, err = lancer(*args)
+        if c == 2:
+            nv.append(constat("sujet", "panne", "NON VÉRIFIÉ", (out + err)[-200:]))
+        else:
+            bloc = None
+            for l in out.splitlines():
+                if l.startswith("BLOQUANTS ("): bloc = "BLOQUANT"
+                elif l.startswith("ALERTES ("): bloc = "ALERTE"
+                elif l.startswith("  - ") and bloc:
+                    r.append(constat("sujet", l[4:].split(":")[0][:60], bloc, l[4:], valeur=l[4:][:60]))
+    d, c = json_outil("fini.py", [P], nv)
+    for niv in ("BLOQUANT", "ALERTE", "QUESTION"):
+        for x in (d or {}).get(niv, []):
+            r.append(constat("fini", x["regle"], niv, x["ou"], x["largeur"], valeur=x["ou"] if niv == "BLOQUANT" else None))
+    d, _ = json_outil("contrat.py", [P], nv)
+    for x in (d or {}).get("statique", []) + (d or {}).get("rendu", []):
+        r.append(constat("contrat", x.split(":")[0][:60], "ALERTE", x))
+    ch = D / "esquisses" / "choisi.html"
+    if ch.exists():
+        d, _ = json_outil("fidelite.py", [P, ch], nv)
+        for w, v in (d or {}).items():
+            for x in v["alertes"]:
+                r.append(constat("fidelite", x.split(":")[0][:50], "ALERTE", x, int(w)))
+    elif a.mode == "studio":
+        nv.append(constat("fidelite", "pas d'écran choisi", "NON VÉRIFIÉ", "esquisses/choisi.html absent"))
+    return r
+
+
+def ecrire_md(D, t):
+    L = [f"# Tribunal · étape {t['etape']} · tour {t['tour']}/3 · {t['date']}"]
+    if t.get("echec"):
+        L.append(f"**ÉCHEC** : {t['echec']}")
+    n = {k: sum(1 for c in t["constats"] if c["niveau"] == k) for k in ("BLOQUANT", "ALERTE", "QUESTION", "NON VÉRIFIÉ")}
+    L.append(f"Bloquants {n['BLOQUANT']} · alertes {n['ALERTE']} · questions pour l'œil {n['QUESTION']} · non vérifié {n['NON VÉRIFIÉ']} · disparus {len(t['disparus'])}")
+    for niv in ("BLOQUANT", "ALERTE", "QUESTION", "NON VÉRIFIÉ"):
+        cs = [c for c in t["constats"] if c["niveau"] == niv]
+        if cs:
+            L.append(f"\n## {niv}")
+            L += [f"- [{c['statut']}] {c['outil']} · {c['regle']} · {','.join(map(str, c['largeur'])) or '-'} px · {c['ou']}" for c in cs]
+    if t["disparus"]:
+        L.append("\n## Disparus depuis le tour précédent")
+        L += [f"- {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in t["disparus"]]
+    L.append("\nŒil neuf (règle 6) : NON VÉRIFIÉ (pièce 8). Sain = zéro bloquant." + (" Ce rendu est gardé comme sain." if t["sain"] else ""))
+    (D / "tribunal.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="porte + refs + medianes en un appel (C2).")
-    ap.add_argument("page")
-    ap.add_argument("--mode", choices=["app", "site"], required=True)
-    ap.add_argument("--ref", action="append", default=[], metavar="URL", help="référence lue (répétable) ; sans --ref : porte seule, seuils 5,4")
-    ap.add_argument("--origine-refs", choices=["agent", "humain"], default="agent", help="qui a choisi les références (plafond 5/4 si agent)")
-    ap.add_argument("--assert", dest="asserts", action="append", default=[], metavar="EXPRESSION", help="test littéral transmis à porte.py (répétable)")
-    ap.add_argument("--reset", action="store_true", help="remet le compteur de tours de la porte à zéro (nouvelle page)")
-    ap.add_argument("--niveau", choices=["lite", "standard", "direction"], default="standard", help="mode du run (défaut standard) ; lite : traces non requises")
-    ap.add_argument("--traces", metavar="FICHIER", help="fichier des traces D55 (défaut : traces.md à côté de la page)")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("dossier"); ap.add_argument("--etape", required=True)
+    ap.add_argument("--mode", default="studio", choices=["studio", "retouche", "simple"])
+    ap.add_argument("--avant"); ap.add_argument("--zone", action="append", default=[]); ap.add_argument("--declare")
     a = ap.parse_args()
-    largeur = "390" if a.mode == "app" else "1440"
-    codes, pannes, seuils = {}, [], None
-    print(f"CONTROLE {Path(a.page).name} · mode {a.mode} · références : {len(a.ref)}")
-    refs_args = [x for r in a.ref for x in ("--ref", r)]
-
-    t_bloq, t_abs = [], []
-    if a.niveau == "lite":
-        print("\n## traces (D55)\nnon requises (LITE).")
-    else:
-        t_bloq, t_abs, t_ok = verifier_traces(a.traces or Path(a.page).resolve().parent / "traces.md")
-        print(f"\n## traces (D55, niveau {a.niveau}, existence seulement)\n"
-              + "\n".join([f"BLOQUANT : {x}" for x in t_bloq] + [f"ABSENCE ANNONCÉE : {x}" for x in t_abs] + [f"ok : {x}" for x in t_ok]))
-
-    if a.ref:
-        c, out, panne = lancer("medianes.py", [a.page, *refs_args, "--origine-refs", a.origine_refs, "--largeur", largeur])
-        m = re.search(r"porte\.py --seuils (\d+,\d+(?:,\d+)?)", out) if not panne else None
-        if not panne and not m:
-            panne = "medianes.py en PANNE (ligne « → porte.py --seuils » absente)"
-        codes["medianes"] = 2 if panne else c
-        if panne:
-            pannes.append("medianes")
-            seuils = "5,4"
-            print(f"\n## medianes : NON VÉRIFIÉ\n{panne}" + (f"\nsortie :\n{out}" if out else "")
-                  + "\n→ porte lancée avec --seuils 5,4 (repli annoncé : seuils des références NON VÉRIFIÉS)")
+    D = Path(a.dossier).resolve(); P = D / "livrable" / "index.html"
+    if not P.is_file():
+        print(f"CONTRÔLE : {P} absent → NON VÉRIFIÉ"); return 2
+    R = D / "rendus"; R.mkdir(exist_ok=True)
+    etape = "".join(c for c in a.etape if c.isalnum() or c in "-_")[:40]
+    if len(list(R.glob(f"tribunal-{etape}-*.json"))) >= 3:  # compté ici : un retour au sain remplace livrable/ et le compteur de la porte avec
+        print(f"CONTRÔLE : tour refusé (4e tour de l'étape {etape}). Ce qui a changé depuis le tour 3 est NON VÉRIFIÉ."); return 3
+    nv = []
+    p, sortie_porte = porte(P, etape, nv)
+    if p is None:
+        print(sortie_porte); print("CONTRÔLE : tour refusé (4e tour de l'étape)."); return 3
+    constats = p + tous(D, a, nv) + nv
+    # retouche : un défaut mécanique déjà dans la page d'avant devient « préexistant, hors portée »
+    if a.mode == "retouche" and a.avant:
+        Davant = Path(tempfile.mkdtemp()); (Davant / "livrable").mkdir()
+        shutil.copy(a.avant, Davant / "livrable" / "index.html")
+        nva = []
+        pa, _ = porte(Davant / "livrable" / "index.html", "avant", nva)
+        cles_avant = {c["cle"] for c in (pa or [])}
+        d, _ = json_outil("fini.py", [Davant / "livrable" / "index.html"], nva)
+        cles_avant |= {constat("fini", x["regle"], "BLOQUANT", x["ou"], x["largeur"], valeur=x["ou"])["cle"] for x in (d or {}).get("BLOQUANT", [])}
+        for c in constats:
+            if c["niveau"] == "BLOQUANT" and c["cle"] in cles_avant and c["outil"] in ("porte", "fini"):
+                c["niveau"], c["regle"] = "ALERTE", c["regle"] + " (préexistant, hors portée)"
+        shutil.rmtree(Davant, ignore_errors=True)
+    prec = sorted(R.glob(f"tribunal-{etape}-*.json")) or sorted(R.glob("tribunal-*.json"), key=lambda f: f.stat().st_mtime)
+    avant = json.loads(prec[-1].read_text(encoding="utf-8"))["constats"] if prec else []
+    cles_prec = {c["cle"] for c in avant}
+    for c in constats:
+        c["statut"] = "préexistant" if c["cle"] in cles_prec else "introduit"
+    cles = {c["cle"] for c in constats}
+    disparus = [c for c in avant if c["cle"] not in cles and c["niveau"] in ("BLOQUANT", "ALERTE")]
+    tour = len(list(R.glob(f"tribunal-{etape}-*.json"))) + 1
+    bloq = [c for c in constats if c["niveau"] == "BLOQUANT"]
+    t = {"etape": etape, "tour": tour, "date": datetime.now(ZoneInfo("Africa/Douala")).strftime("%Y-%m-%d %H:%M WAT"), "constats": constats,
+         "disparus": disparus, "sain": not bloq, "echec": None}
+    if not bloq:
+        shutil.rmtree(R / "sain", ignore_errors=True); shutil.copytree(D / "livrable", R / "sain" / "livrable")
+        (R / "sain" / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    elif tour >= 3:
+        shutil.rmtree(R / f"echec-{etape}", ignore_errors=True); shutil.copytree(D / "livrable", R / f"echec-{etape}")
+        if (R / "sain" / "livrable").is_dir():
+            shutil.rmtree(D / "livrable"); shutil.copytree(R / "sain" / "livrable", D / "livrable")
+            t["echec"] = f"{len(bloq)} bloquant(s) au tour 3 de l'étape {etape} : livrable remis au dernier sain ; version fautive dans rendus/echec-{etape}/"
         else:
-            seuils = m.group(1)
-            garde = [l for l in out.splitlines() if l.startswith(("MÉDIANES", "- ", "SEUILS", "NON VÉRIFIÉ", "→")) and "seuil de" not in l]
-            print(f"\n## medianes (code {c} ; ses alertes sont reprises par la porte)\n" + "\n".join(garde or [out]))
-
-    porte_args = [a.page, "--mode", a.mode] + (["--seuils", seuils] if seuils else []) + [x for e in a.asserts for x in ("--assert", e)] + (["--reset"] if a.reset else [])
-    c, out, panne = lancer("porte.py", porte_args)
-    codes["porte"] = 2 if panne else c
-    if panne:
-        pannes.append("porte")
-        print(f"\n## porte : NON VÉRIFIÉE\n{panne}" + (f"\nsortie :\n{out}" if out else ""))
-    else:
-        print(f"\n## porte (code {c}{', seuils ' + seuils if seuils else ', seuils 5,4 par défaut'})\n{out}")
-        if c == 3:
-            print("\nRÉSUMÉ : tour refusé (4e appel). NON RÉSOLU en tête du checkpoint."
-                  + (f" Traces BLOQUANTES : {len(t_bloq)}." if t_bloq else ""))
-            return 3
-
-    if a.ref:
-        c, out, panne = lancer("refs.py", [a.page, *refs_args, "--largeur", largeur])
-        codes["refs"] = 2 if panne else c
-        if panne:
-            pannes.append("refs")
-            print(f"\n## refs : NON VÉRIFIÉ\n{panne}" + (f"\nsortie :\n{out}" if out else ""))
-        else:
-            print(f"\n## refs (code {c})\n{out}")
-    else:
-        print("\n## refs\nnon lancé (aucune --ref) : marqueurs de vague NON VÉRIFIÉS.")
-
-    nv = [k for k, v in codes.items() if v == 2] + ([] if a.ref else ["refs"])
-    d35 = "inversion demandée" if codes.get("refs") == 1 else ("NON VÉRIFIÉ" if "refs" in nv else "rien à inverser")
-    etat_porte = {1: "BLOQUANT", 2: "NON VÉRIFIÉE"}.get(codes["porte"], "sans bloquant")
-    print(f"\nRÉSUMÉ : porte {etat_porte} ; D35 {d35} ; NON VÉRIFIÉ : {', '.join(nv) if nv else 'aucun'}"
-          + (f" ; PANNE : {', '.join(pannes)}" if pannes else "")
-          + (" ; traces " + ("non requises (LITE)" if a.niveau == "lite" else f"BLOQUANTES ({len(t_bloq)})" if t_bloq else "complètes")
-             + (f" ; ABSENCE ANNONCÉE (au checkpoint) : {', '.join(x.split(' :')[0] for x in t_abs)}" if t_abs else "")))
-    if pannes:
-        return 2
-    if codes["porte"] == 1 or t_bloq:
-        return 1
-    return 2 if nv else 0
+            t["echec"] = f"{len(bloq)} bloquant(s) au tour 3 de l'étape {etape}, et aucun rendu sain : livrable laissé tel quel, version gardée dans rendus/echec-{etape}/"
+        with open(D / "bulletin.md", "a", encoding="utf-8") as f:
+            f.write(f"\nÉCHEC (tribunal) : {t['echec']}\n")
+    (R / f"tribunal-{etape}-{tour}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    (D / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    ecrire_md(D, t)
+    print((D / "tribunal.md").read_text(encoding="utf-8"))
+    if bloq: return 1
+    return 2 if any(c["niveau"] == "NON VÉRIFIÉ" and c["regle"] == "panne" for c in constats) else 0
 
 
 if __name__ == "__main__":

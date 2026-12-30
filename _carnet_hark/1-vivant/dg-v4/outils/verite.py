@@ -20,7 +20,9 @@ Codes : 0 rien de bloquant, 1 au moins un bloquant, 2 panne (fichier illisible).
 Limite : texte du HTML plus texte affiche (JavaScript, ::before, ::after) ; un element masque par CSS est lu
 quand meme. Un chiffre ecrit apres un clic ou plus de 1,2 s apres le chargement n'est pas vu. L'attribut hidden et <template> sont ignores.
 """
-import argparse, json, re, sys, unicodedata
+import argparse, datetime, json, re, sys, unicodedata
+AN = datetime.date.today().year
+MOIS = r"\b(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\b"
 from html.parser import HTMLParser
 from itertools import combinations
 
@@ -84,7 +86,7 @@ def texte_rendu(chemin):
       for (const e of document.querySelectorAll('body, body *')) {
         for (const k of ['alt', 'aria-label', 'placeholder', 'title']) if (e.getAttribute(k)) out.push(e.getAttribute(k));
         for (const p of ['::before', '::after']) { const c = getComputedStyle(e, p).content;
-          if (c && c.startsWith('"')) out.push(c.slice(1, -1)); } }
+          if (c && /^"[^"]*"$/.test(c)) out.push(c.slice(1, -1)); } }  // D85 : chaîne seule ; « "0" counter(x) » n'est pas un chiffre affiché
       return out.join('\\n'); }"""
     try:
         from pathlib import Path
@@ -262,6 +264,8 @@ def main():
             dans = [r for r in iv if not annee and isinstance(v, float) and v.is_integer() and r[0] < v < r[1]]
             if v == 0:
                 res["NON VÉRIFIÉ"].append((brut, "zéro : reformulation possible (gratuit, aucun)", ctx))
+            elif annee and int(v) in (AN, AN + 1) and re.search(MOIS, ctx, re.I):  # D85 : « samedi 2 janvier 2027 » tiré d'une règle (premier samedi du mois)
+                res["NON VÉRIFIÉ"].append((brut, "date dérivée : année courante ou suivante, à vérifier contre la règle de la source", ctx))
             elif dans:
                 res["NON VÉRIFIÉ"].append((brut, "dans l'intervalle %d–%d de la source" % dans[0], ctx))
             elif d:

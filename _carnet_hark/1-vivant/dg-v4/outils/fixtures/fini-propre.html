@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Propre</title><style>body{margin:0;font-family:sans-serif}.bandeau{height:200px;background-image:linear-gradient(#d9a23e,#8e3320)}[popover]{padding:1rem}</style></head><body>
+<h1>Café de Melong</h1><p>Ouvert du mardi au samedi, 9 h à 19 h.</p>
+<img src="fid-packshot.jpg" alt="Paquet" width="200" height="150"><div class="bandeau"></div>
+<button type="button" popovertarget="info">Infos</button><div id="info" popover>Livraison à Douala.</div>
+<button type="button" class="deleg">Ajouter</button><p id="panier">Panier : vide</p>
+<a href="#contact">Contact</a><h2 id="contact">Contact</h2>
+<script>document.addEventListener('click', e => { if (e.target.matches('.deleg')) document.getElementById('panier').textContent = 'Panier : 1 article'; });</script>
+</body></html>

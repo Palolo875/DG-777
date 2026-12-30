@@ -20,10 +20,10 @@ format non converti → NON VÉRIFIÉ. Toute mesure qui plante → NON VÉRIFIÉ
 Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas pu s'exécuter.
 Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint ; un 4e appel est refusé (code 3), jamais exécuté.
 
-Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--reset]
+Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--etape E] [--sortie FICHIER.json]
 Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
 """
-import argparse, colorsys, json, os, subprocess, sys, tempfile, time
+import argparse, colorsys, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)
@@ -161,7 +161,7 @@ JS_COLLISION = r"""() => {
     return r.left <= 1 && r.right >= vw - 1 && (r.top <= 1 || r.bottom >= vh - 1); };
   const barre = (c, f) => { for (let a = c; a; a = a.parentElement) { if (geo(a) && opaque(a)) return true; if (a === f) break; }
     return false; };
-  const res = {statique: [], flottant: [], masque: []};
+  const res = {statique: [], flottant: [], masque: [], masque_haut: []};  // D85 : barre du haut au défilement maximal = lisible en remontant
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) {
     const t = w.currentNode; if (!t.textContent.trim()) continue;
@@ -173,7 +173,7 @@ JS_COLLISION = r"""() => {
         const txt = t.textContent.trim().slice(0, 30), nom = c.tagName.toLowerCase() + (c.classList.length ? '.' + c.classList[0] : '');
         if (!fixe(c) && !tf && Math.hypot(dx, dy) < 2) res.statique.push(txt + ' ↔ ' + nom);
         else if (fixe(c) && !tf && dx === 0 && dy === 0)  // seule exemptée : bande pleine largeur, collée au bord, opaque et visible (pli de défilement) ; tout autre élément fixe = flottant (22/12, Junior : plus de seuil en % de largeur)
-          (barre(c, fixe(c)) ? res.masque : res.flottant).push(txt + ' sous ' + nom);
+          (barre(c, fixe(c)) ? (fixe(c).getBoundingClientRect().top <= 1 ? res.masque_haut : res.masque) : res.flottant).push(txt + ' sous ' + nom);
       } } }
   return res; }"""
 
@@ -316,6 +316,47 @@ def focus_masque(pg, maxi=40):
             vus.add(r["t"]); out.append(f"« {r['t']} » sous {r['sous']}")
     return out
 
+def svg_faux(page, detail):
+    """D85 : vrai si chaque paire « a » et « b » est faite de textes SVG dont l'encre ne se touche pas :
+    trois captures de la zone commune (a seul, b seul, aucun), pixels d'encre de a et de b comparés."""
+    paires = re.findall(r"(\d+) px : « (.+?) » et « (.+?) » \((\d+)×(\d+) px\)", detail)
+    if not paires:
+        return False
+    import io
+    import numpy as np
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    prep = """([a, b]) => { const els = [...document.querySelectorAll('svg text, svg tspan')];
+      const ea = els.find(e => e.textContent.includes(a)), eb = els.find(e => e.textContent.includes(b));
+      if (!ea || !eb) return null; ea.setAttribute('data-d85', 'a'); eb.setAttribute('data-d85', 'b');
+      ea.scrollIntoView({block: 'center'}); const ra = ea.getBoundingClientRect(), rb = eb.getBoundingClientRect();
+      const x = Math.max(0, Math.min(ra.left, rb.left) - 2), y = Math.max(0, Math.min(ra.top, rb.top) - 2);
+      return {x, y, width: Math.max(ra.right, rb.right) - x + 4, height: Math.max(ra.bottom, rb.bottom) - y + 4}; }"""
+    vue = """k => { for (const e of document.querySelectorAll('[data-d85]')) e.style.visibility = (e.getAttribute('data-d85') === k) ? 'visible' : 'hidden'; }"""
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        try:
+            for L, a, b, ox, oy in paires:
+                pg = nav.new_page(viewport={"width": int(L), "height": mesure.hauteur(int(L))})
+                pg.emulate_media(reduced_motion="reduce")
+                pg.goto(Path(page).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(1200)
+                if not pg.evaluate(prep, [a, b]):
+                    pg.close(); return False
+                pg.wait_for_timeout(800)
+                clip, img = pg.evaluate(prep, [a, b]), {}
+                for k in ("a", "b", "-"):
+                    pg.evaluate(vue, k); pg.wait_for_timeout(100)
+                    img[k] = np.asarray(Image.open(io.BytesIO(pg.screenshot(clip=clip, animations="disabled"))).convert("L"), int)
+                pg.close()
+                encre_a = np.abs(img["a"] - img["-"]) > 40
+                encre_b = np.abs(img["b"] - img["-"]) > 40
+                if (encre_a & encre_b).sum() > 2:
+                    return False
+        finally:
+            nav.close()
+    return True
+
+
 def mesurer(page, largeurs):
     """Une seule ouverture du navigateur pour toutes les largeurs du mode."""
     from playwright.sync_api import sync_playwright
@@ -333,7 +374,7 @@ def mesurer(page, largeurs):
                 pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)"); pg.wait_for_timeout(200)
                 bas = pg.evaluate(JS_COLLISION)
                 par_largeur[L]["collision"] = {"statique": haut["statique"], "flottant": haut["flottant"],
-                                               "fin_masquee": bas["masque"] + bas["flottant"]}  # en bas de page, rien ne doit rester dessous
+                                               "fin_masquee": bas["masque"] + bas["flottant"] + haut["masque_haut"]}  # D85 : sous la barre du bas en fin de page, ou sous la barre du haut à scroll 0 (aucune position ne le montre)
                 try:  # D59 : défilement complet par pas pour déclencher les apparitions, puis relevé ; survol à la plus grande largeur
                     t0 = time.perf_counter()
                     pg.evaluate("async () => { const h = document.documentElement.scrollHeight; for (let y = 0; y <= h; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } }")
@@ -407,7 +448,7 @@ def main():
     ici = Path(__file__).resolve().parent  # installé dans scripts/ d'un paquet V1.8 : check_render.py est à côté
     ap.add_argument("--v18", default=os.environ.get("DG_V18_SCRIPTS", str(ici) if (ici / "check_render.py").exists() else "/tmp/v18/scripts"))
     ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
-    ap.add_argument("--reset", action="store_true", help="remet le compteur de tours à zéro pour cette page")
+    ap.add_argument("--sortie", help="écrit aussi le verdict en JSON (bloquants, alertes, non vérifié, états) pour controle.py (D85)")
     ap.add_argument("--etape", help="étape du travail (ex. construction, remarques-1) : 3 tours par page ET par étape ; un nouveau tour de remarques est une nouvelle étape, jamais un --reset")
     a = ap.parse_args()
 
@@ -419,14 +460,12 @@ def main():
     page = Path(a.page).resolve()
     etiq = "".join(c for c in (a.etape or "") if c.isalnum() or c in "-_")[:40]
     compteur = page.parent / (f".porte-{page.stem}-{etiq}.json" if etiq else f".porte-{page.stem}.json")
-    if a.reset and compteur.exists():
-        compteur.unlink()
     deja = json.loads(compteur.read_text())["tour"] if compteur.exists() else 0
     if deja >= 3:
         # D10 / D46 : jamais de 4e tour, même de contrôle (bogue du micro-run Z + I3, « tour 4/3 »).
         print(f"PORTE {page.name} · REFUSÉE : 3 tours déjà faits pour cette page (tour 4/3 interdit).")
         print("Ne relance pas la porte. Au checkpoint : ce qui a changé après le tour 3 est NON VÉRIFIÉ par la porte ;"
-              " un bloquant présent au tour 3 reste NON RÉSOLU. --reset seulement pour une nouvelle page ou un nouveau run.")
+              " un bloquant présent au tour 3 reste NON RÉSOLU. Un nouveau run se fait dans un nouveau dossier (--reset retiré, D85).")
         return 3
     tour = deja + 1
     compteur.write_text(json.dumps({"tour": tour}))
@@ -447,6 +486,14 @@ def main():
         Path(js).unlink(missing_ok=True)
     bloquants = [dict(c) for c in checks if c["status"] == "RETURN"]
     non_verifie = []
+    requalifie = []  # D85 : chevauchement de boîtes de texte SVG sans encre touchée = alerte, pas bloquant
+    for c in list(bloquants):
+        if c["check"].startswith("Chevauchement") and "tronqué" not in c["detail"]:
+            try:
+                if svg_faux(page, c["detail"]):
+                    bloquants.remove(c); requalifie.append(f"Chevauchement de boîtes de texte SVG, encre non touchée (D85) : {c['detail'][:160]}")
+            except Exception:
+                pass
 
     try:
         m = mesurer(page, largeurs)
@@ -516,6 +563,7 @@ def main():
     if vide_alerte:
         alertes.append(f"PAGE VIDE SANS JAVASCRIPT (D58, app) {vide_alerte}")
     alertes += [f"RÉSILIENCE (D10) {x} → etats-formulaire#troncature, etats-formulaire#mobile" for x in resil_alertes]
+    alertes += requalifie
     # D59 : saut de titre, texte justifié, texte invisible au repos, décalage au survol (alertes)
     vus = set()
     for L, d in m.items():
@@ -652,12 +700,18 @@ def main():
         print("RÔLES : " + " ; ".join(f"{k} → {'/'.join(v)}" for k, v in sorted(declares.items())))
     for x in non_verifie:
         print(f"NON VÉRIFIÉ : {x}")
+    les_etats = {}
     try:  # D83 : états provoqués par le harnais (etats.py), jamais bloquants ; un tour de reprise, puis la note
         sys.path.insert(0, str(Path(__file__).resolve().parent)); import etats
-        for k, v in etats.mesurer(str(page)).items():
+        les_etats = etats.mesurer(str(page))
+        for k, v in les_etats.items():
             print(f"ÉTAT {k} : {v}")
     except Exception as x:
         print(f"ÉTATS NON VÉRIFIÉ : etats.py n'a pas tourné ({type(x).__name__})")
+        non_verifie.append(f"états : etats.py n'a pas tourné ({type(x).__name__})")
+    if a.sortie:
+        Path(a.sortie).write_text(json.dumps({"tour": tour, "largeurs": largeurs, "bloquants": bloquants, "alertes": alertes,
+                                              "non_verifie": non_verifie, "etats": les_etats}, ensure_ascii=False), encoding="utf-8")
     print("PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.")
     print("ŒIL SÉPARÉ : " + ("à déclencher en STANDARD (≥2 alertes)" if len(alertes) >= 2 else "non déclenché (0-1 alerte)")
           + " ; toujours en DIRECTION et sur flux sensible")

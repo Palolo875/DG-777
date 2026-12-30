@@ -1,3 +1,7 @@
+## POINT 30/12 09h15 — pièce 7 close (D85), zéro run
+Fait : controle.py (tribunal unique, retour au sain), fini.py, porte (SVG, en-tête collant, --reset retiré, --sortie), vérité (date dérivée, ::before), harnais branché sur controle.py ; recettes vertes.
+Prochaine action : pièce 8 (critique de DA, œil neuf) en revue ; base travaux-hark/inventaire-pieces-7-8 (sections œil et C). Rien versé avant accord.
+
 ## POINT 30/12 08h40 — banc étape 11 réparé (D84), zéro run
 Fait : réparations de Junior + 3 corrections ; recettes 16/16 et 6/6 ; consigne 3 239 o.
 Restent ouverts : duel du juge non scripté ; prix affiché après un clic non vu ; toute-ia/ à déposer avant la phase 1 (bras B).
