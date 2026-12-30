@@ -2,6 +2,7 @@
 Fait : declencheurs.tsv + savoir.py (route et geste sur chaque constat, journal servie/suivie/efficace, tirage par règle et par run), jurisprudence.py (J001 Terrific, J002 D65 rejoué), recette 28/28.
 Décision de Junior : plus de pièce. La suite utile est un run complet sur un vrai projet, qui montrera où le fil casse. L'archive lui est envoyée avant ce run.
 Restent : corpus propre à valider (18 candidats < 20) ; fiche atelier-finition à réduire ; épreuve de l'œil.
+Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh, puis recettes.
 Prochaine action : run complet (étape 11) sur un vrai projet, seulement avec le feu vert de Junior et le quota vérifié (billing_status).
 
 ## POINT 30/12 23h20 — pièce 9 close (D87), zéro run

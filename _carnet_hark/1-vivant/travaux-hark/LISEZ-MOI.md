@@ -5,3 +5,7 @@ Copies des analyses faites hors dépôt, versées pour ne rien perdre (Junior 30
 - arbitrages-conflits : les 12 conflits tranchés (base de D72).
 Matériel encore hors dépôt, volontairement : /workspace/work/e11/terrific/donnees.md (données réelles d'un tiers), références de Junior (licences).
 Besoin d'outil : sujet.py --page exige playwright + Chromium (pip install playwright ; python3 -m playwright install --with-deps chromium).
+
+Mise à jour 31/12/2026 (D88) : les propositions de pièces 6 à 10 sont dans 1-vivant/propositions/ (piece-N-…md), les recettes dans dg-v4/outils/RECETTE-PIECE*.md.
+Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh (playwright, Chromium, Pillow, numpy, V1.8 dans /tmp/v18), puis 00-LIRE-ICI.md et le premier POINT de REPRISE.md.
+Hors dépôt, volontairement : données réelles de Terrific (/workspace/work/e11), références de Junior (licences), archives zip envoyées.
