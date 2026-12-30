@@ -10,7 +10,7 @@ SRC=${1:?source entreprise}; W=${2:?dossier cible}; BRAS=${3:?B ou A}; shift 3
 [ "$#" -le 2 ] || { echo "2 références au plus (D81) : ARRÊT"; exit 1; }
 test -s "$SRC/donnees.md" || { echo "donnees.md absent : ARRÊT"; exit 1; }
 ls "$SRC"/matiere/* >/dev/null 2>&1 || { echo "matiere/ vide : ARRÊT"; exit 1; }
-rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus}
+rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus,toute-ia}
 cp "$SRC/donnees.md" "$W/"; cp "$SRC"/matiere/* "$W/matiere/"
 REFS=${DG_REFS:-/workspace/work/e11/references-junior}
 if [ "$#" -gt 0 ]; then test -d "$REFS" || { echo "références demandées mais $REFS absent : ARRÊT (DG_REFS)"; exit 1; }
@@ -22,9 +22,10 @@ import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte 
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY
   cp "$ICI/consigne-studio.md" "$C/1-vivant/couts.md" "$W/"; mkdir -p "$W/outils"
-  cp "$O"/{porte,mesure,detecteur,verite,compteur,sujet,refs,planche,amplitude,contrat,etats,fidelite}.py "$W/outils/"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
+  cp "$O"/{porte,mesure,detecteur,verite,compteur,sujet,planche_ecrans,amplitude,contrat,etats,fidelite}.py "$W/outils/"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
   test -d /tmp/v18z/scripts || { mkdir -p /tmp/v18z && unzip -qo "$C/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip" -d /tmp/v18z; }
   for f in /tmp/v18z/scripts/*.py; do case $(basename "$f") in test_*|validate_*) ;; *) cp "$f" "$W/outils/";; esac; done
 elif [ "$BRAS" != "A" ]; then echo "bras inconnu : ARRÊT"; exit 1; fi
 if find "$W" -iname '*carnet*gout*' | grep -q .; then echo "Carnet_de_gout présent : ARRÊT"; exit 1; fi
+[ "$BRAS" = "B" ] && echo "À FAIRE avant la phase 1 : déposer le rendu « toute IA » (modèle seul, même brief) dans $W/toute-ia/"
 echo "Prêt : bras $BRAS dans $W (phase 1). Garde-fou après la phase 1 : bash $ICI/verifier-phase.sh $W 1"

@@ -13,6 +13,7 @@ Codes : 0 = rien de bloquant · 1 = BLOQUANT · 2 = panne (fichier absent ou ill
 Les ALERTES ne bloquent jamais. Ne prouve rien du design : seulement que le travail amont est écrit.
 """
 import argparse, datetime, re, sys, unicodedata
+from urllib.parse import unquote
 from pathlib import Path
 
 TAGS = ("fourni", "sourcé", "modèle", "supposé")
@@ -106,27 +107,34 @@ def images_affichees(page):
     except Exception as e:
         print(f"SUJET : rendu de {page} impossible ({e.__class__.__name__})")
         return None
-    return [(Path(re.sub(r"[?#].*$", "", u)).name.lower(), w, h) for u, w, h in res]
+    return [(norm(unquote(Path(re.sub(r"[?#].*$", "", u)).name)).lower(), w, h) for u, w, h in res]
 
 
-def meme_piece(fichier, base_url):
-    """packshot.jpg ↔ packshot.webp, packshot-800.webp, packshot@2x.avif (nom de base gardé)."""
-    tige = Path(fichier).stem.lower()
-    return re.match(re.escape(tige) + r"([-_.@]|$)", Path(base_url).stem) is not None
+VARIANTE = r"([-_.@](\d{2,4}w?|\dx|min|opt))+"
+
+
+def meme_piece(fichier, base_url, tous=()):
+    """packshot.jpg ↔ packshot.webp, packshot-800.webp, packshot@2x.avif. cafe.jpg n'est pas cafe-boutique.jpg."""
+    tige, vu = norm(Path(fichier).stem).lower(), Path(base_url).stem
+    if vu == tige:
+        return True
+    if vu in {norm(Path(x).stem).lower() for x in tous}:
+        return False
+    return re.fullmatch(re.escape(tige) + VARIANTE, vu) is not None
 
 
 def controle_matiere(D, S, page, note=None):
     bloq, alert = [], []
     md = D / "matiere"
-    fichiers = sorted(p.name for p in md.iterdir() if p.is_file()) if md.is_dir() else []
+    fichiers = sorted(norm(p.name) for p in md.iterdir() if p.is_file()) if md.is_dir() else []
     lignes = remplies(S.get("matière", []))
     if fichiers and not lignes:
         bloq.append("matière : section vide alors que matiere/ contient des fichiers")
     decl = {}
     for l in lignes:
-        m = re.match(r"^([^\s:]+\.\w+)\s*:\s*(.+)$", l)
+        m = re.match(r"^(.+?\.\w+)\s*:\s*(.+)$", l)
         if m:
-            decl[m.group(1)] = m.group(2).lower()
+            decl[norm(m.group(1).strip("` "))] = m.group(2).lower()
     for n in fichiers:
         if n not in decl:
             bloq.append(f"matière : {n} non inventoriée")
@@ -138,7 +146,7 @@ def controle_matiere(D, S, page, note=None):
         if aff is None:
             return None, None
         def vue(n):
-            tailles = [w for b, w, h in aff if meme_piece(n, b)]
+            tailles = [w for b, w, h in aff if meme_piece(n, b, fichiers)]
             return max(tailles) if tailles else 0
         vues = {n: vue(n) for n in fichiers}
         if not any(v >= SEUIL_PX for v in vues.values()):

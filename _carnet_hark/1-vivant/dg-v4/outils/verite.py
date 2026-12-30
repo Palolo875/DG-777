@@ -17,8 +17,8 @@ Classement :
                 %, FCFA, EUR, $, note (/5, etoiles) exigent la meme unite ; un nom (avis, colis)
                 accepte la meme valeur suivie d'un nom ou de rien, jamais d'une unite stricte
 Codes : 0 rien de bloquant, 1 au moins un bloquant, 2 panne (fichier illisible).
-Limite : texte lu dans le HTML, sans rendu ; un element masque par CSS est lu
-quand meme (NON SIMULE). L'attribut hidden et <template> sont ignores.
+Limite : texte du HTML plus texte affiche (JavaScript, ::before, ::after) ; un element masque par CSS est lu
+quand meme. Un chiffre ecrit apres un clic ou plus de 1,2 s apres le chargement n'est pas vu. L'attribut hidden et <template> sont ignores.
 """
 import argparse, json, re, sys, unicodedata
 from html.parser import HTMLParser
@@ -76,6 +76,33 @@ def texte_html(chemin):
     p = Texte()
     p.feed(open(chemin, encoding="utf-8").read())
     return re.sub(r"[ \t\u00a0\u202f]+", " ", " ".join(p.titre + p.morceaux))
+
+
+def texte_rendu(chemin):
+    """Texte réellement produit par le navigateur, à 390 et 1440 px. None si rendu impossible."""
+    js = r"""() => { const out = [document.title, document.body.innerText];
+      for (const e of document.querySelectorAll('body, body *')) {
+        for (const k of ['alt', 'aria-label', 'placeholder', 'title']) if (e.getAttribute(k)) out.push(e.getAttribute(k));
+        for (const p of ['::before', '::after']) { const c = getComputedStyle(e, p).content;
+          if (c && c.startsWith('"')) out.push(c.slice(1, -1)); } }
+      return out.join('\\n'); }"""
+    try:
+        from pathlib import Path
+        from playwright.sync_api import sync_playwright
+        morceaux = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for w in (390, 1440):
+                pg = b.new_page(viewport={"width": w, "height": 900})
+                pg.goto(Path(chemin).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(1200)
+                t = pg.evaluate(js)
+                if t not in morceaux:
+                    morceaux.append(t)
+                pg.close()
+            b.close()
+    except Exception:
+        return None
+    return re.sub(r"[ \t\u00a0\u202f]+", " ", "\n\f\n".join(morceaux))  # \f sépare les largeurs
 
 
 def texte_source(chemin):
@@ -182,8 +209,13 @@ def main():
     a = ap.parse_args()
     try:
         page = texte_html(a.page)
+        rendu = texte_rendu(a.page)
+        if rendu is None:
+            print("PANNE : page non rendue, texte écrit par JavaScript NON VÉRIFIÉ.", file=sys.stderr)
+            return 2
+        page_html, page = page, page + "\n" + rendu
         src_txt = "\n".join(texte_source(s) for s in a.source)
-        avant_txt = texte_html(a.avant) if a.avant else ""
+        avant_txt = texte_html(a.avant) + "\n" + (texte_rendu(a.avant) or "") if a.avant else ""
     except (OSError, UnicodeDecodeError) as e:
         print("PANNE : %s" % e, file=sys.stderr)
         return 2
@@ -199,7 +231,17 @@ def main():
     iv = intervalles(src_txt)
     res = {"BLOQUANT": [], "NON VÉRIFIÉ": [], "MINEUR": [], "PASSE": []}
     vus = set()
-    for brut, v, typ, ctx in chiffres(page):
+    # même chiffre lu dans le HTML puis dans le rendu : compté une fois (le rendu n'ajoute que ses chiffres en plus)
+    from collections import Counter
+    base_html, ajoutes = Counter(v for _, v, _, _ in chiffres(page_html)), Counter()
+    lus = list(chiffres(page_html))
+    for morceau in rendu.split("\f"):  # une largeur à la fois : un chiffre vu aux deux largeurs compte une fois
+        vu = Counter()
+        for it in chiffres(morceau):
+            vu[it[1]] += 1
+            if vu[it[1]] > base_html[it[1]] + ajoutes[it[1]]:
+                lus.append(it); ajoutes[it[1]] += 1
+    for brut, v, typ, ctx in lus:
         cle = (v, ctx)
         if cle in vus:
             continue
@@ -248,7 +290,7 @@ def main():
                 print("%-12s %-22s %s%s" % (k, brut, why, ("   « …%s… »" % ctx.strip()) if ctx else ""))
         print("Bilan : %d bloquant(s), %d non vérifié(s), %d mineur(s), %d passé(s)."
               % tuple(len(res[k]) for k in ("BLOQUANT", "NON VÉRIFIÉ", "MINEUR", "PASSE")))
-        print("Limite : texte lu sans rendu ; masquage CSS NON SIMULÉ.")
+        print("Limite : texte après chargement seulement ; contenu après un clic NON VÉRIFIÉ.")
     return 1 if res["BLOQUANT"] else 0
 
 

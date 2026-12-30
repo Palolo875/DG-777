@@ -1,3 +1,8 @@
+## POINT 30/12 08h40 — banc étape 11 réparé (D84), zéro run
+Fait : réparations de Junior + 3 corrections ; recettes 16/16 et 6/6 ; consigne 3 239 o.
+Restent ouverts : duel du juge non scripté ; prix affiché après un clic non vu ; toute-ia/ à déposer avant la phase 1 (bras B).
+Prochaine action : pièce 7 (tribunal) en revue ; puis feu vert run (billing_status d'abord).
+
 ## POINT 30/12 01h45 — pièce 6 close (D83), zéro run
 Fait : contrat.py, etats.py (porte : fin du NON SIMULÉ), fidelite.py, recette 6/6 ; consigne Studio 3 252 o. check_render V1.8 : extrait du zip de main vers /tmp/v18s (DG_V18_SCRIPTS=/tmp/v18s/scripts).
 Prochaine action : pièce 7 (tribunal : controle.py commande unique, fini.py) envoyée en revue, rien versé avant accord ; base travaux-hark/inventaire-pieces-7-8.

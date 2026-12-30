@@ -9,20 +9,33 @@ ALERTE seulement, 0 jeton. À 390 et 1440 px :
 Limite : un texte qui passe à la ligne autrement déplace la charpente ; l'aire de l'image ne dépend pas du texte.
 """
 import io, json, re, sys
+from urllib.parse import unquote
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
 SEUIL_CHARPENTE = 0.20
 RATIO_IMAGE = 0.60
-JS = r"""() => [...document.images].map(i => { const r = i.getBoundingClientRect();
-  const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
-  return [i.currentSrc || i.src, w * h / (innerWidth * innerHeight)]; })"""
+JS = r"""() => { const out = [];
+  for (const el of document.querySelectorAll('body, body *')) {
+    if (!el.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
+    const r = el.getBoundingClientRect();
+    const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const a = w * h / (innerWidth * innerHeight);
+    if (el.tagName === 'IMG') out.push([el.currentSrc || el.src, a]);
+    for (const m of getComputedStyle(el).backgroundImage.matchAll(/url\([\"']?([^\"')]+)/g)) out.push([m[1], a]);
+  }
+  return out; }"""
 
 
 def base(src):
-    n = Path(src.split("?")[0]).stem.lower()
-    return re.sub(r"[-_@](\d{2,4}w?|\d+x)$", "", n)
+    return unquote(Path(src.split("?")[0]).stem).lower()
+
+
+def meme(a, b):
+    """Même photo : noms égaux, ou l'un est l'autre avec un suffixe de taille (packshot / packshot-800)."""
+    court, long_ = sorted((a, b), key=len)
+    return a == b or re.fullmatch(re.escape(court) + r"([-_.@](\d{2,4}w?|\dx|min|opt))+", long_) is not None
 
 
 def lire(b, page, w):
@@ -49,7 +62,7 @@ def mesurer(livre, esquisse):
             if ch > SEUIL_CHARPENTE: al.append(f"charpente {ch} > {SEUIL_CHARPENTE} : le premier écran s'éloigne de l'esquisse")
             for n, ae in ie.items():
                 if ae < 0.05: continue
-                al_ = il.get(n, 0)
+                al_ = max([v for m, v in il.items() if meme(n, m)], default=0)
                 if al_ < RATIO_IMAGE * ae:
                     al.append(f"image forte « {n} » : {round(100 * al_)} % du premier écran au lieu de {round(100 * ae)} %" if al_ else f"image forte « {n} » absente du premier écran")
             res[w] = {"charpente": ch, "alertes": al}
