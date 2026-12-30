@@ -1,0 +1,5 @@
+# Recette pièce 9 (D87) — finition.py + note.py
+`python3 test_finition.py` (≈ 6 min, 0 jeton, aucun agent) : 18/18 au 30/12/2026 23h10.
+Cas : bruit 0 % (horloge, animation figées) ; réparation gardée ; titre resserré sur page longue = changement ; bloquant → lot annulé ; 4e lot refusé ; revenir v0 ; note générée et ligne « PROUVÉ » de l'agent retirée ; note refusée sur version non jugée ; arrêt sans changement visible ; plus d'amélioration après l'arrêt ; réparation dont le constat reste → amélioration ; réparation dans sa zone avec alerte → gardée ; réparation hors zone → proposition ; point de l'œil cité → amélioration ; juge éprouvé : duel posé, les deux préfèrent l'avant → avant livré, avis qui change avec l'ordre → amélioration gardée.
+Dépendances : playwright + chromium ; Pillow ; numpy (parcours.py V1.8) ; /tmp/v18 = zip de main dézippé (porte.py).
+Limites : zone non vérifiable pour un constat sans id ni classe (dit dans la note) ; le duel est simulé (réponses écrites par la recette).

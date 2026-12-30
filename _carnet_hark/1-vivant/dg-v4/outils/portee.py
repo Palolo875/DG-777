@@ -209,7 +209,9 @@ def main():
     changes = []  # (type, cle, detail, reperes)
     zone_reperes, zone_blocs = set(o.zone), set()
     for cle, a, p in paires:
-        if p is None:
+        if p is None:  # D87 : un bloc retiré qui porte un repère de la zone est dans la zone
+            if o.zone and set(o.zone) & (a.reperes() | {cle}):
+                zone_blocs.add(cle)
             continue
         reps = p.reperes()
         if o.zone:
@@ -226,7 +228,7 @@ def main():
         if a is not None:
             avant_reperes |= a.reperes()
         if cle in zone_blocs:
-            zone_reperes |= p.reperes() | ({cle} if cle.startswith("#") else set())
+            zone_reperes |= (p or a).reperes() | ({cle} if cle.startswith("#") else set())
 
     for cle, a, p in paires:
         if a is not None and p is not None and a.balisage() == p.balisage():

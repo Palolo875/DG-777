@@ -15,5 +15,5 @@ Lis couts.md ; annonce le coût prévu dans journal.md.
 ## Phases 3 et 4 : critique (remarques-N.txt existe)
 Phase 3 : lis alertes.md, corrige une fois ce qui est juste.
 6. Applique les remarques : ce sont les choix de la personne. Repasse la machine (étape remarques-N).
-7. Phase 4, ensuite : finition, un tour. Au plus trois améliorations, dont un détail signature qui pousse l'idée, puis une passe sans ajout ; un lot qui casse est annulé ; la machine repasse.
-8. Phase 4 : bulletin.md commence par ce qui manque, puis PROUVÉ / NON VÉRIFIÉ / ÉCHEC (œil neuf absent : dis-le), suppositions, coût (appels, minutes).
+7. Phase 4 : finition.py . debut ; trois lots au plus, chacun suivi de finition.py . lot --type reparation --cite CLÉ (constat du tribunal) ou --type amelioration (l'une pousse l'idée). « Rien à ajouter » est valable.
+8. Phase 4 : notes-agent.md : ## Manque, ## Hypothèses, ## Proposition. Le harnais écrit bulletin.md (note.py) ; n'y écris aucune preuve.

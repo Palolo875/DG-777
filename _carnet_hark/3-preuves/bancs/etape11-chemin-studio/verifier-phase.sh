@@ -34,10 +34,10 @@ case "$N" in
        cat "$W/alertes.md"
      fi;;
   3) test -s "$W/remarques-1.txt" || { echo "remarques-1.txt absent"; exit 1; };;
-  4) test -s "$W/bulletin.md" || [ ! -d "$W/outils" ] || { echo "bulletin absent (bras B)"; exit 1; }
-     if [ -d "$W/outils" ]; then
-       a=$(alertes)
-       if [ -n "$a" ]; then printf '\n## Alertes restantes (harnais)\n%s\n' "$a" >> "$W/bulletin.md"; fi
+  4) if [ -d "$W/outils" ]; then  # D87 : la note est générée ; l'agent n'écrit que notes-agent.md
+       test -s "$W/notes-agent.md" || echo "alerte : notes-agent.md absent (manque, hypothèses)"
+       python3 "$W/outils/controle.py" "$W" --etape harnais-4 --mode studio > /dev/null 2>&1 || true
+       python3 "$W/outils/note.py" "$W" || { echo "note.py refuse : version livrée non jugée"; exit 1; }
      fi;;
 esac
 cp -r "$W/livrable" "$W/rendus/apres-phase-$N" 2>/dev/null || true

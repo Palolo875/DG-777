@@ -14,15 +14,25 @@ Sain = zéro bloquant : le livrable et son tribunal sont copiés dans rendus/sai
 Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus/echec-E/, rendus/sain/ revient s'il existe,
 ÉCHEC est écrit en tête de tribunal.md et au bulletin.
 Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : oeil.py et duel.py (pièce 8, D86), lancés par le harnais ; ses QUESTION deviennent ses gros plans.
+Chaque tour : rendus/versions/ETAPE-TOUR/ ; tribunal.json porte l'empreinte du livrable jugé (D87).
 Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé (4e tour).
 """
-import argparse, json, re, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
 O = Path(__file__).resolve().parent
 PY = sys.executable
+
+
+def empreinte(dossier):
+    """Empreinte du livrable (D87) : note.py refuse un tribunal d'une autre version que celle livrée."""
+    h = hashlib.sha256()
+    for f in sorted(Path(dossier).rglob("*")):
+        if f.is_file():
+            h.update(str(f.relative_to(dossier)).encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:16]
 
 
 def lancer(*args, timeout=600):
@@ -184,7 +194,9 @@ def main():
     tour = len(list(R.glob(f"tribunal-{etape}-*.json"))) + 1
     bloq = [c for c in constats if c["niveau"] == "BLOQUANT"]
     t = {"etape": etape, "tour": tour, "date": datetime.now(ZoneInfo("Africa/Douala")).strftime("%Y-%m-%d %H:%M WAT"), "constats": constats,
-         "disparus": disparus, "sain": not bloq, "echec": None}
+         "disparus": disparus, "sain": not bloq, "echec": None, "empreinte": empreinte(D / "livrable")}
+    V = R / "versions" / f"{etape}-{tour}"  # D87 : chaque tour gardé, pour revenir à n'importe quelle version
+    shutil.rmtree(V, ignore_errors=True); shutil.copytree(D / "livrable", V)
     if not bloq:
         shutil.rmtree(R / "sain", ignore_errors=True); shutil.copytree(D / "livrable", R / "sain" / "livrable")
         (R / "sain" / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")

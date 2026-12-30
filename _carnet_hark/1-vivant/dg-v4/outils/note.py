@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""note.py DOSSIER [--sortie bulletin.md] — la note de livraison, générée (pièce 9, D87). 0 jeton, lancé par le harnais.
+
+La preuve ne se déclare pas, elle se lit : PROUVÉ, NON VÉRIFIÉ, ÉCHEC, alertes et finition viennent de tribunal.json
+et de rendus/finition/finition.json, pour la version livrée seulement (empreinte du livrable). L'agent n'écrit que
+notes-agent.md : « ## Manque » (faits absents, prises de vue à faire, photo écartée et sa raison), « ## Hypothèses »,
+« ## Proposition » (l'amélioration non livrée). Une ligne de l'agent qui se déclare prouvée (PROUVÉ, VÉRIFIÉ, ÉCHEC,
+« aucun bloquant ») est retirée et signalée : la preuve n'est pas son texte.
+Ordre : Ce qui manque, PROUVÉ, NON VÉRIFIÉ, ÉCHEC, alertes, finition, hypothèses et proposition, coût.
+Codes : 0 note écrite ; 1 aucun tribunal pour la version livrée (relancer controle.py) ; 2 panne.
+"""
+import argparse, json, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from controle import empreinte  # même empreinte que le tribunal
+
+OUTILS = {"simple": ["porte", "detecteur", "verite", "fini", "contrat"],
+          "retouche": ["porte", "detecteur", "verite", "portee", "fini", "contrat"],
+          "studio": ["porte", "detecteur", "verite", "sujet", "fini", "contrat", "fidelite"]}
+DECLARE = re.compile(r"\bPROUV[ÉE]|\bV[ÉE]RIFI[ÉE]|\b[ÉE]CHEC\b|aucun bloquant", re.I)
+
+
+def lire(f):
+    try:
+        return json.loads(Path(f).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def sections(txt):
+    s, cur = {}, None
+    for l in txt.splitlines():
+        m = re.match(r"^##\s+(.+)", l)
+        if m: cur = m.group(1).strip().lower(); s[cur] = []; continue
+        if cur and l.strip(): s[cur].append(l.rstrip())
+    return s
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("dossier"); ap.add_argument("--sortie")
+    a = ap.parse_args(); D = Path(a.dossier).resolve(); L = D / "livrable"
+    if not (L / "index.html").is_file():
+        print("NOTE : livrable/index.html absent"); return 2
+    e = empreinte(L)
+    cand = [D / "tribunal.json", D / "rendus" / "sain" / "tribunal.json"] + sorted((D / "rendus" / "finition").glob("v*/tribunal.json"))
+    t = next((x for x in map(lire, cand) if x and x.get("empreinte") == e), None)
+    if t is None:
+        print(f"NOTE refusée : aucun tribunal pour la version livrée (empreinte {e}) ; relancer controle.py sur cette version."); return 1
+    fin = lire(D / "rendus" / "finition" / "finition.json") or {}
+    mode = fin.get("mode") or ("studio" if (D / "sujet.md").exists() else "simple")
+    C = t["constats"]
+    par = lambda n: [c for c in C if c["niveau"] == n]
+    pannes = {c["outil"] for c in C if c["regle"] == "panne"}
+    agent = sections((D / "notes-agent.md").read_text(encoding="utf-8")) if (D / "notes-agent.md").exists() else {}
+    retirees = []
+    for k in agent:
+        garde = []
+        for l in agent[k]:
+            (retirees if DECLARE.search(l) else garde).append(l)
+        agent[k] = garde
+    out = [f"# Note de livraison · version {e}", ""]
+    # Ce qui manque
+    out.append("## Ce qui manque")
+    manque = list(agent.get("manque", []))
+    suj = (D / "sujet.md").read_text(encoding="utf-8") if (D / "sujet.md").exists() else ""
+    mat = sections(suj).get("matière", [])
+    if any(re.search(r"\baucune\b", l, re.I) for l in mat): manque.append("- Aucune photo fournie.")
+    manque += [f"- Non vérifié : {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in par("NON VÉRIFIÉ")]
+    out += manque or ["- Rien de signalé."]
+    # PROUVÉ
+    out += ["", f"## PROUVÉ (machine, sur cette version, {t['date']})"]
+    for o in OUTILS.get(mode, OUTILS["simple"]):
+        if o in pannes: continue
+        nb = sum(1 for c in C if c["outil"] == o and c["niveau"] == "BLOQUANT")
+        na = sum(1 for c in C if c["outil"] == o and c["niveau"] == "ALERTE")
+        if nb == 0 and not any(c["outil"] == o and c["niveau"] == "NON VÉRIFIÉ" for c in C):
+            out.append(f"- {o} : 0 bloquant" + (f", {na} alerte(s) ci-dessous" if na else ""))
+    # NON VÉRIFIÉ
+    out += ["", "## NON VÉRIFIÉ"]
+    nv = [f"- {o} : panne de l'outil" for o in sorted(pannes)]
+    juge = (lire(D / "juge-statut.json") or {}).get("statut", "non eprouve")
+    if not (D / "oeil.json").exists() and not list(D.glob("rendus/**/oeil.json")):
+        nv.append("- Œil neuf : absent, le goût et l'idée ne sont jugés par personne d'autre que l'agent.")
+    elif juge != "eprouve":
+        nv.append("- Œil neuf : juge non éprouvé, ses avis ne tranchent rien.")
+    nv += [f"- Réparation du lot {l['n']} : zone {l['zone']}" for l in fin.get("lots", []) if l.get("zone")]
+    nv += [f"- Question pour l'œil : {c['regle']} · {c['ou'][:120]}" for c in par("QUESTION")]
+    out += nv or ["- Rien."]
+    # ÉCHEC
+    out += ["", "## ÉCHEC"]
+    ech = [f"- {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in par("BLOQUANT")]
+    for f in sorted((D / "rendus").glob("tribunal-*.json")):
+        x = lire(f)
+        if x and x.get("echec"): ech.append(f"- {x['echec']}")
+    ech += [f"- Lot {l['n']} de finition annulé : {' ; '.join(l['raisons'][:3])}" for l in fin.get("lots", []) if l["issue"] == "annulé"]
+    out += list(dict.fromkeys(ech)) or ["- Aucun."]
+    # alertes
+    al = par("ALERTE")
+    out += ["", f"## Alertes restantes ({len(al)})"] + ([f"- [{c['statut']}] {c['outil']} · {c['regle']} · {c['ou'][:120]}" for c in al] or ["- Aucune."])
+    # finition
+    if fin:
+        out += ["", "## Finition"]
+        out += [f"- Lot {l['n']} ({l['declare']}{', requalifié en amélioration' if l['declare'] != l['type'] else ''}) : {l['issue']}"
+                + (f" ; {' ; '.join(l['raisons'][:3])}" if l["raisons"] else "") for l in fin.get("lots", [])] or ["- Aucun lot."]
+        if fin.get("arret"): out.append(f"- Arrêt : {fin['arret']}.")
+        props = [l for l in fin.get("lots", []) if l["issue"] == "proposition"]
+        if props:
+            out.append(f"- Proposition(s) non livrée(s) : {', '.join('rendus/finition/propositions/lot-%d' % l['n'] for l in props)}.")
+    # agent
+    out += ["", "## Hypothèses (agent)"] + (agent.get("hypothèses") or agent.get("hypotheses") or ["- Aucune."])
+    if agent.get("proposition"):
+        out += ["", "## Proposition non livrée (agent)"] + agent["proposition"]
+    if retirees:
+        out += ["", "## Retiré du texte de l'agent (la preuve se lit, elle ne se déclare pas)"] + [f"- {l.lstrip('- ')}" for l in retirees]
+    # coût
+    cout = (D / "cout.txt").read_text(encoding="utf-8").strip() if (D / "cout.txt").exists() else "NON VÉRIFIÉ (cout.txt absent)"
+    out += ["", f"## Coût\n{cout}"]
+    S = Path(a.sortie) if a.sortie else D / "bulletin.md"
+    S.write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"NOTE écrite : {S} (version {e}, {len(par('BLOQUANT'))} bloquant(s), {len(al)} alerte(s)).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,3 +1,8 @@
+## POINT 30/12 23h20 — pièce 9 close (D87), zéro run
+Fait : finition.py (lots bornés, bruit, réparation vérifiée, amélioration en proposition avant l'épreuve), note.py (preuve générée, version livrée seulement), constitution v1.12, harnais phase 4 → note.py ; recette 18/18. Dépendances : playwright + chromium, numpy (parcours.py V1.8), /tmp/v18 = zip de main dézippé.
+Restent : réduire la fiche atelier-finition (vocabulaire, chemins) ; épreuve de l'œil ; mesure « après préféré » à l'étape 11 (≥ 8/10 garder, 6-7 remesurer, ≤ 5 retirer).
+Prochaine action : pièce 10 (savoir servi + jurisprudence) en revue ; base travaux-hark/inventaire-pieces-9-10. Rien versé avant accord.
+
 ## POINT 30/12 15h45 — pièce 8 close (D86), zéro run
 Fait : oeil.py (libre puis questions, gel), duel.py (deux agents par ordre ; réparation gardée si dans sa zone et sans bloquant), juge-choix.md retiré, constitution v1.11 ; épreuve du juge préparée à sec dans 3-preuves/bancs/etape11-chemin-studio/epreuve-oeil/ (dossiers hors dépôt : /workspace/work/e11/epreuve-oeil). Recettes toutes vertes.
 Restent : jouer l'épreuve (≈ 94 appels, 18 pages à marquer et 12 comparaisons pour Junior ; accord d'abord) ; prix affiché après un clic non vu ; toute-ia/ à déposer.
