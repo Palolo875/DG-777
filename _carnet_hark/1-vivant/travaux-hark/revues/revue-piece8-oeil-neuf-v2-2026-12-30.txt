@@ -1,0 +1,48 @@
+PIÈCE 8 v2 · L'ŒIL NEUF — tes corrections intégrées, en revue, rien versé (30/12/2026, base 1b9aecc)
+Ne change que ce qui suit ; le reste de la v1 tient.
+
+1. REGARD LIBRE PUIS QUESTIONS : deux appels, garantis par le harnais
+- Appel 1 (agent neuf) : dossier oeil/<mode>-<n>/libre/ = tranches d'écran + consigne-libre.md. Pas de gros plans, pas de questions de la machine. Il écrit libre.json.
+- Appel 2 (même agent, en suite de conversation) : le harnais ne dépose qu'ensuite questions/ = gros plans des endroits marqués + consigne-questions.md. Il répond sans réécrire libre.json : le harnais le fige (empreinte) avant l'appel 2 et refuse un libre.json changé.
+- Les défauts trouvés à l'appel 1 et ceux trouvés à l'appel 2 sont comptés à part : on saura ce que l'œil voit seul.
+
+2. LES DEUX ORDRES : deux agents neufs distincts
+- Ordre P-Q à un agent, Q-P à un autre, chacun avec ses lettres tirées. Aucun ne voit l'autre réponse.
+- Vaut pour le duel, pour le choix (B ou C contre A) et pour l'épreuve.
+
+3. TRANCHES D'ÉCRAN
+- Page entière découpée en tranches de la hauteur d'écran (390×844, 1440×900), avec 10 % de chevauchement pour qu'un bloc coupé reste lisible, numérotées de haut en bas. Plus d'image de 6 000 px.
+- Plafond : 8 tranches par largeur ; au-delà, l'œil reçoit les 8 premières et la note dit « page vue en partie ».
+
+4. SEUILS DE L'ÉPREUVE (remplacent ceux de la v1)
+- Accord : 8 paires où ton avis est connu. Une paire n'est réussie que si le juge donne ton avis dans les deux ordres. Il faut 6 sur 8. Un juge au hasard y arrive avec une chance de 0,42 % (1 sur 236). Remplace la cohérence 80 % et l'accord 4 sur 5.
+- Rappel : 60 %, sur des défauts plantés surtout invisibles à la machine : deux foyers, hiérarchie plate, rythme cassé, texte sur un visage, plus deux ou trois que le tribunal voit déjà (pour contrôle).
+- Fausses alertes : au moins 6 pages propres ; tout défaut que tu ne confirmes pas compte comme inventé ; au plus 1 par page en moyenne.
+- Témoin : l'auto-critique, inchangé.
+
+5. TON DERNIER CRITÈRE : LES PAGES SONT-ELLES MEILLEURES APRÈS SON PASSAGE ?
+C'est la vraie fin de l'épreuve, et je propose d'en faire la condition de réussite principale :
+- 6 pages réelles (bancs et Terrific). Pour chacune : la version avant, et la version après un tour où l'agent ne corrige que ce que l'œil a nommé.
+- Toi, à l'aveugle, deux ordres : avant ou après ?
+- Réussite : tu préfères la version après au moins 4 fois sur 6, et aucune version après n'introduit de bloquant machine.
+- Si l'œil réussit l'accord et le rappel mais pas ceci, il voit juste mais ses corrections n'aident pas : on garde ses défauts comme signaux, pas comme ordres de tour.
+
+6. AVANT L'ÉPREUVE : QUI TRANCHE UN DUEL
+- Changement de goût : l'ancienne reste.
+- Réparation d'un défaut nommé et visible : la nouvelle est gardée si les trois tiennent :
+  a) le tour cite le défaut de l'œil qu'il répare (où, ce qu'on voyait) ;
+  b) portee.py ne montre aucun changement hors de la zone de ce défaut (sinon c'est un changement de goût) ;
+  c) controle.py ne trouve aucun bloquant introduit.
+  La note porte « réparation gardée, goût NON VÉRIFIÉ ».
+- Mon apport : le b), pour qu'une refonte ne passe pas pour une réparation.
+
+7. VAB
+Ce que j'écris désormais : « Sur l'art et la photo (VAB), un modèle choisit l'image préférée 47 % du temps contre 87 % pour l'humain. C'est un indice, pas une mesure sur des interfaces. »
+
+8. AVIS FRANC
+- Les deux appels coûtent un tour de plus par critique ; je le prends, c'est la seule façon de mesurer le regard libre.
+- Le point 5 te coûte du temps : 12 comparaisons. Je ne vois pas de substitut honnête.
+- La condition a) repose sur le texte de l'agent ; le b) est la vraie garde.
+
+QUESTION
+Le point 5 devient la condition principale de réussite, et le point 6 b) te va ?
