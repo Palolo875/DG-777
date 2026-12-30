@@ -1,3 +1,7 @@
+## POINT 31/12 00h45 — run 1 complet fait (bras B seul, Terrific), zéro correctif versé
+Résultats : 3-preuves/bancs/etape11-chemin-studio/run1/RESULTATS.md (12 cassures, les plus graves : verite.py trop strict sur la forme, contenu dépendant de l'heure, plafond de 3 tours, statut préexistant faux, sujet.py lit bulletin.md au lieu de notes-agent.md, note.py retire « NON VÉRIFIÉ »). Dossier du run hors dépôt : /workspace/work/e11/run1-B.
+Prochaine action : proposer à Junior les correctifs 1, 5, 6, 10 (petits, sûrs) ; rien versé avant accord.
+
 ## POINT 31/12 00h05 — pièce 10 close (D88) ; PIÈCES ARRÊTÉES (Junior 30/12 23h38), zéro run
 Fait : declencheurs.tsv + savoir.py (route et geste sur chaque constat, journal servie/suivie/efficace, tirage par règle et par run), jurisprudence.py (J001 Terrific, J002 D65 rejoué), recette 28/28.
 Décision de Junior : plus de pièce. La suite utile est un run complet sur un vrai projet, qui montrera où le fil casse. L'archive lui est envoyée avant ce run.
