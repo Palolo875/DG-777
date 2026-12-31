@@ -3,7 +3,7 @@ Commande : python3 test_etats_contrat_fidelite.py → RÉUSSIE 6/6.
 | Cas | Attendu | Vu |
 |---|---|---|
 | contrat-conforme (color-mix, couleur relative, alpha, logo tiers exempté) | 0 alerte | 0 |
-| contrat-piege (#E63946, #fff, rgb en ligne, 250ms, Fraunces non chargée) | tout signalé | 11 alertes, dont « Liberation Serif au lieu de Fraunces » |
+| contrat-piege (#E63946, #fff, rgb en ligne, 250ms, DgPoliceAbsenteZz non chargée) | tout signalé | 11 alertes, dont « repli au lieu de DgPoliceAbsenteZz » |
 | etats-bon | 0 échec | 7 RÉUSSI |
 | etats-casse | chargement, erreur, sans-JS, mouvement, contenu long en échec | 5 ÉCHEC ; hors-ligne RÉUSSI (contenu resté lisible : conforme au critère) ; vide NON VÉRIFIÉ (ne lit pas __etat) |
 | fid-livre-fidele (+ sections, image 400 px, titre réécrit essayé à part) | 0 alerte | charpente 0,002-0,011 |

@@ -9,7 +9,7 @@ def verif(nom, cond):
     global ok; ok &= bool(cond); print("OK " if cond else "ÉCHEC", nom)
 c = run(O / "contrat.py", F / "contrat-conforme.html"); verif("contrat conforme : 0 alerte", not c["statique"] and not c["rendu"])
 c = run(O / "contrat.py", F / "contrat-piege.html"); t = " ".join(c["statique"] + c["rendu"])
-verif("contrat piège : couleur, durée, police absente signalées", "couleur en dur" in t and "durée en dur" in t and "Fraunces" in t and "hors charte" in t)
+verif("contrat piège : couleur, durée, police absente signalées", "couleur en dur" in t and "durée en dur" in t and "DgPoliceAbsenteZz" in t and "hors charte" in t)
 e = run(O / "etats.py", F / "etats-bon.html"); verif("états bons : aucun échec", not any(v.startswith("ÉCHEC") for v in e.values()))
 e = run(O / "etats.py", F / "etats-casse.html")
 verif("états cassés : chargement, erreur, sans-js, mouvement, contenu long échouent", all(e[k].startswith("ÉCHEC") for k in ("chargement", "erreur", "sans-js", "mouvement", "contenu-long")))
