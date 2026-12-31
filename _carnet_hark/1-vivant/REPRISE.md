@@ -1,3 +1,7 @@
+## POINT 31/12/2026 — travaux d'analyse sauvegardés, zéro run
+Fait : travaux d'analyse sauvegardés dans 1-vivant/travaux-analyse/ (synthèse, inventaire vérifié des 39 pépites V1.8 réf. 164 fichiers, audit des sources + recherche web) ; rien appliqué au code.
+Prochaine action : reprendre par 00-synthese.md.
+
 ## POINT 31/12 — corrections du protocole du test 1, avant tout jeu, branche revue/hygiene, zéro run
 Fait : version 2 du protocole. Terrific retiré. Briefs : Kola & Fils, l'atelier, tableau de bord (étape 7, lot 1), chacun avec « Niveau Studio demandé. ». Garde de coût : durée et jetons, B ≤ 3× A ; lancements pour information seulement. D117 et D119 corrigées sur place, note datée.
 Prochaine action : lecture à sec de la consigne Studio par un agent neuf (2 essais au plus), puis le test, seulement avec le feu vert de Junior et le quota vérifié.
