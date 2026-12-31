@@ -70,12 +70,16 @@ c, o = run("bash", H / "verifier-phase.sh", W, 1); verif("phase 1 passe", c == 0
 (W / "choix.txt").write_text("Je prends Y.\n")
 y = dict(l.split("=") for l in (W / "esquisses/cle.txt").read_text().split())["Y"]
 livre = (W / "esquisses" / y).read_text().replace("2 500 FCFA", "2 500 FCFA et 9 900 FCFA").replace("color:var(--e)", "color:#e63946")
-(W / "livrable/index.html").write_text(livre); shutil.copy(W / "livrable/index.html", W / "rendus/premier-rendu.html")
+(W / "livrable/index.html").write_text(livre)
 c, o = run("bash", H / "verifier-phase.sh", W, 2); al = (W / "alertes.md").read_text() if (W / "alertes.md").is_file() else ""
+verif("phase 2 : le harnais garde le premier rendu (dossier entier)", (W / "rendus/premier-rendu/index.html").is_file(), o)
 verif("phase 2 : choisi.html créé depuis la clé", (W / "esquisses/choisi.html").read_text() == (W / "esquisses" / y).read_text(), o)
 verif("phase 2 : alertes.md signale le faux prix et la couleur", c == 0 and re.search(r"verite · introuvable.*9.900", al) is not None and "couleur en dur" in al, o + al)  # D85 : format du tribunal
 (W / "remarques-1.txt").write_text("tiède"); c, o = run("bash", H / "verifier-phase.sh", W, 3); verif("phase 3 passe", c == 0, o)
-(W / "bulletin.md").write_text("Manque : rien.\n"); c, o = run("bash", H / "verifier-phase.sh", W, 4)
-verif("phase 4 : alertes restantes écrites dans le bulletin", c == 0 and "Alertes restantes" in (W / "bulletin.md").read_text(), o)
+(W / "notes-agent.md").write_text("## Manque\n- rien.\n## Hypothèses\n- Goût : NON VÉRIFIÉ, personne ne l'a vu.\n- PROUVÉ : tout va bien.\n"); c, o = run("bash", H / "verifier-phase.sh", W, 4)
+b = (W / "bulletin.md").read_text() if (W / "bulletin.md").is_file() else ""
+verif("phase 4 : note générée, alertes restantes écrites", c == 0 and "Alertes restantes" in b, o)
+verif("phase 4 : « NON VÉRIFIÉ » de l'agent gardé, « PROUVÉ » retiré", "Goût : NON VÉRIFIÉ" in b.split("## Retiré")[0] and "tout va bien" in b.split("## Retiré")[-1], b)
+verif("phase 4 : cout.txt écrit par le harnais (durée)", "Durée totale" in (W / "cout.txt").read_text() and "Durée totale" in b, b[-300:])
 shutil.rmtree(T)
 print("RECETTE", "RÉUSSIE" if ok else "ÉCHOUÉE"); sys.exit(0 if ok else 1)

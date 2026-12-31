@@ -5,7 +5,7 @@ Pour reprendre, dans cet ordre :
 3. le premier POINT de 1-vivant/REPRISE.md (le plus récent en haut) ;
 4. **1-vivant/trouvailles.md** : tout ce qui sert DG, pièce par pièce (où, preuve, statut) (D73) ;
 0. Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh (dépendances des outils).
-5. 1-vivant/decisions.md (registre D1-D88 ; jurisprudence.md (cas, généré par jurisprudence.py) ; travaux-hark/ (copies des analyses de Hark : inventaires pièces 5-10, lecture V1.8, arbitrages)) au besoin.
+5. 1-vivant/decisions.md (registre D1-D89 ; jurisprudence.md (cas, généré par jurisprudence.py) ; travaux-hark/ (copies des analyses de Hark : inventaires pièces 5-10, lecture V1.8, arbitrages)) au besoin.
 
 Base actuelle : **constitution v1.10** (D80 ; annexe des preuves ; couts.md fourni à l'agent) et **architecture v3.2** (D71), dans 1-vivant/propositions/.
 Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elles restent hors dépôt, dans l'espace de travail Hark (/workspace/work/e11/).

@@ -1,3 +1,8 @@
+## POINT 31/12 01h00 — correctifs 5, 6, 7 du run 1 (D89), zéro run
+Fait : sujet.py lit notes-agent.md ; note.py garde « NON VÉRIFIÉ » ; harnais : premier rendu complet et cout.txt. Artefacts sans donnée tierce du run dans run1/.
+Restent (à proposer à Junior, rien fait) : 1 verite.py compare le fait et non la forme (dates, cellules voisines, unité par case) ; 4 statut préexistant comparé à la même étape ; 2 heure affichée ; 3 plafond de 3 tours ; 8 faux bloquants de sujet.py ; 9 compte « servie » par constat et non par tour.
+Prochaine action : proposer 1 et 4 en revue.
+
 ## POINT 31/12 00h45 — run 1 complet fait (bras B seul, Terrific), zéro correctif versé
 Résultats : 3-preuves/bancs/etape11-chemin-studio/run1/RESULTATS.md (12 cassures, les plus graves : verite.py trop strict sur la forme, contenu dépendant de l'heure, plafond de 3 tours, statut préexistant faux, sujet.py lit bulletin.md au lieu de notes-agent.md, note.py retire « NON VÉRIFIÉ »). Dossier du run hors dépôt : /workspace/work/e11/run1-B.
 Prochaine action : proposer à Junior les correctifs 1, 5, 6, 10 (petits, sûrs) ; rien versé avant accord.

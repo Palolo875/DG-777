@@ -1,0 +1,95 @@
+{
+ "routes": {
+  "sequence-sections#sections-agir": {
+   "servie": 1,
+   "suivie": 1,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 1
+  },
+  "atelier-finition#lecture": {
+   "servie": 30,
+   "suivie": 5,
+   "efficace": 1,
+   "cachée": 0,
+   "introuvable": 2,
+   "non mesurée": 2
+  },
+  "etats-formulaire#mobile": {
+   "servie": 5,
+   "suivie": 5,
+   "efficace": 2,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 3
+  },
+  "atelier-finition#parties-ordinaires": {
+   "servie": 11,
+   "suivie": 0,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 0
+  },
+  "donnees-micro#accent": {
+   "servie": 1,
+   "suivie": 1,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 1
+  },
+  "typo#ecriture": {
+   "servie": 1,
+   "suivie": 1,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 1
+  },
+  "brief#contenu-exemple": {
+   "servie": 32,
+   "suivie": 10,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 10
+  },
+  "media-image#matiere": {
+   "servie": 35,
+   "suivie": 3,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 3,
+   "non mesurée": 0
+  },
+  "direction#reouvrir": {
+   "servie": 19,
+   "suivie": 4,
+   "efficace": 0,
+   "cachée": 0,
+   "introuvable": 4,
+   "non mesurée": 0
+  },
+  "etats-formulaire#etats": {
+   "servie": 2,
+   "suivie": 1,
+   "efficace": 1,
+   "cachée": 0,
+   "introuvable": 0,
+   "non mesurée": 0
+  }
+ },
+ "a_reecrire": [],
+ "tirage": {
+  "true": {
+   "efficace": 0,
+   "mesurees": 0
+  },
+  "false": {
+   "efficace": 0,
+   "mesurees": 0
+  }
+ }
+}

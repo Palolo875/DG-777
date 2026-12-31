@@ -25,3 +25,8 @@ Garde-fou de phase 1 ; amplitude (0,519) ; tribunal unique et retour au sain ; f
 
 ## À corriger d'abord (proposé, rien fait)
 1, 5, 6 et 10 (petits, sûrs) ; puis 2 et 4 ; 3 et 8 à discuter avec Junior.
+
+## Fichiers du run
+Dans ce dossier (sans donnée de l'entreprise) : savoir-bilan.json, harnais-journal.md (constats sans route), finition.json (lots et issues).
+Hors dépôt (données et photos réelles d'un tiers) : /workspace/work/e11/run1-B (journal de l'agent, sujet.md, tribunaux, page, bulletin), page autonome et captures envoyées à Junior le 31/12 00h47.
+Correctifs faits après le run (D89) : 5 (sujet.py lit notes-agent.md), 6 (note.py garde « NON VÉRIFIÉ »), 7 (le harnais garde rendus/premier-rendu/ avec ses images et écrit cout.txt).

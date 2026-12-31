@@ -1,0 +1,21 @@
+- 2026-12-31 00:24 WAT · étape construction tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:26 WAT · étape construction tour 2 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:26 WAT · étape construction tour 2 · constat sans route : verite|dérivé possible : 30 - 4
+- 2026-12-31 00:27 WAT · étape construction tour 3 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:27 WAT · étape construction tour 3 · constat sans route : verite|dérivé possible : 6 + 21
+- 2026-12-31 00:29 WAT · étape harnais-2 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:29 WAT · étape harnais-2 tour 1 · constat sans route : verite|dérivé possible : 4 + 25
+- 2026-12-31 00:31 WAT · étape remarques-1 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:31 WAT · étape remarques-1 tour 1 · constat sans route : verite|dérivé possible : 6 + 25
+- 2026-12-31 00:32 WAT · étape remarques-1 tour 2 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:32 WAT · étape remarques-1 tour 2 · constat sans route : verite|dérivé possible : 4 + 28
+- 2026-12-31 00:34 WAT · étape remarques-1 tour 3 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:34 WAT · étape remarques-1 tour 3 · constat sans route : verite|dérivé possible : 5 + 28
+- 2026-12-31 00:36 WAT · étape finition-0 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:36 WAT · étape finition-0 tour 1 · constat sans route : verite|dérivé possible : 6 + 30
+- 2026-12-31 00:37 WAT · étape finition-1 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:37 WAT · étape finition-1 tour 1 · constat sans route : verite|dérivé possible : 7 + 30
+- 2026-12-31 00:39 WAT · étape finition-2 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:39 WAT · étape finition-2 tour 1 · constat sans route : verite|dérivé possible : 45 - 7
+- 2026-12-31 00:40 WAT · étape harnais-4 tour 1 · constat sans route : verite|dans l'intervalle 0–21 de la source
+- 2026-12-31 00:40 WAT · étape harnais-4 tour 1 · constat sans route : verite|dérivé possible : 4 / 10 en %

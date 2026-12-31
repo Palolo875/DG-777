@@ -1,0 +1,46 @@
+{
+ "mode": "studio",
+ "bruit": {
+  "390": 0.0,
+  "1440": 0.0
+ },
+ "courante": 1,
+ "versions": [
+  {
+   "n": 0,
+   "type": "départ",
+   "empreinte": "effc42a81d1250c4"
+  },
+  {
+   "n": 1,
+   "type": "réparation",
+   "empreinte": "d3ee341ecdb9d96d"
+  }
+ ],
+ "lots": [
+  {
+   "n": 1,
+   "declare": "reparation",
+   "type": "reparation",
+   "issue": "gardé",
+   "raisons": [],
+   "ecart": {
+    "390": 0.0,
+    "1440": 0.0
+   }
+  },
+  {
+   "n": 2,
+   "declare": "amelioration",
+   "type": "amelioration",
+   "issue": "proposition",
+   "raisons": [],
+   "ecart": {
+    "390": 0.29845223307850244,
+    "1440": 0.0
+   }
+  }
+ ],
+ "attente": null,
+ "arret": null
+}

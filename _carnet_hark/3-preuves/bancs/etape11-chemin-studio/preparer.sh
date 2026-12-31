@@ -15,7 +15,7 @@ cp "$SRC/donnees.md" "$W/"; cp "$SRC"/matiere/* "$W/matiere/"
 REFS=${DG_REFS:-/workspace/work/e11/references-junior}
 if [ "$#" -gt 0 ]; then test -d "$REFS" || { echo "références demandées mais $REFS absent : ARRÊT (DG_REFS)"; exit 1; }
   for r in "$@"; do test -f "$REFS/$r" || { echo "référence $r absente de $REFS : ARRÊT"; exit 1; }; cp "$REFS/$r" "$W/references/"; done; fi
-echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"
+echo 1 > "$W/PHASE.txt"; : > "$W/journal.md"; date +%s > "$W/rendus/.debut"
 if [ "$BRAS" = "B" ]; then
   python3 - "$C/1-vivant/propositions/constitution-v1.12.md" "$W/constitution.md" <<'PY'
 import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte lu"); b=t.index("\n## ",a+5)

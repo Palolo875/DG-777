@@ -4,7 +4,7 @@
 La preuve ne se déclare pas, elle se lit : PROUVÉ, NON VÉRIFIÉ, ÉCHEC, alertes et finition viennent de tribunal.json
 et de rendus/finition/finition.json, pour la version livrée seulement (empreinte du livrable). L'agent n'écrit que
 notes-agent.md : « ## Manque » (faits absents, prises de vue à faire, photo écartée et sa raison), « ## Hypothèses »,
-« ## Proposition » (l'amélioration non livrée). Une ligne de l'agent qui se déclare prouvée (PROUVÉ, VÉRIFIÉ, ÉCHEC,
+« ## Proposition » (l'amélioration non livrée). Une ligne de l'agent qui se déclare prouvée (PROUVÉ, VÉRIFIÉ sauf « NON VÉRIFIÉ », ÉCHEC,
 « aucun bloquant ») est retirée et signalée : la preuve n'est pas son texte.
 Ordre : Ce qui manque, PROUVÉ, NON VÉRIFIÉ, ÉCHEC, alertes, finition, hypothèses et proposition, coût.
 Codes : 0 note écrite ; 1 aucun tribunal pour la version livrée (relancer controle.py) ; 2 panne.
@@ -18,7 +18,7 @@ from controle import empreinte  # même empreinte que le tribunal
 OUTILS = {"simple": ["porte", "detecteur", "verite", "fini", "contrat"],
           "retouche": ["porte", "detecteur", "verite", "portee", "fini", "contrat"],
           "studio": ["porte", "detecteur", "verite", "sujet", "fini", "contrat", "fidelite"]}
-DECLARE = re.compile(r"\bPROUV[ÉE]|\bV[ÉE]RIFI[ÉE]|\b[ÉE]CHEC\b|aucun bloquant", re.I)
+DECLARE = re.compile(r"\bPROUV[ÉE]|(?<!NON )\bV[ÉE]RIFI[ÉE]|\b[ÉE]CHEC\b|aucun bloquant", re.I)  # D89 : « NON VÉRIFIÉ » reste
 
 
 def lire(f):

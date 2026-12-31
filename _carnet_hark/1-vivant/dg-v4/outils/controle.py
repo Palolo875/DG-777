@@ -107,8 +107,9 @@ def tous(D, a, nv):
                 r.append(constat("portee", typ, niv, f"{cle} {det}", valeur=cle))
     if a.mode == "studio" and (D / "sujet.md").exists():
         args = [O / "sujet.py", D, "--mode", "studio", "--brief", D / "donnees.md", "--page", P]
-        if (D / "bulletin.md").exists():
-            args += ["--note", D / "bulletin.md"]
+        note = D / "notes-agent.md" if (D / "notes-agent.md").exists() else D / "bulletin.md"  # D89 : l'agent écrit notes-agent.md
+        if note.exists():
+            args += ["--note", note]
         c, out, err = lancer(*args)
         if c == 2:
             nv.append(constat("sujet", "panne", "NON VÉRIFIÉ", (out + err)[-200:]))

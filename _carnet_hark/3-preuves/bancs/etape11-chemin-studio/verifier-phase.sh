@@ -19,6 +19,20 @@ alertes() {  # D85 : la même machine que l'agent (controle.py), étape propre a
   else echo "PANNE controle.py : NON VÉRIFIÉ"; fi
 }
 
+# D89 : temps par phase (le harnais ; les appels de l'agent ne sont pas comptés ici)
+date +%s >> "$W/rendus/.temps" 2>/dev/null || true
+cout() {
+  python3 - "$W" <<'PY'
+import sys, pathlib
+W = pathlib.Path(sys.argv[1]); t = [int(x) for x in (W / "rendus/.temps").read_text().split()]
+d = (W / "rendus/.debut"); t0 = int(d.read_text()) if d.exists() else t[0]
+lignes = [f"Durée totale : {(t[-1] - t0) // 60} min (horloge du harnais, de la préparation à la fin de la phase 4)."]
+lignes += [f"Phase {i + 1} : fin à +{(x - t0) // 60} min" for i, x in enumerate(t)]
+lignes.append("Appels de l'agent : non comptés par le harnais (NON VÉRIFIÉ).")
+(W / "cout.txt").write_text("\n".join(lignes) + "\n", encoding="utf-8")
+PY
+}
+
 case "$N" in
   1) if [ -d "$W/outils" ]; then
        python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" || { echo "sujet.py bloque : phase 1 incomplète"; exit 1; }
@@ -26,9 +40,10 @@ case "$N" in
      test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
      test ! -s "$P" || { echo "page entière construite avant le choix : arrêt sauté"; exit 1; }
      grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal";;
-  2) test -s "$W/rendus/premier-rendu.html" || { echo "premier rendu non gardé"; exit 1; }
+  2) test -s "$P" || { echo "livrable absent : phase 2 incomplète"; exit 1; }
+     rm -rf "$W/rendus/premier-rendu"; cp -r "$W/livrable" "$W/rendus/premier-rendu"  # D89 : le harnais garde le premier rendu, images comprises
      if [ -d "$W/outils" ]; then
-       python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" --page "$P" --note "$W/bulletin.md" || { echo "sujet.py --page bloque (matière)"; exit 1; }
+       python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" --page "$P" --note "$W/notes-agent.md" || { echo "sujet.py --page bloque (matière)"; exit 1; }
        choisi
        alertes > "$W/alertes.md"   # lu une fois par l'agent en phase 3
        cat "$W/alertes.md"
@@ -37,6 +52,7 @@ case "$N" in
   4) if [ -d "$W/outils" ]; then  # D87 : la note est générée ; l'agent n'écrit que notes-agent.md
        test -s "$W/notes-agent.md" || echo "alerte : notes-agent.md absent (manque, hypothèses)"
        python3 "$W/outils/controle.py" "$W" --etape harnais-4 --mode studio > /dev/null 2>&1 || true
+       cout
        python3 "$W/outils/note.py" "$W" || { echo "note.py refuse : version livrée non jugée"; exit 1; }
      fi;;
 esac
