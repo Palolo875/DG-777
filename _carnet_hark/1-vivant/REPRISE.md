@@ -1,3 +1,7 @@
+## POINT 31/12/2026 — travaux d'analyse sauvegardés, zéro run
+Fait : travaux d'analyse sauvegardés dans 1-vivant/travaux-analyse/ (synthèse, inventaire vérifié des 39 pépites V1.8 réf. 164 fichiers, audit des sources + recherche web) ; rien appliqué au code.
+Prochaine action : reprendre par 00-synthese.md.
+
 ## POINT 31/12 — D112-D115 et câblage du mode sans personne (branche revue/v1-13, zéro run)
 Fait : D112-D113 (Simple demandé explicitement vs choisi par l'agent) ; D114 (4 paliers de juge dont sans-juge « design non jugé ») ; D115 (juge recalé ne choisit jamais). Mode sans personne câblé : `preparer.sh --presence`, `sans-personne.py` + `test_sans_personne.py` (17/17), `verifier-phase.sh` (gardes et empreintes), `duel.py` (22/22), `finition.py`, `note.py` (`test_note.py` 5/5), `sujet.py` + gabarit (3 phrases d'idée), `MODE-EMPLOI.md` (0 écart), `PROTOCOLE.md` (section orchestrateur).
 Prochaine action : revue et publication de `revue/v1-13` ; avant tout run, accord de Junior et quota vérifié.
