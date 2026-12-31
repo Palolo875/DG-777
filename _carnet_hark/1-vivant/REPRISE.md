@@ -1,3 +1,8 @@
+## POINT 31/12 04h20 — D95 et D96 versés, zéro run
+Fait : section 4 de trouvailles (D95 : sorte de référence, FORMAT-EXEMPLE.md, refs.py en sommeil ; seuils de sobriété réfutés à sec) ; sections 5-6 déjà couvertes (D82-D83) ; Méthode point 1 (D96 : toute IA indépendant, bras à l'aveugle aveugle.py, trois juges, naïfs prioritaires, brief.md commun).
+À savoir : preparer.sh exige désormais SOURCE/brief.md (le dossier Terrific hors dépôt n'en a pas).
+Prochaine action : Méthode points 2 (protocole agent neuf : 5 questions), 3 (biais restants du protocole), 4 (liste avant lancement) ; piste c de la section 3 attend un feu vert.
+
 ## POINT 31/12 04h00 — sauvegarde des travaux de Hark, zéro run
 Fait : travaux-hark/audit-2026-12-28/ (audit du 28/12) et discussion-trouvailles-2026-12-31.md versés ; trouvailles.md : 24 statuts revus (pièces 6-10) ; 00-LIRE-ICI à jour (D1-D94, constitution v1.12, « Reprendre vite »). Test à sec piste b (fait utilisé) : réfuté (microtest/fait-utilise).
 Discussion en cours : trouvailles.md section par section ; section 3 faite ; décision attendue : test de la piste c (œil, feu vert) ou section 4.

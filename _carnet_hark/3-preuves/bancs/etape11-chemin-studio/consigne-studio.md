@@ -3,7 +3,7 @@ Lis journal.md et PHASE.txt, fais la phase indiquée, note dans journal.md ce qu
 
 ## Phase 1 : esquisses
 Lis couts.md ; annonce le coût prévu dans journal.md.
-0. Sujet : remplis sujet.md avec les faits de donnees.md.
+0. Sujet : lis brief.md ; remplis sujet.md avec les faits de donnees.md.
 1. Matière : inventaire de matiere/ dans sujet.md, section Matière (ce que montre chaque photo, forte ou faible) ; une photo optimisée garde son nom de base (packshot-800.webp). Photo écartée : nom et raison dans notes-agent.md, ## Manque. Seules ces photos montrent l'entreprise, sans générateur d'image. Sans photo utile : SVG, typographie ou forme, et les prises de vue à faire dans journal.md.
 2. Références : par image de references/, une ligne dans sujet.md : ce qu'elle change, ce qui ne se transfère pas ; le principe, jamais le look.
 3. Ouvre toute-ia/ (même brief, modèle seul) et écris ses clichés en trois lignes (vide : les clichés probables, en le disant) : style et formules ; un menu, des prix, un formulaire sont des conventions. Puis trois premiers écrans, même contenu, 390 et 1440 px : esquisses/A.html, B.html, C.html. A : la convention du genre tenue comme un bon studio, sans ces clichés. B et C : chacun diffère de A sur deux dimensions au moins, dont une de structure. Par écran, esquisses/carte.md : IDÉE « Sur cette page, [fait] devient [dispositif] » ; MATIÈRE : pièces utilisées, la pièce forte écartée et pourquoi, ou « aucune » ; REFUSE : le cliché écarté. Puis python3 outils/planche_ecrans.py . et python3 outils/amplitude.py esquisses/[ABC].html --ecrans : page plate ou écrans trop proches, reprends-en un, une fois, puis refais la planche. Fin : écris CHOIX ATTENDU.

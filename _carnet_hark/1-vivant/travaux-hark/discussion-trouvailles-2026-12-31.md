@@ -35,5 +35,8 @@ Lu : consigne-temoin-A.md, PROTOCOLE.md (étape 11), preparer.sh, prompts A4/A5/
   4. **Junior a vu les pages en les corrigeant** : il peut les reconnaître au jugement. Proposition : à désaccord, la voix des naïfs l'emporte ; Junior départage seulement entre naïfs partagés.
   5. **Brief** : ni A ni B ne reçoivent la phrase de demande. Proposition : un brief.md d'une ligne, identique, donné aux deux.
 
+Décision (Junior 04h09 « Oui » aux cinq, après le coût) : D96.
+
 ## Prochaine étape
+Méthode points 2, 3, 4 (à sec).
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).

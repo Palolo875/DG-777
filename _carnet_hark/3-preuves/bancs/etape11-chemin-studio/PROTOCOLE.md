@@ -18,12 +18,15 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 ## Projets du verdict (après réparation) : A contre B
 - Trois projets ou plus, deux bras chacun ; même dossier, mêmes références, mêmes arrêts, même nombre de remarques ; A sans constitution, sans consigne, sans outils (consigne-temoin-A.md). A et B joués en alternance, phase par phase.
 - Premiers rendus des deux bras gardés (avant toute remarque).
-- Jugement à l'aveugle : A, B et la page actuelle de l'entreprise, pages de studio à côté comme repère. Junior + au moins une personne qui n'a rien vu (2 juges sur 3 pour une victoire).
+- Jugement à l'aveugle : A, B et la page actuelle de l'entreprise, pages de studio à côté comme repère. **Trois juges : Junior + deux personnes qui n'ont rien vu** ; victoire à 2 voix sur 3. En cas de désaccord entre Junior et les deux naïfs d'accord entre eux, les naïfs l'emportent (Junior a vu les pages en les corrigeant) ; Junior départage seulement si les naïfs sont partagés. À défaut de deux naïfs : victoire seulement si Junior et le naïf sont d'accord, sinon nul (D96).
+- **Bras à l'aveugle pendant le travail (D96)** : `python3 aveugle.py tirer PROJET DOSSIER_A DOSSIER_B --cle CLE` avant la phase 1 ; tout ce que Junior reçoit (planches, pages) passe par `aveugle.py envoyer` sous X / Y ; ses choix et remarques reviennent par `aveugle.py ecrire --etiquette X|Y`. Clé hors de vue (pas dans les envois) jusqu'au verdict, puis `aveugle.py reveler`. Recette : test_aveugle.py.
+- **Brief commun (D96)** : SOURCE/brief.md, une ligne, identique pour A, B et le rendu toute IA.
 - Critères fixés d'avance (D69) : préférence à l'aveugle et « la livrerais-tu ? » ; proximité des pages de studio ; part de réparations dans les remarques ; coût (durée, appels) ; 0 bloquant de vérité et d'accessibilité.
 
 ## Fichiers
+aveugle.py + test_aveugle.py (D96) ; consigne-toute-ia.md (D96).
 consigne-studio.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
-- Toute IA et témoin : au banc, le rendu « toute IA » sert de premier rendu du bras A (modèle seul) quand le brief et les fichiers sont identiques ; pas de doublon (D82).
+- Toute IA : rendu **indépendant**, un agent neuf modèle seul par projet (consigne-toute-ia.md), jamais le rendu du bras A : sinon B est construit contre A (D96, remplace la règle « pas de doublon » de D82).
 - Choix : quand choix.txt est écrit, le harnais copie l'esquisse choisie en esquisses/choisi.html (fidelite.py la compare au livré) ; le choix revient à la personne, sinon au juge (D86) : `oeil.py preparer --mode choix` (idée de chaque écran, même idée ?) puis `duel.py choix` et `duel.py trancher-choix` (B, C contre A, deux agents par paire, règle D82). juge-choix.md est retiré (D86).
 
 ## Œil neuf (pièce 8, D86)
