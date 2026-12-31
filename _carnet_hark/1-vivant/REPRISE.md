@@ -1,3 +1,6 @@
+## POINT 31/12 12h00 — D100 (masque sans-texte couvre le SVG), zéro run
+Reste : résultat de test_savoir (lent, sans lien). Prochaine action : section 9 de trouvailles.
+
 ## POINT 31/12 10h10 — D99 (tâche « une seconde » de l'œil), section 8 close, zéro run
 Reste : masque sans-texte qui laisse le texte dessiné dans les images/SVG ; test_savoir à relancer seul (n'a pas fini en 20 min). Prochaine action : section 9 de trouvailles.
 

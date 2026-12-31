@@ -30,6 +30,16 @@ t("réserve hors du dossier : gros plans des ALERTE et QUESTION, pas des BLOQUAN
 cq = (R / "consigne-questions.md").read_text()
 t("questions : la QUESTION est posée, la raison de l'ALERTE est tue", "côte à côte" in cq and "trop près" not in cq)
 t("questions : premier écran demandé (D97)", "premier_ecran" in cq and "dès le premier écran" in cq)
+t("consigne : tâche « une seconde » sur sans-texte et vignette (D99)", "une seconde" in c and "une_seconde" in c)
+# D100 : le masque sans texte couvre le <text> d'un SVG en ligne
+from PIL import Image
+sv = T / "svg.html"
+sv.write_text("<!doctype html><html><body style='margin:0;background:#fff'><svg width='1440' height='600'><text x='20' y='400' font-size='300' fill='#ff0000'>KOLA</text></svg></body></html>")
+Ds = T / "oeil" / "svg-1"
+r = run("preparer", sv, "--brief", "x", "--sortie", Ds)
+im = Image.open(Ds / "libre" / "sans-texte-1440.png").convert("RGB")
+rouges = sum(1 for (rr, gg, bb) in im.getdata() if rr > 200 and gg < 80 and bb < 80)
+t("sans-texte : le texte d'un SVG en ligne est masqué (D100)", r.returncode == 0 and rouges == 0)
 t("figer sans libre.json : panne, code 2", run("figer", D).returncode == 2)
 (L / "libre.json").write_text(json.dumps({"defauts": [{"ou": "tranche 1", "largeur": 390, "on_voit": "titre collé au bord", "on_doit_voir": "marge de 24 px"}], "livrer": "non"}))
 r = run("figer", D)

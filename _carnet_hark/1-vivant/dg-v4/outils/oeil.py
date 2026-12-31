@@ -25,7 +25,7 @@ from PIL import Image, ImageOps
 
 LARGEURS = ((390, 844), (1440, 900))
 MAX_TRANCHES = 8
-SANS_TEXTE = "*,*::before,*::after{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}"
+SANS_TEXTE = "*,*::before,*::after{color:transparent!important;text-shadow:none!important;-webkit-text-fill-color:transparent!important}svg text,svg tspan,svg textPath{fill:transparent!important;stroke:transparent!important}"
 MOTS_VIDES = "« propre », « premium », « moderne », « élégant », « cohérent »"
 
 CONSIGNE_LIBRE = """Tu es directeur artistique senior. Tu ne vois que les images de ce dossier et ce texte ; tu n'as pas construit {objet}. N'ouvre aucun autre fichier, ne lance pas de sous-agent.
@@ -36,6 +36,8 @@ Images : {images}
 Les tranches `t-LARGEUR-NN.png` sont la page de haut en bas, une hauteur d'écran chacune, avec un peu de chevauchement.{partiel}
 
 {taches}
+
+Le texte cuit dans une photo ou un dessin vectorisé reste visible sur `sans-texte` : il fait partie de l'image.
 
 Règle de langue : {mots} ne concluent rien seuls ; nomme la relation visible qui les fonde ou qui manque (proportion, contraste, rythme, alignement, matière).
 
