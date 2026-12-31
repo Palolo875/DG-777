@@ -40,6 +40,11 @@ Décision (Junior 04h09 « Oui » aux cinq, après le coût) : D96.
 ## Section 7 · Tribunal (31/12 04h40)
 Lignes faites ; deux trous trouvés dans le code (panne qui mange un tour ; pièce forte au premier écran perdue) et compteur.py à retirer : D97 (Junior « Oui »).
 
+## Section 8 · Critique de DA (31/12 09h15, proposition en attente)
+- Repris : oeil.py (D86), témoin même auteur, « interchangeable ? » (choix) et « propre à ce sujet ? » (critique) : le test du concurrent y est absorbé ; épreuve du juge préparée, à jouer avec feu vert.
+- Conflit Carnet de goût : proposition de Hark = ligne LAISSÉE ; le corpus pour juger le juge = verdicts de Junior déjà dans le dépôt (banc 7 lots 1-2, essai 1 Terrific remarques, test du logo), jamais Carnet_de_gout.md. À trancher par Junior.
+- Consigne d'œil archivée (ARC/…/b4/oeil/consigne.md) : non relue contre oeil.py (D86) ; à comparer si Junior le veut.
+
 ## Prochaine étape
 Section 8 (critique de DA), puis 9, 10 ; Méthode points 2, 3, 4 (à sec) à la fin.
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).
