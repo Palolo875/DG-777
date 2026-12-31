@@ -1,3 +1,7 @@
+## POINT 31/12 — protocole pré-enregistré du test 1 (D116-D122), branche revue/hygiene, zéro run
+Fait : protocole du premier test « DG Studio autonome contre modèle seul » dans 3-preuves/bancs/test1-studio-autonome/PROTOCOLE.md, briefs d'une ligne dans briefs/. PROTOCOLE de l'étape 11 renvoie à ce texte et dit que « trois juges » ne vaut pas pour le test 1.
+Prochaine action : lecture à sec de la consigne Studio par un agent neuf (2 essais au plus), puis le test, seulement avec le feu vert de Junior et le quota vérifié. Retrouver donnees.md et les photos de Terrific hors dépôt avant de jouer ce brief.
+
 ## POINT 31/12 — D112-D115 et câblage du mode sans personne (branche revue/v1-13, zéro run)
 Fait : D112-D113 (Simple demandé explicitement vs choisi par l'agent) ; D114 (4 paliers de juge dont sans-juge « design non jugé ») ; D115 (juge recalé ne choisit jamais). Mode sans personne câblé : `preparer.sh --presence`, `sans-personne.py` + `test_sans_personne.py` (17/17), `verifier-phase.sh` (gardes et empreintes), `duel.py` (22/22), `finition.py`, `note.py` (`test_note.py` 5/5), `sujet.py` + gabarit (3 phrases d'idée), `MODE-EMPLOI.md` (0 écart), `PROTOCOLE.md` (section orchestrateur).
 Prochaine action : revue et publication de `revue/v1-13` ; avant tout run, accord de Junior et quota vérifié.
