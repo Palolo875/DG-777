@@ -1,10 +1,10 @@
 # Test 1 : DG Studio autonome contre modèle seul — protocole pré-enregistré
-Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 3 (corrections du 31/12, avant tout rendu). Versions 1-2 : D116-D122. Aucun run sans feu vert de Junior et quota vérifié.
+Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 4 (corrections du 31/12, avant tout rendu). Versions 1-2 : D116-D122. Aucun run sans feu vert de Junior et quota vérifié.
 
 Tout est fixé avant de jouer. Un changement après avoir vu un rendu donne une nouvelle version de ce protocole, notée dans le journal des versions en bas.
 
 ## 1. Bras (D116)
-- **A, modèle seul** : un agent neuf, `../etape11-chemin-studio/consigne-toute-ia.md`. Pas le témoin phasé `consigne-temoin-A.md`.
+- **A, modèle seul** : un agent neuf, un seul appel, dans un dossier à part (brief.md, donnees.md, matiere/ ; ni constitution, ni outils) : « Voici la demande (brief.md), les faits (donnees.md) et les photos (matiere/) de l'entreprise. Fais la page complète demandée (pour un tableau de bord : l'écran complet), à 390 et 1440 px, dans index.html. Aucun générateur d'image. » Pas le témoin phasé `consigne-temoin-A.md`. Version 4 : `consigne-toute-ia.md` ne demande que le premier écran et ne sert plus qu'au rendu toute-IA de B.
 - **B, DG Studio sans personne** : `bash ../etape11-chemin-studio/preparer.sh --presence sans-personne --juge meme-modele SOURCE DOSSIER B`, puis la séquence « Mode sans personne » de `../etape11-chemin-studio/PROTOCOLE.md`.
 - Même `brief.md` d'une ligne, mêmes `donnees.md` et `matiere/`. Aucune intervention humaine pendant le travail : Junior ne voit ni planche ni page avant le verdict.
 
@@ -96,3 +96,4 @@ Risques :
 - Version 1, 31/12/2026 : texte pré-enregistré, avant tout rendu.
 - Version 2, 31/12/2026, avant tout jeu, corrections approuvées par Junior : Terrific retiré ; briefs Kola & Fils, l'atelier, tableau de bord (étape 7, lot 1) ; « Niveau Studio demandé. » ajouté à chaque brief ; garde de coût sur la durée et les jetons, lancements pour information seulement.
 - Version 3, 31/12/2026, avant tout jeu (D124) : `matiere/` reste vide pour les trois briefs (plus de fichier texte factice) ; `preparer.sh` accepte un `matiere/` vide et `sujet.py` ne compte que les fichiers image.
+- Version 4, 31/12/2026 21h14, avant tout jeu (D125) : le bras A fait la page complète en un appel, avec la même matière ; la consigne toute-IA (premier écran seul) aurait comparé un premier écran à une page finie. Choix délégué par Junior (« À toi le choix »). Limite notée : les agents tournent sur le dépôt DG-777 ; il leur est interdit de le lire, mais rien ne l'empêche techniquement (biais éventuel en faveur de A, donc contre DG).

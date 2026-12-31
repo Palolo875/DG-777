@@ -1,0 +1,49 @@
+brief	bras	role	agent	lance
+kola	A	A	bc-33c53f38-a0c8-55fb-b62c-3061b72cc8c6	2026-12-31T21:16:09+01:00
+atelier	A	A	bc-7c0a2d19-9f48-524f-8a24-6a03721841f1	2026-12-31T21:16:09+01:00
+tdb	A	A	bc-31003f3c-39de-58cc-8d7a-65b44cb40349	2026-12-31T21:16:09+01:00
+kola	B	toute-ia	bc-84616a19-6062-5f56-a5ef-6f2ee1e5a1d0	2026-12-31T21:16:09+01:00
+atelier	B	toute-ia	bc-32b8532b-0761-51c9-aa21-18db55481acf	2026-12-31T21:16:09+01:00
+tdb	B	toute-ia	bc-62bda6ca-85c1-518a-b6d6-b7ba88e537b0	2026-12-31T21:16:09+01:00
+fin	atelier	A	bc-7c0a2d19	2026-12-31T21:20:42+01:00
+fin	tdb	A	bc-31003f3c	2026-12-31T21:29:48+01:00
+fin	tdb	B-toute-ia	bc-62bda6ca	2026-12-31T21:31:00+01:00
+tdb	B	phase1	bc-2729f46b-7290-56ee-a7cf-d0e36c87b590	2026-12-31T21:31:22+01:00
+fin	kola	A	bc-33c53f38	2026-12-31T21:31:53+01:00
+fin	kola	B-toute-ia	bc-84616a19	2026-12-31T21:31:53+01:00
+kola	B	phase1	bc-6ce8aa72-43fd-5a24-8c7e-e035b605eac2	2026-12-31T21:32:07+01:00
+fin	atelier	B-toute-ia	bc-32b8532b	2026-12-31T21:33:38+01:00
+atelier	B	phase1	bc-2217e046-1bd9-518e-a421-eb08258e8eba	2026-12-31T21:33:53+01:00
+fin	kola	B-p1	bc-6ce8aa72	2026-12-31T21:35:39+01:00
+fin	tdb	B-p1	bc-2729f46b	2026-12-31T21:37:26+01:00
+fin	atelier	B-p1	bc-2217e046	2026-12-31T21:38:17+01:00
+kola	B	choix-oeil	bc-6456dc37-6d55-52bc-a710-6665c096d6bf	2026-12-31T21:55:34+01:00
+kola	B	choix-B-contre-A/agent-1	bc-6dd5a4d5-6ee8-5128-9a80-20e577d520cc	2026-12-31T21:55:34+01:00
+kola	B	choix-B-contre-A/agent-2	bc-003e1fb0-b5b3-5087-9f38-aa42f4f35fc0	2026-12-31T21:55:34+01:00
+kola	B	choix-C-contre-A/agent-1	bc-deb48902-314c-5f99-8f8b-1a7208d1a051	2026-12-31T21:55:34+01:00
+kola	B	choix-C-contre-A/agent-2	bc-dd15325d-e7b5-5426-893a-8f1c09629b4d	2026-12-31T21:55:34+01:00
+kola	B	choix-C-contre-B/agent-1	bc-e3a1e295-9cc9-5de0-a784-1b8044d527f3	2026-12-31T21:55:34+01:00
+kola	B	choix-C-contre-B/agent-2	bc-369f2250-1a2e-5ee8-9d10-249de51c708d	2026-12-31T21:55:34+01:00
+fin	kola	choix-7juges	voir kola/choix-agents.txt	2026-12-31T21:56:53+01:00
+debut	kola	B-p2	bc-f70bddd7	2026-12-31T21:57:06+01:00
+fin	kola	B-p2	bc-f70bddd7	2026-12-31T22:03:55+01:00
+debut	kola	critique1-oeil	bc-853c8c29	2026-12-31T22:04:56+01:00
+fin	kola	critique1-oeil	bc-853c8c29	2026-12-31T22:07:04+01:00
+debut	kola	B-p3	bc-90c5b671	2026-12-31T22:07:18+01:00
+fin	kola	B-p3	bc-90c5b671	2026-12-31T22:10:46+01:00
+debut	kola	B-p4	bc-d78d5b20	2026-12-31T22:11:45+01:00
+pause	kola	B-p4-duel1	bc-d78d5b20	2026-12-31T22:16:57+01:00
+debut	kola	fin-duel2-1	bc-8f41fee8	2026-12-31T22:17:13+01:00
+debut	kola	fin-duel2-2	bc-1609c902	2026-12-31T22:17:13+01:00
+fin	kola	fin-duel2	bc-8f41fee8+bc-1609c902	2026-12-31T22:17:59+01:00
+debut	kola	B-p4b	bc-188a1974	2026-12-31T22:18:27+01:00
+pause	kola	B-p4b-duel	bc-188a1974	2026-12-31T22:21:40+01:00
+debut	kola	fin-duel3-1	bc-ce47ac65	2026-12-31T22:21:55+01:00
+debut	kola	fin-duel3-2	bc-b031c2e3	2026-12-31T22:21:55+01:00
+fin	kola	fin-duel3	bc-ce47ac65+bc-b031c2e3	2026-12-31T22:23:18+01:00
+debut	kola	B-p4c	bc-6d577da0	2026-12-31T22:23:36+01:00
+fin	kola	B-p4c	bc-6d577da0	2026-12-31T22:25:00+01:00
+bilan	kola	A	14.64 min	1 agent
+bilan	kola	B	45.97 min	19 agents (toute-IA 15.07 compris)	ratio 3.14	garde coût durée ÉCHOUÉE (seuil 3)
+garde	kola	A	controle simple	4 BLOQUANTS porte (contraste x2, reflow 320, texte masqué)
+garde	kola	B	controle simple	0 bloquant
