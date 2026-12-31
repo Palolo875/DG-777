@@ -93,13 +93,13 @@ Où trouver :
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
 | Table signal → geste → réinspection | V18:design/savoir/composition.md:48-70 | – | REPRIS (declencheurs.tsv + savoir.py, D88, 31/12) |
-| GATE-C C1-C6, passe par lots | V18:design/produit/finition.md:15-26 ; FI/atelier-finition.md | – | REPRIS |
-| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | – | REPRIS (arrêt au bruit mesuré, D87, 31/12) |
-| Passe bornée à 12 points | inventaire 9-10 (29/12) | – | REPRIS (finition.py, 3 lots bornés, D87, 31/12) |
-| Comparer la version finale à l'esquisse choisie, même échelle ; le retrait protège l'idée | CS/Pistes_25_novembre.md (Q1-1, R21-1) | run 21 | REPRIS (fidelite.py, D83, 31/12) |
-| Note : Manques → PROUVÉ (version livrée) → NON VÉRIFIÉ → ÉCHEC/repli → hypothèses → coût | v1.5 règle 8 ; cloture.md:23 | – | REPRIS (note.py génère la preuve, D87, 31/12) |
-| Sauvegarde de versions (dernière version saine) | – | n'existe pas | REPRIS (rendus/versions/, D87, 31/12) |
-| Cadre vide, bouton inerte, titre 5 lignes | 3-preuves/bancs/etape7/lot2-atelier/resultats/RESULTATS.md:8,27,30 | banc 7 | REPRIS (fini.py, D85, 31/12) |
+| GATE-C C1-C6, passe par lots | V18:design/produit/finition.md:15-26 ; FI/atelier-finition.md | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : 2 lots, réparation gardée (débordement du tableau à 390), amélioration mise en proposition | REPRIS |
+| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : bruit mesuré 0,0 % à 390 et 1440 → l'arrêt ne se déclenche que sur un changement identique au pixel près | REPRIS, sans effet prouvé (D101, 31/12) : plancher de bruit à discuter, sujet à part |
+| Passe bornée à 12 points | inventaire 9-10 (29/12) | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : 2 lots joués | REPRIS (finition.py, 3 lots bornés, D87, 31/12) |
+| Comparer la version finale à l'esquisse choisie, même échelle ; le retrait protège l'idée | CS/Pistes_25_novembre.md (Q1-1, R21-1) | run 21 ; recette seulement, pas vu au run 1 | REPRIS (fidelite.py, D83, 31/12) |
+| Note : Manques → PROUVÉ (version livrée) → NON VÉRIFIÉ → ÉCHEC/repli → hypothèses → coût | v1.5 règle 8 ; cloture.md:23 | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : note générée ; défaut « retire NON VÉRIFIÉ » corrigé (D89) | REPRIS (note.py génère la preuve, D87, 31/12) |
+| Sauvegarde de versions (dernière version saine) | – | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : v0 départ, v1 réparation, empreintes | REPRIS (rendus/versions/, D87, 31/12) |
+| Cadre vide, bouton inerte, titre 5 lignes | 3-preuves/bancs/etape7/lot2-atelier/resultats/RESULTATS.md:8,27,30 | banc 7 ; recette seulement, pas vu au run 1 | REPRIS (fini.py, D85, 31/12) |
 
 ## 10 · Savoir servi + jurisprudence
 | Quoi | Où | Preuve | Statut |

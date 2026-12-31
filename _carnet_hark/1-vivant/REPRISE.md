@@ -1,3 +1,6 @@
+## POINT 31/12 12h25 — D101 (section 9 de trouvailles, texte), zéro run
+Ouvert : plancher de bruit de l'arrêt du polish (bruit 0,0 % au run 1). Prochaine action : section 10 de trouvailles.
+
 ## POINT 31/12 12h00 — D100 (masque sans-texte couvre le SVG), zéro run
 12/12 recettes vertes. Prochaine action : section 9 de trouvailles.
 
