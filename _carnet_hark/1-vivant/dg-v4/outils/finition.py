@@ -12,9 +12,11 @@
         fini, contrat, fidelite, etats ; jamais une QUESTION pour l'œil ni un point « œil » de la liste de passe),
         elle a disparu après le lot, et portee.py ne voit rien hors des zones (#id, .classe) que donnent les constats
         cités. Sinon : requalifiée en amélioration. Constat sans id ni classe : zone NON VÉRIFIÉE, dit dans la note ;
-      - amélioration : juge non éprouvé (juge-statut.json) → la version part en proposition (rendus/finition/
-        propositions/), la précédente revient ; la note la décrit. Juge éprouvé → duel posé (duel.py poser), le lot
-        attend « finition.py DOSSIER trancher » : l'amélioration reste sauf si les deux agents préfèrent l'avant.
+      - amélioration (D105, D114, D115) : palier sans-juge (juge.txt) ou juge recalé (juge-statut.json) → aucun duel,
+        la version part en proposition (rendus/finition/propositions/), la précédente revient (« design non jugé »).
+        Juge éprouvé ou non éprouvé → duel posé (duel.py poser), le lot attend « finition.py DOSSIER trancher » :
+        l'amélioration est gardée seulement si elle gagne dans les deux ordres ; avis qui change avec l'ordre,
+        égalité ou réponse manquante → l'avant reste, la version part en proposition. Seule l'étiquette dépend du statut.
       - arrêt : 3 lots ; ou garde contre l'amélioration vide : captures 390 et 1440 dans le bruit mesuré (rendu figé,
         bruit ≈ 0, donc aucun pixel changé ; la version jugée revient, plus d'amélioration ensuite). La condition d'arrêt
         de V1.8 (« un tour de plus ne changerait aucune relation visible ») n'est pas mesurée ici (D102). Une réparation valable est gardée même invisible (meta, alt).
@@ -195,13 +197,15 @@ def lot(D, a):
         print(f"FINITION : arrêt, captures identiques au bruit près ({', '.join(f'{w} px {ec[str(w)]:.4%}' for w in LARGEURS)}) ; v{e['courante']} remise."); return 3
     jf = D / "juge-statut.json"
     statut = json.loads(jf.read_text(encoding="utf-8")).get("statut", "non eprouve") if jf.exists() else "non eprouve"
+    palier = (D / "juge.txt").read_text(encoding="utf-8").strip() if (D / "juge.txt").is_file() else ""
     P = F / "propositions" / f"lot-{n}"
     shutil.rmtree(P, ignore_errors=True); shutil.copytree(D / "livrable", P / "livrable")
     (P / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
-    if statut != "eprouve":
-        remettre(D, Vp); L["issue"] = "proposition"
+    if statut == "recale" or palier == "sans-juge":
+        motif = "juge recalé → palier sans juge (design non jugé)" if statut == "recale" else "palier sans juge (design non jugé)"
+        remettre(D, Vp); L["issue"] = "proposition"; L["raisons"].append(motif)
         e["lots"].append(L); ecrire(D, e)
-        print(f"FINITION lot {n} : amélioration mise en proposition (juge non éprouvé), v{e['courante']} remise." +
+        print(f"FINITION lot {n} : amélioration mise en proposition ({motif}), v{e['courante']} remise." +
               (" Réparation requalifiée : " + " ; ".join(L["raisons"][1:]) if a.type == "reparation" else "")); return 1
     brief = (D / "brief.txt").read_text(encoding="utf-8").strip() if (D / "brief.txt").exists() else "la demande de la personne"
     Dd = F / f"duel-{n}"
@@ -225,16 +229,23 @@ def trancher(D, a):
         _, rep = duel.lire(w["duel"])
     except Exception:
         rep = [None, None]
-    avant = len(rep) == 2 and all(r and r.get("meilleure") == "ancienne" for r in rep)
+    jf = D / "juge-statut.json"
+    statut = json.loads(jf.read_text(encoding="utf-8")).get("statut", "non eprouve") if jf.exists() else "non eprouve"
+    palier = (D / "juge.txt").read_text(encoding="utf-8").strip() if (D / "juge.txt").is_file() else ""
+    gagne = len(rep) == 2 and all(r and r.get("meilleure") == "nouvelle" for r in rep)
     t = json.loads((Path(w["proposition"]) / "tribunal.json").read_text(encoding="utf-8"))
-    if avant:
-        remettre(D, F / f"v{e['courante']}"); L["issue"] = "proposition"; L["raisons"].append("les deux agents préfèrent l'avant")
+    if statut == "recale" or palier == "sans-juge":
+        remettre(D, F / f"v{e['courante']}"); L["issue"] = "proposition"; L["raisons"].append("palier sans juge (design non jugé)")
         code = 1
-    else:
+    elif gagne:
         remettre(D, Path(w["proposition"])); n = L["n"]
         V, _ = garder(D, n, t); e["courante"] = n
         e["versions"].append({"n": n, "type": "amélioration", "empreinte": empreinte(V / "livrable")})
-        L["issue"] = "gardé"; L["raisons"].append("le juge ne préfère pas l'avant dans les deux ordres"); code = 0
+        L["issue"] = "gardé"; L["raisons"].append(f"gagne dans les deux ordres ; {duel.etiquette_gout(statut, palier)}"); code = 0
+    else:
+        remettre(D, F / f"v{e['courante']}"); L["issue"] = "proposition"
+        L["raisons"].append("ne gagne pas dans les deux ordres : l'avant reste" + (" (réponse manquante : NON VÉRIFIÉ)" if any(r is None for r in rep) else ""))
+        code = 1
     e["attente"] = None; ecrire(D, e)
     print(f"FINITION lot {L['n']} : {L['issue']}."); return code
 

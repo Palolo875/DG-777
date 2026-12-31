@@ -42,14 +42,14 @@ P.write_text("<!doctype html><html><head><meta charset='utf-8'><style>@keyframes
 c1 = finition.captures(P, T / "h1"); import time; time.sleep(1.5); c2 = finition.captures(P, T / "h2")
 verif("bruit : même version rendue deux fois (horloge, animation) = 0 %", all(finition.ecart(c1[w], c2[w]) == 0 for w in finition.LARGEURS))
 
-# 2. Page longue, dossier A : réparation valide, titre resserré, bloquant, 4e lot, revenir, note
-A = dossier("a"); page(A)
+# 2. Page longue, dossier A (palier sans-juge) : réparation valide, titre resserré, bloquant, 4e lot, revenir, note
+A = dossier("a"); (A / "juge.txt").write_text("sans-juge\n"); page(A)
 c, o = f(A, "debut", "--mode", "simple"); verif("début : v0 gardée, bruit mesuré", c == 0 and (A / "rendus/finition/v0/plein-390.png").exists(), o)
 page(A, vide=False); c, o = lot(A, "reparation", *VIDE)
 verif("réparation : constat cité disparu, dans sa zone → gardée (v1)", c == 0 and etat(A)["courante"] == 1, o)
 page(A, vide=False, titre=";letter-spacing:-0.02em"); c, o = lot(A, "amelioration")
 e = etat(A)["lots"][-1]
-verif("titre resserré sur page longue : compte comme un changement (pas d'arrêt), mis en proposition avant l'épreuve",
+verif("titre resserré sur page longue : compte comme un changement (pas d'arrêt), mis en proposition (sans-juge)",
       c == 1 and e["issue"] == "proposition" and any(v > 0 for v in e["ecart"].values()) and "letter-spacing" not in livre(A), o + str(e.get("ecart")))
 page(A, vide=False, prix="4&nbsp;900&nbsp;FCFA"); c, o = lot(A, "reparation", *VIDE)
 verif("lot avec bloquant (faux prix) : annulé, v1 remise", c == 1 and etat(A)["lots"][-1]["issue"] == "annulé" and "3&nbsp;500" in livre(A), o)
@@ -80,29 +80,33 @@ t = json.loads((B / "tribunal.json").read_text())
 verif("réparation dans sa zone qui introduit une alerte (couleur en dur) : gardée, l'alerte reste au tribunal",
       c == 0 and etat(B)["lots"][-1]["issue"] == "gardé" and any(x["niveau"] == "ALERTE" and x["statut"] == "introduit" for x in t["constats"])
       and not any(x["niveau"] == "BLOQUANT" for x in t["constats"]), o + str([x["cle"] for x in t["constats"] if x["statut"] == "introduit"]))
-E = dossier("e"); page(E); f(E, "debut", "--mode", "simple")
+E = dossier("e"); (E / "juge.txt").write_text("sans-juge\n"); page(E); f(E, "debut", "--mode", "simple")
 page(E, vide=False, bouton="#123456"); c, o = lot(E, "reparation", *VIDE)
-verif("réparation qui touche aussi hors de sa zone (bouton recoloré) : requalifiée, mise en proposition",
+verif("réparation qui touche aussi hors de sa zone (bouton recoloré) : requalifiée, mise en proposition (sans-juge)",
       c == 1 and etat(E)["lots"][-1]["type"] == "amelioration" and 'class="vide"' in livre(E), o)
 
-# 4. Dossier C : point pour l'œil cité, puis juge éprouvé (duel simulé)
+# 4. Dossier C : point pour l'œil cité (requalifié → duel non éprouvé), puis D105/D115 (gagne deux fois / ordre / recalé)
 C = dossier("c"); page(C); f(C, "debut", "--mode", "simple")
-page(C, vide=False); c, o = lot(C, "reparation", "oeil|regard|390|h1")
-verif("réparation qui cite un point de l'œil (pas un constat machine) : requalifiée", c == 1 and etat(C)["lots"][-1]["type"] == "amelioration", o)
-(C / "juge-statut.json").write_text('{"statut": "eprouve"}')
 def repondre(D, prefere):
     w = etat(D)["attente"]; cle = json.loads(Path(w["duel"] + ".cle.json").read_text())
     for i, (n, m) in enumerate(sorted(cle["agents"].items())):
         l = next(k for k, v in m.items() if v == prefere[i])
         (Path(w["duel"]) / f"agent-{n}" / "reponse.json").write_text(json.dumps({"meilleure": l, "raison": "test"}))
-page(C, bouton="#1F4E7A"); c, o = lot(C, "amelioration")
-verif("juge éprouvé : amélioration → duel posé (deux agents)", c == 0 and etat(C)["attente"], o)
-repondre(C, ["ancienne", "ancienne"]); c, o = f(C, "trancher")
-verif("les deux préfèrent l'avant : l'avant est livré, l'amélioration en proposition", c == 1 and "#1F4E7A" not in livre(C), o)
-page(C, titre=";letter-spacing:-0.02em"); c, o = lot(C, "amelioration")
+page(C, vide=False); c, o = lot(C, "reparation", "oeil|regard|390|h1")
+verif("D105 : réparation qui cite l'œil → requalifiée en amélioration, duel posé même sans juge éprouvé",
+      c == 0 and etat(C)["lots"][-1]["type"] == "amelioration" and etat(C)["attente"], o)
+repondre(C, ["nouvelle", "nouvelle"]); c, o = f(C, "trancher")
+verif("D105 : juge non éprouvé, gagne dans les deux ordres → gardée (étiquette NON VÉRIFIÉ)",
+      c == 0 and etat(C)["courante"] == 1 and any("NON VÉRIFIÉ" in r for r in etat(C)["lots"][-1]["raisons"]), o)
+(C / "juge-statut.json").write_text('{"statut": "eprouve"}')
+page(C, vide=False, titre=";letter-spacing:-0.02em"); c, o = lot(C, "amelioration")
 repondre(C, ["ancienne", "nouvelle"]); c, o = f(C, "trancher")
-verif("avis qui change avec l'ordre : le juge ne peut pas faire livrer l'avant, l'amélioration est gardée",
-      c == 0 and "letter-spacing" in livre(C) and etat(C)["courante"] == 3, o)
+verif("D105 : avis qui change avec l'ordre → l'avant reste, amélioration en proposition",
+      c == 1 and "letter-spacing" not in livre(C) and etat(C)["courante"] == 1, o)
+(C / "juge-statut.json").write_text('{"statut": "recale"}')
+page(C, vide=False, bouton="#1F4E7A"); c, o = lot(C, "amelioration")
+verif("D115 : juge recalé → aucun duel, amélioration en proposition (design non jugé)",
+      c == 1 and not etat(C)["attente"] and "#1F4E7A" not in livre(C) and any("design non jugé" in r for r in etat(C)["lots"][-1]["raisons"]), o)
 
 shutil.rmtree(T, ignore_errors=True)
 print("Recette finition.py + note.py", "RÉUSSIE" if ok else "ÉCHOUÉE"); sys.exit(0 if ok else 1)
