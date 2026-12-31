@@ -39,7 +39,12 @@ verif("tour 3 : 5 900 au même endroit = nouveau constat (valeur dans la clé), 
 verif("tour 3 avec bloquant : livrable remis au dernier sain, version fautive gardée, ÉCHEC écrit",
       "3&nbsp;500" in (D / "livrable/index.html").read_text() and (D / "rendus/echec-construction/index.html").exists()
       and "ÉCHEC" in (D / "tribunal.md").read_text() and "ÉCHEC" in (D / "bulletin.md").read_text(), o)
-c, t, o = tour(D); verif("tour 4 de l'étape refusé : code 3", c == 3, o)
+page(D, "3&nbsp;500&nbsp;FCFA", "<p>Corrigé après le tour 3.</p>")
+c, t, o = tour(D); verif("D94 : passage de vérification après le tour 3 accepté, correction gardée", c == 0 and t["tour"] == 4 and "Corrigé" in (D / "livrable/index.html").read_text(), o)
+page(D, "3&nbsp;500&nbsp;FCFA", "<p>Retouche jamais vérifiée.</p>")
+c, t, o = tour(D); verif("D94 : 5e passage refusé (code 3), retouche non vérifiée retirée et gardée à part",
+      c == 3 and "Corrigé" in (D / "livrable/index.html").read_text() and "jamais" not in (D / "livrable/index.html").read_text()
+      and (D / "rendus/non-verifie-construction/index.html").exists(), o)
 c, t, o = tour(D, "remarques-1"); verif("nouvelle étape : tours remis à 1, page saine", c == 0 and t["tour"] == 1, o)
 
 # D91 : 1er tour d'une autre étape, sans --base : un défaut déjà vu ailleurs n'est pas « préexistant » ; avec --base, oui

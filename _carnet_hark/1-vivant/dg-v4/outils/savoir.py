@@ -175,10 +175,10 @@ def servir(D, t, avant):
             else:
                 issue = "cachée"
         J.append({"regle": regle(c), "route": c["route"], "servi": c.get("servi", True), "tirage": tirage or None,
-                  "etape": t["etape"], "tour": t["tour"], "suivie": suivie, "issue": issue})
+                  "etape": t["etape"], "tour": t["tour"], "suivie": suivie, "issue": issue, "cle": c["cle"]})
     for c in t["constats"]:
         if c.get("route"):
-            J.append({"regle": regle(c), "route": c["route"], "servi": c["servi"], "tirage": tirage or None,
+            J.append({"regle": regle(c), "route": c["route"], "servi": c["servi"], "tirage": tirage or None, "cle": c["cle"],
                       "etape": t["etape"], "tour": t["tour"], "evenement": "servie" if c["servi"] else "montrée sans geste"})
     R.mkdir(exist_ok=True)
     with open(R / "savoir-journal.jsonl", "a", encoding="utf-8") as f:
@@ -193,12 +193,18 @@ def servir(D, t, avant):
 def bilan(dossiers):
     stats = {}
     bras = {True: {"efficace": 0, "mesurees": 0}, False: {"efficace": 0, "mesurees": 0}}
+    vus = set()  # D94 : un constat servi compte une fois par dossier, pas une fois par tour où il reste à l'écran
     for d in dossiers:
         for f in Path(d).rglob("savoir-journal.jsonl"):
-            for l in f.read_text(encoding="utf-8").splitlines():
+            for i, l in enumerate(f.read_text(encoding="utf-8").splitlines()):
                 j = json.loads(l)
                 if "route" not in j:
                     continue
+                if j.get("evenement") == "servie":
+                    k = (str(f), j.get("cle") or i)
+                    if k in vus:
+                        continue
+                    vus.add(k)
                 s = stats.setdefault(j["route"], {"servie": 0, "suivie": 0, "efficace": 0, "cachée": 0, "introuvable": 0, "non mesurée": 0})
                 if j.get("evenement") == "servie":
                     s["servie"] += 1

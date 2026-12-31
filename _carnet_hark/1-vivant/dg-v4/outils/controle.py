@@ -16,7 +16,8 @@ Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus
 Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : oeil.py et duel.py (pièce 8, D86), lancés par le harnais ; ses QUESTION deviennent ses gros plans.
 Chaque constat porte sa route et son geste (savoir.py, D88) ; sans route : rendus/harnais-journal.md.
 Chaque tour : rendus/versions/ETAPE-TOUR/ ; tribunal.json porte l'empreinte du livrable jugé (D87).
-Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé (4e tour).
+Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé.
+D94 : après le tour 3, un seul passage de vérification (tour 4) ; au-delà, refus et retrait des changements non vérifiés.
 """
 import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
 from datetime import datetime
@@ -139,7 +140,7 @@ def tous(D, a, nv):
 
 
 def ecrire_md(D, t):
-    L = [f"# Tribunal · étape {t['etape']} · tour {t['tour']}/3 · {t['date']}"]
+    L = [f"# Tribunal · étape {t['etape']} · " + ("vérification après le tour 3" if t["tour"] == 4 else f"tour {t['tour']}/3") + f" · {t['date']}"]
     if t.get("echec"):
         L.append(f"**ÉCHEC** : {t['echec']}")
     n = {k: sum(1 for c in t["constats"] if c["niveau"] == k) for k in ("BLOQUANT", "ALERTE", "QUESTION", "NON VÉRIFIÉ")}
@@ -169,10 +170,20 @@ def main():
         print(f"CONTRÔLE : {P} absent → NON VÉRIFIÉ"); return 2
     R = D / "rendus"; R.mkdir(exist_ok=True)
     etape = "".join(c for c in a.etape if c.isalnum() or c in "-_")[:40]
-    if len(list(R.glob(f"tribunal-{etape}-*.json"))) >= 3:  # compté ici : un retour au sain remplace livrable/ et le compteur de la porte avec
-        print(f"CONTRÔLE : tour refusé (4e tour de l'étape {etape}). Ce qui a changé depuis le tour 3 est NON VÉRIFIÉ."); return 3
+    n_faits = len(list(R.glob(f"tribunal-{etape}-*.json")))  # compté ici : un retour au sain remplace livrable/ et le compteur de la porte avec
+    if n_faits >= 4:
+        # D94 : après la vérification, rien de non vérifié ne part : le livrable revient à la dernière version jugée
+        der = json.loads((R / f"tribunal-{etape}-{n_faits}.json").read_text(encoding="utf-8"))
+        V4 = R / "versions" / f"{etape}-{n_faits}" if der.get("sain") else R / "sain" / "livrable"
+        if V4.is_dir() and empreinte(D / "livrable") != empreinte(V4):
+            shutil.rmtree(R / f"non-verifie-{etape}", ignore_errors=True); shutil.copytree(D / "livrable", R / f"non-verifie-{etape}")
+            shutil.rmtree(D / "livrable"); shutil.copytree(V4, D / "livrable")
+            print(f"CONTRÔLE : tour refusé (étape {etape} : 3 tours et la vérification faits). Changements non vérifiés retirés "
+                  f"(gardés dans rendus/non-verifie-{etape}/) ; livrable = dernière version jugée."); return 3
+        print(f"CONTRÔLE : tour refusé (étape {etape} : 3 tours et la vérification faits)."); return 3
+    verification = n_faits == 3  # D94 : un 4e passage, une fois, pour vérifier une correction faite après le tour 3
     nv = []
-    p, sortie_porte = porte(P, etape, nv)
+    p, sortie_porte = porte(P, etape + ("-verif" if verification else ""), nv)
     if p is None:
         print(sortie_porte); print("CONTRÔLE : tour refusé (4e tour de l'étape)."); return 3
     constats = p + tous(D, a, nv) + nv
@@ -223,9 +234,9 @@ def main():
         shutil.rmtree(R / f"echec-{etape}", ignore_errors=True); shutil.copytree(D / "livrable", R / f"echec-{etape}")
         if (R / "sain" / "livrable").is_dir():
             shutil.rmtree(D / "livrable"); shutil.copytree(R / "sain" / "livrable", D / "livrable")
-            t["echec"] = f"{len(bloq)} bloquant(s) au tour 3 de l'étape {etape} : livrable remis au dernier sain ; version fautive dans rendus/echec-{etape}/"
+            t["echec"] = f"{len(bloq)} bloquant(s) au tour {tour} de l'étape {etape} : livrable remis au dernier sain ; version fautive dans rendus/echec-{etape}/"
         else:
-            t["echec"] = f"{len(bloq)} bloquant(s) au tour 3 de l'étape {etape}, et aucun rendu sain : livrable laissé tel quel, version gardée dans rendus/echec-{etape}/"
+            t["echec"] = f"{len(bloq)} bloquant(s) au tour {tour} de l'étape {etape}, et aucun rendu sain : livrable laissé tel quel, version gardée dans rendus/echec-{etape}/"
         with open(D / "bulletin.md", "a", encoding="utf-8") as f:
             f.write(f"\nÉCHEC (tribunal) : {t['echec']}\n")
     (R / f"tribunal-{etape}-{tour}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -74,6 +74,10 @@ L += [{"regle": "y|r", "route": "typo#voix", "servi": True, "tirage": "t", "suiv
 L += [{"regle": "z|r", "route": "typo#lecture-echelle", "servi": False, "tirage": "t", "suivie": False, "issue": "toujours là"} for _ in range(3)]
 (B / "rendus/savoir-journal.jsonl").write_text("\n".join(json.dumps(j) for j in L))
 b = savoir.bilan([B])
+# D94 : la même alerte restée 30 tours = servie une fois
+Tz = T / "bilan-d94"; (Tz / "rendus").mkdir(parents=True)
+(Tz / "rendus/savoir-journal.jsonl").write_text("\n".join(json.dumps({"regle": "z|r", "route": "typo#z", "servi": True, "evenement": "servie", "tirage": "t", "cle": "k1", "tour": i}) for i in range(30)) + "\n")
+verif("D94 : une alerte servie 30 tours compte 1", savoir.bilan([Tz])["routes"]["typo#z"]["servie"] == 1, savoir.bilan([Tz]))
 verif("bilan : route servie 10 fois, efficace 2 sur 10 mesurées → à réécrire", "typo#titre" in b["a_reecrire"], b)
 verif("bilan : introuvables comptés à part, jamais comme échec", "typo#voix" not in b["a_reecrire"] and b["routes"]["typo#voix"]["introuvable"] == 9, b)
 verif("bilan : bras du tirage séparés", b["tirage"][False]["mesurees"] == 3 and b["tirage"][True]["efficace"] == 3, b["tirage"])

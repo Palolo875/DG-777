@@ -10,7 +10,7 @@ Lis couts.md ; annonce le coût prévu dans journal.md.
 
 ## Phase 2 : construction (choix.txt existe)
 4. Avant de coder, une ligne par section dans sujet.md : son rôle, comment l'idée s'y poursuit. Construis la piste choisie dans livrable/index.html. Charte dans :root (couleurs par rôle, polices, tailles, espaces, rayons, durées), rien en dur ailleurs ; une charte existante prime, sinon 4 à 6 couleurs. États qui s'appliquent ; l'état vide lit window.__etat, la page marche sans lui. Sans animation, tout est à sa place. Faits de donnees.md seulement ; un fait manquant : compose sans, note-le en tête de bulletin.md.
-5. Machine : python3 outils/controle.py . --etape construction (une étape par phase : construction, remarques-1, remarques-2). Lis tribunal.md ; corrige les bloquants, trois tours au plus ; au 3e tour, la machine remet le dernier rendu sain.
+5. Machine : python3 outils/controle.py . --etape construction (une étape par phase : construction, remarques-1, remarques-2). Lis tribunal.md ; corrige les bloquants, trois tours au plus ; au 3e tour, la machine remet le dernier rendu sain. Une correction après le 3e tour : un seul passage de vérification, sinon elle est retirée.
 
 ## Phases 3 et 4 : critique (remarques-N.txt existe)
 Phase 3 : lis alertes.md, corrige une fois ce qui est juste.

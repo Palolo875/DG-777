@@ -1,3 +1,8 @@
+## POINT 31/12 03h15 — correctifs du run 1 tous versés (D89-D94), zéro run
+Fait : 9 (servie par constat) et 3 (un passage de vérification après le tour 3, retouche non vérifiée retirée d'office). Toutes les recettes réussies.
+Restent (de Junior) : valider le corpus propre (18 < 20) ; choisir 2 références ; quota mensuel ; réécriture de l'historique git. Preuves (feu vert + billing_status) : épreuve de l'œil, verdict A contre B (D69), mesure « après préféré ». Ménage : fiche atelier-finition ; 00-LIRE-ICI.
+Prochaine action : run 2 (étape 11) pour vérifier les correctifs, ou l'épreuve de l'œil — à Junior.
+
 ## POINT 31/12 02h50 — correctif 2 versé (D93, avec réparation de D91), zéro run
 Fait : heure figée pour tous les rendus (horloge.py) ; vérité classe « dépend de l'heure » en NON VÉRIFIÉ ; savoir servi remesure le geste d'une étape à l'autre (régression D91 réparée). Toutes les recettes réussies, finition et savoir comprises.
 Restent à discuter : 3 plafond de 3 tours, 9 compte « servie » ; le reste comme au POINT 01h15.
