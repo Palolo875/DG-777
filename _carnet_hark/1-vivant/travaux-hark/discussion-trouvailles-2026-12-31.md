@@ -45,6 +45,20 @@ Lignes faites ; deux trous trouvés dans le code (panne qui mange un tour ; piè
 - Conflit Carnet de goût : proposition de Hark = ligne LAISSÉE ; le corpus pour juger le juge = verdicts de Junior déjà dans le dépôt (banc 7 lots 1-2, essai 1 Terrific remarques, test du logo), jamais Carnet_de_gout.md. Tranché : LAISSÉE (D98, Junior « Oui » 09h28).
 - Consigne d'œil archivée (ARC/…/b4/oeil/consigne.md) : non relue contre oeil.py (D86) ; à comparer si Junior le veut.
 
-## Prochaine étape
-Section 8 (critique de DA), puis 9, 10 ; Méthode points 2, 3, 4 (à sec) à la fin.
-Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).
+Décision : D99 (tâche « une seconde », Junior « Oui » 09h33).
+
+## Hors section · masque sans-texte (31/12 11h32)
+Texte des SVG en ligne non masqué : D100 (Junior « Oui » 11h33).
+
+## Section 9 · Finition (31/12 12h16)
+Preuves du run 1 ; arrêt du polish sans effet prouvé (bruit 0) : D101. Pas de plancher, garde contre l'amélioration vide : D102.
+
+## Section 10 · Savoir servi (31/12 12h37)
+« → savoir » repris, --trouver laissé, effet non prouvé : D103.
+
+## Méthode, points 2-4 (31/12 12h39)
+Carte et A4/A5 laissés ; agent neuf avant le run 2 ; étape 11 dans RESULTATS-bancs : D104.
+
+## Fin de la revue (31/12 12h45)
+Sections 3 à 10 et Méthode revues (D95-D104). Textes des revues du jour : revues/revues-31-12-D99-D104.md.
+Prochaine étape (feu vert et quota requis) : test de l'agent neuf sur la consigne studio (≈ 2 appels), puis épreuve du juge (≈ 94), puis run 2.

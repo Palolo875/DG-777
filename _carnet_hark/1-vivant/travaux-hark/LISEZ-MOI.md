@@ -13,3 +13,5 @@ Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh (playwright, Chr
 Hors dépôt, volontairement : données réelles de Terrific (/workspace/work/e11), références de Junior (licences), archives zip envoyées.
 
 Mise à jour 31/12/2026 04h : audit-2026-12-28/ (AUDIT.md, hash.py, hash-4-archives.tsv : tri, archives, V1.8, DG v4) ; discussion-trouvailles-2026-12-31.md (discussion en cours, section par section, avec la prochaine étape). Correctifs du run 1 : D89-D94 dans decisions.md.
+
+Mise à jour 31/12/2026 12h50 : revues/revues-31-12-D99-D104.md (revues du jour) ; discussion-trouvailles close (D95-D104) ; fiche-reprise-sandbox complétée (tête f25a8fa, sandbox, hors-dépôt, points ouverts).

@@ -50,3 +50,10 @@ Détail complet dans le POINT 30/12 15h45 de `REPRISE.md`.
 8. Recettes porte / détecteur à rejouer (navigateur maintenant installé).
 9. Étape 11 : duel du juge non scripté dans le banc ; prix affiché après clic non vu ; `--avant` en JS.
 10. Purge de l'historique git (références) : non faite, sans accord.
+
+## Mise à jour 31/12/2026 12h50 (tête f25a8fa)
+- Fait aujourd'hui : D95-D104 (revue de trouvailles terminée). Revues : revues/revues-31-12-D99-D104.md.
+- Bac à sable neuf : `bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh`. Si Chromium ne démarre pas (libatk manquant) : `python3 -m playwright install-deps chromium`. Exporter `DG_V18_SCRIPTS=/tmp/v18s/scripts` avant les recettes.
+- Recettes : 12 (`test_*.py` dans dg-v4/outils). test_savoir prend ≈ 20 min : le lancer seul, en tâche de fond.
+- Hors dépôt, volontairement : /workspace/work/e11/terrific (données réelles d'un tiers) ; /workspace/work/e11/epreuve-oeil (régénérable : `python3 3-preuves/bancs/etape11-chemin-studio/epreuve-oeil/epreuve.py preparer --sortie …`, nouvelle clé).
+- Points ouverts : feu vert pour le test agent neuf, l'épreuve du juge et le run 2 (billing_status d'abord) ; second juge (≥ 3 projets) ; mini-contrat Retouche ; amendement D66 ; prix affiché après un clic ; `--avant` en JS ; purge de l'historique git (sans accord).
