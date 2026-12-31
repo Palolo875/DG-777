@@ -273,11 +273,12 @@ def main():
         if len(cl) < 3:
             alert.append(f"clichés : {len(cl)} < 3")
         co = remplies(S.get("concepts", []))
-        if not any(l.lower().startswith("ordinaire") for l in co):
-            bloq.append("concepts : ligne « ordinaire » absente")
+        ord_ok = any(l.lower().startswith("ordinaire") and len(l.split(":", 1)[-1].strip(" .…")) >= 8 for l in co)
+        if not ord_ok:
+            bloq.append("concepts : phrase « ordinaire » absente ou vide (3 phrases d'idée attendues : ordinaire + 2)")
         idees = [l for l in co if re.match(r"(?i)^sur cette page,\s*.+\s+(?:devient|deviennent)\s+.+", l)]
         if len(idees) < 2:
-            bloq.append(f"concepts : {len(idees)} phrase(s) « Sur cette page, … devient … » sur 2")
+            bloq.append(f"concepts : {len(idees)} phrase(s) « Sur cette page, … devient … » sur 2 (3 phrases d'idée attendues avec l'ordinaire)")
         if not any(l.lower().startswith("concurrent") and len(l) > 15 for l in co):
             bloq.append("concepts : ligne « concurrent » absente ou vide")
         if not any(l.lower().startswith("choisi") for l in co):

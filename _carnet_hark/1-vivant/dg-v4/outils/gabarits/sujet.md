@@ -27,6 +27,7 @@ Le principe, jamais l'effet ni la mise en page. Sans références : « aucune »
 - …
 
 ## Concepts
+<!-- Trois phrases d'idée au total (lues à l'aveugle par l'œil neuf en Simple, D107) : l'ordinaire en une phrase, puis deux phrases non ordinaires « Sur cette page, [fait] devient [dispositif]. ». -->
 - ordinaire : …
 - Sur cette page, [fait] devient [dispositif].
 - Sur cette page, [fait] devient [dispositif].
