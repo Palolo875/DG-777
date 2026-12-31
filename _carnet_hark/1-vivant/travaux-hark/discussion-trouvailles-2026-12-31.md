@@ -25,5 +25,15 @@ Décision (Junior 03h59 « Ça me va ») : D95.
 - Lignes ouvertes déjà couvertes par D82 : écran A = ordinaire bien fait ; toute IA rendue par le harnais ; carte IDÉE / MATIÈRE / REFUSE ; B et C ≠ A ; habillage de gabarit en alerte. Statuts corrigés.
 - Seule vraie inconnue : le juge du choix (duel.py) n'est pas éprouvé ; c'est l'épreuve de l'œil (feu vert, ~94 appels).
 
+## Méthode, point 1 · loyauté du témoin A (31/12 04h10, à trancher par Junior)
+Lu : consigne-temoin-A.md, PROTOCOLE.md (étape 11), preparer.sh, prompts A4/A5/A6 (4-archives/historique/sauvegarde-hark/bancs-locaux-*).
+- Le texte du témoin A n'est pas affaibli : même dossier (donnees.md, matiere/, 2 références), mêmes phases, mêmes arrêts, même nombre de remarques ; aucun des deux bras ne reçoit de phrase de brief ni d'Internet. Les prompts A4/A5 (autonomes, « personne n'est là », Internet, compte des appels par l'agent) sont dépassés : rien à reprendre, sauf l'idée d'un brief écrit identique pour les deux bras.
+- Biais trouvés :
+  1. **B construit contre A** : le rendu « toute IA » que B doit éviter est le premier rendu de A (D82, pas de doublon). B est différent de A par construction. Proposition : un rendu « toute IA » indépendant (un appel modèle seul de plus par projet), jamais celui de A.
+  2. **Remarques et choix non aveugles** : Junior sait quel bras il corrige. Proposition : le harnais nomme les bras X / Y au hasard par projet, clé gardée hors de vue jusqu'au verdict (comme au banc 7).
+  3. **« 2 juges sur 3 » avec deux juges nommés** (Junior + une personne naïve). Proposition : trois juges (Junior + deux naïfs), ou règle « victoire si les deux juges sont d'accord, sinon nul ».
+  4. **Junior a vu les pages en les corrigeant** : il peut les reconnaître au jugement. Proposition : à désaccord, la voix des naïfs l'emporte ; Junior départage seulement entre naïfs partagés.
+  5. **Brief** : ni A ni B ne reçoivent la phrase de demande. Proposition : un brief.md d'une ligne, identique, donné aux deux.
+
 ## Prochaine étape
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).
