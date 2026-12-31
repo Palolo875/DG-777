@@ -21,7 +21,7 @@ SUJ = """# Sujet
 ## Matière
 {m}
 ## Concepts
-- ordinaire : x
+- ordinaire : le café est présenté par le texte habituel.
 - Sur cette page, a devient b.
 - Sur cette page, c devient d.
 - concurrent : une raison assez longue
