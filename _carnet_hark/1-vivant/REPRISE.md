@@ -1,3 +1,6 @@
+## POINT 31/12 12h45 — D104 (Méthode 2-4) : revue de trouvailles terminée, zéro run
+Prochaine action (feu vert et quota requis) : test agent neuf de la consigne studio (2 tests au plus), puis épreuve du juge (~94 appels), puis run 2. Rien sans accord.
+
 ## POINT 31/12 12h40 — D103 (section 10 de trouvailles, texte), zéro run
 Sections 3-10 revues. Prochaine action : Méthode, bancs, coût (points 2-4, à sec).
 

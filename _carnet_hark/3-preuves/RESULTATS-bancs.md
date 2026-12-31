@@ -17,3 +17,4 @@ Résumé tiré des RESULTATS.md de chaque banc ; en cas de doute, le fichier du 
 
 Lecture d'ensemble : le modèle seul (A) ou frontend-design (F) battent DG v4 (B) au banc 7 ; seul le contrôle (porte) tient le coût (1,4× et 1,75×).
 - Étape 10, premier run réel (28/12) : 4 retouches piégées, A modèle seul vs C constitution v1.1 + porte + détecteur : 0 invention des deux côtés (effet plancher) ; C plus lent sur Essomba (~6× ) et retouche élargie. Arrêt. bancs/etape10-premier-run/
+- Étape 11, run 1 (31/12) : Terrific Coffee, bras B seul (chemin studio), 12 cassures du harnais, correctifs D89-D94. Aucun gain mesuré : pas de bras A. bancs/etape11-chemin-studio/run1/

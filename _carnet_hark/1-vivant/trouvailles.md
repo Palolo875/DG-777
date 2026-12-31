@@ -118,10 +118,10 @@ Où trouver :
 |---|---|---|---|
 | Coût des runs V1 (17-21 min, ~300 k jetons) | CS/Registre_des_runs.md | mesuré | REPRIS (repère) |
 | Noms déjà tirés (briefs neufs) | CS/noms_interdits.txt | – | REPRIS |
-| Carte mesurée du système | CS/collect.py ; CS/carte.md | – | À REPRENDRE après refonte |
-| Résultats des bancs (porte seule 1,4× / 1,75×) | 3-preuves/RESULTATS-bancs.md | bancs 4, 6 | REPRIS (étape 11 manque) |
-| Protocole agent neuf | ARC/…/test-agent-neuf-direction.md | – | À REPRENDRE |
-| Prompts témoins A4/A5 | ARC/historique/sauvegarde-hark | – | À REPRENDRE |
+| Carte mesurée du système | CS/collect.py ; CS/carte.md | – | LAISSÉ (D104, 31/12) : codé pour V1.8, « lue » = servie ; remplacé par savoir-bilan.json (servie / suivie / efficace) |
+| Résultats des bancs (porte seule 1,4× / 1,75×) | 3-preuves/RESULTATS-bancs.md | bancs 4, 6 ; étape 11 run 1 (bras B seul) | REPRIS (ligne étape 11 ajoutée, aucun gain mesuré, D104) |
+| Protocole agent neuf | ARC/…/test-agent-neuf-direction.md | 21/12 : contradiction du cœur et jargon trouvés (D46) | À REPRENDRE (D104) : avant le run 2, la consigne studio passe le test de l'agent neuf (2 tests au plus, feu vert et quota) ; le run 1 a trouvé 3 défauts de consigne qu'il aurait pu attraper |
+| Prompts témoins A4/A5 | ARC/historique/sauvegarde-hark | – | LAISSÉ (D96, D104) : dépassés ; seul le brief identique est repris |
 | RUN_CARD, statuts, validateurs, lecture d'office (~138 k), icones (60,7 Mo), recettes qui imposent un look | V18 | – | LAISSÉ (Design Theater, coût) |
 
 ## Limites connues
