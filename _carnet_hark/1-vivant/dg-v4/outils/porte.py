@@ -24,6 +24,7 @@ Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [-
 Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
 """
 import argparse, colorsys, json, os, re, subprocess, sys, tempfile, time
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)

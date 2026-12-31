@@ -9,6 +9,7 @@
 Ne couvre pas : survol, focus, pseudo-éléments, dégradés. Mesure la cohérence, pas le fini.
 """
 import json, math, re, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 
 COUL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\([^)]*\)|\bcolor\(srgb[^)]*\)")

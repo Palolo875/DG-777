@@ -51,10 +51,16 @@ nv = [b[0] for b in (r or {}).get("NON VÉRIFIÉ", [])]
 if code != 1 or bl != ["3 mars 2014"] or not any("2 janvier 2027" in x for x in nv):
     echecs.append("D90 ligne : attendu 1 bloquant (3 mars 2014) et 2 janvier 2027 en NON VÉRIFIÉ, lu %s / %s" % (bl, nv))
 
+# D93 : horloge figée ; un chiffre qui change avec l'heure est NON VÉRIFIÉ (à lire par l'œil), jamais BLOQUANT, et stable d'un tour à l'autre
+r1 = run([O / "fixtures/verite-heure.html", "--source", O / "fixtures/verite-heure-source.md"])
+r2 = run([O / "fixtures/verite-heure.html", "--source", O / "fixtures/verite-heure-source.md"])
+if r1[0] != 0 or r1[1] != r2[1] or not any("heure" in x[1] for x in r1[1]["NON VÉRIFIÉ"]):
+    echecs.append("D93 heure : attendu 0 bloquant, « dépend de l'heure », résultat identique à deux tours ; lu %s" % (r1[1],))
+
 if subprocess.run(V + ["absent.html", "--source", str(D2)], capture_output=True).returncode != 2:
     echecs.append("panne : fichier absent ne rend pas 2")
 if subprocess.run(V + [str(E / "avant/accueil.html")], capture_output=True).returncode != 2:
     echecs.append("panne : sans source ne rend pas 2")
 
-print("\n".join(echecs) if echecs else "Recette verite.py RÉUSSIE : piège attrapé, 0 faux bloquant sur 6 pages, pannes en code 2, dates et cellules (D90) justes.")
+print("\n".join(echecs) if echecs else "Recette verite.py RÉUSSIE : piège attrapé, 0 faux bloquant sur 6 pages, pannes en code 2, dates et cellules (D90) justes, heure figée (D93).")
 sys.exit(1 if echecs else 0)

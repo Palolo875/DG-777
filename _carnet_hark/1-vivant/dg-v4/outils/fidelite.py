@@ -9,6 +9,7 @@ ALERTE seulement, 0 jeton. À 390 et 1440 px :
 Limite : un texte qui passe à la ligne autrement déplace la charpente ; l'aire de l'image ne dépend pas du texte.
 """
 import io, json, re, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from urllib.parse import unquote
 from pathlib import Path
 import numpy as np

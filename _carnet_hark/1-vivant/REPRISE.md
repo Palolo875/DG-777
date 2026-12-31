@@ -1,3 +1,8 @@
+## POINT 31/12 02h50 — correctif 2 versé (D93, avec réparation de D91), zéro run
+Fait : heure figée pour tous les rendus (horloge.py) ; vérité classe « dépend de l'heure » en NON VÉRIFIÉ ; savoir servi remesure le geste d'une étape à l'autre (régression D91 réparée). Toutes les recettes réussies, finition et savoir comprises.
+Restent à discuter : 3 plafond de 3 tours, 9 compte « servie » ; le reste comme au POINT 01h15.
+Prochaine action : correctif 9 (servie compté par constat) en revue ; le 3 touche une règle de Junior.
+
 ## POINT 31/12 02h20 — correctif 8 versé (D92), zéro run
 Fait : sujet.py accepte unité convertie et ordinal en lettres ; recettes sujet, contrôle, réparations réussies.
 Restent à discuter : 2 heure affichée, 3 plafond de 3 tours, 9 compte « servie » ; le reste comme au POINT 01h15.

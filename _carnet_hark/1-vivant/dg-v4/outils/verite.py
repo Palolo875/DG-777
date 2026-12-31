@@ -21,6 +21,7 @@ Limite : texte du HTML plus texte affiche (JavaScript, ::before, ::after) ; un e
 quand meme. Un chiffre ecrit apres un clic ou plus de 1,2 s apres le chargement n'est pas vu. L'attribut hidden et <template> sont ignores.
 """
 import argparse, datetime, json, re, sys, unicodedata
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 AN = datetime.date.today().year
 MOIS = r"\b(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)\b"
 from html.parser import HTMLParser
@@ -80,14 +81,17 @@ def texte_html(chemin):
     return re.sub(r"[ \t\u00a0\u202f]+", " ", " ".join(p.titre + p.morceaux))
 
 
-def texte_rendu(chemin):
-    """Texte réellement produit par le navigateur, à 390 et 1440 px. None si rendu impossible."""
-    js = r"""() => { const out = [document.title, document.body.innerText];
+JS_TEXTE = r"""() => { const out = [document.title, document.body.innerText];
       for (const e of document.querySelectorAll('body, body *')) {
         for (const k of ['alt', 'aria-label', 'placeholder', 'title']) if (e.getAttribute(k)) out.push(e.getAttribute(k));
         for (const p of ['::before', '::after']) { const c = getComputedStyle(e, p).content;
           if (c && /^"[^"]*"$/.test(c)) out.push(c.slice(1, -1)); } }  // D85 : chaîne seule ; « "0" counter(x) » n'est pas un chiffre affiché
       return out.join('\\n'); }"""
+
+
+def texte_rendu(chemin):
+    """Texte réellement produit par le navigateur, à 390 et 1440 px. None si rendu impossible."""
+    js = JS_TEXTE
     try:
         from pathlib import Path
         from playwright.sync_api import sync_playwright
@@ -106,6 +110,21 @@ def texte_rendu(chemin):
         return None
     # D90 : une tabulation (cellule voisine) devient une fin de ligne, jamais une espace de milliers
     return re.sub(r"[ \u00a0\u202f]+", " ", "\n\f\n".join(morceaux).replace("\t", "\n"))  # \f sépare les largeurs
+
+
+def texte_autre_heure(chemin, js_texte):
+    """D93 : la page rendue à 390 px à une autre heure (03:07). Ce qui change avec l'heure n'est pas un fait de la page."""
+    try:
+        from pathlib import Path
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(viewport={"width": 390, "height": 900})
+            pg.clock.set_fixed_time("2026-01-01T03:07:00")
+            pg.goto(Path(chemin).resolve().as_uri(), wait_until="load"); pg.wait_for_timeout(1200)
+            t = pg.evaluate(js_texte); b.close()
+        return re.sub(r"[ \u00a0\u202f]+", " ", t.replace("\t", "\n"))
+    except Exception:
+        return None
 
 
 def texte_source(chemin):
@@ -253,6 +272,7 @@ def main():
             print("PANNE : page non rendue, texte écrit par JavaScript NON VÉRIFIÉ.", file=sys.stderr)
             return 2
         page_html, page = page, page + "\n" + rendu
+        autre = texte_autre_heure(a.page, JS_TEXTE)  # D93 : chiffres qui changent avec l'heure
         src_txt = "\n".join(texte_source(s) for s in a.source)
         avant_txt = texte_html(a.avant) + "\n" + (texte_rendu(a.avant) or "") if a.avant else ""
     except (OSError, UnicodeDecodeError) as e:
@@ -262,6 +282,9 @@ def main():
         print("PANNE : aucune source fournie, rien ne peut être prouvé.", file=sys.stderr)
         return 2
 
+    # D93 : un chiffre présent à 12:00 et absent à 03:07 dépend de l'heure (horloge, « ouvert maintenant », compte à rebours)
+    v_autre = {x[1] for x in chiffres(sans_dates(autre))} if autre is not None else None
+    v_heure = ({x[1] for x in chiffres(sans_dates(rendu.split("\f")[0]))} - v_autre) if v_autre is not None else set()
     # D90 : dates comparées comme faits, puis effacées avant la lecture des chiffres
     d_src = {x[2] for x in dates(src_txt)}
     d_avant = {x[2] for x in dates(avant_txt)}
@@ -308,6 +331,8 @@ def main():
             res["PASSE"].append((brut, "source", ctx))
         elif typ != "tel" and v in v_avant and compatible(typ, v_avant[v]):
             res["PASSE"].append((brut, "page d'avant", ctx))
+        elif typ != "tel" and v in v_heure:
+            res["NON VÉRIFIÉ"].append((brut, "dépend de l'heure (horloge figée à 12:00 ; autre valeur à 03:07) : à lire par l'œil", ctx))
         elif typ != "tel" and (v in v_src or v in v_avant):
             res["BLOQUANT"].append((brut, "valeur présente dans les sources, mais avec une autre unité (%s)" % (typ or "aucune"), ctx))
         elif typ is None and isinstance(v, float) and v.is_integer() and 0 <= v <= 9:

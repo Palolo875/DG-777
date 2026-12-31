@@ -13,6 +13,7 @@ police seul ne fait pas un autre écran. Seuil tiré de la recette (RECETTE-AMPL
 Valable pour des écrans au même contenu : un texte qui passe à la ligne autrement déplace la charpente.
 """
 import io, itertools, json, math, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter

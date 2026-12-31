@@ -15,6 +15,7 @@ QUESTION POUR L'ŒIL : phrase spatiale (ci-dessous, ci-dessus, à gauche, à dro
 Code : 0 sans bloquant, 1 bloquant, 2 panne.
 """
 import json, re, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 
 INACHEVE = re.compile(r"\bà (?:fournir|renseigner|compléter|définir|confirmer)\b|\blorem\b|\bipsum\b|\bTODO\b|\bXXX\b|\[(?:nom|prix|adresse|texte|titre|photo|image)[^\]]*\]|\bexemple\.com\b|\bexample\.com\b", re.I)

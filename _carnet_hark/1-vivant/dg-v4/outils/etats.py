@@ -17,6 +17,7 @@ NON VÉRIFIÉ, avec capture à 390 px. Un ÉCHEC revient une fois à l'agent ; c
 Une image chargée au défilement ne compte pas comme un appel.
 """
 import json, re, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 
 REPERE = r"""() => { const v = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);

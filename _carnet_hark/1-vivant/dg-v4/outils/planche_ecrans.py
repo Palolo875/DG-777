@@ -3,6 +3,7 @@
 Lit esquisses/A.html, B.html, C.html ; écrit esquisses/planche.png (lettres X, Y, Z tirées au hasard)
 et esquisses/cle.txt (X=B.html ...). La personne écrit X, Y ou Z dans choix.txt."""
 import io, random, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright

@@ -198,6 +198,11 @@ def main():
     cles_prec = {c["cle"] for c in avant}
     for c in constats:
         c["statut"] = ("préexistant" if c["cle"] in cles_prec else "introduit") if ref else "sans référence"
+    # D93 (suite de D91) : le statut se juge contre la référence ci-dessus ; « disparus » et la mesure du savoir servi
+    # (geste suivi ou non) suivent le tour précédent dans le temps, toutes étapes de l'agent, jamais un tour du harnais
+    prec_t = sorted((f for f in R.glob("tribunal-*.json") if not f.name.startswith("tribunal-harnais-")), key=lambda f: f.stat().st_mtime)
+    if ref is None and prec_t:
+        avant = json.loads(prec_t[-1].read_text(encoding="utf-8"))["constats"]
     cles = {c["cle"] for c in constats}
     disparus = [c for c in avant if c["cle"] not in cles and c["niveau"] in ("BLOQUANT", "ALERTE")]
     tour = len(list(R.glob(f"tribunal-{etape}-*.json"))) + 1

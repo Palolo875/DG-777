@@ -4,6 +4,7 @@ Usage : planche.py N PAGE_A PAGE_F PAGE_B [PAGE_P]   (ordre fixe des bras : A, F
 Écrit : /workspace/work/e7/hors-depot/cle-lotN.txt (clé) et /workspace/work/e7/lN/planche/<LETTRE>-<largeur>-{premier-ecran,page-entiere}.png + <LETTRE>.html.
 La planche du jugement montre A, F, B ; P reste hors planche (comme à l'étape 6) et sert au coût et aux bloquants."""
 import random, shutil, sys
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 n, pages = sys.argv[1], sys.argv[2:]

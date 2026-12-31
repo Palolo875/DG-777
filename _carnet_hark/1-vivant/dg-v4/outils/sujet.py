@@ -13,6 +13,7 @@ Codes : 0 = rien de bloquant · 1 = BLOQUANT · 2 = panne (fichier absent ou ill
 Les ALERTES ne bloquent jamais. Ne prouve rien du design : seulement que le travail amont est écrit.
 """
 import argparse, datetime, re, sys, unicodedata
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from urllib.parse import unquote
 from pathlib import Path
 
