@@ -1,5 +1,5 @@
 # sequence-sections — étape 4 (construire la suite de la page)
-Fiche v3 (D41, D42, D44, D46), sur le modèle de brief.md. Après le premier écran : l'ordre des sections, puis chaque section ordinaire. Une surface d'un seul écran n'en a pas besoin. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D41, D42, D44, D46), sur le modèle de brief.md. Après le premier écran : l'ordre des sections, puis chaque section ordinaire. Une surface d'un seul écran n'en a pas besoin. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## sequence
 **Signal.** Page de plusieurs sections, direction gardée, avant de construire la suite (D44).

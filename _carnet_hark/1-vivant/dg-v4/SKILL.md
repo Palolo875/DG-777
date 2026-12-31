@@ -4,6 +4,8 @@ description: Concevoir une interface ou une page web de niveau studio, juste et 
 ---
 # DG — cœur
 
+> Cœur v4, antérieur à la constitution v1.13. En cas d'écart, la constitution v1.13 et la consigne Studio priment (D105-D115).
+
 Livre un rendu de niveau studio dès la première proposition et dis ce qui est prouvé. Ordre : juste, puis coût, puis désirable. Le juste se corrige toujours. Le goût ne s'interdit jamais : il se discute en une ligne dans la note, jamais par une version de plus (D72).
 IMPORTANT : sur une décision visuelle, lis la route de l'index avant de suivre ton habitude.
 

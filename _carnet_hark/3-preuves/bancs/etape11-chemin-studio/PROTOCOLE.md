@@ -25,7 +25,7 @@ But : savoir si le chemin tient debout, ce qu'il coûte et où il casse. Il ne d
 
 ## Fichiers
 aveugle.py + test_aveugle.py (D96) ; consigne-toute-ia.md (D96).
-consigne-studio.md (2 035 o, lue après la constitution v1.2, 2 504 o) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
+consigne-studio.md (lue après la constitution v1.13 ; taille suivie par justification ligne à ligne, D109, plus par un plafond d'octets) ; consigne-temoin-A.md ; preparer.sh ; verifier-phase.sh. Essai à sec du preparer le 28/12 (dossier factice) : B et A préparés, garde-fou de phase 1 actif.
 - Toute IA : rendu **indépendant**, un agent neuf modèle seul par projet (consigne-toute-ia.md), jamais le rendu du bras A : sinon B est construit contre A (D96, remplace la règle « pas de doublon » de D82).
 - Choix : quand choix.txt est écrit, le harnais copie l'esquisse choisie en esquisses/choisi.html (fidelite.py la compare au livré) ; la personne choisit, sinon le juge choisit toujours (D105, « choisir n'est pas certifier ») ; seule l'étiquette dépend de son statut : juge éprouvé, goût vérifié par le juge ; sinon « goût choisi par un juge non éprouvé, NON VÉRIFIÉ ». Outils du juge : `oeil.py preparer --mode choix` (idée de chaque écran, même idée ?) puis `duel.py choix` et `duel.py trancher-choix` (B, C contre A, deux agents par paire, règle D82). juge-choix.md est retiré (D86).
 

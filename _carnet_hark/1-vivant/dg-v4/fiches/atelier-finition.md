@@ -1,5 +1,5 @@
 # atelier-finition — étape 4 (atelier sur capture, défaut → geste, passe de finition)
-Fiche v3 (D3, D24, D35, D43, D52), sur le modèle de brief.md. Reprendre une page à partir de sa capture : lire sans le texte, retirer, corriger le défaut dominant, finir par lots. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D3, D24, D35, D43, D52), sur le modèle de brief.md. Reprendre une page à partir de sa capture : lire sans le texte, retirer, corriger le défaut dominant, finir par lots. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## tour
 **Signal.** La première capture existe et la page n'est pas encore livrée (D44).

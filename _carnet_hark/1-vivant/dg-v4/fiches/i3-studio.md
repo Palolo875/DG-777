@@ -1,5 +1,5 @@
 # i3-studio — du « propre » au « niveau studio » (étapes 3 à 5)
-Fiche v2 (D40, D42, D44), sur le modèle de brief.md. Lue d'office en `DIRECTION` ; en `STANDARD`, ouverte sur signal de l'œil séparé ou de la personne, jamais sur ton seul jugement que le rendu est « plat » (D40). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v2 (D40, D42, D44), sur le modèle de brief.md. Lue d'office en `DIRECTION` ; en `STANDARD`, ouverte sur signal de l'œil séparé ou de la personne, jamais sur ton seul jugement que le rendu est « plat » (D40). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## idee
 **Signal.** Le sujet est un client, un lieu ou un objet réel et l'idée est ouverte, avant de choisir la forme (D44).

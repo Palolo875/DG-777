@@ -1,5 +1,6 @@
 """Architecture de DG, v3.1 (28/12/2026) : v3 figée + plancher renforcé + plafond (chemin studio).
 Régénérer : python3 architecture-v3-1.py  (matplotlib). Écrit architecture-v3-1.png à côté du script."""
+# Historique : dessin de l'architecture v3.1 (D68). La référence actuelle est architecture-v3-2-2026-12-28.md (D71). Ne pas régénérer pour la suite.
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")

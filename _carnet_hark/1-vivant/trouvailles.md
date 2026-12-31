@@ -61,7 +61,7 @@ Où trouver :
 | Contrat de style 4-6 couleurs par rôle, police + raison | FI/charpente.md:28 | WebWeaver (non ouvert) ; bras perdant banc 7 | REPRIS en alerte (contrat.py, D83, 31/12) |
 | Base de contrat.py : OKLCH, data-accent-role, conversion canvas | OUT/mesure.py ; OUT/porte.py | – | REPRIS (contrat.py, D83, 31/12) |
 | États : « garde ceux qui comptent » ; liste minimale Terrific | FI/etats-formulaire.md:6 ; etape11 bulletin.md:9 | 1 run | REPRIS (v1.5 : applicables) |
-| États atteignables par ?etat= (porte dit NON SIMULÉ) | OUT/porte.py:655 | – | À REPRENDRE |
+| États atteignables par ?etat= (porte dit NON SIMULÉ) | OUT/porte.py ; etats.py | – | REMPLACÉ (D83) : etats.py provoque les états ; l'état vide lit window.__etat, plus ?etat= |
 | Mouvement seulement sous no-preference ; durées en variables | recettes.md:87-92 ; 1-vivant/dg-v4/reserve-v18.md:339 | – | À REPRENDRE |
 | Tokens W3C DTCG | V18:design/savoir/systeme-de-design.md:15 | – | LAISSÉ (fichier de plus) |
 

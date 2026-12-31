@@ -1,5 +1,5 @@
 # techniques — étapes 4 et 5 (méthode, mouvement, finition optique, mobile, hors web)
-Fiche v3 (D17, D42, D44, D45, D49, D50, D51), sur le modèle de brief.md. Comment réaliser un effet déjà décidé, et ce qu'il doit tenir dans le navigateur ou le médium réel. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D17, D42, D44, D45, D49, D50, D51), sur le modèle de brief.md. Comment réaliser un effet déjà décidé, et ce qu'il doit tenir dans le navigateur ou le médium réel. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## methode
 **Signal.** Le build demande une technique que tu ne réalises pas sûrement de mémoire : grain, texte évidé sur image, graphique, animation interruptible, API récente (D44).

@@ -1,5 +1,5 @@
 # charpente — étapes 2 et 3 (nommer la structure d'une direction)
-Fiche v4 (D41, D42, D44, D46, D62), sur le modèle de brief.md. Vocabulaire pour écrire la charpente des directions (cœur, étape 3), jamais une liste à piocher (D41). Trois niveaux d'une même charpente : le champ (où la page vit), la grille (comment l'œil circule), la route (comment la promesse devient page) (D44). v4 : tables réduites à une ligne chacune, ordre de composition et contrat de style ajoutés (D62). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v4 (D41, D42, D44, D46, D62), sur le modèle de brief.md. Vocabulaire pour écrire la charpente des directions (cœur, étape 3), jamais une liste à piocher (D41). Trois niveaux d'une même charpente : le champ (où la page vit), la grille (comment l'œil circule), la route (comment la promesse devient page) (D44). v4 : tables réduites à une ligne chacune, ordre de composition et contrat de style ajoutés (D62). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## filtre
 **Signal.** Avant de nommer la charpente d'une direction, ou de lire une des tables de cette fiche (D41, D44).

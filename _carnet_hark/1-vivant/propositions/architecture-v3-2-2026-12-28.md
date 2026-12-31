@@ -1,5 +1,7 @@
 # Architecture de DG, v3.2 (28/12/2026, D71)
 
+> Erratum 31/12 : la constitution associée est v1.13, plus v1.4. Le point 4 est remplacé par D105-D115 : sans personne, le juge choisit toujours, sauf s'il est recalé (D115) ou absent (D114) ; seul le libellé dépend de son statut. « Le goût reste NON VÉRIFIÉ » ne vaut plus pour un juge éprouvé.
+
 Base : `architecture-v3-1-figee-2026-12-28.md` (v3.1, D68), dont tout ce qui n'est pas listé ici reste valable. Constitution associée : `constitution-v1.4.md`. Dessin : celui de la v3.1 reste la référence, à redessiner avec les changements ci-dessous.
 
 ## Ce qui change par rapport à la v3.1

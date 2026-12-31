@@ -1,5 +1,5 @@
 # identite — étapes 3 et 4 (livrables, construire le signe, diverger, épreuves, seuils, limites)
-Fiche v3 (D3, D11, D44, D53), sur le modèle de brief.md. Concevoir et éprouver une identité de marque : signe ou marque verbale, déclinaisons, palette, voix, règles d'usage. Le mode est DIRECTION (cœur, étape 1). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D3, D11, D44, D53), sur le modèle de brief.md. Concevoir et éprouver une identité de marque : signe ou marque verbale, déclinaisons, palette, voix, règles d'usage. Le mode est DIRECTION (cœur, étape 1). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## livrables
 **Signal.** La demande est une identité de marque : un signe, une marque verbale ou le système qui les porte (D44).

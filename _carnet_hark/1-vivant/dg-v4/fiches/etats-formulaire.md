@@ -1,5 +1,5 @@
 # etats-formulaire — étapes 4 et 5 (états, saisie, clavier, engagement)
-Fiche v3 (D10, D42, D44, D45, D49), sur le modèle de brief.md. Ce qu'un écran montre hors de l'état nominal, et ce qu'un formulaire ou un contrôle doit tenir. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D10, D42, D44, D45, D49), sur le modèle de brief.md. Ce qu'un écran montre hors de l'état nominal, et ce qu'un formulaire ou un contrôle doit tenir. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## etats
 **Signal.** Une liste, un formulaire, une action ou une donnée qui peut manquer, échouer ou attendre (D44).

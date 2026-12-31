@@ -1,5 +1,5 @@
 # typo — étape 4 (voix, titre, grand texte, lecture, écriture)
-Fiche v3 (D42, D44, D45, D49), sur le modèle de brief.md. Choisir une voix typographique, régler un titre et un texte de lecture, écrire les mots de l'écran. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D42, D44, D45, D49), sur le modèle de brief.md. Choisir une voix typographique, régler un titre et un texte de lecture, écrire les mots de l'écran. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## voix
 **Signal.** Choisir la police d'un titre ou d'un produit ; police convergente relevée (grotesque large, serif de caractère ou grotesque neutre par défaut, prise par réflexe) (D47).

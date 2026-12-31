@@ -1,3 +1,3 @@
-# Carnet Hark (copie de sauvegarde)
+# Carnet Hark
 
-Notes de travail hors dépôt (décisions, recherche). Rien ici n'est intégré à DG. Copie du 2026-12-20.
+Notes de travail de DG (décisions, plan, preuves). Pour reprendre : `00-LIRE-ICI.md`, puis le premier POINT de `1-vivant/REPRISE.md`.

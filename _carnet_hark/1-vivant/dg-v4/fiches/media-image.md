@@ -1,5 +1,5 @@
 # media-image — étapes 3 et 4 (routes d'image, génération, texte sur image, lot, matière, vérité)
-Fiche v3 (D40, D42, D44, D45), sur le modèle de brief.md. Trouver, produire et intégrer une image ou une matière qui porte la promesse. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D40, D42, D44, D45), sur le modèle de brief.md. Trouver, produire et intégrer une image ou une matière qui porte la promesse. Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## routes
 **Signal.** Une image manque ou se cherche : photo du client, lieu, objet, personne, ambiance, texture, illustration (D44).

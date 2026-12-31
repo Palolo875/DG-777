@@ -84,16 +84,16 @@ Une pièce forte au premier écran (390 et 1440), mesurée sur le rendu (NN/G : 
 | Pièce | Statut | Date |
 |---|---|---|
 | 0 Ménage | fait (D75) : donnees.md hors dépôt, preparer.sh réparé et testé à sec, consigne-studio, contre-versions retirées, 00-LIRE-ICI réécrit ; recettes porte/détecteur à rejouer quand le navigateur est disponible (libellés seuls changés) | 29/12 |
-| 1 Constitution | fait (D76) : v1.6 + annexe raisons/preuves, corrigée par Junior | 29/12 |
+| 1 Constitution | fait (D76) : v1.6 + annexe raisons/preuves ; depuis, v1.13 (D105-D115) | 29/12, v1.13 le 31/12 |
 | 2 Modes | fait (D77) : v1.7, couts.md, test à 8 demandes dont 2 pièges | 29/12 |
 | 3 Sujet + contrat | fait (D78) : sujet.py + gabarits, recette 11/11, portee --retouche, lancé par le harnais ; v1.8 | 29/12 |
 | 4 Matière + références | fait (D79) : section Matière/Références de sujet.md, sujet.py --page (usage de la matière), recherche forcée de références retirée ; v1.9 | 30/12 |
 | 4 (revue) | D80 : rendu réel à 390 px, non inventorié bloque, nom de base gardé, réf. 1-2 inhabituelles, étape 4 sans référence ; v1.10 | 30/12 |
-| 5 Direction | fait (D82) : consigne étape 3 réécrite, juge-choix.md, amplitude.py --ecrans + planche.py dans outils, recette 5/5 ; à brancher au harnais : rendu toute IA (étape 11) ; consigne 3 270 o à réduire | 30/12 |
+| 5 Direction | fait (D82) : consigne étape 3 réécrite, juge-choix.md (retiré ensuite, D86), amplitude.py --ecrans + planche.py dans outils, recette 5/5 ; rendu toute IA branché à l'étape 11 (D96) ; taille de consigne suivie par D109 | 30/12 |
 | 6 Construction | fait (D83) : contrat.py, etats.py (dans la porte), fidelite.py, recette 6/6, consigne 3 252 o | 30/12 |
 | 7 Tribunal (machine) | fait (D85) : controle.py, fini.py, faux bloquants A6 corrigés, recettes 9/9, 6/6, 16/16 ; œil neuf → pièce 8 | 30/12 |
 | 8 Critique de DA | fait (D86) : oeil.py (deux appels, tranches), duel.py (deux agents, réparation gardée sous portée), épreuve préparée à sec (effet principal, accord 6/8, rappel 60 %), constitution v1.11 ; recettes 15/15, 19/19 | 30/12 |
 | 9 Finition, repli, livraison | fait (D87) : finition.py (lots, bruit, réparation/amélioration, revenir vN), note.py (preuve générée), constitution v1.12 ; recette 18/18 ; mesure à l'étape 11 : après préféré ≥ 8/10 garder, 6-7 remesurer, ≤ 5 retirer | 30/12 |
 | 10 Savoir servi + jurisprudence | fait (D88) : declencheurs.tsv, savoir.py dans controle.py, jurisprudence.py, recette 28/28 ; corpus propre à valider (18 < 20) | 30/12 |
-| 11 Run complet | prochaine : un vrai projet, après l'archive envoyée à Junior et son feu vert (billing_status d'abord) | |
-| 11 Épreuves | après 0-10 | |
+| 11 Run complet | run 1 fait (réparation) ; câblage sans personne publié (6355d21) ; verdict encore à faire, feu vert requis | 31/12 |
+| 11 Épreuves | pièces 0-10 faites ; épreuves non jouées | 31/12 |

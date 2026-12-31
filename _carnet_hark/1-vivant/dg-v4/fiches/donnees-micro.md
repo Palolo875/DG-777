@@ -1,5 +1,5 @@
 # donnees-micro — étapes 3 et 4 (couleur, chiffres et unités denses)
-Fiche v3 (D42, D44, D45, D48), sur le modèle de brief.md. Couleur d'une interface, encodage d'une donnée, unités denses : un petit bloc qui résume un état (solde, budget, quota, statut, trajet). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3 (D42, D44, D45, D48), sur le modèle de brief.md. Couleur d'une interface, encodage d'une donnée, unités denses : un petit bloc qui résume un état (solde, budget, quota, statut, trajet). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## palette
 **Signal.** Choisir ou critiquer une palette ; rendu « propre mais sage » relevé par l'œil séparé (D47).

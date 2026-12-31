@@ -1,5 +1,5 @@
 # brief — étape 1 (lire le brief)
-Fiche v3, modèle validé (D42, D44, D45). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_GITHUB_R2026-11-25k.
+Fiche v3, modèle validé (D42, D44, D45). Chaque section se lit seule. Une phrase absente de V1.8 porte sa décision (Dxx). Source : Design_Governance_V1_LOCAL_R2026-11-25k (V1.8).
 
 ## external-start
 **Signal.** Brief vague sur une surface `DIRECTION` (D22, D44).
