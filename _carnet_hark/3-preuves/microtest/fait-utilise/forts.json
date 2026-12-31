@@ -1,0 +1,8 @@
+{"fixe_le":"2026-12-31 03h36 WAT, avant lecture des pages",
+ "faits":[
+ {"id":"F1","fait":"fondée en 1998 par Paul Essomba, tenue par sa fille Brigitte","mots":["1998","Paul","Brigitte"],"min":2},
+ {"id":"F2","fait":"bois massif iroko, sapelli, bubinga","mots":["iroko","sapelli","bubinga"],"min":2},
+ {"id":"F3","fait":"bois de deux scieries agréées (Mbalmayo, Akonolinga)","mots":["Mbalmayo","Akonolinga","scierie"],"min":1},
+ {"id":"F4","fait":"restauration de meubles anciens, diagnostic gratuit","mots":["restaur","diagnostic"],"min":2},
+ {"id":"F5","fait":"devis gratuit après visite à domicile, acompte 40 %","mots":["domicile","40"],"min":2},
+ {"id":"F6","fait":"4 artisans","mots":["4 artisans","quatre artisans"],"min":1}]}
