@@ -1,5 +1,5 @@
 # Trouvailles utiles à DG (registre vivant)
-Créé le 29/12/2026 (D73). Une ligne par trouvaille : **quoi** · **où** · **preuve** · **statut**.
+Créé le 29/12/2026 (D73). Statuts revus le 31/12 après les pièces 6-10 (marque « 31/12 ») ; discussion en cours : travaux-hark/discussion-trouvailles-2026-12-31.md. Une ligne par trouvaille : **quoi** · **où** · **preuve** · **statut**.
 Statuts : REPRIS (déjà dans la constitution, une fiche ou un outil) · À REPRENDRE (utile, pas encore branché) · LAISSÉ (raison).
 Règle : toute nouvelle trouvaille entre ici le jour même ; le statut change quand elle est reprise.
 
@@ -47,9 +47,9 @@ Où trouver :
 | Le tirage produit l'idée propre, la modale peut l'absorber | CS/Reverse_1_runs_23_24.md | runs 22-24 (probable) | À REPRENDRE (leçon) |
 | « Un vrai produit d'abord » = l'ordinaire bien fait | V18:design/direction/standard.md:25 | – | À REPRENDRE |
 | Armes égales | V18:design/direction/diriger.md:224 ; FI/direction.md | – | REPRIS |
-| Deux questions du choix (produit fini de son genre ? se distingue sans cesser de l'être ?) | diriger.md:224 | – | À REPRENDRE (consigne du juge) |
-| planche.py (page plate = question) | V18:scripts/planche.py ; seule copie 3-preuves/bancs/etape7 | – | À REPRENDRE (copier dans OUT/) |
-| amplitude.py (distance entre écrans) | 3-preuves/bancs/etape7/amplitude.py | recette | À REPRENDRE (écrans trop proches) |
+| Deux questions du choix (produit fini de son genre ? se distingue sans cesser de l'être ?) | diriger.md:224 | – | REPRIS (duel.py, D86, 31/12) |
+| planche.py (page plate = question) | V18:scripts/planche.py ; seule copie 3-preuves/bancs/etape7 | – | REPRIS (OUT/planche.py, 31/12) |
+| amplitude.py (distance entre écrans) | 3-preuves/bancs/etape7/amplitude.py | recette | REPRIS (OUT/amplitude.py, D82, 31/12) |
 | Déclaration de direction (9 l. → carte 5 l. : IDÉE, AXE, MATIÈRE, REFUSE, MOBILE) | diriger.md:240-258 ; D36 | – | À REPRENDRE |
 | Habillage de gabarit, marques de démo | V18:design/savoir/composition.md:68-69 | – | À REPRENDRE (juge) |
 | B7d quatre esquisses ; tirage au hasard | etape7 B7d ; parcours.py tirage | 3,93× | LAISSÉ |
@@ -58,8 +58,8 @@ Où trouver :
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
 | « Dirige bien, construit mal » ; les recettes marchent quand lues | CS/Lot_20_Propositions.md | runs 22-25 | REPRIS (constat) |
-| Contrat de style 4-6 couleurs par rôle, police + raison | FI/charpente.md:28 | WebWeaver (non ouvert) ; bras perdant banc 7 | À REPRENDRE en alerte (contrat.py, D72) |
-| Base de contrat.py : OKLCH, data-accent-role, conversion canvas | OUT/mesure.py ; OUT/porte.py | – | À REPRENDRE |
+| Contrat de style 4-6 couleurs par rôle, police + raison | FI/charpente.md:28 | WebWeaver (non ouvert) ; bras perdant banc 7 | REPRIS en alerte (contrat.py, D83, 31/12) |
+| Base de contrat.py : OKLCH, data-accent-role, conversion canvas | OUT/mesure.py ; OUT/porte.py | – | REPRIS (contrat.py, D83, 31/12) |
 | États : « garde ceux qui comptent » ; liste minimale Terrific | FI/etats-formulaire.md:6 ; etape11 bulletin.md:9 | 1 run | REPRIS (v1.5 : applicables) |
 | États atteignables par ?etat= (porte dit NON SIMULÉ) | OUT/porte.py:655 | – | À REPRENDRE |
 | Mouvement seulement sous no-preference ; durées en variables | recettes.md:87-92 ; 1-vivant/dg-v4/reserve-v18.md:339 | – | À REPRENDRE |
@@ -71,46 +71,46 @@ Où trouver :
 | porte.py 5.6 (menu absent, image agrandie, menu sur photo) | OUT/porte.py ; OUT/RECETTE-PORTE-ESSAI11.md | 3 défauts Terrific ; 61 fixtures | REPRIS |
 | portee.py (Retouche) | OUT/portee.py | recette | REPRIS |
 | detecteur.py contrôles 3, 6, 7, 8 | OUT/RECETTE-DETECTEUR.md ; D65 | 7-8 : défauts réels, 0 faux sur 40 pages | REPRIS |
-| check_render --baseline (introduit / préexistant / disparu) | V18:scripts/check_render.py:25-29 | testé | À REPRENDRE |
-| controle.py commande unique → tribunal.json | OUT/controle.py | – | À REPRENDRE |
-| `--reset` de la porte | OUT/porte.py:410 | utilisé à tort à Terrific | À RETIRER |
+| check_render --baseline (introduit / préexistant / disparu) | V18:scripts/check_render.py:25-29 | testé | REPRIS (controle.py : introduit / préexistant / disparu, D85, D91, 31/12) |
+| controle.py commande unique → tribunal.json | OUT/controle.py | – | REPRIS (D85, 31/12) |
+| `--reset` de la porte | OUT/porte.py:410 | utilisé à tort à Terrific | RETIRÉ (D85, 31/12) |
 | regard.py carte d'attention (menu sur sujet) | V18:scripts/regard.py | non prouvé | À REPRENDRE en essai |
-| fini.py (mots d'inachevé, disposition, titre > 4 lignes, matière inutilisée) | à écrire | défauts Terrific et banc 7 | À REPRENDRE |
+| fini.py (mots d'inachevé, disposition, titre > 4 lignes, matière inutilisée) | à écrire | défauts Terrific et banc 7 | REPRIS (OUT/fini.py, D85, 31/12) |
 | Détecteur 1, 2, 4, 5, 9, 10 ; « 1 500 », foyer unique | OUT/RECETTE-DETECTEUR.md | aucun défaut réel | LAISSÉ |
 
 ## 8 · Critique de DA
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
-| oeil.py (images seules, ne pas toucher, changements vérifiables) | OUT/oeil.py ; V18:scripts/parcours.py:1888-1946 | jamais lancé en agent neuf | À REPRENDRE (3 modes : choix, critique, duel) |
+| oeil.py (images seules, ne pas toucher, changements vérifiables) | OUT/oeil.py ; V18:scripts/parcours.py:1888-1946 | jamais lancé en agent neuf | REPRIS (oeil.py réécrit, D86) ; épreuve à jouer (31/12) |
 | Meilleure consigne d'œil archivée | ARC/…/b4/oeil/consigne.md | – | À REPRENDRE |
 | « Interchangeable ? » | 3-preuves/test-logo/RESULTATS.md | tranche 3/3 | À REPRENDRE |
-| Étiquettes B3 (même auteur ≠ regard externe) ; paire B1b | V18:gouvernance/verification.md:111 | – | À REPRENDRE (note) |
+| Étiquettes B3 (même auteur ≠ regard externe) ; paire B1b | V18:gouvernance/verification.md:111 | – | REPRIS (témoin SAME-AUTHOR, D86, 31/12) |
 | Carnet de goût : choix de Junior à l'aveugle + raisons | CS/Carnet_de_gout.md | jugements réels | À REPRENDRE (corpus pour juger le juge) |
-| Épreuve du juge : défauts Terrific retrouvés, cohérence ≥ 80 % ordre inversé, bat l'auto-critique | inventaire 7-8 (29/12) | – | À REPRENDRE |
+| Épreuve du juge : défauts Terrific retrouvés, cohérence ≥ 80 % ordre inversé, bat l'auto-critique | inventaire 7-8 (29/12) | – | PRÉPARÉE à sec (epreuve-oeil/, D86) ; à jouer avec feu vert (31/12) |
 
 ## 9 · Finition, repli, livraison
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
-| Table signal → geste → réinspection | V18:design/savoir/composition.md:48-70 | – | À REPRENDRE (déclencheurs) |
+| Table signal → geste → réinspection | V18:design/savoir/composition.md:48-70 | – | REPRIS (declencheurs.tsv + savoir.py, D88, 31/12) |
 | GATE-C C1-C6, passe par lots | V18:design/produit/finition.md:15-26 ; FI/atelier-finition.md | – | REPRIS |
-| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | – | À REPRENDRE |
-| Passe bornée à 12 points | inventaire 9-10 (29/12) | – | À REPRENDRE |
-| Comparer la version finale à l'esquisse choisie, même échelle ; le retrait protège l'idée | CS/Pistes_25_novembre.md (Q1-1, R21-1) | run 21 | À REPRENDRE |
-| Note : Manques → PROUVÉ (version livrée) → NON VÉRIFIÉ → ÉCHEC/repli → hypothèses → coût | v1.5 règle 8 ; cloture.md:23 | – | REPRIS (règle) ; format à écrire |
-| Sauvegarde de versions (dernière version saine) | – | n'existe pas | À FAIRE |
-| Cadre vide, bouton inerte, titre 5 lignes | 3-preuves/bancs/etape7/lot2-atelier/resultats/RESULTATS.md:8,27,30 | banc 7 | À REPRENDRE (fini.py) |
+| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | – | REPRIS (arrêt au bruit mesuré, D87, 31/12) |
+| Passe bornée à 12 points | inventaire 9-10 (29/12) | – | REPRIS (finition.py, 3 lots bornés, D87, 31/12) |
+| Comparer la version finale à l'esquisse choisie, même échelle ; le retrait protège l'idée | CS/Pistes_25_novembre.md (Q1-1, R21-1) | run 21 | REPRIS (fidelite.py, D83, 31/12) |
+| Note : Manques → PROUVÉ (version livrée) → NON VÉRIFIÉ → ÉCHEC/repli → hypothèses → coût | v1.5 règle 8 ; cloture.md:23 | – | REPRIS (note.py génère la preuve, D87, 31/12) |
+| Sauvegarde de versions (dernière version saine) | – | n'existe pas | REPRIS (rendus/versions/, D87, 31/12) |
+| Cadre vide, bouton inerte, titre 5 lignes | 3-preuves/bancs/etape7/lot2-atelier/resultats/RESULTATS.md:8,27,30 | banc 7 | REPRIS (fini.py, D85, 31/12) |
 
 ## 10 · Savoir servi + jurisprudence
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
-| 61 lignes « Signal » des fiches | FI/* (grep -n Signal) | – | À REPRENDRE (base des déclencheurs) |
-| Premier jet de 37 déclencheurs | inventaire 9-10 (29/12) | – | À REPRENDRE (verser en fichier) |
+| 61 lignes « Signal » des fiches | FI/* (grep -n Signal) | – | REPRIS (declencheurs.tsv, 47 lignes, D88, 31/12) |
+| Premier jet de 37 déclencheurs | inventaire 9-10 (29/12) | – | REPRIS (declencheurs.tsv, D88, 31/12) |
 | Les runs lisent 11 routes sur 96 | CS/Exploration_systeme.md | journaux runs 21-24 | REPRIS (servir au symptôme) |
 | Skill à la demande non invoquée 56 % (Vercel) | CS/Pistes_innovantes.md | source externe | REPRIS (texte court lu d'office) |
 | read_route.py --trouver ; « → savoir » de check_render | V18:scripts ; V18:design/produit/plancher.md:88 | – | À REPRENDRE |
-| journal_mobilisation.py (servie ≠ lue) | V18:scripts/journal_mobilisation.py | – | À REPRENDRE (compter les « 20 runs ») |
-| Contrat de gain réel, « Retirer une section » ; EVALUATION_CASE | V18:maintenance/evolution.md:91-98 ; schemas | – | À REPRENDRE (registre de jurisprudence) |
-| Squelette du registre (champs, admission, expiration, 5 en essai) | inventaire 9-10 (29/12) | – | À REPRENDRE |
+| journal_mobilisation.py (servie ≠ lue) | V18:scripts/journal_mobilisation.py | – | REPRIS (savoir.py, journal servie / suivie / efficace, D88, D94, 31/12) |
+| Contrat de gain réel, « Retirer une section » ; EVALUATION_CASE | V18:maintenance/evolution.md:91-98 ; schemas | – | REPRIS (jurisprudence.py, D88, 31/12) |
+| Squelette du registre (champs, admission, expiration, 5 en essai) | inventaire 9-10 (29/12) | – | REPRIS (jurisprudence.py, D88, 31/12) |
 
 ## Méthode, bancs, coût
 | Quoi | Où | Preuve | Statut |

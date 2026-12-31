@@ -1,3 +1,8 @@
+## POINT 31/12 04h00 — sauvegarde des travaux de Hark, zéro run
+Fait : travaux-hark/audit-2026-12-28/ (audit du 28/12) et discussion-trouvailles-2026-12-31.md versés ; trouvailles.md : 24 statuts revus (pièces 6-10) ; 00-LIRE-ICI à jour (D1-D94, constitution v1.12, « Reprendre vite »). Test à sec piste b (fait utilisé) : réfuté (microtest/fait-utilise).
+Discussion en cours : trouvailles.md section par section ; section 3 faite ; décision attendue : test de la piste c (œil, feu vert) ou section 4.
+Prochaine action : selon Junior.
+
 ## POINT 31/12 03h15 — correctifs du run 1 tous versés (D89-D94), zéro run
 Fait : 9 (servie par constat) et 3 (un passage de vérification après le tour 3, retouche non vérifiée retirée d'office). Toutes les recettes réussies.
 Restent (de Junior) : valider le corpus propre (18 < 20) ; choisir 2 références ; quota mensuel ; réécriture de l'historique git. Preuves (feu vert + billing_status) : épreuve de l'œil, verdict A contre B (D69), mesure « après préféré ». Ménage : fiche atelier-finition ; 00-LIRE-ICI.
