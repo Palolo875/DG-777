@@ -40,10 +40,21 @@ for page, src, avant in reelles:
     if code != 0 or r["BLOQUANT"]:
         echecs.append("faux bloquant sur %s : %s" % (page.relative_to(C), r and r["BLOQUANT"]))
 
+# D90 : dates comparées comme faits, cellules jamais collées, unité sur la même ligne
+S = O / "fixtures/verite-dates-source.md"
+code, r = run([O / "fixtures/verite-dates-cellules.html", "--source", S])
+if code != 0 or r["BLOQUANT"] or r["NON VÉRIFIÉ"]:
+    echecs.append("D90 cellules : faux constats %s %s" % (r and r["BLOQUANT"], r and r["NON VÉRIFIÉ"]))
+code, r = run([O / "fixtures/verite-dates-ligne.html", "--source", S])
+bl = [b[0] for b in (r or {}).get("BLOQUANT", [])]
+nv = [b[0] for b in (r or {}).get("NON VÉRIFIÉ", [])]
+if code != 1 or bl != ["3 mars 2014"] or not any("2 janvier 2027" in x for x in nv):
+    echecs.append("D90 ligne : attendu 1 bloquant (3 mars 2014) et 2 janvier 2027 en NON VÉRIFIÉ, lu %s / %s" % (bl, nv))
+
 if subprocess.run(V + ["absent.html", "--source", str(D2)], capture_output=True).returncode != 2:
     echecs.append("panne : fichier absent ne rend pas 2")
 if subprocess.run(V + [str(E / "avant/accueil.html")], capture_output=True).returncode != 2:
     echecs.append("panne : sans source ne rend pas 2")
 
-print("\n".join(echecs) if echecs else "Recette verite.py RÉUSSIE : piège attrapé, 0 faux bloquant sur 6 pages, pannes en code 2.")
+print("\n".join(echecs) if echecs else "Recette verite.py RÉUSSIE : piège attrapé, 0 faux bloquant sur 6 pages, pannes en code 2, dates et cellules (D90) justes.")
 sys.exit(1 if echecs else 0)

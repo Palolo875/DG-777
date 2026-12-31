@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verite.py - controle de verite (brouillon 2, 28/12/2026 : valeur liee a son unite).
+"""verite.py - controle de verite (brouillon 3, 31/12/2026 : date comparee comme fait, cellules jamais collees ; D90 propose).
 
 Chaque chiffre, prix, pourcentage ou numero affiche par la page doit se
 retrouver dans une source fournie (brief, donnees, page d'avant en retouche).
@@ -104,7 +104,8 @@ def texte_rendu(chemin):
             b.close()
     except Exception:
         return None
-    return re.sub(r"[ \t\u00a0\u202f]+", " ", "\n\f\n".join(morceaux))  # \f sépare les largeurs
+    # D90 : une tabulation (cellule voisine) devient une fin de ligne, jamais une espace de milliers
+    return re.sub(r"[ \u00a0\u202f]+", " ", "\n\f\n".join(morceaux).replace("\t", "\n"))  # \f sépare les largeurs
 
 
 def texte_source(chemin):
@@ -154,6 +155,42 @@ def compatible(u_page, u_src):
     return False
 
 
+NUM_MOIS = {m: i + 1 for i, m in enumerate("janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split())}
+RE_DATE = re.compile(r"\b(?:(\d{4})-(\d{2})-(\d{2})|(\d{1,2})[./](\d{1,2})[./](\d{4})"
+                     r"|(1er|\d{1,2})[ \u00a0\u202f]+" + MOIS + r"(?:[ \u00a0\u202f]+(\d{4}))?)\b", re.I)
+
+
+def dates(t):
+    """D90 : une date est un fait (jour, mois, année), quelle que soit sa forme.
+    Renvoie [(début, fin, (an ou None, mois, jour), brut, contexte)]."""
+    out = []
+    for m in RE_DATE.finditer(t):
+        g = m.groups()
+        if g[0]:
+            an, mo, j = int(g[0]), int(g[1]), int(g[2])
+        elif g[3]:
+            j, mo, an = int(g[3]), int(g[4]), int(g[5])
+        else:
+            j = 1 if g[6].lower() == "1er" else int(g[6])
+            mo = NUM_MOIS[unicodedata.normalize("NFC", g[7].lower()).replace("fevrier", "février").replace("aout", "août").replace("decembre", "décembre")]
+            an = int(g[8]) if g[8] else None
+        if 1 <= mo <= 12 and 1 <= j <= 31:
+            out.append((m.start(), m.end(), (an, mo, j), m.group(), t[max(0, m.start()-35):m.end()+15].replace("\n", " ")))
+    return out
+
+
+def sans_dates(t):
+    """Le texte, dates effacées (même longueur), pour que jour, mois et année ne soient pas relus comme chiffres."""
+    for a, b, *_ in reversed(dates(t)):
+        t = t[:a] + " " * (b - a) + t[b:]
+    return t
+
+
+def meme_date(d, connues):
+    an, mo, j = d
+    return any(mo == m2 and j == j2 and (an is None or a2 is None or an == a2) for a2, m2, j2 in connues)
+
+
 def chiffres(t):
     """Renvoie [(brut, valeur, unité, contexte)] ; les téléphones passent d'abord."""
     out, pris = [], []
@@ -168,7 +205,7 @@ def chiffres(t):
         v = valeur(m.group())
         if v is None:
             continue
-        out.append((m.group(), v, unite(t[m.end():m.end()+20]),
+        out.append((m.group(), v, unite(t[m.end():m.end()+20].split("\n")[0]),  # D90 : l'unité est sur la même ligne (cellule)
                     t[max(0, m.start()-35):m.end()+15].replace("\n", " ")))
     return out
 
@@ -225,6 +262,14 @@ def main():
         print("PANNE : aucune source fournie, rien ne peut être prouvé.", file=sys.stderr)
         return 2
 
+    # D90 : dates comparées comme faits, puis effacées avant la lecture des chiffres
+    d_src = {x[2] for x in dates(src_txt)}
+    d_avant = {x[2] for x in dates(avant_txt)}
+    d_page = {}
+    for x in dates(page_html) + dates(rendu):
+        d_page.setdefault(x[2], x)
+    page_html, rendu = sans_dates(page_html), sans_dates(rendu)
+    src_txt, avant_txt = sans_dates(src_txt), sans_dates(avant_txt)
     v_src, v_avant = {}, {}
     for _, v, u, _ in chiffres(src_txt):
         v_src.setdefault(v, set()).add(u)
@@ -232,6 +277,15 @@ def main():
         v_avant.setdefault(v, set()).add(u)
     iv = intervalles(src_txt)
     res = {"BLOQUANT": [], "NON VÉRIFIÉ": [], "MINEUR": [], "PASSE": []}
+    for d, (_, _, _, brut, ctx) in d_page.items():
+        if meme_date(d, d_src):
+            res["PASSE"].append((brut, "date de la source", ctx))
+        elif meme_date(d, d_avant):
+            res["PASSE"].append((brut, "date de la page d'avant", ctx))
+        elif d[0] in (AN, AN + 1) or (d[0] is None and any(mo == d[1] for _, mo, _ in d_src)):
+            res["NON VÉRIFIÉ"].append((brut, "date dérivée possible, à vérifier contre la règle de la source", ctx))
+        else:
+            res["BLOQUANT"].append((brut, "date introuvable dans les sources", ctx))
     vus = set()
     # même chiffre lu dans le HTML puis dans le rendu : compté une fois (le rendu n'ajoute que ses chiffres en plus)
     from collections import Counter

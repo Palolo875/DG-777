@@ -1,3 +1,8 @@
+## POINT 31/12 01h55 — correctif 1 versé (D90), zéro run
+Fait : verite.py compare les dates comme faits, ne colle plus les cellules, lit l'unité sur la même ligne ; recette verite étendue (2 fixtures). Recettes vertes sauf finition et savoir, non conclues (coupées à 400 s).
+Restent : 4 statut préexistant (prochain en revue) ; à discuter 2, 3, 8, 9 ; le reste comme au POINT 01h15.
+Prochaine action : correctif 4 en revue.
+
 ## POINT 31/12 01h15 — ce qui reste (liste complète), zéro run
 1. Correctifs du run 1 à proposer en revue : 1 verite.py compare le fait, pas la forme ; 4 « préexistant » comparé à la même étape. À discuter : 2 heure affichée, 3 plafond de 3 tours, 8 sujet.py « 1 kg »/« 1er », 9 compte « servie ».
 2. À Junior : valider le corpus propre (18 < 20) ; choisir 2 références ; quota mensuel ; réécriture de l'historique git.
