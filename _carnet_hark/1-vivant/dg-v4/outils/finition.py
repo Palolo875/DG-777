@@ -15,8 +15,9 @@
       - amélioration : juge non éprouvé (juge-statut.json) → la version part en proposition (rendus/finition/
         propositions/), la précédente revient ; la note la décrit. Juge éprouvé → duel posé (duel.py poser), le lot
         attend « finition.py DOSSIER trancher » : l'amélioration reste sauf si les deux agents préfèrent l'avant.
-      - arrêt : une amélioration dont les captures 390 et 1440 ne dépassent pas le bruit mesuré (la version jugée
-        revient ; plus d'amélioration ensuite), ou 3 lots. Une réparation valable est gardée même invisible (meta, alt).
+      - arrêt : 3 lots ; ou garde contre l'amélioration vide : captures 390 et 1440 dans le bruit mesuré (rendu figé,
+        bruit ≈ 0, donc aucun pixel changé ; la version jugée revient, plus d'amélioration ensuite). La condition d'arrêt
+        de V1.8 (« un tour de plus ne changerait aucune relation visible ») n'est pas mesurée ici (D102). Une réparation valable est gardée même invisible (meta, alt).
   finition.py DOSSIER trancher       Lit le duel du lot en attente.
   finition.py DOSSIER revenir vN     Remet la version vN dans livrable/.
 Captures : heure figée (2026-01-01 12:00), animations et transitions coupées, mouvement réduit, polices chargées.
@@ -188,7 +189,7 @@ def lot(D, a):
         remettre(D, Vp); L.update(type="amelioration", issue="refusé (arrêt)")
         e["lots"].append(L); ecrire(D, e)
         print(f"FINITION lot {n} : réparation requalifiée ({' ; '.join(L['raisons'])}) et refusée, la finition est arrêtée ; v{e['courante']} remise."); return 1
-    if identique:  # rien ne dépasse le bruit : la finition s'arrête, la version jugée revient
+    if identique:  # garde contre l'amélioration vide (D102) : rien ne dépasse le bruit, la finition s'arrête, la version jugée revient
         remettre(D, Vp); e["arret"] = "captures identiques au bruit près"; L.update(type="amelioration", issue="arrêt")
         e["lots"].append(L); ecrire(D, e)
         print(f"FINITION : arrêt, captures identiques au bruit près ({', '.join(f'{w} px {ec[str(w)]:.4%}' for w in LARGEURS)}) ; v{e['courante']} remise."); return 3

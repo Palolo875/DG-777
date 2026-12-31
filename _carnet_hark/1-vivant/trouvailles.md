@@ -94,7 +94,7 @@ Où trouver :
 |---|---|---|---|
 | Table signal → geste → réinspection | V18:design/savoir/composition.md:48-70 | – | REPRIS (declencheurs.tsv + savoir.py, D88, 31/12) |
 | GATE-C C1-C6, passe par lots | V18:design/produit/finition.md:15-26 ; FI/atelier-finition.md | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : 2 lots, réparation gardée (débordement du tableau à 390), amélioration mise en proposition | REPRIS |
-| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : bruit mesuré 0,0 % à 390 et 1440 → l'arrêt ne se déclenche que sur un changement identique au pixel près | REPRIS, sans effet prouvé (D101, 31/12) : plancher de bruit à discuter, sujet à part |
+| Condition d'arrêt du polish | V18:gouvernance/cloture.md:53-57 | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : bruit mesuré 0,0 % à 390 et 1440 → l'arrêt ne se déclenche que sur un changement identique au pixel près | REPRIS en partie (D102, 31/12) : 3 lots bornés + défaut dominant donné par l'œil ; l'« arrêt au bruit » n'est qu'une garde contre l'amélioration vide (zéro pixel changé) ; pas de plancher (les pixels mesurent la surface, pas l'importance) ; « un tour de plus ne promet rien » attend l'épreuve du juge |
 | Passe bornée à 12 points | inventaire 9-10 (29/12) | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : 2 lots joués | REPRIS (finition.py, 3 lots bornés, D87, 31/12) |
 | Comparer la version finale à l'esquisse choisie, même échelle ; le retrait protège l'idée | CS/Pistes_25_novembre.md (Q1-1, R21-1) | run 21 ; recette seulement, pas vu au run 1 | REPRIS (fidelite.py, D83, 31/12) |
 | Note : Manques → PROUVÉ (version livrée) → NON VÉRIFIÉ → ÉCHEC/repli → hypothèses → coût | v1.5 règle 8 ; cloture.md:23 | run 1 Terrific (3-preuves/bancs/etape11-chemin-studio/run1) : note générée ; défaut « retire NON VÉRIFIÉ » corrigé (D89) | REPRIS (note.py génère la preuve, D87, 31/12) |
@@ -125,6 +125,7 @@ Où trouver :
 | RUN_CARD, statuts, validateurs, lecture d'office (~138 k), icones (60,7 Mo), recettes qui imposent un look | V18 | – | LAISSÉ (Design Theater, coût) |
 
 ## Limites connues
+- Les captures ne voient pas un débordement horizontal : au run 1, la réparation gardée (tableau à 390) a un écart de 0,0 % ; c'est le contrôle machine qui l'a vérifiée (D102).
 - sujet.py vérifie la forme, pas la fouille : un sujet.md banal passe (Junior 29/12 23h59).
 
 ## Risques à traiter (dépôt public)
