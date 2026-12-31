@@ -46,9 +46,9 @@ SRC=${1:?source entreprise}; W=${2:?dossier cible}; BRAS=${3:?B ou A}; shift 3
 [ "$#" -le 2 ] || { echo "2 références au plus (D81) : ARRÊT"; exit 1; }
 test -s "$SRC/donnees.md" || { echo "donnees.md absent : ARRÊT"; exit 1; }
 test -s "$SRC/brief.md" || { echo "brief.md absent (D96) : ARRÊT"; exit 1; }
-ls "$SRC"/matiere/* >/dev/null 2>&1 || { echo "matiere/ vide : ARRÊT"; exit 1; }
 rm -rf "$W"; mkdir -p "$W"/{matiere,references,esquisses,livrable,rendus,toute-ia}
-cp "$SRC/donnees.md" "$SRC/brief.md" "$W/"; cp "$SRC"/matiere/* "$W/matiere/"
+cp "$SRC/donnees.md" "$SRC/brief.md" "$W/"
+if [ -d "$SRC/matiere" ] && ls "$SRC"/matiere/* >/dev/null 2>&1; then cp "$SRC"/matiere/* "$W/matiere/"; fi
 printf '%s\n' "$PRESENCE" > "$W/presence.txt"
 printf '%s\n' "$JUGE" > "$W/juge.txt"
 [ -n "$STATUT" ] && cp "$STATUT" "$W/juge-statut.json"
@@ -62,7 +62,9 @@ import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte 
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY
   cp "$ICI/consigne-studio.md" "$C/1-vivant/couts.md" "$W/"; mkdir -p "$W/outils"
-  cp "$O"/{controle,porte,mesure,detecteur,verite,portee,sujet,fini,planche_ecrans,amplitude,contrat,etats,fidelite,finition,note,savoir,horloge}.py "$O/declencheurs.tsv" "$W/outils/"; cp -r "$O/../fiches" "$W/fiches"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
+  cp "$O"/{controle,porte,mesure,detecteur,verite,portee,sujet,fini,planche_ecrans,amplitude,contrat,etats,fidelite,finition,duel,oeil,note,savoir,horloge}.py "$O/declencheurs.tsv" "$W/outils/"
+  printf "pillow\nnumpy\nplaywright\n" > "$W/outils/requirements.txt"
+  cp -r "$O/../fiches" "$W/fiches"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
   test -d /tmp/v18z/scripts || { mkdir -p /tmp/v18z && unzip -qo "$C/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip" -d /tmp/v18z; }
   for f in /tmp/v18z/scripts/*.py; do case $(basename "$f") in test_*|validate_*) ;; *) cp "$f" "$W/outils/";; esac; done
 elif [ "$BRAS" != "A" ]; then echo "bras inconnu : ARRÊT"; exit 1; fi

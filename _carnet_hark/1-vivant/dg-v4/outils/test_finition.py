@@ -86,7 +86,7 @@ verif("réparation qui touche aussi hors de sa zone (bouton recoloré) : requali
       c == 1 and etat(E)["lots"][-1]["type"] == "amelioration" and 'class="vide"' in livre(E), o)
 
 # 4. Dossier C : point pour l'œil cité (requalifié → duel non éprouvé), puis D105/D115 (gagne deux fois / ordre / recalé)
-C = dossier("c"); page(C); f(C, "debut", "--mode", "simple")
+C = dossier("c"); (C / "brief.md").write_text("Brief Kola Studio D124.\n", encoding="utf-8"); (C / "brief.txt").unlink(missing_ok=True); page(C); f(C, "debut", "--mode", "simple")
 def repondre(D, prefere):
     w = etat(D)["attente"]; cle = json.loads(Path(w["duel"] + ".cle.json").read_text())
     for i, (n, m) in enumerate(sorted(cle["agents"].items())):
@@ -95,6 +95,8 @@ def repondre(D, prefere):
 page(C, vide=False); c, o = lot(C, "reparation", "oeil|regard|390|h1")
 verif("D105 : réparation qui cite l'œil → requalifiée en amélioration, duel posé même sans juge éprouvé",
       c == 0 and etat(C)["lots"][-1]["type"] == "amelioration" and etat(C)["attente"], o)
+verif("D124 : finition.py lit brief.md et le transmet au duel",
+      "Brief Kola Studio D124." in (Path(etat(C)["attente"]["duel"]) / "agent-1" / "consigne.md").read_text(encoding="utf-8"))
 repondre(C, ["nouvelle", "nouvelle"]); c, o = f(C, "trancher")
 verif("D105 : juge non éprouvé, gagne dans les deux ordres → gardée (étiquette NON VÉRIFIÉ)",
       c == 0 and etat(C)["courante"] == 1 and any("NON VÉRIFIÉ" in r for r in etat(C)["lots"][-1]["raisons"]), o)

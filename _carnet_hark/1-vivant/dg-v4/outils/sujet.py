@@ -22,6 +22,7 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 GABARIT = re.compile(r"…|\[fait\]|\[dispositif\]")
+EXT_IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg"}
 
 
 def norm(s):
@@ -162,7 +163,7 @@ def meme_piece(fichier, base_url, tous=()):
 def controle_matiere(D, S, page, note=None):
     bloq, alert = [], []
     md = D / "matiere"
-    fichiers = sorted(norm(p.name) for p in md.iterdir() if p.is_file()) if md.is_dir() else []
+    fichiers = sorted(norm(p.name) for p in md.iterdir() if p.is_file() and p.suffix.lower() in EXT_IMAGES) if md.is_dir() else []
     lignes = remplies(S.get("matière", []))
     if fichiers and not lignes:
         bloq.append("matière : section vide alors que matiere/ contient des fichiers")

@@ -247,7 +247,7 @@ def arbre(P):
     P = Path(P)
     if not P.is_dir(): return None
     for f in sorted(P.rglob("*")):
-        if f.is_file():
+        if f.is_file() and not f.name.startswith(".porte-"):
             h.update(str(f.relative_to(P)).encode()); h.update(f.read_bytes())
     return h.hexdigest()[:16]
 
@@ -346,7 +346,7 @@ def trancher_reparation(D, a):
         raisons.append("zone de réparation inconnue : indiquer --zone")
 
     def autres(P):
-        return {str(f.relative_to(P)): sha(f) for f in P.rglob("*") if f.is_file() and str(f.relative_to(P)) != "index.html"} if P.is_dir() else {}
+        return {str(f.relative_to(P)): sha(f) for f in P.rglob("*") if f.is_file() and str(f.relative_to(P)) != "index.html" and not f.name.startswith(".porte-")} if P.is_dir() else {}
     if autres(anc) != autres(D / "livrable"):
         raisons.append("autre fichier du livrable modifié hors de la page")
 

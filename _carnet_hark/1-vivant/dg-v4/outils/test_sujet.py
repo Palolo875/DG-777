@@ -41,4 +41,20 @@ cas = [("Sachet de 1 kg à 10 000 FCFA", []), ("Lauréate de la 1re édition", [
        ("Sachet de 2 kg", ["2"]), ("Lauréate de la 3e édition", ["3"]), ("Sachet de 500 g", ["500"])]
 bon = all(sujet.absents_du_brief(f, B) == m for f, m in cas)
 ok &= bon; print(("OK   " if bon else "ÉCHEC"), "D92 : 1 kg = 1 000 g et 1re = première passent ; 2 kg, 3e, 500 g inventés bloquent")
+# D124 : matiere/ sans image (vide ou fichier texte pas-de-photo.txt) ne bloque pas sur « aucune photo fournie affichée »
+import tempfile, shutil
+with tempfile.TemporaryDirectory() as td:
+    for cas_nom, avec_txt in (("matiere/ vide", False), ("matiere/ avec pas-de-photo.txt", True)):
+        D = Path(td) / ("txt" if avec_txt else "vide")
+        shutil.copytree(H / "fixtures" / "sujet" / "ok-studio", D)
+        (D / "matiere").mkdir(exist_ok=True)
+        if avec_txt:
+            (D / "matiere" / "pas-de-photo.txt").write_text("Pas de photo fournie.\n", encoding="utf-8")
+        pg = D / "page.html"
+        pg.write_text("<!doctype html><html><body><h1>Kola &amp; Fils</h1><p>Torréfaction à Bafoussam.</p></body></html>", encoding="utf-8")
+        p = subprocess.run([sys.executable, str(H / "sujet.py"), str(D), "--mode", "studio",
+                            "--brief", str(H / "fixtures" / "sujet" / "brief-kola.md"), "--page", str(pg)],
+                           capture_output=True, text=True)
+        bon = p.returncode == 0 and "aucune photo fournie" not in p.stdout and "pas-de-photo.txt" not in p.stdout
+        ok &= bon; print(("OK   " if bon else "ÉCHEC"), "D124 :", cas_nom, "code", p.returncode)
 print("Recette sujet.py RÉUSSIE" if ok else "Recette sujet.py ÉCHOUÉE"); sys.exit(0 if ok else 1)

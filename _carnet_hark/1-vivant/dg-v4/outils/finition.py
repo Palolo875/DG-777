@@ -39,7 +39,7 @@ FIGE = "*,*::before,*::after{animation:none!important;transition:none!important;
 def empreinte(dossier):
     h = hashlib.sha256()
     for f in sorted(Path(dossier).rglob("*")):
-        if f.is_file():
+        if f.is_file() and not f.name.startswith(".porte-"):
             h.update(str(f.relative_to(dossier)).encode()); h.update(f.read_bytes())
     return h.hexdigest()[:16]
 
@@ -251,7 +251,8 @@ def lot(D, a):
         e["lots"].append(L); ecrire(D, e)
         print(f"FINITION lot {n} : amélioration mise en proposition ({motif}), v{e['courante']} remise." +
               (" Réparation requalifiée : " + " ; ".join(L["raisons"][1:]) if a.type == "reparation" else "")); return 1
-    brief = (D / "brief.txt").read_text(encoding="utf-8").strip() if (D / "brief.txt").exists() else "la demande de la personne"
+    bf = D / "brief.md" if (D / "brief.md").exists() else D / "brief.txt"
+    brief = bf.read_text(encoding="utf-8").strip().splitlines()[0] if bf.exists() and bf.read_text(encoding="utf-8").strip() else "la demande de la personne"
     Dd = F / f"duel-{n}"
     r = subprocess.run([PY, str(O / "duel.py"), "poser", str(Vp / "livrable" / "index.html"), str(P / "livrable" / "index.html"),
                         "--brief", brief, "--sortie", str(Dd)], capture_output=True, text=True, timeout=900)

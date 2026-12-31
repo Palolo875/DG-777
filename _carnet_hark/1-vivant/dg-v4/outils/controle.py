@@ -33,7 +33,7 @@ def empreinte(dossier):
     """Empreinte du livrable (D87) : note.py refuse un tribunal d'une autre version que celle livrée."""
     h = hashlib.sha256()
     for f in sorted(Path(dossier).rglob("*")):
-        if f.is_file():
+        if f.is_file() and not f.name.startswith(".porte-"):
             h.update(str(f.relative_to(dossier)).encode()); h.update(f.read_bytes())
     return h.hexdigest()[:16]
 

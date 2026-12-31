@@ -1,6 +1,6 @@
 # Constitution de DG, v1.13
 
-v1.13 (D105-D115, D123, 31/12) : règle unique du juge (« choisir n’est pas certifier »), règle 6, montée Simple → Studio, trois lignes rendues. v1.12 (D87, 30/12) : règles 7 et 8 suivent la pièce 9 (lots, note générée). v1.11 (D86, 30/12) : Studio 4 et 6 suivent la pièce 8 (œil neuf, duel croisé). v1.4 de Junior (28/12 23h48, D71) + arbitrages D72 + pièces 1-4 revues avec Junior (29/12 23h44 → 30/12 00h21 ; D76-D80) · à prouver au banc
+v1.13 (D105-D115, D123-D124, 31/12) : règle unique du juge (« choisir n’est pas certifier »), règle 6, montée Simple → Studio, trois lignes rendues. v1.12 (D87, 30/12) : règles 7 et 8 suivent la pièce 9 (lots, note générée). v1.11 (D86, 30/12) : Studio 4 et 6 suivent la pièce 8 (œil neuf, duel croisé). v1.4 de Junior (28/12 23h48, D71) + arbitrages D72 + pièces 1-4 revues avec Junior (29/12 23h44 → 30/12 00h21 ; D76-D80) · à prouver au banc
 
 ## Le texte lu par l’agent
 

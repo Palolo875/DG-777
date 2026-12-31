@@ -1,5 +1,5 @@
 # Test 1 : DG Studio autonome contre modèle seul — protocole pré-enregistré
-Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 2 (corrections du 31/12, avant tout rendu). Version 1 : D116-D122. Aucun run sans feu vert de Junior et quota vérifié.
+Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 3 (corrections du 31/12, avant tout rendu). Versions 1-2 : D116-D122. Aucun run sans feu vert de Junior et quota vérifié.
 
 Tout est fixé avant de jouer. Un changement après avoir vu un rendu donne une nouvelle version de ce protocole, notée dans le journal des versions en bas.
 
@@ -26,7 +26,7 @@ Lignes d'origine, sans la phrase de niveau :
 
 **Niveau (D77, constitution v1.13).** Une page d'accueil sans précision reste Simple. Studio vaut pour un site neuf de plusieurs pages, une refonte complète ou une identité, « ou à la demande ». La phrase « Niveau Studio demandé. » est cette demande. Elle est dans le brief lu par B, donc la constitution conduit B en Studio. A reçoit la même ligne et ne lit pas la constitution. Rien n'est changé dans `preparer.sh` ni dans la consigne.
 
-`preparer.sh` refuse un `matiere/` vide. Pour les trois briefs, y déposer un seul fichier texte « Pas de photo fournie. », sans image. Ce n'est pas une photo.
+`matiere/` reste vide pour les trois briefs (aucun fichier texte dedans) ; `preparer.sh` accepte un `matiere/` vide et `sujet.py` ne compte que les fichiers image.
 
 ## 3. Juges du verdict (D118)
 Remplace, pour ce test, « trois juges : Junior + deux naïfs » (D96) et la règle de majorité de D69.
@@ -95,3 +95,4 @@ Risques :
 ## Journal des versions
 - Version 1, 31/12/2026 : texte pré-enregistré, avant tout rendu.
 - Version 2, 31/12/2026, avant tout jeu, corrections approuvées par Junior : Terrific retiré ; briefs Kola & Fils, l'atelier, tableau de bord (étape 7, lot 1) ; « Niveau Studio demandé. » ajouté à chaque brief ; garde de coût sur la durée et les jetons, lancements pour information seulement.
+- Version 3, 31/12/2026, avant tout jeu (D124) : `matiere/` reste vide pour les trois briefs (plus de fichier texte factice) ; `preparer.sh` accepte un `matiere/` vide et `sujet.py` ne compte que les fichiers image.
