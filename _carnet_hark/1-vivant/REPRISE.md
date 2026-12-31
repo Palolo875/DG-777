@@ -1,3 +1,7 @@
+## POINT 31/12 — constitution v1.13 (D105-D111), branche revue/v1-13, zéro run
+Fait : règle unique du juge « choisir n'est pas certifier » (D105) ; règle 6 (D106) ; montée Simple → Studio (D107) ; règle 2 en hypothèse (D108) ; plafonds de taille remplacés (D109) ; trois lignes rendues (D110) ; budget de coût et arrêt (D111). Consigne Studio et PROTOCOLE alignés ; annexe-constitution-v1.13.md. preparer.sh sert v1.13.
+Prochaine action : câbler le mode sans personne (harnais : oeil.py, duel.py, remarques sans personne) et aligner duel.py, finition.py, note.py sur D105. Rien sans accord. Pas encore fusionné dans carnet-hark.
+
 ## POINT 31/12 12h45 — D104 (Méthode 2-4) : revue de trouvailles terminée, zéro run
 Prochaine action (feu vert et quota requis) : test agent neuf de la consigne studio (2 tests au plus), puis épreuve du juge (~94 appels), puis run 2. Rien sans accord.
 

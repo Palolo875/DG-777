@@ -5,9 +5,9 @@ Pour reprendre, dans cet ordre :
 3. le premier POINT de 1-vivant/REPRISE.md (le plus récent en haut) ;
 4. **1-vivant/trouvailles.md** : tout ce qui sert DG, pièce par pièce (où, preuve, statut) (D73) ;
 0. Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh (dépendances des outils).
-5. 1-vivant/decisions.md (registre D1-D104 ; jurisprudence.md (cas, généré par jurisprudence.py) ; travaux-hark/ (copies des analyses de Hark : inventaires pièces 5-10, lecture V1.8, arbitrages, audit du 28/12, discussion de trouvailles du 31/12)) au besoin.
+5. 1-vivant/decisions.md (registre D1-D111 ; jurisprudence.md (cas, généré par jurisprudence.py) ; travaux-hark/ (copies des analyses de Hark : inventaires pièces 5-10, lecture V1.8, arbitrages, audit du 28/12, discussion de trouvailles du 31/12)) au besoin.
 
-Base actuelle : **constitution v1.12** (D87 ; annexe des preuves ; couts.md fourni à l'agent) et **architecture v3.2** (D71), dans 1-vivant/propositions/.
+Base actuelle : **constitution v1.13** (D105-D111, branche revue/v1-13 ; annexe-constitution-v1.13.md ; annexe des preuves v1.6 ; couts.md fourni à l'agent) et **architecture v3.2** (D71), dans 1-vivant/propositions/. Prochaine étape : câbler le mode sans personne (harnais : oeil.py, duel.py).
 
 **Reprendre vite (31/12)** : premier POINT de 1-vivant/REPRISE.md ; fiche 1-vivant/travaux-hark/fiche-reprise-sandbox-2026-12-30.md (bas de page) ; revue de trouvailles close (D95-D104, travaux-hark/discussion-trouvailles-2026-12-31.md) ; audit du dépôt : 1-vivant/travaux-hark/audit-2026-12-28/AUDIT.md ; correctifs du run 1 : D89-D94.
 Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elles restent hors dépôt, dans l'espace de travail Hark (/workspace/work/e11/).
@@ -15,8 +15,8 @@ Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elle
 ## 1-vivant/ : ce qu'on lit pour avancer
 - plan-v3-2.md, trouvailles.md, couts.md (coûts mesurés, fournis à l'agent), REPRISE.md, decisions.md, carnet.md (journal de fond).
 - propositions/ :
-  - actuelles : constitution-v1.12.md + annexe-constitution-v1.6.md (D76-D77), arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
-  - historique : constitution v0 à v1.9, architecture v3 et v3.1 (texte, .png, .py), architecture du 27/12 et idéale du 27/12 au soir (D66), dg-cible-schema, retri-sources-archives.
+  - actuelles : constitution-v1.13.md + annexe-constitution-v1.13.md (D105-D111) + annexe-constitution-v1.6.md (D76-D77), arbitrages-conflits-2026-12-29.md (D72), architecture-v3-2-2026-12-28.md (D71) ;
+  - historique : constitution v0 à v1.12, architecture v3 et v3.1 (texte, .png, .py), architecture du 27/12 et idéale du 27/12 au soir (D66), dg-cible-schema, retri-sources-archives.
 - dg-v4/ : SKILL.md (cœur v4, modes DIRECTION/STANDARD/LITE = Studio/Simple/Retouche), 12 fiches, index.txt, reserve-v18.md, convergence.md, outils/ (sujet + gabarits/, porte, detecteur, verite, portee, oeil, controle, mesure, compteur, medianes, refs, fiches.py) avec fixtures/ et recettes RECETTE-*.md.
 - asserts.md, critere-reussite.md, grille-5-axes.md, corrections-junior.md ; ideal.md, couches-v0.md, dg-cible-v0.md (étapes antérieures de l'architecture).
 

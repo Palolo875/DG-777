@@ -6,8 +6,8 @@
 - Chaque pièce : une proposition courte, l'accord de Junior, le versement (REPRISE, decisions, trouvailles mis à jour), puis la pièce suivante.
 - Rien hors du plan sans une ligne ajoutée ici et l'accord de Junior.
 - Aucun run d'agent coûteux avant l'étape 11, et seulement avec un feu vert et le quota vérifié.
-- Un outil n'entre qu'avec sa recette (fixtures, 0 faux bloquant) ; un texte lu ne grossit que si une ligne en sort.
-- Budget du texte lu : constitution ≤ 3,2 Ko, consigne Studio ≤ 1,8 Ko.
+- Un outil n'entre qu'avec sa recette (fixtures, 0 faux bloquant) ; un texte lu suit la justification ligne à ligne (D109).
+- Texte lu, constitution et consigne Studio (D109, remplace les plafonds de 3,2 Ko et 1,8 Ko) : justification ligne à ligne. Une ligne reste si elle corrige un échec observé ou sert la promesse ; elle sort seulement si elle est redondante ou inutile dans un test avec/sans. La taille n'est qu'une alerte vers ~5 000 jetons, qui déclenche une relecture.
 
 ## 0 · Ménage (avant la pièce 1)
 - État : `terrific/donnees.md` public avec des données réelles ; preparer.sh de l'étape 11 cassé ; 00-LIRE-ICI périmé ; « contre-version » encore dans SKILL.md, cœur, fiches, porte.py, detecteur.py.
