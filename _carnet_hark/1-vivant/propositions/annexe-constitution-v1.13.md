@@ -1,4 +1,4 @@
-# Annexe : raison de chaque changement (constitution v1.13, 31/12/2026, D105-D111)
+# Annexe : raison de chaque changement (constitution v1.13, 31/12/2026, D105-D112)
 Suite de annexe-constitution-v1.6.md, qui reste la table des lignes de v1.6. Ici : seulement ce que v1.13 change. Tout reste à prouver au banc.
 
 | Changement | Raison | Preuve | Décision |
@@ -13,6 +13,7 @@ Suite de annexe-constitution-v1.6.md, qui reste la table des lignes de v1.6. Ici
 | Ligne rendue : « Cocher ces règles ne suffit pas : regarde la page et demande-toi si elle sert la personne. » (coupée en v1.6) | Coupée pour tenir le budget, pas parce qu'inutile : elle demande de juger la page, pas la liste | Non prouvé | D110 |
 | Ligne rendue en Simple : « décide quoi montrer et d'où ça vient » (coupée en v1.7, jugée couverte par les provenances) | Les provenances disent d'où vient un fait, pas quoi montrer ; la ligne porte le choix du contenu | Non prouvé | D110 |
 | Ligne rendue en règle 1 : « Un fait supposé peut guider le design, jamais s'afficher comme vrai. » (disparue en v1.6 avec les provenances) | Les provenances disent ce qui s'affiche ; cette phrase dit qu'un fait supposé sert quand même au design | Non prouvé | D110 |
+| Simple demandé explicitement par la personne : si aucune phrase d'idée n'est distinctive, la montée en Studio lui est proposée avec son coût, elle décide. Sans personne : rester en Simple, dit dans la note | « Celui que la personne demande prime » (D77) : une montée automatique contredirait sa demande. Sans personne, personne ne peut accepter le coût de Studio | Non prouvé | D112 |
 
 ## Budget de coût (hors texte lu, D111)
 - Simple ≤ 2× le coût du modèle seul ; Studio ≤ 3× ; plus seulement à la demande ; coût annoncé d'avance.
