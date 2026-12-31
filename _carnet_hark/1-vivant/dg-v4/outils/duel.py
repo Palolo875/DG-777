@@ -14,15 +14,18 @@
   duel.py choix DOSSIER --brief "…"         Pose B contre A, C contre A, B contre C (esquisses/A,B,C.html), question choix.
   duel.py trancher-choix DOSSIER [--statut juge-statut.json]   Écrit esquisses/choix-juge.json et choisi (A, B ou C).
 
-Règles (D86) :
-- Juge éprouvé (juge-statut.json : « eprouve ») : la nouvelle gagne seulement si les deux agents la préfèrent.
-  Un avis qui change avec l'ordre, une égalité : l'ancienne reste.
-- Avant l'épreuve, ou juge recalé : un changement de goût laisse l'ancienne. Une réparation est gardée si
-  a) le tour cite un défaut de l'œil (où, ce qu'on voyait), b) portee.py ne voit rien hors de la zone (ni BLOQUANT
-  ni ALERTE), c) le tribunal ne trouve aucun bloquant introduit ; la note dit « réparation gardée, goût NON VÉRIFIÉ ».
-  Juge éprouvé : même règle, sauf si les deux agents préfèrent l'ancienne.
-- Choix (D82) : B ou C remplace A s'il paraît au moins aussi fini ET plus distinctif pour les deux agents ;
-  B et C tous deux : leur duel, à égalité le plus fini, sinon A. Juge recalé : A reste, la personne choisit.
+Règles (D86, D105, D114, D115 — « choisir n'est pas certifier ») :
+- Changement de goût (juge éprouvé ou non éprouvé) : la nouvelle gagne seulement si les deux agents la préfèrent.
+  Un avis qui change avec l'ordre, une égalité ou une réponse manquante : l'ancienne reste.
+  Seule l'étiquette dépend du statut : éprouvé → « goût vérifié par le juge » ; non éprouvé →
+  « goût choisi par un juge non éprouvé, NON VÉRIFIÉ ».
+- Juge recalé (juge-statut.json = « recale ») ou palier « sans-juge » : ne choisit jamais ; l'ancienne reste au
+  changement de goût et A reste au choix (« design non jugé »).
+- Réparation : gardée si a) le tour cite un défaut de l'œil (où, ce qu'on voyait), b) portee.py ne voit rien hors de
+  la zone (ni BLOQUANT ni ALERTE), c) le tribunal ne trouve aucun bloquant introduit ; note « réparation gardée, goût
+  NON VÉRIFIÉ ». Juge éprouvé : même règle, sauf si les deux agents préfèrent l'ancienne.
+- Choix (D82, D105) : B ou C remplace A s'il paraît au moins aussi fini ET plus distinctif pour les deux agents ;
+  B et C tous deux : leur duel, à égalité le plus fini, sinon A. Étiquette selon le statut.
 """
 import argparse, json, random, re, shutil, string, sys, unicodedata
 from pathlib import Path
@@ -104,6 +107,13 @@ def statut_juge(f):
         return "non eprouve"
 
 
+def etiquette_gout(st, palier=None):
+    base = "goût vérifié par le juge" if st == "eprouve" else "goût choisi par un juge non éprouvé, NON VÉRIFIÉ"
+    if palier == "meme-modele":
+        base += " (palier plus bas : même modèle en contexte neuf)"
+    return base
+
+
 def _plat(s):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", (s or "").lower()).encode("ascii", "ignore").decode()).strip()
 
@@ -141,24 +151,26 @@ def trancher(a):
     except Exception as e:
         print(f"DUEL : PANNE ({e}) : l'ancienne reste"); return 2
     st = statut_juge(a.statut)
+    palier = getattr(a, "palier", None)
     avis = [r["meilleure"] if r else None for r in rep]
     juge_nouvelle = avis == ["nouvelle", "nouvelle"]
     juge_ancienne = avis == ["ancienne", "ancienne"]
-    dec = {"nature": a.nature, "statut_juge": st, "avis_par_ordre": avis, "gardee": "ancienne", "note": ""}
+    dec = {"nature": a.nature, "statut_juge": st, "palier": palier or "", "avis_par_ordre": avis, "gardee": "ancienne", "note": ""}
     if a.nature == "reparation":
         ok, raisons = reparation(a.oeil, a.cite, a.portee, a.tribunal)
         dec["conditions"] = {k: v for k, v in raisons}
-        if ok and not (st == "eprouve" and juge_ancienne):
+        if ok and not (st == "eprouve" and palier != "sans-juge" and juge_ancienne):
             dec["gardee"], dec["note"] = "nouvelle", "réparation gardée, goût NON VÉRIFIÉ"
         else:
             dec["note"] = "réparation non prouvée : l'ancienne reste" if not ok else "les deux agents préfèrent l'ancienne : elle reste"
-    elif st == "eprouve":
-        if juge_nouvelle:
-            dec["gardee"], dec["note"] = "nouvelle", "gagne dans les deux ordres (juge éprouvé) ; goût NON VÉRIFIÉ"
-        else:
-            dec["note"] = "ne gagne pas deux fois : l'ancienne reste"
+    elif st == "recale" or palier == "sans-juge":
+        dec["palier_effectif"] = "sans-juge"
+        motif = "juge recalé → palier sans juge" if st == "recale" else "palier sans juge"
+        dec["note"] = f"{motif} : l'ancienne reste ; design non jugé"
+    elif juge_nouvelle:
+        dec["gardee"], dec["note"] = "nouvelle", f"gagne dans les deux ordres ; {etiquette_gout(st, palier)}"
     else:
-        dec["note"] = f"changement de goût, juge {st.replace('eprouve', 'éprouvé')} : l'ancienne reste ; avis du juge consigné seulement"
+        dec["note"] = "ne gagne pas dans les deux ordres : l'ancienne reste"
     if None in avis:
         dec["note"] += " ; une réponse manque : NON VÉRIFIÉ"
     (D / "decision.json").write_text(json.dumps(dec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -187,15 +199,21 @@ def choix(a):
 def trancher_choix(a):
     S = Path(a.dossier) / "duels-choix"; E = Path(a.dossier) / "esquisses"
     st = statut_juge(a.statut)
-    res = {"statut_juge": st}
-    try:
-        rb, rc, rbc = (lire(S / n)[1] for n in ("B-contre-A", "C-contre-A", "C-contre-B"))
-    except Exception as e:
-        res |= {"choisi": "A", "note": f"PANNE ({e}) : A reste"}; rb = rc = rbc = None
+    palier = getattr(a, "palier", None)
+    if not palier and (Path(a.dossier) / "juge.txt").is_file():
+        palier = (Path(a.dossier) / "juge.txt").read_text(encoding="utf-8").strip()
+    res = {"statut_juge": st, "palier": palier or ""}
+    if st == "recale" or palier == "sans-juge":
+        motif = "juge recalé → palier sans juge" if st == "recale" else "palier sans juge"
+        res |= {"palier_effectif": "sans-juge", "choisi": "A", "note": f"{motif} : A reste ; design non jugé"}
+        rb = None
+    else:
+        try:
+            rb, rc, rbc = (lire(S / n)[1] for n in ("B-contre-A", "C-contre-A", "C-contre-B"))
+        except Exception as e:
+            res |= {"choisi": "A", "note": f"PANNE ({e}) : A reste ; NON VÉRIFIÉ"}; rb = rc = rbc = None
     if rb is not None:
-        if st == "recale":
-            res |= {"choisi": "A", "note": "juge recalé : A reste, la personne choisit"}
-        else:
+        if True:
             b, c = remplace(rb), remplace(rc)
             if b and c:
                 inv = [None if r is None else {"fini": {"nouvelle": "ancienne", "ancienne": "nouvelle"}.get(r["fini"], r["fini"]),
@@ -211,7 +229,9 @@ def trancher_choix(a):
             else:
                 res["choisi"] = "B" if b else "C" if c else "A"
                 res["note"] = "remplace A dans les deux ordres" if (b or c) else "aucun ne bat A dans les deux ordres : A reste"
-            res["note"] += " ; goût NON VÉRIFIÉ (juge agent" + (", non éprouvé)" if st != "eprouve" else ")")
+            res["note"] += f" ; {etiquette_gout(st, palier)}"
+            if any(x is None for r in (rb, rc, rbc) for x in r):
+                res["note"] += " ; une réponse manque : NON VÉRIFIÉ"
     (E / "choix-juge.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.copy(E / f"{res['choisi']}.html", E / "choisi.html")
     print(f"CHOIX : {res['choisi']} · {res['note']}")
@@ -224,10 +244,10 @@ def main():
     p = s.add_parser("poser"); p.add_argument("ancienne"); p.add_argument("nouvelle"); p.add_argument("--brief", required=True)
     p.add_argument("--sortie", required=True); p.add_argument("--question", choices=["duel", "choix"], default="duel")
     t = s.add_parser("trancher"); t.add_argument("dossier"); t.add_argument("--nature", choices=["gout", "reparation"], default="gout")
-    for o in ("--statut", "--oeil", "--cite", "--portee", "--tribunal"):
+    for o in ("--statut", "--palier", "--oeil", "--cite", "--portee", "--tribunal"):
         t.add_argument(o)
     c = s.add_parser("choix"); c.add_argument("dossier"); c.add_argument("--brief", required=True)
-    tc = s.add_parser("trancher-choix"); tc.add_argument("dossier"); tc.add_argument("--statut")
+    tc = s.add_parser("trancher-choix"); tc.add_argument("dossier"); tc.add_argument("--statut"); tc.add_argument("--palier")
     a = ap.parse_args()
     if a.cmd == "poser":
         return poser(a.ancienne, a.nouvelle, a.brief, a.sortie, a.question)
