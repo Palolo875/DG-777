@@ -51,15 +51,50 @@ def plat(s):
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
 
+UNITES = {"kg": ("g", 1000), "g": ("g", 1), "mg": ("g", 0.001), "l": ("ml", 1000), "cl": ("ml", 10), "ml": ("ml", 1),
+          "km": ("m", 1000), "m": ("m", 1), "cm": ("m", 0.01)}
+ORDINAUX = {1: ("premier", "premiere", "1er", "1re"), 2: ("deuxieme", "second", "seconde", "2e", "2nd"), 3: ("troisieme", "3e"),
+            4: ("quatrieme", "4e"), 5: ("cinquieme", "5e"), 6: ("sixieme", "6e"), 7: ("septieme", "7e"), 8: ("huitieme", "8e"),
+            9: ("neuvieme", "9e"), 10: ("dixieme", "10e")}
+RE_QTE = re.compile(r"(\d+(?:,\d+)?)\s*(kg|mg|g|cl|ml|l|km|cm|m)\b", re.I)
+
+
+def quantites(texte):
+    out = set()
+    for q, u in RE_QTE.findall(texte):
+        base, f = UNITES[u.lower()]
+        out.add((base, round(float(q.replace(",", ".")) * f, 6)))
+    return out
+
+
+def equivalent(k, suite, b, bp):
+    """D92 : même fait sous une autre forme — même quantité dans une autre unité, ou ordinal écrit en lettres.
+    k : le nombre du fait sans séparateurs ; suite : ce qui le suit ; b : brief sans séparateurs ; bp : brief sans accents."""
+    mu = re.match(r"\s*(kg|mg|g|cl|ml|l|km|cm|m)\b", suite, re.I)
+    if mu and k.isdigit():
+        base, f = UNITES[mu.group(1).lower()]
+        if (base, round(int(k) * f, 6)) in quantites(b):
+            return True
+    mo = re.match(r"(er|re|e|ème|eme|nd|nde)\b", suite, re.I)
+    if mo and k.isdigit() and int(k) in ORDINAUX:
+        return any(re.search(r"\b" + re.escape(w) + r"s?\b", bp) for w in ORDINAUX[int(k)])
+    return False
+
+
 def absents_du_brief(fait, brief):
     """Nombres et noms propres du fait introuvables dans le brief (forme seule, pas le sens)."""
     b = re.sub(r"(?<=\d)[\s\u00a0\u202f.](?=\d)", "", brief)
     bp = plat(b)
     manque = []
-    for n in re.findall(r"\d[\d\s\u00a0\u202f.]*\d|\d", fait):
+    for m in re.finditer(r"\d[\d\s\u00a0\u202f.]*\d|\d", fait):
+        n = m.group()
         k = re.sub(r"[\s\u00a0\u202f.]", "", n)
-        if not re.search(r"(?<!\d)" + re.escape(k) + r"(?!\d)", b):
-            manque.append(n.strip())
+        suite = fait[m.end():m.end() + 12]
+        if re.search(r"(?<!\d)" + re.escape(k) + r"(?!\d)", b):
+            continue
+        if equivalent(k, suite, b, bp):  # D92 : « 1 kg » = « 1 000 g », « 1er » = « première »
+            continue
+        manque.append(n.strip())
     mots = re.findall(r"[A-ZÀ-Ý][\w'’&-]{2,}", fait.strip())
     premier = re.match(r"\s*([\w'’&-]+)", fait)
     for m in mots:

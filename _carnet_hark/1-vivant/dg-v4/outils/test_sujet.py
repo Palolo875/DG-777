@@ -34,4 +34,11 @@ for d,code,motif in (("matiere-vide",1,"section vide alors que matiere/"),("mati
 c,o = run("ok-retouche","retouche","--brief",str(H/"fixtures"/"sujet"/"brief-date-fausse.md"))
 bon = c==0 and "dimanche 3 janvier 2027" not in o and "vendredi 9 janvier 2027" in o
 ok &= bon; print(("OK   " if bon else "ÉCHEC"), "date : 3 janv. 2027 vrai dimanche ignoré, 9 janv. 2027 faux vendredi en alerte")
+# D92 : même fait sous une autre forme (run 1 : « 1 kg » contre « 1 000 g », « 1er » contre « première édition »)
+sys.path.insert(0, str(H)); import sujet
+B = "Sachet de 1 000 g à 10 000 FCFA. Lauréate de la première édition. Deuxième au national."
+cas = [("Sachet de 1 kg à 10 000 FCFA", []), ("Lauréate de la 1re édition", []), ("2e au national", []),
+       ("Sachet de 2 kg", ["2"]), ("Lauréate de la 3e édition", ["3"]), ("Sachet de 500 g", ["500"])]
+bon = all(sujet.absents_du_brief(f, B) == m for f, m in cas)
+ok &= bon; print(("OK   " if bon else "ÉCHEC"), "D92 : 1 kg = 1 000 g et 1re = première passent ; 2 kg, 3e, 500 g inventés bloquent")
 print("Recette sujet.py RÉUSSIE" if ok else "Recette sujet.py ÉCHOUÉE"); sys.exit(0 if ok else 1)

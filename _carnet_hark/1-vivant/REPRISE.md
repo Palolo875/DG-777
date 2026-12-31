@@ -1,3 +1,8 @@
+## POINT 31/12 02h20 — correctif 8 versé (D92), zéro run
+Fait : sujet.py accepte unité convertie et ordinal en lettres ; recettes sujet, contrôle, réparations réussies.
+Restent à discuter : 2 heure affichée, 3 plafond de 3 tours, 9 compte « servie » ; le reste comme au POINT 01h15.
+Prochaine action : correctif 2 (heure affichée) en revue.
+
 ## POINT 31/12 02h10 — correctif 4 versé (D91), zéro run
 Fait : controle.py compare le statut à la même étape, --base au 1er tour, sinon « sans référence » ; finition.py et duel.py suivent. Recettes contrôle, duel, réparations, finition réussies.
 Restent à discuter : 2 heure affichée, 3 plafond de 3 tours, 8 sujet.py « 1 kg »/« 1er », 9 compte « servie » ; le reste comme au POINT 01h15.
