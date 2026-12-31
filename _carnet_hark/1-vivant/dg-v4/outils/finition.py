@@ -203,7 +203,7 @@ def lot(D, a):
     (P / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
     if statut == "recale" or palier == "sans-juge":
         motif = "juge recalé → palier sans juge (design non jugé)" if statut == "recale" else "palier sans juge (design non jugé)"
-        remettre(D, Vp); L["issue"] = "proposition"; L["raisons"].append(motif)
+        remettre(D, Vp); L["issue"] = "proposition"; L["raisons"].append(motif); L["resultat"] = "sans-juge"
         e["lots"].append(L); ecrire(D, e)
         print(f"FINITION lot {n} : amélioration mise en proposition ({motif}), v{e['courante']} remise." +
               (" Réparation requalifiée : " + " ; ".join(L["raisons"][1:]) if a.type == "reparation" else "")); return 1
@@ -246,6 +246,13 @@ def trancher(D, a):
         remettre(D, F / f"v{e['courante']}"); L["issue"] = "proposition"
         L["raisons"].append("ne gagne pas dans les deux ordres : l'avant reste" + (" (réponse manquante : NON VÉRIFIÉ)" if any(r is None for r in rep) else ""))
         code = 1
+    L["statut_juge"] = statut
+    if statut == "recale" or palier == "sans-juge": L["resultat"] = "sans-juge"
+    else:
+        L["avis_par_ordre"] = [r.get("meilleure") if r else None for r in rep]
+        L["resultat"] = duel.resultat_duel(L["avis_par_ordre"])
+        if L["resultat"] in ("manquant", "ordre"):
+            L["raisons"].append(duel.etiquette_resultat(L["resultat"], statut, palier))
     e["attente"] = None; ecrire(D, e)
     print(f"FINITION lot {L['n']} : {L['issue']}."); return code
 

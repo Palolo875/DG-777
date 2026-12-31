@@ -37,6 +37,74 @@ def sections(txt):
     return s
 
 
+MANQUE = "réponse du juge manquante, goût NON VÉRIFIÉ"
+
+def decisions_juge(D, cj, fin, pres, juge, palier):
+    """Libellé de chaque décision, tiré des verdicts enregistrés (jamais du seul statut du juge)."""
+    bas = " (palier plus bas : même modèle en contexte neuf)" if palier == "meme-modele" else ""
+    def label(res, st=None):
+        if res == "sans-juge": return "sans juge, design non jugé"
+        if res == "manquant": return MANQUE
+        if res == "sans-duel": return "aucun verdict de duel, version précédente remise, goût NON VÉRIFIÉ"
+        if res == "ordre": return "avis différent selon l'ordre, goût NON VÉRIFIÉ"
+        if res == "reparation": return "réparation gardée, goût NON VÉRIFIÉ"
+        if res == "reparation-refusee": return "réparation refusée, ancienne version gardée"
+        if res in ("nouvelle", "ancienne", "égalité"):
+            if juge == "eprouve" and (st is None or st == "eprouve"): return "goût vérifié par le juge" + bas
+            return "goût choisi par un juge non éprouvé, NON VÉRIFIÉ" + bas
+        return "aucun verdict consigné, goût NON VÉRIFIÉ"
+
+    out = []
+    def ajouter(nom, issue, res, st=None):
+        out.append({"nom": nom, "res": res, "texte": f"{nom} : {issue} ; {label(res, st)}", "label": label(res, st)})
+
+    if cj:
+        ajouter("choix", f"piste {cj.get('choisi', '?')}", cj.get("resultat"), cj.get("statut_juge"))
+    elif pres == "sans-personne":
+        ajouter("choix", "verdict absent", "manquant")
+
+    g = lire(D / "rendus" / "harnais-gardes.json") or {}
+    for n in (1, 2):
+        oj_f = D / "oeil" / f"critique-{n}" / "oeil.json"
+        info = g.get(f"remarques-{n}") or {}
+        if info.get("manquant"):
+            ajouter(f"critique {n} (œil)", "réponse absente", "manquant")
+        elif oj_f.is_file():
+            oj = lire(oj_f) or {}
+            if oj.get("panne_questions"):
+                ajouter(f"critique {n} (œil)", "réponse partielle", "manquant")
+        df = D / "duels-critique" / f"tour-{n}"
+        if df.is_dir():
+            d = lire(df / "decision.json")
+            if not d:
+                ajouter(f"critique {n}", "aucun verdict", "manquant")
+            elif d.get("nature") == "reparation":
+                ajouter(f"critique {n}", "réparation", "reparation" if d.get("gardee") == "nouvelle" else "reparation-refusee")
+            else:
+                res = d.get("resultat")
+                if not res:
+                    if d.get("palier_effectif") == "sans-juge": res = "sans-juge"
+                    elif "avis_par_ordre" in d:
+                        av = d["avis_par_ordre"]
+                        if len(av) != 2 or any(x is None for x in av): res = "manquant"
+                        elif av[0] != av[1]: res = "ordre"
+                        else: res = av[0]
+                issue = "nouvelle version gardée" if d.get("gardee") == "nouvelle" else "ancienne version gardée"
+                ajouter(f"critique {n}", issue, res, d.get("statut_juge"))
+    for l in fin.get("lots", []):
+        if l.get("type") != "amélioration" and l.get("type") != "amelioration": continue
+        nom = f"finition lot {l.get('n')}"
+        if l.get("issue") in ("arrêt", "refusé (arrêt)", "annulé"): continue
+        res = l.get("resultat")
+        if l.get("issue") == "duel en attente": res = "manquant"
+        elif not res:
+            raisons = " ; ".join(l.get("raisons", []))
+            if "design non jugé" in raisons: res = "sans-juge"
+            elif "réponse manquante" in raisons or "panne" in raisons: res = "manquant"
+        issue = "amélioration gardée" if l.get("issue") == "gardé" else "ancienne version gardée"
+        ajouter(nom, issue, res, l.get("statut_juge"))
+    return out
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("dossier"); ap.add_argument("--sortie")
@@ -71,16 +139,26 @@ def main():
     oeils = ([D / "oeil.json"] if (D / "oeil.json").is_file() else []) + list(D.glob("oeil/**/oeil.json")) + list(D.glob("rendus/**/oeil.json"))
     cj = lire(D / "esquisses" / "choix-juge.json")
     choix_txt = f"piste {cj['choisi']}" if (cj and cj.get("choisi")) else ("personne" if palier == "personne" else "non consigné")
+    details = []
     if palier == "personne":
         etiquette = "goût choisi par la personne"
     elif effectif == "sans-juge":
         etiquette = "design non jugé"
-    elif juge == "eprouve":
-        etiquette = "goût vérifié par le juge" + (" (palier plus bas : même modèle en contexte neuf)" if palier == "meme-modele" else "")
     else:
-        etiquette = "goût choisi par un juge non éprouvé, NON VÉRIFIÉ" + (" (palier plus bas : même modèle en contexte neuf)" if palier == "meme-modele" else "")
+        details = decisions_juge(D, cj, fin, pres, juge, palier)
+        problemes = [d for d in details if d["res"] == "manquant"]
+        if not problemes:
+            problemes = [d for d in details if not (d["label"].startswith("goût vérifié par le juge") or d["label"].startswith("goût choisi par un juge non éprouvé"))]
+        if not details:
+            etiquette = "aucun verdict consigné, goût NON VÉRIFIÉ"
+        elif problemes:
+            etiquette = " ; ".join(dict.fromkeys(d["label"] for d in problemes))
+        else:
+            etiquette = " ; ".join(dict.fromkeys(d["label"] for d in details))
     out = [f"# Note de livraison · version {e}",
-           f"Juge : palier={effectif} · statut={juge} · choix={choix_txt} · {etiquette}", ""]
+           f"Juge : palier={effectif} · statut={juge} · choix={choix_txt} · {etiquette}"]
+    out += [f"- {d['texte']}" for d in details]
+    out += [""]
     # Ce qui manque
     out.append("## Ce qui manque")
     manque = list(agent.get("manque", []))
@@ -97,10 +175,11 @@ def main():
         na = sum(1 for c in C if c["outil"] == o and c["niveau"] == "ALERTE")
         if nb == 0 and not any(c["outil"] == o and c["niveau"] == "NON VÉRIFIÉ" for c in C):
             out.append(f"- {o} : 0 bloquant" + (f", {na} alerte(s) ci-dessous" if na else ""))
+    verifie = [d for d in details if d["label"].startswith("goût vérifié par le juge")]
     if palier == "personne":
         out.append("- Goût : choisi par la personne.")
-    elif effectif != "sans-juge" and juge == "eprouve" and (oeils or cj):
-        out.append(f"- Juge ({effectif}) : {etiquette}.")
+    elif effectif != "sans-juge" and verifie:
+        out += [f"- Juge ({effectif}) · {d['texte']}." for d in verifie]
     # NON VÉRIFIÉ
     out += ["", "## NON VÉRIFIÉ"]
     nv = [f"- {o} : panne de l'outil" for o in sorted(pannes)]
@@ -109,10 +188,10 @@ def main():
     elif effectif == "sans-juge":
         motif = "juge recalé → palier sans juge" if juge == "recale" else "palier sans juge"
         nv.append(f"- Juge ({motif}) : design non jugé.")
-    elif not oeils and not cj:
-        nv.append("- Œil neuf : absent, le goût et l'idée ne sont jugés par personne d'autre que l'agent.")
-    elif juge != "eprouve":
-        nv.append(f"- Œil neuf ({effectif}) : {etiquette}.")
+    else:
+        if not details:
+            nv.append("- Œil neuf : aucun verdict consigné, goût NON VÉRIFIÉ.")
+        nv += [f"- Juge ({effectif}) · {d['texte']}." for d in details if d not in verifie]
     nv += [f"- Réparation du lot {l['n']} : zone {l['zone']}" for l in fin.get("lots", []) if l.get("zone")]
     nv += [f"- Question pour l'œil : {c['regle']} · {c['ou'][:120]}" for c in par("QUESTION")]
     out += nv or ["- Rien."]

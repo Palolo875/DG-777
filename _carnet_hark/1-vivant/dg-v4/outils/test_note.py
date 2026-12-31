@@ -8,6 +8,37 @@ from controle import empreinte
 
 T = Path(tempfile.mkdtemp()); ok = []
 def t(nom, cond): ok.append(bool(cond)); print(("OK  " if cond else "ÉCHEC ") + nom)
+def verdict(genre, D, choix="B", mode="ok", sortie=None):
+    """Crée des réponses simulées et fait écrire le verdict par duel.py, sans capture d'écran."""
+    def poser(S, question, rep):
+        shutil.rmtree(S, ignore_errors=True)
+        S.mkdir(parents=True, exist_ok=True)
+        Path(str(S) + ".cle.json").write_text(json.dumps({"question": question, "agents": {
+            "1": {"K": "ancienne", "L": "nouvelle"}, "2": {"K": "ancienne", "L": "nouvelle"}}}))
+        lettre = {"ancienne": "K", "nouvelle": "L", "égalité": "égalité"}
+        for n, v in enumerate(rep, 1):
+            if v is None: continue
+            if question == "choix":
+                x = {"plus_fini": lettre["égalité"], "plus_distinctif": lettre[v]}
+            else:
+                x = {"meilleure": lettre[v]}
+            (S / f"agent-{n}").mkdir(exist_ok=True)
+            (S / f"agent-{n}" / "reponse.json").write_text(json.dumps(x))
+    st = ["--statut", D / "juge-statut.json"] if (D / "juge-statut.json").is_file() else []
+    premier = ["nouvelle", "nouvelle"] if mode == "ok" else ["nouvelle", "ancienne"] if mode == "ordre" else ["nouvelle", None]
+    if genre == "choix":
+        for c in "ABC":
+            q = D / "esquisses" / f"{c}.html"
+            q.parent.mkdir(exist_ok=True); q.write_text(c)
+        poser(D / "duels-choix/B-contre-A", "choix", premier if choix == "B" else ["ancienne", "ancienne"])
+        poser(D / "duels-choix/C-contre-A", "choix", premier if choix == "C" else ["ancienne", "ancienne"])
+        poser(D / "duels-choix/C-contre-B", "choix", ["égalité", "égalité"])
+        subprocess.run([sys.executable, O / "duel.py", "trancher-choix", D, "--palier", (D / "juge.txt").read_text().strip(), *st], capture_output=True, check=True)
+    else:
+        S = D / sortie
+        poser(S, "duel", premier)
+        subprocess.run([sys.executable, O / "duel.py", "trancher", S, "--palier", (D / "juge.txt").read_text().strip(), *st], capture_output=True)
+
 def cas(nom, palier, statut, avec_oeil=True, choix=None):
     D = T / nom; (D / "livrable").mkdir(parents=True); (D / "rendus").mkdir()
     (D / "livrable/index.html").write_text("<h1>Test</h1>")
@@ -21,6 +52,8 @@ def cas(nom, palier, statut, avec_oeil=True, choix=None):
     if choix:
         (D / "esquisses").mkdir(exist_ok=True)
         (D / "esquisses/choix-juge.json").write_text(json.dumps({"choisi": choix}))
+    if choix and choix != "A":
+        verdict("choix", D, choix, "ok")
     r = subprocess.run([sys.executable, O / "note.py", D], capture_output=True, text=True)
     return r.returncode, (D / "bulletin.md").read_text() if (D / "bulletin.md").is_file() else ""
 
@@ -36,5 +69,52 @@ c, b = cas("rec", "autre-famille", "recale", False, "A")
 t("juge recalé → palier sans juge, design non jugé", c == 0 and "design non jugé" in b and "juge recalé" in b)
 c, b = cas("sj", "sans-juge", None, False, "A")
 t("palier sans-juge → design non jugé", c == 0 and "design non jugé" in b)
+def relire(nom):
+    D = T / nom
+    r = subprocess.run([sys.executable, O / "note.py", D], capture_output=True, text=True)
+    b = (D / "bulletin.md").read_text()
+    return r.returncode, b
+
+def verifier_choix(nom, mode):
+    cas(nom, "autre-famille", "eprouve", True, "B")
+    D = T / nom
+    verdict("choix", D, "B", mode)
+    cj = json.loads((D / "esquisses/choix-juge.json").read_text())
+    c, b = relire(nom)
+    return c, b, cj
+
+c, b, cj = verifier_choix("ep-manque", "manque")
+ligne = b.splitlines()[1]
+t("juge éprouvé, réponse manquante au choix → A, réponse du juge manquante, goût NON VÉRIFIÉ",
+  c == 0 and cj["choisi"] == "A" and "choix=piste A" in ligne and "réponse du juge manquante, goût NON VÉRIFIÉ" in ligne
+  and "goût vérifié par le juge" not in b and "réponse du juge manquante" in b.split("## NON VÉRIFIÉ")[1])
+c, b, cj = verifier_choix("ep-ordre", "ordre")
+ligne = b.splitlines()[1]
+t("juge éprouvé, avis différent selon l'ordre → A gardée, goût NON VÉRIFIÉ",
+  c == 0 and cj["choisi"] == "A" and "choix=piste A" in ligne and "avis différent selon l'ordre" in ligne
+  and "goût vérifié par le juge" not in b)
+
+for nom, mode, attendu in (("cr-manque", "manque", "réponse du juge manquante, goût NON VÉRIFIÉ"),
+                           ("cr-ordre", "ordre", "avis différent selon l'ordre, goût NON VÉRIFIÉ")):
+    cas(nom, "autre-famille", "eprouve", True, "B")
+    verdict("duel", T / nom, mode=mode, sortie="duels-critique/tour-1")
+    c, b = relire(nom)
+    t(f"critique {nom} → chaque décision garde son étiquette",
+      c == 0 and attendu in b.splitlines()[1]
+      and any(l.startswith("- choix : piste B ; goût vérifié par le juge") for l in b.splitlines())
+      and any(l.startswith("- critique 1 : ancienne version gardée ; " + attendu) for l in b.splitlines()))
+
+cas("fin-manque", "autre-famille", "eprouve", True, "B")
+D = T / "fin-manque"; (D / "rendus/finition").mkdir()
+(D / "rendus/finition/finition.json").write_text(json.dumps({"mode": "studio", "lots": [
+    {"n": 1, "declare": "amelioration", "type": "amelioration", "issue": "proposition", "resultat": "manquant", "raisons": []}]}))
+c, b = relire("fin-manque")
+t("finition, réponse manquante → NON VÉRIFIÉ dans la ligne Juge",
+  c == 0 and "réponse du juge manquante, goût NON VÉRIFIÉ" in b.splitlines()[1])
+
+cas("sans-verdict", "autre-famille", "eprouve", True)
+c, b = relire("sans-verdict")
+t("juge éprouvé sans verdict consigné → pas de goût vérifié", c == 0 and "goût vérifié par le juge" not in b)
+
 shutil.rmtree(T)
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)

@@ -114,6 +114,34 @@ def etiquette_gout(st, palier=None):
     return base
 
 
+MANQUE = "réponse du juge manquante, goût NON VÉRIFIÉ"
+
+def resultat_duel(avis):
+    if len(avis) != 2 or any(x is None for x in avis): return "manquant"
+    if avis == ["nouvelle", "nouvelle"]: return "nouvelle"
+    if avis[0] != avis[1]: return "ordre"
+    return avis[0]
+
+def resultat_choix(paires):
+    if not paires: return "manquant"
+    votes = []
+    for rep in paires.values():
+        if len(rep) != 2 or any(not r or r.get("fini") is None or r.get("distinctif") is None for r in rep):
+            return "manquant"
+        votes.append([remplace([r, r]) for r in rep])
+    if any(v[0] != v[1] for v in votes[:2]): return "ordre"
+    if votes[0][0] and len(votes) > 2 and votes[1][0]:
+        bc = list(paires.values())[2]
+        sens = [("nouvelle" if remplace([r, r]) else
+                 "ancienne" if r["fini"] in ("ancienne", "égalité") and r["distinctif"] == "ancienne" else "égalité") for r in bc]
+        if sens[0] != sens[1]: return "ordre"
+    return "nouvelle" if any(v[0] and v[1] for v in votes[:2]) else "ancienne"
+
+def etiquette_resultat(resultat, st, palier=None):
+    if resultat == "manquant": return MANQUE
+    if resultat == "ordre": return "avis différent selon l'ordre, goût NON VÉRIFIÉ"
+    return etiquette_gout(st, palier)
+
 def _plat(s):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", (s or "").lower()).encode("ascii", "ignore").decode()).strip()
 
@@ -171,8 +199,13 @@ def trancher(a):
         dec["gardee"], dec["note"] = "nouvelle", f"gagne dans les deux ordres ; {etiquette_gout(st, palier)}"
     else:
         dec["note"] = "ne gagne pas dans les deux ordres : l'ancienne reste"
-    if None in avis:
-        dec["note"] += " ; une réponse manque : NON VÉRIFIÉ"
+    if st != "recale" and palier != "sans-juge":
+        if a.nature != "reparation":
+            dec["resultat"] = resultat_duel(avis)
+            if dec["resultat"] in ("manquant", "ordre"):
+                dec["note"] = "l'ancienne reste ; " + etiquette_resultat(dec["resultat"], st, palier)
+        elif None in avis:
+            dec["note"] += " ; une réponse manque : NON VÉRIFIÉ"
     (D / "decision.json").write_text(json.dumps(dec, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"DUEL : {dec['gardee']} gardée · {dec['note']} · avis {avis}")
     return 0 if dec["gardee"] == "nouvelle" else 1
@@ -229,9 +262,13 @@ def trancher_choix(a):
             else:
                 res["choisi"] = "B" if b else "C" if c else "A"
                 res["note"] = "remplace A dans les deux ordres" if (b or c) else "aucun ne bat A dans les deux ordres : A reste"
-            res["note"] += f" ; {etiquette_gout(st, palier)}"
-            if any(x is None for r in (rb, rc, rbc) for x in r):
-                res["note"] += " ; une réponse manque : NON VÉRIFIÉ"
+            res["avis"] = {"B-contre-A": rb, "C-contre-A": rc, "C-contre-B": rbc}
+            res["resultat"] = resultat_choix(res["avis"])
+            res["note"] += f" ; {etiquette_resultat(res['resultat'], st, palier)}"
+    if st == "recale" or palier == "sans-juge":
+        res["resultat"] = "sans-juge"
+    elif "resultat" not in res:
+        res["resultat"] = "manquant"
     (E / "choix-juge.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.copy(E / f"{res['choisi']}.html", E / "choisi.html")
     print(f"CHOIX : {res['choisi']} · {res['note']}")
