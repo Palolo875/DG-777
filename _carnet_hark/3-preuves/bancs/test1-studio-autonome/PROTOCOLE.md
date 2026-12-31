@@ -1,5 +1,5 @@
 # Test 1 : DG Studio autonome contre modèle seul — protocole pré-enregistré
-Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 1, écrite avant tout rendu. Aucun run sans feu vert de Junior et quota vérifié.
+Décidé par Junior le 31/12/2026, 18h26-18h32 (D116-D122). Version 2 (corrections du 31/12, avant tout rendu). Version 1 : D116-D122. Aucun run sans feu vert de Junior et quota vérifié.
 
 Tout est fixé avant de jouer. Un changement après avoir vu un rendu donne une nouvelle version de ce protocole, notée dans le journal des versions en bas.
 
@@ -8,16 +8,25 @@ Tout est fixé avant de jouer. Un changement après avoir vu un rendu donne une 
 - **B, DG Studio sans personne** : `bash ../etape11-chemin-studio/preparer.sh --presence sans-personne --juge meme-modele SOURCE DOSSIER B`, puis la séquence « Mode sans personne » de `../etape11-chemin-studio/PROTOCOLE.md`.
 - Même `brief.md` d'une ligne, mêmes `donnees.md` et `matiere/`. Aucune intervention humaine pendant le travail : Junior ne voit ni planche ni page avant le verdict.
 
-## 2. Briefs (D117)
-Trois briefs de niveau Studio, rendus neufs (les pages des anciens bancs ne sont pas rejugées).
+## 2. Briefs (D117, corrigé le 31/12 avant tout jeu)
+Trois briefs de niveau Studio, rendus neufs (les pages des anciens bancs ne sont pas rejugées). Terrific Coffee est retiré : ses données et photos sont hors dépôt.
 
-| Brief | brief.md (une ligne) | Source |
+Chaque `brief.md` est la ligne d'origine, suivie de la même phrase de niveau : « Niveau Studio demandé. » Les deux bras reçoivent cette ligne identique.
+
+| Brief | brief.md | Source |
 |---|---|---|
-| Terrific Coffee | `briefs/terrific/brief.md`, écrit pour ce test | La demande du run 1 n'est pas dans le dépôt, et REPRISE note que le dossier Terrific hors dépôt n'a pas de `brief.md`. Ligne tirée de `../etape11-chemin-studio/terrific/PREPARATION.md` (Terrific Coffee, page d'accueil) et du livrable du run 1, sans fait ajouté. `donnees.md` et `matiere/` : hors dépôt, `/workspace/work/e11/terrific/` (absent de cette machine au 31/12). |
-| Kola & Fils | `briefs/kola/brief.md`, copie de la ligne Brief | `../etape6/consigne-B6.txt` ; données `../etape6/donnees.md`. Pas de photo fournie. |
-| L'atelier | `briefs/atelier/brief.md`, copie de la ligne brief | `../etape7/lot2-atelier/lot.txt` ; données `../etape7/lot2-atelier/donnees.md`. Pas de photo fournie. |
+| Kola & Fils | `briefs/kola/brief.md` | `../etape6/consigne-B6.txt` ; données `../etape6/donnees.md`. Pas de photo fournie. |
+| L'atelier | `briefs/atelier/brief.md` | `../etape7/lot2-atelier/lot.txt` ; données `../etape7/lot2-atelier/donnees.md`. Pas de photo fournie. |
+| Tableau de bord | `briefs/tableau-de-bord/brief.md` | `../etape7/lot1-tableau-de-bord/lot.txt` et `consigne-B7.txt` ; données `../etape7/lot1-tableau-de-bord/donnees.md` (Mbolo Express). Pas de photo fournie. |
 
-`preparer.sh` refuse un `matiere/` vide. Pour Kola et l'atelier, y déposer un seul fichier texte « Pas de photo fournie. », sans image. Ce n'est pas une photo.
+Lignes d'origine, sans la phrase de niveau :
+- Kola : « Conçois la page d'accueil du site vitrine d'une petite marque de café torréfié. »
+- Atelier : « Conçois la page d'accueil du site vitrine d'un atelier d'ébénisterie. »
+- Tableau de bord : « Conçois l'écran principal du tableau de bord d'exploitation d'une société de livraison de colis. »
+
+**Niveau (D77, constitution v1.13).** Une page d'accueil sans précision reste Simple. Studio vaut pour un site neuf de plusieurs pages, une refonte complète ou une identité, « ou à la demande ». La phrase « Niveau Studio demandé. » est cette demande. Elle est dans le brief lu par B, donc la constitution conduit B en Studio. A reçoit la même ligne et ne lit pas la constitution. Rien n'est changé dans `preparer.sh` ni dans la consigne.
+
+`preparer.sh` refuse un `matiere/` vide. Pour les trois briefs, y déposer un seul fichier texte « Pas de photo fournie. », sans image. Ce n'est pas une photo.
 
 ## 3. Juges du verdict (D118)
 Remplace, pour ce test, « trois juges : Junior + deux naïfs » (D96) et la règle de majorité de D69.
@@ -29,10 +38,12 @@ Remplace, pour ce test, « trois juges : Junior + deux naïfs » (D96) et la rè
 ## 4. Gardes (D119)
 Par brief, sur la page finale de chaque bras :
 - **0 bloquant** de vérité et d'accessibilité, relevé par la machine (`controle.py` : verite, porte). Un bloquant sur B empêche de gagner le brief.
-- **Coût ≤ 3× le modèle seul** (D111), mesuré par brief.
-  - Durée : somme des durées de session des agents du bras, de leur lancement à leur fin, relevée par l'orchestrateur (horloge). Pour B : toute-IA, constructeurs, œil, juges du choix, duels de critique et de finition. Les juges du verdict ne comptent pas. L'attente de Junior ne compte pas.
-  - Appels : nombre de lancements d'agents du bras, plus les appels d'outils si la session les rend ; sinon les lancements seuls, et le dire. `cout.txt` du harnais ne compte pas les appels de l'agent.
-  - La garde tient si durée(B) ≤ 3 × durée(A) et appels(B) ≤ 3 × appels(A).
+- **Coût ≤ 3× le modèle seul** (D111), mesuré par brief, B contre A.
+  - Durée : somme des durées de session des agents du bras, de leur lancement à leur fin, relevée par l'orchestrateur. Pour B : toute-IA, constructeurs, œil, juges du choix, duels de critique et de finition. Les juges du verdict et l'attente de Junior ne comptent pas.
+  - Jetons : jetons consommés par ces mêmes sessions, si les sessions les rendent (entrée + sortie).
+  - Si les deux sont disponibles, la garde tient seulement si durée(B) ≤ 3 × durée(A) et jetons(B) ≤ 3 × jetons(A).
+  - Si une session au moins, dans l'un ou l'autre bras, ne rend pas ses jetons, les jetons de ce brief sont notés NON VÉRIFIÉ pour les deux bras (pas de comparaison partielle). La garde tient alors sur la durée seule. Si la durée manque pour une session, la durée est NON VÉRIFIÉ et la garde tient sur les jetons seuls, s'ils sont complets. Si ni la durée ni les jetons ne sont complets pour les deux bras, le coût est NON VÉRIFIÉ et le brief n'est pas gagné. Pas de remplacement par le nombre de lancements.
+  - Le nombre de lancements d'agents est noté pour information seulement. Il ne décide pas la garde.
 - Garde manquée : le brief n'est pas gagné, même si B est préféré. Noter « meilleur mais échec sur le coût » ou « meilleur mais bloquant ».
 - Notés, sans décider : « la livrerais-tu telle quelle ? » (Junior, sous X / Y) ; proximité des pages de référence de studio.
 
@@ -74,11 +85,13 @@ Trois briefs : A 3 ; B 39 à 72 ; verdict machine 6. Lecture à sec : 1 ou 2. **
 Un lancement peut couvrir les deux appels d'un même œil de critique, par réponse dans la même session, si la plateforme le permet. Agents neufs obligatoires : chaque constructeur de phase, les 6 juges du choix, les 2 juges de chaque duel, les 2 juges du verdict, l'agent toute-IA, l'agent de lecture à sec. L'œil du choix est un appel unique.
 
 Risques :
-- Kola et l'atelier n'ont pas de photo ; Terrific n'a ni brief d'origine ni, ici, ses données hors dépôt.
+- Les trois briefs n'ont pas de photo fournie.
+- `consigne-toute-ia.md` demande « le premier écran de sa page d'accueil ». Pour le tableau de bord, l'orchestrateur transmet la même consigne en remplaçant, avant le test et de la même façon pour l'agent A et l'agent toute-IA de B, « le premier écran de sa page d'accueil » par « le premier écran de son tableau de bord ». Ce remplacement est fixé ici ; le fichier source reste inchangé.
 - Si une réponse dans la même session est impossible, chaque œil de critique coûte 2 lancements : +1 par critique, soit jusqu'à +6 sur les trois briefs.
 - La clé aveugle et les pages ne doivent pas atteindre Junior avant son verdict ; une branche de run lisible par lui casse l'aveugle.
-- Le coût en appels d'outils peut ne pas être rendu par la session ; alors seuls les lancements comptent.
+- Les sessions peuvent ne pas rendre les jetons consommés ; la garde de coût repose alors sur la durée seule. Les lancements restent notés pour information seulement.
 - Le juge de même famille peut préférer le style du constructeur ; la règle « les deux doivent préférer B » limite l'effet à des nuls.
 
 ## Journal des versions
 - Version 1, 31/12/2026 : texte pré-enregistré, avant tout rendu.
+- Version 2, 31/12/2026, avant tout jeu, corrections approuvées par Junior : Terrific retiré ; briefs Kola & Fils, l'atelier, tableau de bord (étape 7, lot 1) ; « Niveau Studio demandé. » ajouté à chaque brief ; garde de coût sur la durée et les jetons, lancements pour information seulement.

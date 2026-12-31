@@ -1,3 +1,7 @@
+## POINT 31/12 — corrections du protocole du test 1, avant tout jeu, branche revue/hygiene, zéro run
+Fait : version 2 du protocole. Terrific retiré. Briefs : Kola & Fils, l'atelier, tableau de bord (étape 7, lot 1), chacun avec « Niveau Studio demandé. ». Garde de coût : durée et jetons, B ≤ 3× A ; lancements pour information seulement. D117 et D119 corrigées sur place, note datée.
+Prochaine action : lecture à sec de la consigne Studio par un agent neuf (2 essais au plus), puis le test, seulement avec le feu vert de Junior et le quota vérifié.
+
 ## POINT 31/12 — protocole pré-enregistré du test 1 (D116-D122), branche revue/hygiene, zéro run
 Fait : protocole du premier test « DG Studio autonome contre modèle seul » dans 3-preuves/bancs/test1-studio-autonome/PROTOCOLE.md, briefs d'une ligne dans briefs/. PROTOCOLE de l'étape 11 renvoie à ce texte et dit que « trois juges » ne vaut pas pour le test 1.
 Prochaine action : lecture à sec de la consigne Studio par un agent neuf (2 essais au plus), puis le test, seulement avec le feu vert de Junior et le quota vérifié. Retrouver donnees.md et les photos de Terrific hors dépôt avant de jouer ce brief.
