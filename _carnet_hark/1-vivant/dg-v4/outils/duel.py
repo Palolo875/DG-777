@@ -127,7 +127,7 @@ def reparation(oeil, cite, portee, tribunal):
     raisons.append(("b) rien hors de la zone (portee.py)", ok_b))
     try:
         t = json.loads(Path(tribunal).read_text(encoding="utf-8"))
-        ok_c = not [x for x in t["constats"] if x["niveau"] == "BLOQUANT" and x.get("statut") == "introduit"]
+        ok_c = not [x for x in t["constats"] if x["niveau"] == "BLOQUANT" and x.get("statut") != "préexistant"]  # D91 : sans référence = non absous
     except Exception:
         ok_c = False
     raisons.append(("c) aucun bloquant introduit (tribunal)", ok_c))

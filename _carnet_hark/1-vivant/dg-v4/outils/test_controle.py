@@ -42,6 +42,15 @@ verif("tour 3 avec bloquant : livrable remis au dernier sain, version fautive ga
 c, t, o = tour(D); verif("tour 4 de l'étape refusé : code 3", c == 3, o)
 c, t, o = tour(D, "remarques-1"); verif("nouvelle étape : tours remis à 1, page saine", c == 0 and t["tour"] == 1, o)
 
+# D91 : 1er tour d'une autre étape, sans --base : un défaut déjà vu ailleurs n'est pas « préexistant » ; avec --base, oui
+G = dossier("g"); page(G, "4&nbsp;900&nbsp;FCFA"); tour(G, "phase-2")
+page(G, "4&nbsp;900&nbsp;FCFA", "<p>Livraison : 7&nbsp;100&nbsp;FCFA.</p>"); tour(G, "harnais-2")
+c, t, o = tour(G, "phase-3"); st = {x["statut"] for x in bloq(t) if x["outil"] == "verite"}
+verif("D91 : 1er tour de phase-3 sans base = « sans référence » (ni le harnais ni une autre étape ne servent de référence)", st == {"sans référence"}, o + str(st))
+r = subprocess.run([sys.executable, O / "controle.py", G, "--etape", "phase-4", "--mode", "simple", "--base", G / "rendus/tribunal-phase-3-1.json"], capture_output=True, text=True, timeout=900)
+t = json.loads((G / "tribunal.json").read_text()); st = {re.sub(r"\s", " ", x["ou"])[:5]: x["statut"] for x in bloq(t) if x["outil"] == "verite"}
+verif("D91 : 1er tour avec --base = statut comparé à la version de départ", st and all(v == "préexistant" for v in st.values()), r.stdout + str(st))
+
 E2 = dossier("b"); page(E2, "4&nbsp;900&nbsp;FCFA")
 for i in range(3): c, t, o = tour(E2)
 verif("premier rendu qui ment : jamais sain ; au tour 3 rien à restaurer, dit tel quel",

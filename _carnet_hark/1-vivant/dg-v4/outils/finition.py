@@ -73,8 +73,9 @@ def ecart(a, b):
     return d.histogram()[255] / float(W * H)
 
 
-def controle(D, etape, mode):
-    r = subprocess.run([PY, str(O / "controle.py"), str(D), "--etape", etape, "--mode", mode], capture_output=True, text=True, timeout=1800)
+def controle(D, etape, mode, base=None):
+    r = subprocess.run([PY, str(O / "controle.py"), str(D), "--etape", etape, "--mode", mode] + (["--base", str(base)] if base else []),
+                       capture_output=True, text=True, timeout=1800)
     try:
         return r.returncode, json.loads((D / "tribunal.json").read_text(encoding="utf-8"))
     except Exception:
@@ -137,7 +138,7 @@ def lot(D, a):
         print(f"FINITION : arrêt ({e['arret']}), plus de lot" + (" d'amélioration ; une réparation reste permise." if n <= 3 else ".")); return 3
     F = D / "rendus" / "finition"; Vp = F / f"v{e['courante']}"
     tp = json.loads((Vp / "tribunal.json").read_text(encoding="utf-8"))
-    c, t = controle(D, f"finition-{n}", e["mode"])
+    c, t = controle(D, f"finition-{n}", e["mode"], Vp / "tribunal.json")  # D91 : statut comparé à la version gardée
     L = {"n": n, "declare": a.type, "cite": a.cite or [], "type": a.type, "issue": None, "raisons": []}
     if t is None:
         L.update(issue="annulé", raisons=["panne de controle.py : NON VÉRIFIÉ"]); remettre(D, Vp)

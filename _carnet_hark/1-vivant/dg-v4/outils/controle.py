@@ -162,6 +162,7 @@ def main():
     ap.add_argument("dossier"); ap.add_argument("--etape", required=True)
     ap.add_argument("--mode", default="studio", choices=["studio", "retouche", "simple"])
     ap.add_argument("--avant"); ap.add_argument("--zone", action="append", default=[]); ap.add_argument("--declare")
+    ap.add_argument("--base", help="tribunal.json de la version de départ, pour le 1er tour d'une étape (D91)")
     a = ap.parse_args()
     D = Path(a.dossier).resolve(); P = D / "livrable" / "index.html"
     if not P.is_file():
@@ -188,11 +189,15 @@ def main():
             if c["niveau"] == "BLOQUANT" and c["cle"] in cles_avant and c["outil"] in ("porte", "fini"):
                 c["niveau"], c["regle"] = "ALERTE", c["regle"] + " (préexistant, hors portée)"
         shutil.rmtree(Davant, ignore_errors=True)
-    prec = sorted(R.glob(f"tribunal-{etape}-*.json")) or sorted(R.glob("tribunal-*.json"), key=lambda f: f.stat().st_mtime)
-    avant = json.loads(prec[-1].read_text(encoding="utf-8"))["constats"] if prec else []
+    # D91 : on compare au tour précédent de la MÊME étape ; au 1er tour, à --base (version de départ) s'il est donné,
+    # sinon à rien : « sans référence », jamais « préexistant » par hasard (l'ancien repli sur le dernier tribunal de
+    # n'importe quelle étape, harnais compris, marquait un défaut neuf « préexistant »)
+    prec = sorted(R.glob(f"tribunal-{etape}-*.json"), key=lambda f: int(f.stem.rsplit("-", 1)[1]))
+    ref = prec[-1] if prec else (Path(a.base) if a.base and Path(a.base).is_file() else None)
+    avant = json.loads(ref.read_text(encoding="utf-8"))["constats"] if ref else []
     cles_prec = {c["cle"] for c in avant}
     for c in constats:
-        c["statut"] = "préexistant" if c["cle"] in cles_prec else "introduit"
+        c["statut"] = ("préexistant" if c["cle"] in cles_prec else "introduit") if ref else "sans référence"
     cles = {c["cle"] for c in constats}
     disparus = [c for c in avant if c["cle"] not in cles and c["niveau"] in ("BLOQUANT", "ALERTE")]
     tour = len(list(R.glob(f"tribunal-{etape}-*.json"))) + 1

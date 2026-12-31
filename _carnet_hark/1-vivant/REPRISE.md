@@ -1,3 +1,8 @@
+## POINT 31/12 02h10 — correctif 4 versé (D91), zéro run
+Fait : controle.py compare le statut à la même étape, --base au 1er tour, sinon « sans référence » ; finition.py et duel.py suivent. Recettes contrôle, duel, réparations, finition réussies.
+Restent à discuter : 2 heure affichée, 3 plafond de 3 tours, 8 sujet.py « 1 kg »/« 1er », 9 compte « servie » ; le reste comme au POINT 01h15.
+Prochaine action : correctif 8 (sujet.py, faux bloquants) en revue, puis 2, 3, 9.
+
 ## POINT 31/12 01h55 — correctif 1 versé (D90), zéro run
 Fait : verite.py compare les dates comme faits, ne colle plus les cellules, lit l'unité sur la même ligne ; recette verite étendue (2 fixtures). Recettes vertes sauf finition et savoir, non conclues (coupées à 400 s).
 Restent : 4 statut préexistant (prochain en revue) ; à discuter 2, 3, 8, 9 ; le reste comme au POINT 01h15.
