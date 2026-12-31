@@ -1,3 +1,7 @@
+## POINT 31/12/2026 23h59 — test 1 arrêté après Kola (D125, D126), branche carnet-hark
+Fait : lectures à sec 1 et 2 (D123, D124), répétition à blanc, bras A en page complète (D125, protocole v4), puis le test sur Kola & Fils seul. B fini (phases 1-4, 0 bloquant) ; A : 4 bloquants d'accessibilité ; coût B 45,97 min contre A 14,64 min = 3,14× (garde 3× manquée, Kola non gagnable par DG). Arrêt décidé par Junior après Kola (D126). Juges machine du verdict rendus ; verdict aveugle de Junior en attente. Travaux d'analyse (branche revue/v1-13) regroupés ici.
+Prochaine action : verdict aveugle de Junior sur Kola, puis publier pages, clé et avis dans run-1/ ; corriger les 5 défauts de run-1/defauts-harnais.md avant tout autre test. Détails : 3-preuves/bancs/test1-studio-autonome/run-1/REPRENDRE.md.
+
 ## POINT 31/12/2026 — travaux d'analyse sauvegardés, zéro run
 Fait : travaux d'analyse sauvegardés dans 1-vivant/travaux-analyse/ (synthèse, inventaire vérifié des 39 pépites V1.8 réf. 164 fichiers, audit des sources + recherche web) ; rien appliqué au code.
 Prochaine action : reprendre par 00-synthese.md.

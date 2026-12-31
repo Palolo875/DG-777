@@ -47,3 +47,10 @@ Renforcements issus de la recherche : choix du juge Studio par paires dans les d
 
 ## 7. Reprendre
 Lire ce fichier, puis la section « Résumé » en tête de `pepites-v18.md`, puis `recherche-web.md` section B. Rien de ce dossier n'a été appliqué au code : ce sont des constats et des propositions, à trancher par Junior.
+
+## 8. Note de mise à jour (Review, 31/12/2026 23h59, au regroupement sur carnet-hark)
+Ce dossier a été écrit sur revue/v1-13 à 6355d21. Depuis, carnet-hark a avancé de 9 commits ; trois passages ci-dessus sont dépassés :
+- Section 1 : « revue/v1-13 : un commit au-dessus de carnet-hark … Aucun code Python changé » — faux à présent : carnet-hark contient v1.13 et D112-D126, et du code a changé (D123-D124 : sans-personne.py, verifier-phase.sh, recette 19).
+- Section 5, priorité 3 « Test de l'agent neuf sur la consigne Studio (avant run 2) » — fait deux fois (lectures à sec D123, D124).
+- Section 3 « aucune version n'a encore battu le modèle seul » — reste vrai ; le test 1 (Kola) a de plus manqué la garde de coût (3,14× pour 3×, D126). Voir 3-preuves/bancs/test1-studio-autonome/run-1/.
+Le reste (pépites, recherche web, priorités 1-2 et 4-7) n'a pas été revérifié à ce regroupement.
