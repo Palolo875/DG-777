@@ -36,7 +36,7 @@ Où trouver :
 | Format de fiche de référence (Sorte / Ce qui marche / Ce qui se transpose) | 2-sources/references/LISEZMOI.md | – | À REPRENDRE |
 | Exemples annotés (question, avant/après, légende) | 2-sources/v18-plafond/principes/ | – | À REPRENDRE (format) |
 | Packshots ignorés en phase 1 (défaut 3) | 3-preuves/bancs/etape11-chemin-studio/terrific/RESULTATS.md:24 | essai 1 | REPRIS (sujet.py --page, D79) |
-| Références haut de gamme : 1-5 tailles, 1 famille, 1 couleur de texte ; nos rendus 5-10 | CS/Reverse_2_references_reelles.md ; CS/decompose.py | CS/Reverse_2 ; 3-preuves/microtest/seuils-references/ | LAISSÉ (31/12 : B7, dernière aux 2 lots, est la plus sobre, 5-6 tailles ; gagnantes 10-14) |
+| Références haut de gamme : 1-5 tailles, 1 famille, 1 couleur de texte ; nos rendus 5-10 | CS/Reverse_2_references_reelles.md ; CS/decompose.py | mesure V1 ; test à sec 31/12 : 3-preuves/microtest/seuils-references/ | LAISSÉ (31/12 : B7, dernière aux 2 lots, est la plus sobre, 5-6 tailles ; gagnantes 10-14) |
 | emplacement-photo | V18:references/recettes.md:369 | – | LAISSÉ (contredit v1.5, D72) |
 
 ## 5 · Direction
