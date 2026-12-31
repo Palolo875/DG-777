@@ -21,3 +21,18 @@ Suite de annexe-constitution-v1.6.md, qui reste la table des lignes de v1.6. Ici
 ## Budget de coût (hors texte lu, D111)
 - Simple ≤ 2× le coût du modèle seul ; Studio ≤ 3× ; plus seulement à la demande ; coût annoncé d'avance.
 - Arrêt : si un tour de critique ne bat pas la version précédente à l'aveugle, on s'arrête et on livre la meilleure.
+
+## Lecture à sec 1 (D123, 31/12/2026)
+Constitution et consigne Studio alignées sur le code, après la première lecture à sec (« À REPRENDRE »). Détail des phrases : D123.
+- Ce qui manque s'écrit dans notes-agent.md, ## Manque ; note.py le reprend dans bulletin.md, que l'agent n'écrit pas.
+- Pendant les essais, aucun générateur d'image (D69). Hors essais, l'image d'atmosphère suit la règle 1 (D72).
+- La version « toute IA » est déposée dans toute-ia/ avant la phase 1 (D96) : l'agent l'ouvre, il ne la rend pas.
+
+Mots de contrôle :
+- zone : la partie de la page (#id ou .classe) où se trouve le défaut ; portee.py vérifie que rien ne change hors d'elle.
+- bloquant : constat BLOQUANT du tribunal (controle.py), qui rend le rendu non sain.
+- page plate : esquisse nettement moins poussée que les autres ; une question, pas un verdict.
+- armes égales : chaque écran reçoit le même contenu et le même soin.
+- palier : force du juge, écrite dans juge.txt (personne, autre-famille, meme-modele, sans-juge).
+- œil neuf : agent qui n'a pas construit la page et ne voit que ses images.
+- CHOIX ATTENDU : ligne écrite dans journal.md à la fin de la phase 1.
