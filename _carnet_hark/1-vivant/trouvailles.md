@@ -86,7 +86,7 @@ Où trouver :
 | Meilleure consigne d'œil archivée | ARC/…/b4/oeil/consigne.md | – | À REPRENDRE |
 | « Interchangeable ? » | 3-preuves/test-logo/RESULTATS.md | tranche 3/3 | REPRIS (oeil.py : mode choix « interchangeable ? » ; mode critique « propre à ce sujet ? » ; absorbe le test du concurrent, 31/12) |
 | Étiquettes B3 (même auteur ≠ regard externe) ; paire B1b | V18:gouvernance/verification.md:111 | – | REPRIS (témoin SAME-AUTHOR, D86, 31/12) |
-| Carnet de goût : choix de Junior à l'aveugle + raisons | CS/Carnet_de_gout.md | jugements réels | À REPRENDRE (corpus pour juger le juge) |
+| Carnet de goût : choix de Junior à l'aveugle + raisons | CS/Carnet_de_gout.md | jugements réels | LAISSÉE (D98, 31/12) : le corpus du juge = les 18 pages et 12 comparaisons de l'épreuve + verdicts de Junior déjà au dépôt (banc 7 lots 1-2, Terrific, test du logo) ; Carnet jamais ouvert (D66) |
 | Épreuve du juge : défauts Terrific retrouvés, cohérence ≥ 80 % ordre inversé, bat l'auto-critique | inventaire 7-8 (29/12) | – | PRÉPARÉE à sec (epreuve-oeil/, D86) ; à jouer avec feu vert (31/12) |
 
 ## 9 · Finition, repli, livraison

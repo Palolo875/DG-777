@@ -1,3 +1,7 @@
+## POINT 31/12 09h30 — D98 (section 8 : Carnet de goût LAISSÉ), zéro run
+Restent en section 8 : aligner « cohérence ≥ 80 % » sur D86 (6/8 dans les deux ordres) ; comparer la consigne d'œil archivée b4 à oeil.py (à sec).
+Prochaine action : ces deux points, puis section 9.
+
 ## POINT 31/12 04h40 — D97 (section 7, tribunal), zéro run
 Fait : panne sans bloquant ne compte plus comme tour ; question « premier écran » à l'œil ; compteur.py hors de la boîte B. Recettes contrôle, œil, réparations, finition réussies.
 Prochaine action : section 8 de trouvailles (critique de DA), puis 9, 10, puis Méthode 2-4.

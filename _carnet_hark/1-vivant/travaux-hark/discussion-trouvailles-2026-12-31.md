@@ -42,7 +42,7 @@ Lignes faites ; deux trous trouvés dans le code (panne qui mange un tour ; piè
 
 ## Section 8 · Critique de DA (31/12 09h15, proposition en attente)
 - Repris : oeil.py (D86), témoin même auteur, « interchangeable ? » (choix) et « propre à ce sujet ? » (critique) : le test du concurrent y est absorbé ; épreuve du juge préparée, à jouer avec feu vert.
-- Conflit Carnet de goût : proposition de Hark = ligne LAISSÉE ; le corpus pour juger le juge = verdicts de Junior déjà dans le dépôt (banc 7 lots 1-2, essai 1 Terrific remarques, test du logo), jamais Carnet_de_gout.md. À trancher par Junior.
+- Conflit Carnet de goût : proposition de Hark = ligne LAISSÉE ; le corpus pour juger le juge = verdicts de Junior déjà dans le dépôt (banc 7 lots 1-2, essai 1 Terrific remarques, test du logo), jamais Carnet_de_gout.md. Tranché : LAISSÉE (D98, Junior « Oui » 09h28).
 - Consigne d'œil archivée (ARC/…/b4/oeil/consigne.md) : non relue contre oeil.py (D86) ; à comparer si Junior le veut.
 
 ## Prochaine étape
