@@ -1,3 +1,10 @@
+## POINT 31/12 01h15 — ce qui reste (liste complète), zéro run
+1. Correctifs du run 1 à proposer en revue : 1 verite.py compare le fait, pas la forme ; 4 « préexistant » comparé à la même étape. À discuter : 2 heure affichée, 3 plafond de 3 tours, 8 sujet.py « 1 kg »/« 1er », 9 compte « servie ».
+2. À Junior : valider le corpus propre (18 < 20) ; choisir 2 références ; quota mensuel ; réécriture de l'historique git.
+3. Preuves (feu vert + billing_status) : épreuve de l'œil (~94 appels) ; verdict A contre B (D69) sur ≥ 3 projets avec témoin ; mesures « après préféré ≥ 8/10 » et tirage du savoir servi.
+4. Ménage : réduire la fiche atelier-finition.
+Prochaine action : correctif 1 en revue. Bac à sable neuf : bash _carnet_hark/1-vivant/MISE-EN-ROUTE.sh. Run 1 hors dépôt : /workspace/work/e11/run1-B.
+
 ## POINT 31/12 01h00 — correctifs 5, 6, 7 du run 1 (D89), zéro run
 Fait : sujet.py lit notes-agent.md ; note.py garde « NON VÉRIFIÉ » ; harnais : premier rendu complet et cout.txt. Artefacts sans donnée tierce du run dans run1/.
 Restent (à proposer à Junior, rien fait) : 1 verite.py compare le fait et non la forme (dates, cellules voisines, unité par case) ; 4 statut préexistant comparé à la même étape ; 2 heure affichée ; 3 plafond de 3 tours ; 8 faux bloquants de sujet.py ; 9 compte « servie » par constat et non par tour.
