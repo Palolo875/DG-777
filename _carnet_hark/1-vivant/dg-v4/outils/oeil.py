@@ -43,13 +43,14 @@ Règle de langue : {mots} ne concluent rien seuls ; nomme la relation visible qu
 {gabarit}
 """
 
-TACHES_CRITIQUE = """1. Qu'est-ce qui est propre à ce sujet, ici ? (une ou deux phrases ; « rien » est une réponse)
-2. Qu'enlèverais-tu ?
-3. Au plus 3 défauts. Chacun : où (tranche ou zone), à quelle largeur, ce qu'on voit, ce qu'on doit voir après correction. « Rien à signaler » est permis : ne remplis pas pour remplir.
-4. Ce qu'il ne faut pas toucher.
-5. Livrerais-tu ça ? oui ou non."""
+TACHES_CRITIQUE = """1. Sur `sans-texte` et `vignette` seulement, avant les tranches : quelle idée se lit en une seconde (une phrase, ou « aucune ») ? Où tombe la masse principale ? Qu'est-ce qui se confond en gris ?
+2. Qu'est-ce qui est propre à ce sujet, ici ? (une ou deux phrases ; « rien » est une réponse)
+3. Qu'enlèverais-tu ?
+4. Au plus 3 défauts. Chacun : où (tranche ou zone), à quelle largeur, ce qu'on voit, ce qu'on doit voir après correction. « Rien à signaler » est permis : ne remplis pas pour remplir.
+5. Ce qu'il ne faut pas toucher.
+6. Livrerais-tu ça ? oui ou non."""
 
-GABARIT_CRITIQUE = """{"propre_au_sujet": "", "a_enlever": "", "defauts": [{"ou": "", "largeur": 390, "on_voit": "", "on_doit_voir": ""}], "ne_pas_toucher": "", "livrer": "oui|non"}"""
+GABARIT_CRITIQUE = """{"une_seconde": {"idee": "", "masse": "", "en_gris": ""}, "propre_au_sujet": "", "a_enlever": "", "defauts": [{"ou": "", "largeur": 390, "on_voit": "", "on_doit_voir": ""}], "ne_pas_toucher": "", "livrer": "oui|non"}"""
 
 TACHES_CHOIX = """1. L'idée de chaque écran (X, Y, Z) en une phrase.
 2. Pour chacun : interchangeable avec 50 autres produits ? oui, en partie ou non, et ce qui le rend propre au sujet.

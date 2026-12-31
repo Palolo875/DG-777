@@ -83,7 +83,7 @@ Où trouver :
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
 | oeil.py (images seules, ne pas toucher, changements vérifiables) | OUT/oeil.py ; V18:scripts/parcours.py:1888-1946 | jamais lancé en agent neuf | REPRIS (oeil.py réécrit, D86) ; épreuve à jouer (31/12) |
-| Meilleure consigne d'œil archivée | ARC/…/b4/oeil/consigne.md | – | À REPRENDRE |
+| Meilleure consigne d'œil archivée | ARC/…/b4/oeil/consigne.md | – | REPRIS en partie (D99, 31/12) : tâche « une seconde » sur sans-texte et vignette ; mouvement, verdict à 4 mots, lecture image par image laissés |
 | « Interchangeable ? » | 3-preuves/test-logo/RESULTATS.md | tranche 3/3 | REPRIS (oeil.py : mode choix « interchangeable ? » ; mode critique « propre à ce sujet ? » ; absorbe le test du concurrent, 31/12) |
 | Étiquettes B3 (même auteur ≠ regard externe) ; paire B1b | V18:gouvernance/verification.md:111 | – | REPRIS (témoin SAME-AUTHOR, D86, 31/12) |
 | Carnet de goût : choix de Junior à l'aveugle + raisons | CS/Carnet_de_gout.md | jugements réels | LAISSÉE (D98, 31/12) : le corpus du juge = les 18 pages et 12 comparaisons de l'épreuve + verdicts de Junior déjà au dépôt (banc 7 lots 1-2, Terrific, test du logo) ; Carnet jamais ouvert (D66) |

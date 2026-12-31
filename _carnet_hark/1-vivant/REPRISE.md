@@ -1,3 +1,6 @@
+## POINT 31/12 10h10 — D99 (tâche « une seconde » de l'œil), section 8 close, zéro run
+Reste : masque sans-texte qui laisse le texte dessiné dans les images/SVG ; test_savoir à relancer seul (n'a pas fini en 20 min). Prochaine action : section 9 de trouvailles.
+
 ## POINT 31/12 09h30 — D98 (section 8 : Carnet de goût LAISSÉ), zéro run
 Restent en section 8 : aligner « cohérence ≥ 80 % » sur D86 (6/8 dans les deux ordres) ; comparer la consigne d'œil archivée b4 à oeil.py (à sec).
 Prochaine action : ces deux points, puis section 9.
