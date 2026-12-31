@@ -60,7 +60,27 @@ def main():
         for l in agent[k]:
             (retirees if DECLARE.search(l) else garde).append(l)
         agent[k] = garde
-    out = [f"# Note de livraison · version {e}", ""]
+    pres = (D / "presence.txt").read_text(encoding="utf-8").strip() if (D / "presence.txt").is_file() else ""
+    palier = (D / "juge.txt").read_text(encoding="utf-8").strip() if (D / "juge.txt").is_file() else ("personne" if pres == "personne" else "")
+    st_f = D / "juge-statut.json"
+    if not st_f.is_file():
+        alt = Path(__file__).resolve().parents[3] / "3-preuves/bancs/etape11-chemin-studio/epreuve-oeil/juge-statut.json"
+        if alt.is_file(): st_f = alt
+    juge = (lire(st_f) or {}).get("statut", "non eprouve") if st_f.is_file() else "non eprouve"
+    effectif = "sans-juge" if (juge == "recale" or palier == "sans-juge") else (palier or "non déclaré")
+    oeils = ([D / "oeil.json"] if (D / "oeil.json").is_file() else []) + list(D.glob("oeil/**/oeil.json")) + list(D.glob("rendus/**/oeil.json"))
+    cj = lire(D / "esquisses" / "choix-juge.json")
+    choix_txt = f"piste {cj['choisi']}" if (cj and cj.get("choisi")) else ("personne" if palier == "personne" else "non consigné")
+    if palier == "personne":
+        etiquette = "goût choisi par la personne"
+    elif effectif == "sans-juge":
+        etiquette = "design non jugé"
+    elif juge == "eprouve":
+        etiquette = "goût vérifié par le juge" + (" (palier plus bas : même modèle en contexte neuf)" if palier == "meme-modele" else "")
+    else:
+        etiquette = "goût choisi par un juge non éprouvé, NON VÉRIFIÉ" + (" (palier plus bas : même modèle en contexte neuf)" if palier == "meme-modele" else "")
+    out = [f"# Note de livraison · version {e}",
+           f"Juge : palier={effectif} · statut={juge} · choix={choix_txt} · {etiquette}", ""]
     # Ce qui manque
     out.append("## Ce qui manque")
     manque = list(agent.get("manque", []))
@@ -77,14 +97,22 @@ def main():
         na = sum(1 for c in C if c["outil"] == o and c["niveau"] == "ALERTE")
         if nb == 0 and not any(c["outil"] == o and c["niveau"] == "NON VÉRIFIÉ" for c in C):
             out.append(f"- {o} : 0 bloquant" + (f", {na} alerte(s) ci-dessous" if na else ""))
+    if palier == "personne":
+        out.append("- Goût : choisi par la personne.")
+    elif effectif != "sans-juge" and juge == "eprouve" and (oeils or cj):
+        out.append(f"- Juge ({effectif}) : {etiquette}.")
     # NON VÉRIFIÉ
     out += ["", "## NON VÉRIFIÉ"]
     nv = [f"- {o} : panne de l'outil" for o in sorted(pannes)]
-    juge = (lire(D / "juge-statut.json") or {}).get("statut", "non eprouve")
-    if not (D / "oeil.json").exists() and not list(D.glob("rendus/**/oeil.json")):
+    if palier == "personne":
+        pass
+    elif effectif == "sans-juge":
+        motif = "juge recalé → palier sans juge" if juge == "recale" else "palier sans juge"
+        nv.append(f"- Juge ({motif}) : design non jugé.")
+    elif not oeils and not cj:
         nv.append("- Œil neuf : absent, le goût et l'idée ne sont jugés par personne d'autre que l'agent.")
     elif juge != "eprouve":
-        nv.append("- Œil neuf : juge non éprouvé, ses avis ne tranchent rien.")
+        nv.append(f"- Œil neuf ({effectif}) : {etiquette}.")
     nv += [f"- Réparation du lot {l['n']} : zone {l['zone']}" for l in fin.get("lots", []) if l.get("zone")]
     nv += [f"- Question pour l'œil : {c['regle']} · {c['ou'][:120]}" for c in par("QUESTION")]
     out += nv or ["- Rien."]
