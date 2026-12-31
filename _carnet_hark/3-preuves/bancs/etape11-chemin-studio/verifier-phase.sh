@@ -58,11 +58,13 @@ case "$N" in
      [ "$PRESENCE" = "sans-personne" ] && echo "Suite sans-personne : python3 $ICI/sans-personne.py preparer-critique $W 1";;
   3) if [ "$PRESENCE" = "sans-personne" ]; then
        python3 "$ICI/sans-personne.py" verifier-gardes "$W" 3 || exit 1
+       python3 "$ICI/sans-personne.py" clore-phase "$W" 3 || exit 1
      else
        test -s "$W/remarques-1.txt" || { echo "remarques-1.txt absent"; exit 1; }
      fi;;
   4) if [ "$PRESENCE" = "sans-personne" ]; then
        python3 "$ICI/sans-personne.py" verifier-gardes "$W" 4 || exit 1
+       python3 "$ICI/sans-personne.py" clore-phase "$W" 4 || exit 1
      else
        [ -s "$W/remarques-2.txt" ] || echo "info : remarques-2.txt absent (1 seul tour de critique)"
      fi
@@ -73,5 +75,6 @@ case "$N" in
        python3 "$W/outils/note.py" "$W" || { echo "note.py refuse : version livrée non jugée"; exit 1; }
      fi;;
 esac
+if [ "$PRESENCE" = "sans-personne" ]; then rm -rf "$W/rendus/apres-phase-$N"; fi
 cp -r "$W/livrable" "$W/rendus/apres-phase-$N" 2>/dev/null || true
 echo $((N+1)) > "$W/PHASE.txt"; echo "Phase $N vérifiée (présence=$PRESENCE) ; PHASE.txt = $((N+1))."

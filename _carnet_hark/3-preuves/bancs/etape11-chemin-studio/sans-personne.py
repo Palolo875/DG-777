@@ -10,8 +10,9 @@ Commandes :
   clore-choix       DOSSIER
   preparer-critique DOSSIER N      (N = 1 ou 2)
   clore-critique    DOSSIER N      (N = 1 ou 2)
-  poser-duel        DOSSIER N      (duel avant/après critique pour le tour N)
-  trancher-duel     DOSSIER N [--nature gout|reparation] [--cite "..."] [--portee F] [--tribunal F]
+  poser-duel        DOSSIER N [--nature gout|reparation]   (duel avant/après critique pour le tour N)
+  trancher-duel     DOSSIER N [--nature gout|reparation] [--cite "..."] [--zone Z] [--portee F] [--tribunal F]
+  clore-phase       DOSSIER PHASE  (PHASE = 3 ou 4 ; retire un changement sans verdict ; appelé par verifier-phase.sh)
   verifier-gardes   DOSSIER PHASE  (PHASE = 2, 3 ou 4 ; appelé par verifier-phase.sh)
 """
 import argparse, hashlib, json, re, shutil, subprocess, sys
@@ -148,9 +149,13 @@ def preparer_critique(D, n):
     if not exiger_sans_personne(D): return 1
     _, palier, st, eff, _ = etat_juge(D)
     rem = D / f"remarques-{n}.txt"
+    avant = memoriser_avant(D, n)
     if eff == "sans-juge":
         motif = "juge recalé → palier sans juge" if st == "recale" else "palier sans juge"
-        rem.write_text(f"# Source : harnais (sans personne, {motif})\nAucune remarque de goût (design non jugé). Contrôles machine seulement.\n", encoding="utf-8")
+        texte = f"# Source : harnais (sans personne, {motif})\nAucune remarque de goût (design non jugé). Contrôles machine seulement.\n"
+        for c in constats_machine(avant):
+            texte += f"- Défaut machine réparable : {c['cle']} · {c.get('ou', '')}\n"
+        rem.write_text(texte, encoding="utf-8")
         g = gardes(D)
         g[f"remarques-{n}"] = {"sha256": sha(rem), "palier_effectif": "sans-juge", "statut": st, "oeil_json": None}
         sauver_gardes(D, g)
@@ -235,7 +240,156 @@ def clore_critique(D, n):
     return 0
 
 
-def poser_duel(D, n):
+MACHINE = {"porte", "detecteur", "verite", "sujet", "fini", "contrat", "fidelite", "etats", "portee"}
+
+def arbre(P):
+    h = hashlib.sha256()
+    P = Path(P)
+    if not P.is_dir(): return None
+    for f in sorted(P.rglob("*")):
+        if f.is_file():
+            h.update(str(f.relative_to(P)).encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+def remplacer(src, dst):
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.copytree(src, dst)
+
+def tribunal_de(D, version):
+    emp = arbre(version)
+    if emp is None: return None
+    R = D / "rendus"
+    candidats = [D / "tribunal.json"] + sorted(R.glob("tribunal-*.json"), key=lambda x: x.stat().st_mtime, reverse=True)
+    candidats += [R / "sain" / "tribunal.json"] + sorted(R.glob("finition/v*/tribunal.json"))
+    for f in candidats:
+        t = lire_json(f)
+        if isinstance(t, dict) and t.get("empreinte") == emp and not t.get("panne"):
+            return t
+    return None
+
+def constats_machine(t):
+    return [c for c in (t or {}).get("constats", [])
+            if c.get("outil") in MACHINE and c.get("niveau") in ("BLOQUANT", "ALERTE")]
+
+def memoriser_avant(D, n):
+    anc = D / "rendus" / f"apres-phase-{n + 1}"
+    t = tribunal_de(D, anc)
+    g = gardes(D)
+    g[f"avant-tour-{n}"] = {"livrable": arbre(anc), "tribunal": t}
+    sauver_gardes(D, g)
+    return t
+
+def ecrire_decision(D, n, dec):
+    sortie = D / "duels-critique" / f"tour-{n}"
+    sortie.mkdir(parents=True, exist_ok=True)
+    f = sortie / "decision.json"
+    f.write_text(json.dumps(dec, ensure_ascii=False, indent=1), encoding="utf-8")
+    g = gardes(D)
+    g[f"tour-{n}"] = {"decision": sha(f), "livrable": arbre(D / "livrable")}
+    sauver_gardes(D, g)
+
+def trancher_reparation(D, a):
+    sys.path.insert(0, str(OUTILS))
+    import duel
+    n = a.tour
+    sortie = D / "duels-critique" / f"tour-{n}"
+    anc = D / "rendus" / f"apres-phase-{n + 1}"
+    _, palier, st, eff, _ = etat_juge(D)
+    cite = a.cite or ""
+    avant = gardes(D).get(f"avant-tour-{n}") or {}
+    tb = avant.get("tribunal") if avant.get("livrable") == arbre(anc) else None
+    if tb is None: tb = tribunal_de(D, anc)
+    tf = Path(a.tribunal) if a.tribunal else D / "tribunal.json"
+    ta = lire_json(tf)
+    raisons = []
+
+    machines = [c for c in constats_machine(tb) if c.get("cle") and c["cle"] in cite]
+    oeil = None
+    if eff != "sans-juge":
+        oeil = lire_json(D / "oeil" / f"critique-{n}" / "oeil.json")
+    defauts_oeil = (oeil or {}).get("defauts_libre", []) + (oeil or {}).get("defauts_questions", [])
+    cplat = duel._plat(cite)
+    yeux = [d for d in defauts_oeil if cplat and any(
+        len(duel._plat(d.get(k))) >= 6 and duel._plat(d.get(k)) in cplat for k in ("ou", "on_voit"))]
+    if not machines and not yeux:
+        raisons.append("aucun défaut nommé cité (constat machine ou défaut de l'œil)")
+
+    zones_defaut = set()
+    for c in machines + yeux:
+        zones_defaut.update(re.findall(r"[#.][A-Za-z][\w-]*", c.get("ou", "") or ""))
+    demandees = set(a.zone or [])
+    if zones_defaut:
+        if demandees - zones_defaut:
+            raisons.append("zone demandée différente de celle du défaut cité")
+        zones = zones_defaut
+    else:
+        zones = demandees
+
+    sortie.mkdir(parents=True, exist_ok=True)
+    pf = sortie / "portee.json"
+    if zones and anc.is_dir() and (D / "livrable/index.html").is_file():
+        r = run_outil("portee.py", anc / "index.html", D / "livrable/index.html", "--json",
+                      *sum((["--zone", z] for z in sorted(zones)), []))
+        try:
+            po = json.loads(r.stdout)
+            if r.returncode not in (0, 1) or po.get("BLOQUANT") or po.get("ALERTE"):
+                raisons.append("changement hors de la zone (portee.py)")
+        except Exception:
+            po = {"PANNE": r.stderr}
+            raisons.append("portee.py en panne : zone NON VÉRIFIÉE")
+        pf.write_text(json.dumps(po, ensure_ascii=False, indent=1), encoding="utf-8")
+    elif a.portee and zones_defaut == set():
+        po = lire_json(a.portee)
+        if not isinstance(po, dict) or "BLOQUANT" not in po or po.get("BLOQUANT") or po.get("ALERTE"):
+            raisons.append("changement hors de la zone ou portée absente (portee.py)")
+    else:
+        raisons.append("zone de réparation inconnue : indiquer --zone")
+
+    def autres(P):
+        return {str(f.relative_to(P)): sha(f) for f in P.rglob("*") if f.is_file() and str(f.relative_to(P)) != "index.html"} if P.is_dir() else {}
+    if autres(anc) != autres(D / "livrable"):
+        raisons.append("autre fichier du livrable modifié hors de la page")
+
+    if not isinstance(ta, dict) or not isinstance(ta.get("constats"), list):
+        raisons.append("tribunal de la version réparée absent")
+    elif ta.get("panne"):
+        raisons.append("tribunal en panne : NON VÉRIFIÉ")
+    elif ta.get("empreinte") != arbre(D / "livrable"):
+        raisons.append("tribunal d'une autre version : relancer controle.py")
+    else:
+        anciens = {c.get("cle") for c in (tb or {}).get("constats", [])}
+        actuels = {c.get("cle") for c in ta["constats"]}
+        for c in ta["constats"]:
+            if c.get("niveau") == "BLOQUANT":
+                nouveau = c.get("cle") not in anciens if tb is not None else c.get("statut") != "préexistant"
+                if nouveau:
+                    raisons.append("nouveau bloquant (tribunal)"); break
+            if c.get("niveau") == "NON VÉRIFIÉ" and c.get("regle") == "panne":
+                raisons.append("tribunal en panne : NON VÉRIFIÉ"); break
+        if any(c.get("cle") in actuels for c in machines):
+            raisons.append("le défaut machine cité est toujours là")
+
+    # Règle existante : un juge éprouvé qui a répondu peut refuser la réparation dans les deux ordres.
+    if not raisons and eff != "sans-juge" and st == "eprouve" and Path(str(sortie) + ".cle.json").is_file():
+        try:
+            _, rep = duel.lire(sortie)
+            if [r.get("meilleure") if r else None for r in rep] == ["ancienne", "ancienne"]:
+                raisons.append("les deux agents préfèrent l'ancienne")
+        except Exception:
+            pass
+
+    garder = not raisons
+    if not garder and anc.is_dir():
+        remplacer(anc, D / "livrable")
+    dec = {"nature": "reparation", "statut_juge": st, "palier": palier, "palier_effectif": eff,
+           "cite": cite, "zones": sorted(zones), "gardee": "nouvelle" if garder else "ancienne",
+           "raisons": raisons,
+           "note": "réparation gardée, goût NON VÉRIFIÉ" if garder else "réparation non prouvée : l'ancienne reste"}
+    ecrire_decision(D, n, dec)
+    print(f"SANS-PERSONNE réparation {n} : {dec['note']}" + (" (" + " ; ".join(raisons) + ")" if raisons else ""))
+    return 0 if garder else 1
+
+def poser_duel(D, n, nature="gout"):
     if not exiger_sans_personne(D): return 1
     _, palier, st, eff, _ = etat_juge(D)
     anc_dir = D / "rendus" / f"apres-phase-{n + 1}"
@@ -245,17 +399,26 @@ def poser_duel(D, n):
         print(f"SANS-PERSONNE duel {n} : {anc} ou {nouv} absent : ARRÊT")
         return 1
     sortie = D / "duels-critique" / f"tour-{n}"
+    g = gardes(D)
+    g.pop(f"tour-{n}", None)
+    sauver_gardes(D, g)
+    if nature == "reparation":
+        print(f"SANS-PERSONNE réparation {n} : aucun duel nécessaire ; puis trancher-duel DOSSIER {n} --nature reparation --cite \"...\" [--zone \"#id\"].")
+        (sortie / "decision.json").unlink(missing_ok=True)
+        Path(str(sortie) + ".cle.json").unlink(missing_ok=True)
+        return 0
     if eff == "sans-juge":
-        shutil.rmtree(D / "livrable", ignore_errors=True)
-        shutil.copytree(anc_dir, D / "livrable")
-        sortie.mkdir(parents=True, exist_ok=True)
+        remplacer(anc_dir, D / "livrable")
         motif = "juge recalé → palier sans juge" if st == "recale" else "palier sans juge"
-        dec = {"nature": "gout", "statut_juge": st, "palier": palier, "palier_effectif": "sans-juge",
+        dec = {"nature": "gout", "statut_juge": st, "palier": palier, "palier_effectif": "sans-juge", "resultat": "sans-juge",
                "gardee": "ancienne", "note": f"{motif} : l'ancienne reste ; design non jugé"}
-        (sortie / "decision.json").write_text(json.dumps(dec, ensure_ascii=False, indent=1), encoding="utf-8")
+        ecrire_decision(D, n, dec)
         print(f"SANS-PERSONNE duel {n} : {dec['note']} (l'ancienne version est remise dans livrable/).")
         return 1
     r = run_outil("duel.py", "poser", anc, nouv, "--brief", brief_de(D), "--sortie", sortie)
+    g = gardes(D)
+    g[f"pose-tour-{n}"] = {"livrable": arbre(D / "livrable")}
+    sauver_gardes(D, g)
     if r.returncode != 0:
         print(f"SANS-PERSONNE duel {n} : PANNE duel.py poser :", r.stdout, r.stderr)
         return 2
@@ -269,20 +432,132 @@ def trancher_duel(D, a):
     n = a.tour
     sortie = D / "duels-critique" / f"tour-{n}"
     anc_dir = D / "rendus" / f"apres-phase-{n + 1}"
+    pose = gardes(D).get(f"pose-tour-{n}")
+    if a.nature == "reparation":
+        return trancher_reparation(D, a)
+    if eff == "sans-juge":
+        return poser_duel(D, n)
     args = ["trancher", sortie, "--nature", a.nature, "--palier", eff]
     if st_f: args += ["--statut", st_f]
-    if a.cite: args += ["--cite", a.cite]
-    if a.portee: args += ["--portee", a.portee]
-    if a.tribunal: args += ["--tribunal", a.tribunal]
     oeil_j = D / "oeil" / f"critique-{n}" / "oeil.json"
     if oeil_j.is_file(): args += ["--oeil", oeil_j]
-    r = run_outil("duel.py", *args)
-    if r.returncode != 0 and anc_dir.is_dir():
-        shutil.rmtree(D / "livrable", ignore_errors=True)
-        shutil.copytree(anc_dir, D / "livrable")
-        print(f"SANS-PERSONNE duel {n} : ancienne version remise dans livrable/.")
-    print(r.stdout.strip())
-    return r.returncode
+
+    modifie = not pose or pose.get("livrable") != arbre(D / "livrable")
+    (sortie / "decision.json").unlink(missing_ok=True)
+    if modifie:
+        code = 1
+        dec = {"nature": "gout", "statut_juge": st, "palier": palier, "resultat": "sans-duel",
+               "gardee": "ancienne", "note": "duel absent ou livrable modifié depuis le duel : l'ancienne reste"}
+        print(f"SANS-PERSONNE duel {n} : {dec['note']}")
+    else:
+        r = run_outil("duel.py", *args)
+        code = r.returncode
+        dec = lire_json(sortie / "decision.json")
+        print(r.stdout.strip())
+        if not dec:
+            dec = {"nature": "gout", "statut_juge": st, "palier": palier, "resultat": "manquant",
+                   "gardee": "ancienne", "note": "réponse du juge manquante, goût NON VÉRIFIÉ"}
+            code = code or 2
+    if code != 0 or dec.get("gardee") != "nouvelle":
+        dec["gardee"] = "ancienne"
+        if anc_dir.is_dir():
+            remplacer(anc_dir, D / "livrable")
+            print(f"SANS-PERSONNE duel {n} : ancienne version remise dans livrable/.")
+    ecrire_decision(D, n, dec)
+    return code
+
+
+def version_autorisee(D, n):
+    f = D / "duels-critique" / f"tour-{n}" / "decision.json"
+    dec = lire_json(f)
+    info = gardes(D).get(f"tour-{n}")
+    if not dec or not info or not f.is_file() or sha(f) != info.get("decision"):
+        return None
+    if dec.get("gardee") != "nouvelle":
+        return None
+    if etat_juge(D)[3] == "sans-juge" and dec.get("nature") != "reparation":
+        return None
+    return info.get("livrable")
+
+
+def clore_tour(D, n):
+    """À la fin d'un tour sans personne : garder le livrable seulement s'il a un verdict ; sinon remettre l'avant."""
+    if not exiger_sans_personne(D): return 1
+    anc = D / "rendus" / f"apres-phase-{n + 1}"
+    actuel = arbre(D / "livrable")
+    if not (anc / "index.html").is_file():
+        print(f"GARDE tour {n} : version précédente absente ({anc}) : ARRÊT")
+        return 1
+    if actuel == arbre(anc):
+        return 0
+    if actuel is not None and actuel == version_autorisee(D, n):
+        return 0
+    rejete = D / "rendus" / f"rejete-tour-{n}"
+    if (D / "livrable").is_dir():
+        remplacer(D / "livrable", rejete)
+    remplacer(anc, D / "livrable")
+    _, palier, st, eff, _ = etat_juge(D)
+    if eff == "sans-juge":
+        res, note = "sans-juge", "palier sans juge : changement sans réparation validée retiré ; design non jugé"
+    else:
+        res, note = "sans-duel", "aucun verdict de duel pour ce livrable : version précédente remise, goût NON VÉRIFIÉ"
+    ecrire_decision(D, n, {"nature": "gout", "statut_juge": st, "palier": palier, "palier_effectif": eff,
+                          "gardee": "ancienne", "resultat": res, "note": note})
+    print(f"GARDE tour {n} : {note}. Version retirée : {rejete}")
+    return 0
+
+
+def critique2_commencee(D):
+    return (D / "remarques-2.txt").exists() or "remarques-2" in gardes(D) or (D / "duels-critique/tour-2").exists() \
+        or (D / "oeil/critique-2").exists()
+
+
+def clore_phase(D, phase):
+    if not exiger_sans_personne(D): return 1
+    if phase == 3:
+        return clore_tour(D, 1)
+    if phase != 4: return 1
+    F = D / "rendus" / "finition"
+    fin = lire_json(F / "finition.json")
+    if fin is None:
+        if critique2_commencee(D):
+            return clore_tour(D, 2)
+        anc = D / "rendus" / "apres-phase-3"
+        if not (anc / "index.html").is_file():
+            print("GARDE phase 4 : version précédente absente (rendus/apres-phase-3) : ARRÊT"); return 1
+        if arbre(D / "livrable") != arbre(anc):
+            remplacer(anc, D / "livrable")
+            print("GARDE phase 4 : changement sans verdict ni finition : version précédente remise.")
+        return 0
+
+    # La finition a clos la critique 2 avant de commencer ; vérifier sa base et la version finale.
+    v0 = arbre(F / "v0" / "livrable")
+    anc = D / "rendus" / "apres-phase-3"
+    base_ok = v0 is not None and (v0 == arbre(anc) or (critique2_commencee(D) and v0 == version_autorisee(D, 2)))
+    if not base_ok:
+        if not (anc / "index.html").is_file():
+            print("GARDE phase 4 : base de finition non autorisée et version précédente absente : ARRÊT"); return 1
+        remplacer(anc, D / "livrable")
+        shutil.rmtree(D / "rendus" / "finition-retiree", ignore_errors=True)
+        shutil.move(str(F), str(D / "rendus" / "finition-retiree"))
+        print("GARDE phase 4 : finition partie d'une version sans verdict : version précédente remise.")
+        return 0
+
+    courante = F / f"v{fin.get('courante')}"
+    if not (courante / "livrable" / "index.html").is_file():
+        print("GARDE phase 4 : version de finition gardée absente : ARRÊT"); return 1
+    change = False
+    if fin.get("attente"):
+        L = fin["lots"][-1]
+        L["issue"] = "proposition"; L["resultat"] = "manquant"
+        L.setdefault("raisons", []).append("duel de finition sans verdict : avant gardé")
+        fin["attente"] = None; change = True
+    if change or arbre(D / "livrable") != arbre(courante / "livrable"):
+        remplacer(courante / "livrable", D / "livrable")
+        print("GARDE phase 4 : finition sans verdict : dernière version gardée remise.")
+    if change:
+        (F / "finition.json").write_text(json.dumps(fin, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
 
 
 def verifier_gardes(D, phase):
@@ -338,11 +613,15 @@ def main(argv=None):
     s = ap.add_subparsers(dest="cmd", required=True)
     for c in ("preparer-choix", "clore-choix"):
         p = s.add_parser(c); p.add_argument("dossier")
-    for c in ("preparer-critique", "clore-critique", "poser-duel"):
+    for c in ("preparer-critique", "clore-critique"):
         p = s.add_parser(c); p.add_argument("dossier"); p.add_argument("tour", type=int, choices=[1, 2])
+    pd = s.add_parser("poser-duel"); pd.add_argument("dossier"); pd.add_argument("tour", type=int, choices=[1, 2])
+    pd.add_argument("--nature", choices=["gout", "reparation"], default="gout")
     td = s.add_parser("trancher-duel"); td.add_argument("dossier"); td.add_argument("tour", type=int, choices=[1, 2])
     td.add_argument("--nature", choices=["gout", "reparation"], default="gout")
     for o in ("--cite", "--portee", "--tribunal"): td.add_argument(o)
+    td.add_argument("--zone", action="append", default=[])
+    cp = s.add_parser("clore-phase"); cp.add_argument("dossier"); cp.add_argument("phase", type=int, choices=[3, 4])
     vg = s.add_parser("verifier-gardes"); vg.add_argument("dossier"); vg.add_argument("phase", type=int, choices=[2, 3, 4])
     a = ap.parse_args(argv)
     D = Path(a.dossier)
@@ -350,7 +629,8 @@ def main(argv=None):
     if a.cmd == "clore-choix": return clore_choix(D)
     if a.cmd == "preparer-critique": return preparer_critique(D, a.tour)
     if a.cmd == "clore-critique": return clore_critique(D, a.tour)
-    if a.cmd == "poser-duel": return poser_duel(D, a.tour)
+    if a.cmd == "poser-duel": return poser_duel(D, a.tour, a.nature)
+    if a.cmd == "clore-phase": return clore_phase(D, a.phase)
     if a.cmd == "trancher-duel": return trancher_duel(D, a)
     return verifier_gardes(D, a.phase)
 

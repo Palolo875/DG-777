@@ -113,7 +113,51 @@ def zones(constats):
     return sorted(z)
 
 
+def fermer_critique_avant_finition(D):
+    """Sans personne : la finition ne part que d'une version inchangée ou validée par le harnais."""
+    R = D / "rendus"
+    def js(f):
+        try: return json.loads(f.read_text(encoding="utf-8"))
+        except Exception: return {}
+    g = js(R / "harnais-gardes.json")
+    anc = R / "apres-phase-3"
+    if not (anc / "index.html").is_file():
+        print("FINITION : rendus/apres-phase-3 absent en mode sans personne : ARRÊT"); return 2
+    palier = (D / "juge.txt").read_text(encoding="utf-8").strip() if (D / "juge.txt").is_file() else ""
+    st = js(D / "juge-statut.json").get("statut", "non eprouve")
+    sj = palier == "sans-juge" or st == "recale"
+    autorises = {empreinte(anc)}
+    df = D / "duels-critique" / "tour-2" / "decision.json"
+    dec = js(df); info = g.get("tour-2") or {}
+    if dec.get("gardee") == "nouvelle" and hashlib.sha256(df.read_bytes()).hexdigest() == info.get("decision"):
+        if dec.get("nature") == "reparation" or not sj:
+            autorises.add(info.get("livrable"))
+    ancien = js(R / "finition" / "finition.json")
+    if ancien and not ancien.get("attente"):
+        vf = R / "finition" / f"v{ancien.get('courante')}" / "livrable"
+        if vf.is_dir(): autorises.add(empreinte(vf))
+    if empreinte(D / "livrable") in autorises: return 0
+
+    rejete = R / "rejete-tour-2"
+    shutil.rmtree(rejete, ignore_errors=True); shutil.copytree(D / "livrable", rejete)
+    shutil.rmtree(D / "livrable"); shutil.copytree(anc, D / "livrable")
+    if (D / "remarques-2.txt").exists() or "remarques-2" in g or df.parent.exists() or (D / "oeil/critique-2").exists():
+        d = {"nature": "gout", "statut_juge": st, "palier": palier, "gardee": "ancienne",
+             "resultat": "sans-juge" if sj else "sans-duel",
+             "note": "aucun verdict : version précédente remise avant la finition"}
+        df.parent.mkdir(parents=True, exist_ok=True)
+        df.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        g["tour-2"] = {"decision": hashlib.sha256(df.read_bytes()).hexdigest(), "livrable": empreinte(D / "livrable")}
+        (R / "harnais-gardes.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("FINITION : changement sans verdict retiré ; version précédente remise avant la finition.")
+    return 0
+
+
 def debut(D, a):
+    pres = (D / "presence.txt").read_text(encoding="utf-8").strip() if (D / "presence.txt").is_file() else ""
+    if pres == "sans-personne":
+        c = fermer_critique_avant_finition(D)
+        if c: return c
     c, t = controle(D, "finition-0", a.mode)
     if t is None:
         print("FINITION : panne de controle.py → NON VÉRIFIÉ"); return 2

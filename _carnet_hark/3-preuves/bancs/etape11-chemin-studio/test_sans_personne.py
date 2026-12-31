@@ -136,6 +136,112 @@ r = sp("clore-critique", D4, "1")
 t("4. réponse manquante en critique → code 2, remarques-1.txt NON VÉRIFIÉ, garde phase 3 passe",
   r.returncode == 2 and "NON VÉRIFIÉ" in (D4 / "remarques-1.txt").read_text() and sp("verifier-gardes", D4, "3").returncode == 0, r.stdout)
 
+# 5. Sans juge : la réparation d'un défaut nommé suit la règle machine ; le goût est retiré
+import hashlib
+def emp(P):
+    h = hashlib.sha256()
+    for f in sorted(Path(P).rglob("*")):
+        if f.is_file():
+            h.update(str(f.relative_to(P)).encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+def page_reparee(prix="2 500", contact="Contactez-nous"):
+    return ("<!doctype html><html><head><meta charset='utf-8'></head><body><main>"
+            f"<section id='prix'><p>Prix {prix} FCFA</p></section>"
+            f"<section id='contact'><p>{contact}</p></section></main></body></html>")
+
+CLE = "verite|prix introuvable|390|section#prix"
+FAUX = {"outil": "verite", "regle": "prix introuvable", "niveau": "BLOQUANT", "ou": "section#prix", "cle": CLE, "statut": "introduit"}
+
+def tribunal(D, constats):
+    (D / "tribunal.json").write_text(json.dumps({"empreinte": emp(D / "livrable"), "mode": "studio",
+        "date": "2026-12-31", "constats": constats}, ensure_ascii=False))
+
+def dossier_reparation(nom, palier="sans-juge", statut=None):
+    D = nouveau_dossier(nom, palier=palier, statut=statut)
+    (D / "livrable/index.html").write_text(page_reparee("9 900"))
+    shutil.rmtree(D / "rendus/apres-phase-2"); shutil.copytree(D / "livrable", D / "rendus/apres-phase-2")
+    tribunal(D, [FAUX])
+    sp("preparer-choix", D)
+    if palier != "sans-juge" and statut != "recale":
+        sp("clore-choix", D)
+    sp("preparer-critique", D, 1)
+    return D
+
+def phase(D, n=3):
+    return subprocess.run(["bash", ICI / "verifier-phase.sh", D, str(n)], capture_output=True, text=True)
+
+def livre(D): return (D / "livrable/index.html").read_text()
+
+for nom, palier, statut in (("sj-rep", "sans-juge", None), ("rec-rep", "autre-famille", "recale")):
+    D = dossier_reparation(nom, palier, statut)
+    t(f"5. {nom} : le défaut machine est nommé dans les remarques", CLE in (D / "remarques-1.txt").read_text())
+    (D / "livrable/index.html").write_text(page_reparee())
+    tribunal(D, [])
+    r0 = sp("poser-duel", D, 1, "--nature", "reparation")
+    r = sp("trancher-duel", D, 1, "--nature", "reparation", "--cite", CLE)
+    v = phase(D)
+    t(f"5. {nom} : réparation gardée sans juge et conservée en phase 3",
+      r0.returncode == 0 and r.returncode == 0 and v.returncode == 0 and livre(D) == page_reparee()
+      and not list((D / "duels-critique").glob("**/agent-*")), r0.stdout + r.stdout + r.stderr + v.stdout + v.stderr)
+
+D = dossier_reparation("sj-gout")
+(D / "livrable/index.html").write_text(page_reparee("9 900", "Un nouveau style"))
+r = sp("poser-duel", D, 1)
+v = phase(D)
+t("5. sans-juge : changement de goût retiré", r.returncode == 1 and v.returncode == 0 and livre(D) == page_reparee("9 900"))
+
+for nom, contenu, constats in (
+    ("hors-zone", page_reparee("2 500", "Un nouveau style"), []),
+    ("nouveau-bloquant", page_reparee("2 500"), [dict(FAUX, cle="verite|autre", regle="autre")]),
+):
+    D = dossier_reparation("sj-" + nom)
+    (D / "livrable/index.html").write_text(contenu)
+    tribunal(D, constats)
+    r = sp("trancher-duel", D, 1, "--nature", "reparation", "--cite", CLE)
+    t(f"5. sans-juge : réparation {nom} refusée", r.returncode == 1 and livre(D) == page_reparee("9 900"), r.stdout + r.stderr)
+
+# 6. Aucun verdict : la phase 3 remet la version précédente
+D = dossier_reparation("sans-duel", "autre-famille", "eprouve")
+# La critique simulée de ce dossier n'a pas eu de réponse : préparer des remarques manquantes.
+sp("clore-critique", D, 1)
+(D / "livrable/index.html").write_text(page_reparee("9 900", "Changement de goût"))
+v = phase(D)
+dec = json.loads((D / "duels-critique/tour-1/decision.json").read_text()) if (D / "duels-critique/tour-1/decision.json").is_file() else {}
+t("6. phase 3 : changement sans duel → version précédente remise avant l'enregistrement",
+  v.returncode == 0 and livre(D) == page_reparee("9 900")
+  and (D / "rendus/apres-phase-3/index.html").read_text() == page_reparee("9 900") and dec.get("resultat") == "sans-duel",
+  v.stdout + v.stderr)
+
+def juger_tour(D, n, pref=("nouvelle", "nouvelle")):
+    r = sp("poser-duel", D, n)
+    cle = json.loads((D / f"duels-critique/tour-{n}.cle.json").read_text())
+    for k, pr in zip(("1", "2"), pref):
+        inv = {val: let for let, val in cle["agents"][k].items()}
+        (D / f"duels-critique/tour-{n}/agent-{k}/reponse.json").write_text(json.dumps({"meilleure": inv[pr], "raison": "x"}))
+    return sp("trancher-duel", D, n, "--nature", "gout")
+
+D = dossier_reparation("gagnant", "autre-famille", "eprouve")
+sp("clore-critique", D, 1)
+gagnante = page_reparee("9 900", "Version préférée")
+(D / "livrable/index.html").write_text(gagnante)
+r = juger_tour(D, 1)
+v = phase(D)
+t("6. phase 3 : changement gagnant gardé", r.returncode == 0 and v.returncode == 0 and livre(D) == gagnante, r.stdout + r.stderr + v.stdout + v.stderr)
+
+(D / "livrable/index.html").write_text(page_reparee("9 900", "Encore un changement"))
+r = sp("poser-duel", D, 2)
+v = sp("clore-phase", D, 4)
+t("6. phase 4 : duel posé sans verdict → version précédente remise", v.returncode == 0 and livre(D) == gagnante, v.stdout + v.stderr)
+
+D = dossier_reparation("apres-verdict", "autre-famille", "eprouve")
+sp("clore-critique", D, 1)
+(D / "livrable/index.html").write_text(gagnante)
+juger_tour(D, 1)
+(D / "livrable/index.html").write_text(page_reparee("9 900", "Modifié après le verdict"))
+v = phase(D)
+t("6. phase 3 : modification après le verdict → version précédente remise", v.returncode == 0 and livre(D) == page_reparee("9 900"), v.stdout + v.stderr)
+
 shutil.rmtree(T, ignore_errors=True)
 print(f"{sum(ok)}/{len(ok)}")
 print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE")
