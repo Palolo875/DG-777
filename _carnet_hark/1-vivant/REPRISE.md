@@ -1,3 +1,7 @@
+## POINT 31/12 — D112-D115 et câblage du mode sans personne (branche revue/v1-13, zéro run)
+Fait : D112-D113 (Simple demandé explicitement vs choisi par l'agent) ; D114 (4 paliers de juge dont sans-juge « design non jugé ») ; D115 (juge recalé ne choisit jamais). Mode sans personne câblé : `preparer.sh --presence`, `sans-personne.py` + `test_sans_personne.py` (17/17), `verifier-phase.sh` (gardes et empreintes), `duel.py` (22/22), `finition.py`, `note.py` (`test_note.py` 5/5), `sujet.py` + gabarit (3 phrases d'idée), `MODE-EMPLOI.md` (0 écart), `PROTOCOLE.md` (section orchestrateur).
+Prochaine action : revue et publication de `revue/v1-13` ; avant tout run, accord de Junior et quota vérifié.
+
 ## POINT 31/12 — constitution v1.13 (D105-D111), branche revue/v1-13, zéro run
 Fait : règle unique du juge « choisir n'est pas certifier » (D105) ; règle 6 (D106) ; montée Simple → Studio (D107) ; règle 2 en hypothèse (D108) ; plafonds de taille remplacés (D109) ; trois lignes rendues (D110) ; budget de coût et arrêt (D111). Consigne Studio et PROTOCOLE alignés ; annexe-constitution-v1.13.md. preparer.sh sert v1.13.
 Prochaine action : câbler le mode sans personne (harnais : oeil.py, duel.py, remarques sans personne) et aligner duel.py, finition.py, note.py sur D105. Rien sans accord. Pas encore fusionné dans carnet-hark.

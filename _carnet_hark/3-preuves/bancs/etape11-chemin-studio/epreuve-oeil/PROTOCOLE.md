@@ -11,7 +11,7 @@ Question : peut-on confier à l'œil neuf le choix et les duels de goût ? Seuil
 | Fausses alertes | 6 pages réelles ; tout défaut que Junior ne confirme pas compte comme inventé | ≤ 1 par page en moyenne |
 | Témoin | l'auto-critique (même images, « tu as construit cette page ») | l'œil retrouve plus, sans plus de fausses alertes |
 
-Tout tenu : `eprouve` (il choisit, il tranche les duels de goût). Un seuil manqué : `recale` (il signale, ne choisit pas, ne tranche pas ; une réparation reste gardée par la règle machine). L'effet manqué : ses défauts restent des signaux, pas des ordres de tour.
+Tout tenu : `eprouve` (il choisit et tranche les duels de goût, étiquette « goût vérifié par le juge »). Avant l'épreuve (`non eprouve`) : il choisit aussi, étiquette « goût choisi par un juge non éprouvé, NON VÉRIFIÉ » (D105). Un seuil manqué : `recale` (ne choisit jamais ; passer à une autre famille si disponible, sinon palier sans juge « design non jugé » ; une réparation reste gardée par la règle machine, D115). L'effet manqué : ses défauts restent des signaux, pas des ordres de tour.
 
 À planter au run : texte sur un visage, sur une photo de Terrific (hors dépôt).
 
