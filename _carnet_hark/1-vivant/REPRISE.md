@@ -1,3 +1,7 @@
+## POINT 31/12 04h40 — D97 (section 7, tribunal), zéro run
+Fait : panne sans bloquant ne compte plus comme tour ; question « premier écran » à l'œil ; compteur.py hors de la boîte B. Recettes contrôle, œil, réparations, finition réussies.
+Prochaine action : section 8 de trouvailles (critique de DA), puis 9, 10, puis Méthode 2-4.
+
 ## POINT 31/12 04h20 — D95 et D96 versés, zéro run
 Fait : section 4 de trouvailles (D95 : sorte de référence, FORMAT-EXEMPLE.md, refs.py en sommeil ; seuils de sobriété réfutés à sec) ; sections 5-6 déjà couvertes (D82-D83) ; Méthode point 1 (D96 : toute IA indépendant, bras à l'aveugle aveugle.py, trois juges, naïfs prioritaires, brief.md commun).
 À savoir : preparer.sh exige désormais SOURCE/brief.md (le dossier Terrific hors dépôt n'en a pas).

@@ -37,6 +37,9 @@ Lu : consigne-temoin-A.md, PROTOCOLE.md (étape 11), preparer.sh, prompts A4/A5/
 
 Décision (Junior 04h09 « Oui » aux cinq, après le coût) : D96.
 
+## Section 7 · Tribunal (31/12 04h40)
+Lignes faites ; deux trous trouvés dans le code (panne qui mange un tour ; pièce forte au premier écran perdue) et compteur.py à retirer : D97 (Junior « Oui »).
+
 ## Prochaine étape
-Méthode points 2, 3, 4 (à sec).
+Section 8 (critique de DA), puis 9, 10 ; Méthode points 2, 3, 4 (à sec) à la fin.
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).

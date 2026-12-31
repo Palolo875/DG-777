@@ -67,4 +67,15 @@ c, t, o = tour(E3); verif("panne de vérité (pas de source) : NON VÉRIFIÉ, co
 E4 = dossier("d"); page(E4, extra="<p>Horaires du dimanche : à renseigner.</p>")
 c, t, o = tour(E4); verif("inachevé : bloquant de fini.py", c == 1 and any(x["outil"] == "fini" for x in bloq(t)), o)
 shutil.rmtree(T, ignore_errors=True)
+
+# D97 : une panne sans bloquant ne mange pas de tour
+OP = T / "outils-panne"; shutil.copytree(O, OP, ignore=shutil.ignore_patterns("fixtures", "test_*", "__pycache__"))
+(OP / "verite.py").write_text("import sys\nsys.exit(5)\n")
+Dp = dossier("panne"); page(Dp)
+r = subprocess.run([sys.executable, OP / "controle.py", Dp, "--etape", "construction", "--mode", "simple"], capture_output=True, text=True, timeout=900)
+tp = json.loads((Dp / "tribunal.json").read_text())
+verif("D97 : panne sans bloquant → code 2, ne compte pas comme tour", r.returncode == 2 and "ne compte pas" in str(tp.get("tour")) and not list((Dp / "rendus").glob("tribunal-construction-*.json")), r.stdout + r.stderr)
+c, t, o = tour(Dp)
+verif("D97 : outil réparé → le tour suivant est le tour 1, porte au tour 1/3", c == 0 and t.get("tour") == 1 and "tour 1/3" in o, o)
+
 print("RECETTE", "RÉUSSIE" if ok else "ÉCHOUÉE"); sys.exit(0 if ok else 1)

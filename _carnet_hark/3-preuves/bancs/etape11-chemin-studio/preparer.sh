@@ -23,7 +23,7 @@ import sys; t=open(sys.argv[1],encoding="utf-8").read(); a=t.index("## Le texte 
 open(sys.argv[2],"w",encoding="utf-8").write(t[a:b].strip()+"\n")
 PY
   cp "$ICI/consigne-studio.md" "$C/1-vivant/couts.md" "$W/"; mkdir -p "$W/outils"
-  cp "$O"/{controle,porte,mesure,detecteur,verite,portee,compteur,sujet,fini,planche_ecrans,amplitude,contrat,etats,fidelite,finition,note,savoir,horloge}.py "$O/declencheurs.tsv" "$W/outils/"; cp -r "$O/../fiches" "$W/fiches"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
+  cp "$O"/{controle,porte,mesure,detecteur,verite,portee,sujet,fini,planche_ecrans,amplitude,contrat,etats,fidelite,finition,note,savoir,horloge}.py "$O/declencheurs.tsv" "$W/outils/"; cp -r "$O/../fiches" "$W/fiches"; cp "$O/gabarits/sujet.md" "$W/sujet.md"
   test -d /tmp/v18z/scripts || { mkdir -p /tmp/v18z && unzip -qo "$C/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip" -d /tmp/v18z; }
   for f in /tmp/v18z/scripts/*.py; do case $(basename "$f") in test_*|validate_*) ;; *) cp "$f" "$W/outils/";; esac; done
 elif [ "$BRAS" != "A" ]; then echo "bras inconnu : ARRÊT"; exit 1; fi

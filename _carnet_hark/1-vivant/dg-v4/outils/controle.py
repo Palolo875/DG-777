@@ -16,7 +16,7 @@ Bloquant encore là au 3e tour de l'étape : le livrable fautif part dans rendus
 Panne d'un outil : NON VÉRIFIÉ, jamais « rien à signaler ». L'œil neuf (règle 6) : oeil.py et duel.py (pièce 8, D86), lancés par le harnais ; ses QUESTION deviennent ses gros plans.
 Chaque constat porte sa route et son geste (savoir.py, D88) ; sans route : rendus/harnais-journal.md.
 Chaque tour : rendus/versions/ETAPE-TOUR/ ; tribunal.json porte l'empreinte du livrable jugé (D87).
-Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant ; 3 tour refusé.
+Code : 0 sans bloquant ; 1 bloquant ; 2 au moins une panne et aucun bloquant (D97 : ne compte pas comme tour, 3 fois au plus par étape) ; 3 tour refusé.
 D94 : après le tour 3, un seul passage de vérification (tour 4) ; au-delà, refus et retrait des changements non vérifiés.
 """
 import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
@@ -140,7 +140,9 @@ def tous(D, a, nv):
 
 
 def ecrire_md(D, t):
-    L = [f"# Tribunal · étape {t['etape']} · " + ("vérification après le tour 3" if t["tour"] == 4 else f"tour {t['tour']}/3") + f" · {t['date']}"]
+    L = [f"# Tribunal · étape {t['etape']} · " + (f"{t['tour']}" if t.get("panne") else "vérification après le tour 3" if t["tour"] == 4 else f"tour {t['tour']}/3") + f" · {t['date']}"]
+    if t.get("panne"):
+        L.append(f"**PANNE** : {t['panne']}")
     if t.get("echec"):
         L.append(f"**ÉCHEC** : {t['echec']}")
     n = {k: sum(1 for c in t["constats"] if c["niveau"] == k) for k in ("BLOQUANT", "ALERTE", "QUESTION", "NON VÉRIFIÉ")}
@@ -218,6 +220,23 @@ def main():
     disparus = [c for c in avant if c["cle"] not in cles and c["niveau"] in ("BLOQUANT", "ALERTE")]
     tour = len(list(R.glob(f"tribunal-{etape}-*.json"))) + 1
     bloq = [c for c in constats if c["niveau"] == "BLOQUANT"]
+    pannes = [c for c in constats if c["niveau"] == "NON VÉRIFIÉ" and c["regle"] == "panne"]
+    n_pannes = len(list(R.glob(f"panne-{etape}-*.json")))
+    if pannes and not bloq and n_pannes < 3:
+        # D97 : un passage en panne sans bloquant ne compte pas comme tour (il n'a rien jugé) ; 3 au plus par étape, puis il compte
+        etiq = etape + ("-verif" if verification else "")
+        cp = P.parent / f".porte-{P.stem}-{etiq}.json"
+        if cp.exists():
+            k = json.loads(cp.read_text())["tour"]; cp.write_text(json.dumps({"tour": max(0, k - 1)}))
+        t = {"etape": etape, "tour": f"panne {n_pannes + 1}/3 (ne compte pas)", "date": datetime.now(ZoneInfo("Africa/Douala")).strftime("%Y-%m-%d %H:%M WAT"),
+             "constats": constats, "disparus": [], "sain": False, "echec": None, "empreinte": empreinte(D / "livrable"),
+             "panne": "outil en panne, rien n'est jugé : ce passage ne compte pas comme tour ; relance quand l'outil marche"}
+        (R / f"panne-{etape}-{n_pannes + 1}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+        (D / "tribunal.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+        ecrire_md(D, t)
+        print((D / "tribunal.md").read_text(encoding="utf-8"))
+        print(f"CONTRÔLE : panne ({', '.join(sorted({c['outil'] for c in pannes}))}), ne compte pas comme tour (panne {n_pannes + 1}/3 de l'étape {etape}).")
+        return 2
     t = {"etape": etape, "tour": tour, "date": datetime.now(ZoneInfo("Africa/Douala")).strftime("%Y-%m-%d %H:%M WAT"), "constats": constats,
          "disparus": disparus, "sain": not bloq, "echec": None, "empreinte": empreinte(D / "livrable")}
     try:  # D88 : savoir servi (route, geste, mesure de l'élément, journal) ; une panne ne touche pas le verdict

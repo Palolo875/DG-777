@@ -74,8 +74,9 @@ Où trouver :
 | check_render --baseline (introduit / préexistant / disparu) | V18:scripts/check_render.py:25-29 | testé | REPRIS (controle.py : introduit / préexistant / disparu, D85, D91, 31/12) |
 | controle.py commande unique → tribunal.json | OUT/controle.py | – | REPRIS (D85, 31/12) |
 | `--reset` de la porte | OUT/porte.py:410 | utilisé à tort à Terrific | RETIRÉ (D85, 31/12) |
-| regard.py carte d'attention (menu sur sujet) | V18:scripts/regard.py | non prouvé | À REPRENDRE en essai |
+| regard.py carte d'attention (menu sur sujet) | V18:scripts/regard.py | non prouvé | LAISSÉ (porte 5.6 couvre le menu sur photo, D97, 31/12) |
 | fini.py (mots d'inachevé, disposition, titre > 4 lignes, matière inutilisée) | à écrire | défauts Terrific et banc 7 | REPRIS (OUT/fini.py, D85, 31/12) |
+| Une panne ne consomme pas de tour ; pièce qui porte l'idée au premier écran = question de l'œil | audit 28/12 ; D80 | controle.py l.173 (avant) | REPRIS (D97, 31/12) |
 | Détecteur 1, 2, 4, 5, 9, 10 ; « 1 500 », foyer unique | OUT/RECETTE-DETECTEUR.md | aucun défaut réel | LAISSÉ |
 
 ## 8 · Critique de DA
