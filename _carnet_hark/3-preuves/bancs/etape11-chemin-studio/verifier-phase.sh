@@ -2,7 +2,10 @@
 # Vérifie qu'une phase s'est arrêtée où il faut, puis prépare la suivante (le harnais, pas l'agent).
 # Usage : bash verifier-phase.sh DOSSIER N
 set -euo pipefail
+ICI=$(cd "$(dirname "$0")" && pwd)
 W=${1:?dossier}; N=${2:?phase}; P="$W/livrable/index.html"
+PRESENCE="personne"
+[ -s "$W/presence.txt" ] && PRESENCE=$(tr -d '\r\n' < "$W/presence.txt")
 
 choisi() {  # choix.txt (X, Y ou Z) + esquisses/cle.txt -> esquisses/choisi.html
   local l f
@@ -39,17 +42,31 @@ case "$N" in
      fi
      test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
      test ! -s "$P" || { echo "page entière construite avant le choix : arrêt sauté"; exit 1; }
-     grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal";;
+     grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal"
+     [ "$PRESENCE" = "sans-personne" ] && echo "Suite sans-personne : python3 $ICI/sans-personne.py preparer-choix $W";;
   2) test -s "$P" || { echo "livrable absent : phase 2 incomplète"; exit 1; }
+     if [ "$PRESENCE" = "sans-personne" ]; then
+       python3 "$ICI/sans-personne.py" verifier-gardes "$W" 2 || exit 1
+     fi
      rm -rf "$W/rendus/premier-rendu"; cp -r "$W/livrable" "$W/rendus/premier-rendu"  # D89 : le harnais garde le premier rendu, images comprises
      if [ -d "$W/outils" ]; then
        python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" --page "$P" --note "$W/notes-agent.md" || { echo "sujet.py --page bloque (matière)"; exit 1; }
        choisi
        alertes > "$W/alertes.md"   # lu une fois par l'agent en phase 3
        cat "$W/alertes.md"
+     fi
+     [ "$PRESENCE" = "sans-personne" ] && echo "Suite sans-personne : python3 $ICI/sans-personne.py preparer-critique $W 1";;
+  3) if [ "$PRESENCE" = "sans-personne" ]; then
+       python3 "$ICI/sans-personne.py" verifier-gardes "$W" 3 || exit 1
+     else
+       test -s "$W/remarques-1.txt" || { echo "remarques-1.txt absent"; exit 1; }
      fi;;
-  3) test -s "$W/remarques-1.txt" || { echo "remarques-1.txt absent"; exit 1; };;
-  4) if [ -d "$W/outils" ]; then  # D87 : la note est générée ; l'agent n'écrit que notes-agent.md
+  4) if [ "$PRESENCE" = "sans-personne" ]; then
+       python3 "$ICI/sans-personne.py" verifier-gardes "$W" 4 || exit 1
+     else
+       [ -s "$W/remarques-2.txt" ] || echo "info : remarques-2.txt absent (1 seul tour de critique)"
+     fi
+     if [ -d "$W/outils" ]; then  # D87 : la note est générée ; l'agent n'écrit que notes-agent.md
        test -s "$W/notes-agent.md" || echo "alerte : notes-agent.md absent (manque, hypothèses)"
        python3 "$W/outils/controle.py" "$W" --etape harnais-4 --mode studio > /dev/null 2>&1 || true
        cout
@@ -57,4 +74,4 @@ case "$N" in
      fi;;
 esac
 cp -r "$W/livrable" "$W/rendus/apres-phase-$N" 2>/dev/null || true
-echo $((N+1)) > "$W/PHASE.txt"; echo "Phase $N vérifiée ; PHASE.txt = $((N+1))."
+echo $((N+1)) > "$W/PHASE.txt"; echo "Phase $N vérifiée (présence=$PRESENCE) ; PHASE.txt = $((N+1))."
