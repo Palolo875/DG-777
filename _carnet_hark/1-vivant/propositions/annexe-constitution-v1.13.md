@@ -1,4 +1,4 @@
-# Annexe : raison de chaque changement (constitution v1.13, 31/12/2026, D105-D112)
+# Annexe : raison de chaque changement (constitution v1.13, 31/12/2026, D105-D115)
 Suite de annexe-constitution-v1.6.md, qui reste la table des lignes de v1.6. Ici : seulement ce que v1.13 change. Tout reste à prouver au banc.
 
 | Changement | Raison | Preuve | Décision |
@@ -14,6 +14,9 @@ Suite de annexe-constitution-v1.6.md, qui reste la table des lignes de v1.6. Ici
 | Ligne rendue en Simple : « décide quoi montrer et d'où ça vient » (coupée en v1.7, jugée couverte par les provenances) | Les provenances disent d'où vient un fait, pas quoi montrer ; la ligne porte le choix du contenu | Non prouvé | D110 |
 | Ligne rendue en règle 1 : « Un fait supposé peut guider le design, jamais s'afficher comme vrai. » (disparue en v1.6 avec les provenances) | Les provenances disent ce qui s'affiche ; cette phrase dit qu'un fait supposé sert quand même au design | Non prouvé | D110 |
 | Simple demandé explicitement par la personne : si aucune phrase d'idée n'est distinctive, la montée en Studio lui est proposée avec son coût, elle décide. Sans personne : rester en Simple, dit dans la note | « Celui que la personne demande prime » (D77) : une montée automatique contredirait sa demande. Sans personne, personne ne peut accepter le coût de Studio | Non prouvé | D112 |
+| Précision D112 : « sans personne, reste en Simple » joue seulement si Simple était demandé explicitement dans le brief ; si l'agent a choisi Simple, D107 joue (montée automatique avec coût annoncé) | Lève l'ambiguïté entre la demande explicite et l'escalade autonome | Non prouvé | D113 |
+| Quatre paliers de juge : personne présente / juge autre famille / même modèle en contexte neuf (palier plus bas, dit dans la note) / sans juge (machine seule, A au choix, ancienne version en critique, note « design non jugé ») | Rend explicite le repli quand aucun juge n'est disponible ou que le juge est recalé | Non prouvé | D114 |
+| Juge recalé à l'épreuve (juge-statut.json = recale) : ne choisit jamais ; passer à une autre famille si disponible, sinon palier sans juge. Non éprouvé choisit encore (étiquette NON VÉRIFIÉ) ; éprouvé certifie par le juge | Un juge prouvé mauvais ne doit pas trancher ; un juge pas encore éprouvé reste testable | Non prouvé | D115 |
 
 ## Budget de coût (hors texte lu, D111)
 - Simple ≤ 2× le coût du modèle seul ; Studio ≤ 3× ; plus seulement à la demande ; coût annoncé d'avance.
