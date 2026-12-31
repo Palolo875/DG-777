@@ -1,3 +1,6 @@
+## POINT 31/12 12h40 — D103 (section 10 de trouvailles, texte), zéro run
+Sections 3-10 revues. Prochaine action : Méthode, bancs, coût (points 2-4, à sec).
+
 ## POINT 31/12 12h30 — D102 (arrêt du polish : pas de plancher), zéro run
 Prochaine action : section 10 de trouvailles.
 

@@ -104,14 +104,14 @@ Où trouver :
 ## 10 · Savoir servi + jurisprudence
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
-| 61 lignes « Signal » des fiches | FI/* (grep -n Signal) | – | REPRIS (declencheurs.tsv, 47 lignes, D88, 31/12) |
+| 61 lignes « Signal » des fiches | FI/* (grep -n Signal) | run 1 Terrific : 10 routes servies, 4 efficaces | REPRIS, effet non prouvé (declencheurs.tsv, 47 lignes, D88 ; D103, 31/12) |
 | Premier jet de 37 déclencheurs | inventaire 9-10 (29/12) | – | REPRIS (declencheurs.tsv, D88, 31/12) |
-| Les runs lisent 11 routes sur 96 | CS/Exploration_systeme.md | journaux runs 21-24 | REPRIS (servir au symptôme) |
+| Les runs lisent 11 routes sur 96 | CS/Exploration_systeme.md | journaux runs 21-24 ; run 1 Terrific : 10 routes servies au constat | REPRIS (servir au symptôme) |
 | Skill à la demande non invoquée 56 % (Vercel) | CS/Pistes_innovantes.md | source externe | REPRIS (texte court lu d'office) |
-| read_route.py --trouver ; « → savoir » de check_render | V18:scripts ; V18:design/produit/plancher.md:88 | – | À REPRENDRE |
-| journal_mobilisation.py (servie ≠ lue) | V18:scripts/journal_mobilisation.py | – | REPRIS (savoir.py, journal servie / suivie / efficace, D88, D94, 31/12) |
-| Contrat de gain réel, « Retirer une section » ; EVALUATION_CASE | V18:maintenance/evolution.md:91-98 ; schemas | – | REPRIS (jurisprudence.py, D88, 31/12) |
-| Squelette du registre (champs, admission, expiration, 5 en essai) | inventaire 9-10 (29/12) | – | REPRIS (jurisprudence.py, D88, 31/12) |
+| read_route.py --trouver ; « → savoir » de check_render | V18:scripts ; V18:design/produit/plancher.md:88 ; V18:scripts/check_render.py:1314 | – | « → savoir » REPRIS (savoir.py + declencheurs.tsv servent la route sous le constat, d'office) ; --trouver LAISSÉ (savoir à la demande, peu invoqué ; les 21 « sans route » du run 1 viennent de vérité et manquent d'une route, pas d'un moteur) (D103, 31/12) |
+| journal_mobilisation.py (servie ≠ lue) | V18:scripts/journal_mobilisation.py | run 1 Terrific : servies 137 / suivies 31 / efficaces 4, comptées avant D94 ; tirage 0 mesuré | REPRIS, effet non prouvé (savoir.py, D88, D94 ; à rejuger au run 2, D103) |
+| Contrat de gain réel, « Retirer une section » ; EVALUATION_CASE | V18:maintenance/evolution.md:91-98 ; schemas | recette seulement, pas vu au run 1 | REPRIS (jurisprudence.py, D88, 31/12) |
+| Squelette du registre (champs, admission, expiration, 5 en essai) | inventaire 9-10 (29/12) | recette seulement, pas vu au run 1 | REPRIS (jurisprudence.py, D88, 31/12) |
 
 ## Méthode, bancs, coût
 | Quoi | Où | Preuve | Statut |
