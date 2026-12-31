@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""jurisprudence.py — les cas, entre les tâches (pièce 10, D88). 0 jeton.
+"""Format d'un exemple : FORMAT-EXEMPLE.md (D95).
+jurisprudence.py — les cas, entre les tâches (pièce 10, D88). 0 jeton.
 
   jurisprudence.py ajouter --quoi "…" --qui Junior|oeil|machine --categorie juste|metier|contexte|gout
                            [--page PAGE.html] [--brief NOM] [--personne NOM] [--destin controle|exemple|rien]

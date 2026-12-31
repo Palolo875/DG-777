@@ -21,7 +21,8 @@ Une pièce forte non utilisée dans la page : ajoute « · inutilisée : raison 
 - …
 
 ## Références
-<!-- Si tu en as : une ligne par fichier de references/ : « nom : change : … ; ne se transfère pas : … ».
+<!-- Si tu en as : une ligne par fichier de references/ : « nom (idée | recette | savoir-faire) : change : … ; ne se transfère pas : … ».
+Sorte (D95) : idée = le principe seul, jamais le look ; recette = un procédé reproductible ; savoir-faire = un plancher de finition.
 Le principe, jamais l'effet ni la mise en page. Sans références : « aucune ». -->
 - …
 

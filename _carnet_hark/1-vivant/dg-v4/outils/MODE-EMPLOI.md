@@ -10,3 +10,5 @@ Depuis le dossier de la skill (DG_JOURNAL=… si demandé). Code : 0 ok, 1 à co
 Aide : `--help`.
 - `detecteur.py PAGE.html` (D62) : alertes « personne n'a choisi », jamais bloquant ; par défaut marge latérale < 16 px à 390 px ; `--essai` ajoute faux gras, image < 2×, filets partout, valeurs de kit (recette : RECETTE-DETECTEUR.md).
 - `detecteur.py` : `--mode site` ajoute les métadonnées (title, description, og:image, favicon).
+
+- `refs.py` (D95) : en sommeil, hors du tribunal (controle.py ne l'appelle pas) ; à réveiller seulement si un défaut réel le demande (D81 limite déjà à deux références). Format des exemples de la jurisprudence : FORMAT-EXEMPLE.md.

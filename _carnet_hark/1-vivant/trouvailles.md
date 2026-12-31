@@ -31,10 +31,10 @@ Où trouver :
 | Recette `matiere` (observé ou dessiné ?) | V18:references/recettes.md:175-201 | – | REPRIS (fiche) |
 | Calibration culturelle, pas de registre régional générique | images-et-sources.md:96 | – | REPRIS (FI/media-image#lot) |
 | Ligne « Change : … ; ne se transfère pas : … » + contrôle | V18:design/direction/standard.md:74 ; V18:scripts/parcours.py:1973-1992 | – | REPRIS (sujet.md + sujet.py, alerte, D79) |
-| refs.py : marqueurs de vague absents des références | OUT/refs.py | recette | REPRIS (alerte) |
+| refs.py : marqueurs de vague absents des références | OUT/refs.py | recette | EN SOMMEIL (hors du tribunal, D95, 31/12) |
 | Garde anti-fixation (ce qu'on prend / ce qu'on interdit, varier) | 2-sources/recherche-2026.md:9 | CHI 2024, N=60 | REPRIS (consigne Studio : 1-2 références inhabituelles, jamais générées, D80 ; 2 au plus, D81 ; 31/12) |
-| Format de fiche de référence (Sorte / Ce qui marche / Ce qui se transpose) | 2-sources/references/LISEZMOI.md | – | À REPRENDRE |
-| Exemples annotés (question, avant/après, légende) | 2-sources/v18-plafond/principes/ | – | À REPRENDRE (format) |
+| Format de fiche de référence (Sorte / Ce qui marche / Ce qui se transpose) | 2-sources/references/LISEZMOI.md | – | REPRIS (deux rôles : fiche de Junior pour sa bibliothèque ; ligne agent de sujet.md + sorte, D95, 31/12) |
+| Exemples annotés (question, avant/après, légende) | 2-sources/v18-plafond/principes/ | – | REPRIS comme format des exemples de la jurisprudence (OUT/FORMAT-EXEMPLE.md, D95, 31/12) |
 | Packshots ignorés en phase 1 (défaut 3) | 3-preuves/bancs/etape11-chemin-studio/terrific/RESULTATS.md:24 | essai 1 | REPRIS (sujet.py --page, D79) |
 | Références haut de gamme : 1-5 tailles, 1 famille, 1 couleur de texte ; nos rendus 5-10 | CS/Reverse_2_references_reelles.md ; CS/decompose.py | mesure V1 ; test à sec 31/12 : 3-preuves/microtest/seuils-references/ | LAISSÉ (31/12 : B7, dernière aux 2 lots, est la plus sobre, 5-6 tailles ; gagnantes 10-14) |
 | emplacement-photo | V18:references/recettes.md:369 | – | LAISSÉ (contredit v1.5, D72) |
@@ -43,15 +43,15 @@ Où trouver :
 | Quoi | Où | Preuve | Statut |
 |---|---|---|---|
 | L'agent ne voit pas sa modale (même idée 3-4 fois, rareté déclarée 5-8 %) | CS/Convergences_observees.md ; carnet.md:129 | 4 runs, 2 briefs | REPRIS (v1.5 Studio 3 : version toute IA rendue) |
-| Modale esquissée pour perdre (mesure d'effort) | CS/Verif_modale_esquissee.md | runs 10-16 | À REPRENDRE (contrôle armes égales) |
-| Le tirage produit l'idée propre, la modale peut l'absorber | CS/Reverse_1_runs_23_24.md | runs 22-24 (probable) | À REPRENDRE (leçon) |
-| « Un vrai produit d'abord » = l'ordinaire bien fait | V18:design/direction/standard.md:25 | – | À REPRENDRE |
+| Modale esquissée pour perdre (mesure d'effort) | CS/Verif_modale_esquissee.md | runs 10-16 | REPRIS (version toute IA rendue par le harnais, pas par l'agent, D82, 31/12) |
+| Le tirage produit l'idée propre, la modale peut l'absorber | CS/Reverse_1_runs_23_24.md | runs 22-24 (probable) | REPRIS en partie (écrans B et C ≠ A sur ≥ 2 dimensions dont 1 de structure, D82, 31/12) |
+| « Un vrai produit d'abord » = l'ordinaire bien fait | V18:design/direction/standard.md:25 | – | REPRIS (écran A = l'ordinaire bien fait, D82, 31/12) |
 | Armes égales | V18:design/direction/diriger.md:224 ; FI/direction.md | – | REPRIS |
 | Deux questions du choix (produit fini de son genre ? se distingue sans cesser de l'être ?) | diriger.md:224 | – | REPRIS (duel.py, D86, 31/12) |
 | planche.py (page plate = question) | V18:scripts/planche.py ; seule copie 3-preuves/bancs/etape7 | – | REPRIS (OUT/planche.py, 31/12) |
 | amplitude.py (distance entre écrans) | 3-preuves/bancs/etape7/amplitude.py | recette | REPRIS (OUT/amplitude.py, D82, 31/12) |
-| Déclaration de direction (9 l. → carte 5 l. : IDÉE, AXE, MATIÈRE, REFUSE, MOBILE) | diriger.md:240-258 ; D36 | – | À REPRENDRE |
-| Habillage de gabarit, marques de démo | V18:design/savoir/composition.md:68-69 | – | À REPRENDRE (juge) |
+| Déclaration de direction (9 l. → carte 5 l. : IDÉE, AXE, MATIÈRE, REFUSE, MOBILE) | diriger.md:240-258 ; D36 | – | REPRIS en 3 lignes (carte IDÉE / MATIÈRE / REFUSE, D82 ; AXE et MOBILE laissés, 31/12) |
+| Habillage de gabarit, marques de démo | V18:design/savoir/composition.md:68-69 | – | REPRIS en alerte (porte via parcours.py finition de V1.8, 31/12) |
 | B7d quatre esquisses ; tirage au hasard | etape7 B7d ; parcours.py tirage | 3,93× | LAISSÉ |
 
 ## 6 · Construction

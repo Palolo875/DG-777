@@ -19,5 +19,11 @@ Junior (31/12 03h22-03h34) : discuter la liste utile à DG en détail ; « on vi
 - Seuils des références haut de gamme : **testés à sec et réfutés à l'envers** (microtest/seuils-references : B7, dernière, est la plus sobre). LAISSÉ.
 - Ouverts : format de fiche de référence (deux formats coexistent : LISEZMOI de Junior « sorte / ce qui marche / ce qui se transpose » et ligne de sujet.md « change / ne se transfère pas ») ; exemples annotés (principes PNG) comme format des « exemples » de la jurisprudence ; refs.py hors du tribunal (controle.py ne l'appelle pas).
 
+Décision (Junior 03h59 « Ça me va ») : D95.
+
+## Section 5 · Direction (31/12 04h05)
+- Lignes ouvertes déjà couvertes par D82 : écran A = ordinaire bien fait ; toute IA rendue par le harnais ; carte IDÉE / MATIÈRE / REFUSE ; B et C ≠ A ; habillage de gabarit en alerte. Statuts corrigés.
+- Seule vraie inconnue : le juge du choix (duel.py) n'est pas éprouvé ; c'est l'épreuve de l'œil (feu vert, ~94 appels).
+
 ## Prochaine étape
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).
