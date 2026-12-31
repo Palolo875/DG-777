@@ -14,5 +14,10 @@ Junior (31/12 03h22-03h34) : discuter la liste utile à DG en détail ; « on vi
   - b fait fort utilisé ou écarté avec raison : **réfuté à sec** (3-preuves/microtest/fait-utilise/ : 6/6 faits sur A7, B7, F7, P7, B7 dernier quand même ; la différence est la forme donnée au fait, pas sa présence) ;
   - c l'œil nomme le fait le plus fort qui n'a pas pris forme : **proposée**, coûte des appels d'agent → test à préparer à sec, lancé seulement avec feu vert.
 
+## Section 4 · Matière + références (en cours, 31/12 04h)
+- Reprises et tenues : routes par rôle, recette matière, calibration culturelle, ligne « change / ne se transfère pas », packshots (D79-D80), garde anti-fixation (D80-D81, statut corrigé).
+- Seuils des références haut de gamme : **testés à sec et réfutés à l'envers** (microtest/seuils-references : B7, dernière, est la plus sobre). LAISSÉ.
+- Ouverts : format de fiche de référence (deux formats coexistent : LISEZMOI de Junior « sorte / ce qui marche / ce qui se transpose » et ligne de sujet.md « change / ne se transfère pas ») ; exemples annotés (principes PNG) comme format des « exemples » de la jurisprudence ; refs.py hors du tribunal (controle.py ne l'appelle pas).
+
 ## Prochaine étape
 Junior choisit : préparer le test de la piste c, ou passer à la section 4 (matière + références).
