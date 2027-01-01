@@ -133,5 +133,24 @@ t("P8/P9 : étiquettes, idées conditionnelles et duel d'idée dans bulletin.md"
   c == 0 and "choisie sans humain, non vérifiée" in b and "plafond limité par le brief" in b
   and "coopératives" in b and "idée vérifiée" in b)
 
+# P10 (L13) : registre demandes.md (ouverte → code 1, soldé → code 0)
+cas("p10-ouvert", "autre-famille", "eprouve", True)
+(T / "p10-ouvert" / "demandes.md").write_text(
+    "| Demande | Nature | État | Raison |\n| --- | --- | --- | --- |\n"
+    "| Contraste cartes | défaut | faite | lot 1 |\n"
+    "| Ajouter photo atelier | matière | ouverte | |\n", encoding="utf-8")
+c, b = relire("p10-ouvert")
+t("P10 : demandes.md avec demande ouverte → refusé (code 1) et signalé",
+  c == 1 and "demande(s) encore ouverte(s)" in b)
+
+cas("p10-solde", "autre-famille", "eprouve", True)
+(T / "p10-solde" / "demandes.md").write_text(
+    "| Demande | Nature | État | Raison |\n| --- | --- | --- | --- |\n"
+    "| Contraste cartes | défaut | faite | lot 1 |\n"
+    "| Ajouter photo atelier | matière | refusée | aucune photo fournie dans le brief |\n", encoding="utf-8")
+c, b = relire("p10-solde")
+t("P10 : demandes.md soldé (faite + refusée avec raison) → code 0",
+  c == 0 and "1 faite(s), 1 refusée(s), 0 ouverte(s)" in b)
+
 shutil.rmtree(T)
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)

@@ -28,6 +28,32 @@ def lire(f):
         return None
 
 
+
+def analyser_demandes(txt):
+    """P10 (L13) : lit demandes.md (table ou puces : nature défaut|idée|matière, état ouverte|faite|refusée + raison)."""
+    lignes = [l.strip() for l in txt.splitlines() if l.strip() and not l.strip().startswith("#")]
+    entrees = []
+    for l in lignes:
+        if l.startswith("|"):
+            cols = [c.strip() for c in l.strip("|").split("|")]
+            if not cols or all(set(c) <= set("-: ") for c in cols) or cols[0].lower() in ("id", "demande", "n°", "#"):
+                continue
+            nature = cols[1].lower() if len(cols) > 1 else ""
+            etat = cols[2].lower() if len(cols) > 2 else ""
+            raison = cols[3].strip() if len(cols) > 3 else ""
+            entrees.append((cols[0], nature, etat, raison))
+        elif l.startswith("-"):
+            m = re.search(r"\[(défaut|defaut|idée|idee|matière|matiere)\].*?\b(ouverte|faite|refusée|refusee)\b(.*)", l, re.I)
+            if m:
+                entrees.append((l[1:].strip()[:80], m.group(1).lower(), m.group(2).lower(), m.group(3).strip(" :—-")))
+    ouvertes = [e for e in entrees if e[2] == "ouverte"]
+    refusees_sans_raison = [e for e in entrees if e[2].startswith("refus") and not e[3]]
+    faites = [e for e in entrees if e[2] == "faite"]
+    refusees = [e for e in entrees if e[2].startswith("refus")]
+    return {"total": len(entrees), "faites": len(faites), "refusees": len(refusees),
+            "ouvertes": ouvertes, "refusees_sans_raison": refusees_sans_raison}
+
+
 def sections(txt):
     s, cur = {}, None
     for l in txt.splitlines():
@@ -246,11 +272,29 @@ def main():
     if retirees:
         out += ["", "## Retiré du texte de l'agent (la preuve se lit, elle ne se déclare pas)"] + [f"- {l.lstrip('- ')}" for l in retirees]
     # coût
+    # P10 (L13) : registre demandes.md soldé à la livraison
+    dem_non_soldees = False
+    dem_f = D / "demandes.md"
+    if dem_f.is_file():
+        dm = analyser_demandes(dem_f.read_text(encoding="utf-8"))
+        ld = [f"## Demandes (P10)\nSoldé : {dm['faites']} faite(s), {dm['refusees']} refusée(s), {len(dm['ouvertes'])} ouverte(s) (sur {dm['total']})."]
+        if dm["ouvertes"]:
+            dem_non_soldees = True
+            ld.append("BLOQUANT : demande(s) encore ouverte(s) à la livraison (P10) :")
+            ld += [f"- {e[0]} [{e[1]}] : ouverte" for e in dm["ouvertes"]]
+        if dm["refusees_sans_raison"]:
+            dem_non_soldees = True
+            ld.append("BLOQUANT : demande(s) refusée(s) sans raison écrite (P10) :")
+            ld += [f"- {e[0]} [{e[1]}] : refusée sans raison" for e in dm["refusees_sans_raison"]]
+        out += ["", "\n".join(ld)]
+
     cout = (D / "cout.txt").read_text(encoding="utf-8").strip() if (D / "cout.txt").exists() else "NON VÉRIFIÉ (cout.txt absent)"
     out += ["", f"## Coût\n{cout}"]
     S = Path(a.sortie) if a.sortie else D / "bulletin.md"
     S.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"NOTE écrite : {S} (version {e}, {len(par('BLOQUANT'))} bloquant(s), {len(al)} alerte(s)).")
+    if dem_non_soldees:
+        print("NOTE : demandes.md non soldé (P10) : ARRÊT"); return 1
     return 0
 
 
