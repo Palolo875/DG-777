@@ -1,3 +1,8 @@
+## POINT 1/1/2027 16h30 — travaux base V1.8 sauvegardés dans _travail_v18/ (branche travail-v18)
+Fait : copie de sauvegarde de la base V1.8 et de son historique, des fichiers de tri et de l'état des décisions. Depuis le 1/1 à 15h26, le travail se concentre sur V1.8. Les points précédents sont conservés ci-dessous.
+Reprise : [../../_travail_v18/REPRISE-V18.md](../../_travail_v18/REPRISE-V18.md).
+Prochaine action : décision 3, fiche de direction (9 lignes de V1.8 ou 7 de D133) ; aucun run payant sans l'accord de Junior.
+
 ## POINT 1/1/2027 15h00 — sauvegarde : état des tests et notes de Junior
 carnet-hark contient le plafond en entier : les décisions P1 à P13 (1-vivant/plafond/chantier-plafond.md ; D129 à D135 dans decisions.md), la grille, le bloc idée, les protections, la direction et leurs essais (plafond/essais-protections/). Les deux notes PDF de Junior du 1/1 sont dans 2-sources/sources-junior/plafond-*.pdf, avec leur texte.
 Tests à 9e10faa, lancés dans l'ordre : 16 fichiers sur 17 passent. test_sans_personne.py a dépassé 10 min sans sortie, alors qu'une autre copie tournait en parallèle. Il n'a pas été relancé seul, à la demande de Junior. À relancer seul d'abord (cd _carnet_hark ; python3 -u 3-preuves/bancs/etape11-chemin-studio/test_sans_personne.py).

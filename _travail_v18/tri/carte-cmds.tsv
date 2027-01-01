@@ -1,0 +1,15 @@
+{"n": "captures", "r": "premier écran, page entière et @2x à chaque largeur ; foyer agrandi"}
+{"n": "polices", "r": "télécharge des polices ouvertes en woff2 et écrit polices.css"}
+{"n": "finition", "r": "signaux mesurables de finition, chacun avec sa question et son geste"}
+{"n": "mouvement", "r": "planche de mouvement : entrée image par image, défilement, survol, mouvement réduit"}
+{"n": "verifier", "r": "recette, regard, captures, finition, mouvement et planche en une passe ; écrit parcours.md"}
+{"n": "references", "r": "rassemble des références : sites donnés (premier écran, page entière, sections, mesures), collections et banques sur demande, provenance relevée"}
+{"n": "critique", "r": "prépare un regard séparé : images seules et consigne pour un agent neuf"}
+{"n": "recette", "r": "affiche une recette de procédé (sans nom : la liste)"}
+{"n": "tirage", "r": "tire au sort deux pistes du sujet et une dimension de registre, pour une esquisse"}
+{"n": "chantier", "r": "le démarrage en un appel : dossiers, tirage, leviers des pôles donnés, gabarit de trace"}
+{"n": "leviers", "r": "avant le build : leviers et piège des pôles de caractère choisis, ordre de composition"}
+{"n": "typo", "r": "espaces insécables du français et points de suspension, dans le texte visible"}
+{"n": "identite", "r": "planche d'épreuve d'un signe : échelle, noir, gris, inversé, sur photo, avatar, onglet, en-tête, retourné ; signaux mesurés"}
+{"n": "icones", "r": "télécharge des icônes Lucide (licence ISC) dans icones/, avec la licence"}
+{"n": "trace", "r": "contrôle la forme de la trace légère : six lignes nommées, dans l'ordre ; longueur et geste envisagé signalés options: -h, --help show this help message and exit"}

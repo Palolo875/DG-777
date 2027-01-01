@@ -1,0 +1,25 @@
+{"n": "graphique", "b": 2439, "r": "Un graphique lisible au bureau devient illisible ou chevauché à 390 px : le texte d’un SVG mis à l’échelle rapetisse avec lui, et les étiquettes se re"}
+{"n": "grand-chiffre", "b": 1848, "r": "Un grand chiffre qui change (saisie, recalcul, compteur) saute en largeur, déborde de son cadre ou écrase le champ voisin, et son contraste se perd qu"}
+{"n": "moment-orchestre", "b": 1330, "r": "Les entrées animées se posent sur chaque bloc (fondu-glissé partout), retardent l’action ou ignorent le mouvement réduit ; sans script, le contenu peu"}
+{"n": "focus", "b": 863, "r": "Le contour de focus disparaît sur un fond de sa couleur, ou se mesure sous 3:1 quand la page mêle fonds clairs et sombres."}
+{"n": "controles", "b": 3172, "r": "Groupes segmentés, onglets, champs et boutons recodés à la main perdent le clavier, le nom accessible ou l’état : boutons radio hors de Tab, onglet sa"}
+{"n": "matiere", "b": 3034, "r": "Une matière codée de mémoire (émail, papier, bois, verre, métal) paraît dessinée : un dégradé unique et lisse, un reflet blanc plaqué en haut à gauche"}
+{"n": "police-variable", "b": 3114, "r": "Une graisse animée ou pilotée par un curseur ne bouge pas (fichier non variable, plage absente de `@font-face`), fait sauter la mise en page en s’élar"}
+{"n": "reponse-courriel", "b": 2869, "r": "Un formulaire de réponse sans serveur perd la réponse : `<form action=\"mailto:\">` mal pris en charge, accents et retours à la ligne mal encodés, aucun"}
+{"n": "agenda", "b": 2342, "r": "Un fichier d’agenda écrit à la main est refusé ou décalé : retours à la ligne sans `\\r`, heure sans fuseau (l’invité d’un autre fuseau voit la mauvais"}
+{"n": "objet-en-scene", "b": 1941, "r": "Un objet posé sur la page (photo de produit, pièce, spécimen) paraît collé : une seule ombre grise et floue qui le fait flotter, un recadrage qui coup"}
+{"n": "emplacement-photo", "b": 2280, "r": "Sans photo réelle du lieu, du produit ou des personnes, la page remplace l’image par un objet codé (étiquette, tableau, dessin) qui la déguise, ou lai"}
+{"n": "grille-modulaire", "b": 1658, "r": "Une grille de cartes toutes égales se lit comme une galerie de boîtes : aucune priorité, aucun rythme."}
+{"n": "grille-colonnes", "b": 1662, "r": "Le texte court toute la largeur, ou les blocs se posent sans rapport entre eux ; la page n'a pas de mesure."}
+{"n": "grille-radiale", "b": 1807, "r": "Des éléments qui dépendent d'un même centre (un temps, un lieu, une valeur) sont posés en liste, et le centre ne se voit pas."}
+{"n": "grille-hierarchique", "b": 1386, "r": "Toutes les zones ont la même taille : l'œil ne sait pas par où entrer."}
+{"n": "grille-ligne-de-base", "b": 1200, "r": "Les blocs de texte voisins ne tombent pas sur les mêmes lignes ; les espacements sont choisis au hasard, et la page paraît flottante."}
+{"n": "grille-axiale", "b": 1206, "r": "Un centrage par défaut (tout au milieu, sans tension) se confond avec un axe voulu."}
+{"n": "superposition", "b": 1544, "r": "Tout est rangé côte à côte ; aucune profondeur, aucun lien visible entre une image et son texte."}
+{"n": "decoupe-masque", "b": 1042, "r": "Toutes les images sont des rectangles ; la forme ne dit rien du sujet."}
+{"n": "fond-perdu", "b": 1151, "r": "Tout tient dans une colonne centrée ; rien ne touche le bord, et la page manque d'ampleur."}
+{"n": "grille-rompue", "b": 1331, "r": "Tout est parfaitement aligné, et rien ne se distingue ; ou au contraire tout bouge, et plus rien ne tient."}
+{"n": "details-composants", "b": 2825, "r": "Les composants sont justes mais plats : une ombre unique et grise, des bords qui se perdent, des états qui se ressemblent, des icônes trop fines, des "}
+{"n": "mouvement-interface", "b": 3498, "r": "Le mouvement d'une interface est absent, ou improvisé : des durées au hasard, un bouton qui rétrécit à l'appui et fait bouger sa cible, une liste qui "}
+{"n": "donnees-detail", "b": 3641, "r": "Un graphique juste mais muet : toutes les barres pareilles, aucun chiffre mis en avant, pas d'écart, pas de raison donnée au pic ; ou des totaux qui n"}
+{"n": "lumiere-verre", "b": 2759, "r": "Une page plate qui veut de la lumière met des dégradés et du verre partout, ou un verre dépoli illisible quand le navigateur ne floute pas."}

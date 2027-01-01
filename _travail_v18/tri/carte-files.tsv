@@ -1,0 +1,164 @@
+.github/workflows/validate.yml	1031	29	code	humain	lecture	None	name: Validate Design Governance
+.gitignore	200	14	autre	humain	lecture	None	
+CHANGELOG.md	12094	157	texte	humain	lecture	None	Les changements visibles de Design Governance, par version publique. Le détail de ce que c
+CITATION.cff	752	22	données	humain	lecture	None	
+CONTRIBUTING.md	1599	30	texte	humain	lecture	None	Merci de vouloir améliorer Design Governance. Le système est expérimental : une propositio
+LICENSE	1835	38	licence	humain	lecture	None	
+LICENSE-CC-BY-4.0.txt	18657	396	licence	humain	lecture	None	
+README.en.md	2933	41	texte	humain	lecture	None	Design Governance is a skill for AI agents (and the people who work with them) that design
+README.md	13871	147	texte	humain	lecture	None	Design Governance aide un agent, ou une personne, à concevoir des pages, des écrans et des
+RELEASE_NOTES.md	3151	33	texte	humain	lecture	None	Cette page présente la révision livrée : ce qu’elle permet, comment l’installer, comment l
+SKILL.md	32923	203	texte	agent	toujours	10	name: design-governance-practice
+agent/README.md	608	10	texte	humain	lecture	None	Ce que l’agent fait à chaque demande, au-delà du noyau de la skill(../SKILL.md). La skill 
+agent/chemins.md	43189	293	texte	agent	par route	5	Comment l’agent classe une demande, choisit son chemin et décide quoi lire. La skill (SKIL
+agent/repondre.md	8687	72	texte	agent	par route	15	Ce que l’agent remet à la personne : la réponse visible, la trace courte, et quand une tra
+design/README.md	4448	41	texte	humain	lecture	None	Tout ce qui sert à décider, savoir, construire et finir un design qui vise une qualité pro
+design/direction/README.md	913	13	texte	humain	lecture	None	Cadrer le produit et son public, choisir une direction, viser un premier objet, puis créer
+design/direction/boucle.md	9822	82	texte	agent	par route	50	Observer le rendu, corriger le défaut principal, réobserver.
+design/direction/cadrer.md	9079	91	texte	agent	par route	45	Partir d’une demande, même vague, et cadrer ce qui peut changer le résultat.
+design/direction/diriger.md	40706	267	texte	agent	par route	40	Rendre la direction pilotable : cible visuelle, atelier de direction, direction divergente
+design/direction/premier-objet.md	10092	77	texte	agent	par route	35	Construire un premier objet complet, crédible et jugeable.
+design/direction/standard.md	21199	173	texte	agent	par route	30	Le rôle et la posture, le standard de qualité visuelle, les cinq règles essentielles et le
+design/formes/README.md	489	10	texte	humain	lecture	None	Comment choisir une structure située, puis le catalogue des formes : supports, grilles, sc
+design/formes/catalogue.md	40857	565	texte	agent	par route	35	Supports, grilles, scènes, séquence, objets, micro-unités, modificateurs, composants et co
+design/formes/choisir.md	32657	275	texte	agent	par route	30	Lire une structure, diverger, sélectionner et dériver avant de composer.
+design/principes/accent-de-foyer.png	29668	None	image	agent	au signal	None	
+design/principes/chiffres.png	28309	None	image	agent	au signal	None	
+design/principes/fonds-voisins.png	23557	None	image	agent	au signal	None	
+design/principes/grand-titre.png	30441	None	image	agent	au signal	None	
+design/principes/masse-visuelle.png	27786	None	image	agent	au signal	None	
+design/principes/rayons.png	23474	None	image	agent	au signal	None	
+design/produit/README.md	803	13	texte	humain	lecture	None	La qualité attendue d’un rendu réel : premier rendu, interface, plancher d’accessibilité e
+design/produit/finition.md	11845	58	texte	agent	par route	65	Le craft jugé sur le rendu réel, et ce qui sépare un produit fini d’un rendu générique.
+design/produit/interface.md	6370	52	texte	agent	par route	40	Le contrat d’interface réelle, puis le cadrage du médium et des capacités disponibles.
+design/produit/plancher.md	22363	173	texte	agent	par route	40	Ce qui doit tenir sur tout rendu réel : contrôles applicables, contraste, inspection.
+design/produit/premier-rendu.md	2081	17	texte	agent	par route	40	La qualité attendue dès le premier rendu, et l’interface réelle construite avec la tâche.
+design/produit/preuve-visuelle.md	2151	23	texte	agent	par route	20	Rendre la direction vérifiable sur le rendu.
+design/savoir/README.md	1818	22	texte	humain	lecture	None	Le savoir de design, par sujet. Chaque fichier se lit seul ; le lecteur sert aussi chaque 
+design/savoir/composition.md	18648	88	texte	agent	par route	55	Jugement visuel situé, vocabulaire perceptuel et états.
+design/savoir/connexions.md	12446	139	texte	agent	par route	10	Quand plusieurs domaines se croisent dans une même décision : ce que chaque domaine apport
+design/savoir/contexte.md	7973	69	texte	agent	par route	75	Accessibilité, contextes à fort enjeu, responsive et mouvement.
+design/savoir/fondements.md	13885	125	texte	agent	par route	40	Principe fondateur, compromis et cadrage du contexte.
+design/savoir/gout-et-tendances.md	16311	102	texte	agent	par route	60	Claims, goût, références, tendances datées et ressources.
+design/savoir/identite.md	6939	56	texte	agent	par route	85	Concevoir et éprouver une identité : signe ou marque verbale, déclinaisons, palette, voix,
+design/savoir/images-et-sources.md	31224	181	texte	agent	par route	55	Ancre, sourcing visuel et familles visuelles.
+design/savoir/qualite-creative.md	49151	349	texte	agent	par route	50	Ambition, forme située, registres, composition, émotion, premier contact, couleur, écritur
+design/savoir/styles.md	13194	99	texte	agent	par route	30	Profils de style contrôlés et réglages.
+design/savoir/systeme-de-design.md	2332	21	texte	agent	par route	20	Tokens et composants partagés.
+design/savoir/techniques.md	13474	98	texte	agent	par route	45	Techniques, tests et production par médium.
+design/savoir/typographie.md	8636	73	texte	agent	par route	60	Choisir et régler la typographie, y compris pour les données.
+gouvernance/README.md	2773	29	texte	atelier	trace complète	None	Ce module aide à vérifier une affirmation, protéger un risque, permettre une reprise ou pr
+gouvernance/cloture.md	11770	93	texte	agent	trace complète	3	Le dossier de clôture, le test de sortie et la lecture instrumentée d’un run.
+gouvernance/integrite.md	8755	106	texte	agent	trace complète	10	Ce que le système peut affirmer, ce qu’il délègue et comment il se critique : modes d’éche
+gouvernance/outils/validate_contracts.py	27908	511	code	atelier	trace complète	None	Validate DOMAIN_FRAME, RESEARCH_BRIEF and production contracts.
+gouvernance/outils/validate_run_card.py	67525	1099	code	atelier	trace complète	None	Validation autonome de la projection JSON RUN_CARD de Design Governance V1.
+gouvernance/pipeline.md	13547	95	texte	agent	trace complète	10	Le déroulé d’un run de direction, des positions à situer jusqu’au rendu vérifié.
+gouvernance/principes.md	2292	15	texte	agent	trace complète	0	La portée d’action de l’agent, la frontière du service et ce qui distingue une relation d’
+gouvernance/schemas/domain_frame.schema.json	2724	15	données	atelier	trace complète	None	
+gouvernance/schemas/examples/domain_frame.example.json	3026	36	données	atelier	trace complète	None	
+gouvernance/schemas/examples/production_contracts.example.json	6182	60	données	atelier	trace complète	None	
+gouvernance/schemas/examples/research_brief.example.json	1819	27	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_accepted_before_decision.json	4094	108	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_accepted_lost_in_build.json	4141	109	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_accepted_without_limitations.json	1105	18	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_accepted_without_observed.json	847	17	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_accepted_without_provenance.json	4092	108	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_capability_available_without_basis.json	3954	103	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_capability_profile_missing_basis.json	3668	97	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_creative_close_missing_field.json	3956	107	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_critical_placeholder_protection.json	4378	116	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_critical_without_protection.json	4184	109	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_legacy_anti_direction.json	2052	73	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_missing_creative_close.json	3453	101	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_missing_object.json	972	18	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_missing_status.json	4058	107	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_missing_trace_locator.json	1330	19	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_direction_untransformed_anchor.json	2193	78	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_empty_proof.json	969	37	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_fail_assumed_accepted.json	1546	19	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_global_axis_verdict.json	1121	41	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_lite_missing_minimum.json	775	31	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_missing_proof.json	827	32	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_profile_decision_missing_evidence.json	4484	114	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/invalid_state_held.json	950	37	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/valid_closed_return.json	1766	54	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/valid_direction_exploratory_untransformed.json	2224	73	données	atelier	trace complète	None	
+gouvernance/schemas/fixtures/valid_direction_with_profile_decision.json	5963	149	données	atelier	trace complète	None	
+gouvernance/schemas/production_contracts.schema.json	4234	12	données	atelier	trace complète	None	
+gouvernance/schemas/research_brief.schema.json	2178	43	données	atelier	trace complète	None	
+gouvernance/schemas/run_card.example.json	5614	142	données	atelier	trace complète	None	
+gouvernance/schemas/run_card.schema.json	15537	319	données	atelier	trace complète	None	
+gouvernance/statuts.md	7006	86	texte	agent	trace complète	0	Les états, issues et verdicts d’un travail tracé.
+gouvernance/structure.md	11684	88	texte	agent	trace complète	5	Les contrats et contrôles qui encadrent l’usage des formes.
+gouvernance/travail.md	22367	165	texte	agent	trace complète	2	Ce qu’il faut établir avant d’agir, et la fiche qui garde la trace d’un travail.
+gouvernance/verification.md	19091	223	texte	agent	trace complète	5	Contrats de décision et leur preuve, vérification en contexte, dérogation et péremption.
+guides/1-utiliser.md	4417	29	texte	humain	lecture	None	Ce niveau suffit pour obtenir un résultat : quoi demander, quoi fournir, ce que vous recev
+guides/2-comprendre.md	27966	131	texte	humain	lecture	None	Ce niveau montre comment le système raisonne, où se trouve chaque savoir et comment combin
+guides/3-maitriser.md	19689	176	texte	humain	lecture	None	Ce niveau sert à piloter un travail de bout en bout : cadrer, confier à un agent, vérifier
+guides/README.md	1064	13	texte	humain	lecture	None	Les guides suivent un niveau de maîtrise, pas un métier : chacun entre au niveau 1 et mont
+guides/glossaire.md	25916	125	texte	humain	lecture	None	Les mots du système, expliqués simplement. Le glossaire n’ajoute aucune règle : chaque ter
+guides/reference.md	22932	535	texte	humain	lecture	None	_Page générée par scripts/reference.py depuis les sources ; ne pas la modifier à la main. 
+maintenance/README.md	18677	137	texte	atelier	maintenance	None	Pour qui fait évoluer le système : d’où vient chaque distribution, comment la préparer et 
+maintenance/evolution.md	31639	162	texte	atelier	maintenance	None	Comment une modification du système est recettée, comment une route naît, change ou dispar
+maintenance/versions.md	13864	90	texte	atelier	maintenance	None	Version expérimentale : V1.8.0 ; les changements sont dans le journal des changements(../C
+references/README.md	952	13	texte	humain	lecture	None	Les aides que la skill (SKILL.md) ouvre au moment utile. Elles illustrent ou résument ; la
+references/canonical_minimum.md	1823	25	texte	agent	au signal	None	Cet aide-mémoire ne remplace pas les sources du système. Il rappelle uniquement les sépara
+references/examples.md	12499	112	texte	agent	au signal	None	Demande : améliorer le contraste du bouton secondaire sans modifier la structure.
+references/flow.md	2231	13	texte	agent	au signal	None	Le flux suivant est une vue de lecture, pas une route supplémentaire :
+references/machine_projection.md	7631	130	texte	agent	au signal	None	Cette projection sert au transport entre agents, scripts ou handoffs. Elle ne crée pas de 
+references/recettes.md	52703	844	texte	agent	par outil	80	Des procédés déjà résolus pour des difficultés de code où un rendu perd du temps ou se tro
+scripts/README.md	8077	44	texte	atelier	maintenance	None	Ce dossier contient les scripts qui lisent le système, observent un rendu et contrôlent la
+scripts/build_core.py	14193	280	code	atelier	maintenance	None	Compile le noyau de fabrication dans la skill.
+scripts/build_distributions.sh	12680	260	code	atelier	maintenance	None	set -euo pipefail
+scripts/check_render.py	95498	1399	code	agent	outil	None	Recette AUTOMATED optionnelle : contrôle objectivable d'un rendu HTML (ACTION/GATE-A).
+scripts/journal_mobilisation.py	19318	372	code	agent	outil	None	Journal de mobilisation, passif : ce que le lecteur de routes et les recettes ont servi pe
+scripts/package_manifest.json	13103	329	données	atelier	maintenance	None	
+scripts/parcours.py	191512	3038	code	agent	outil	None	Parcours par défaut : les captures, les polices, les signaux de finition et la vérificatio
+scripts/planche.py	8330	159	code	agent	outil	None	Planche de comparaison : plusieurs premiers écrans côte à côte, en bureau et en mobile.
+scripts/preparer_livraison.py	6327	110	code	atelier	maintenance	None	Préparer la livraison du paquet depuis sa distribution GitHub, sans envoi ni déploiement.
+scripts/principes.py	12565	186	code	atelier	maintenance	None	Planches de principes : un mécanisme par planche, en avant/après sur un même contenu neutr
+scripts/read_route.py	67513	1279	code	agent	outil	None	Sert une route par son code : seulement la section qui la porte.
+scripts/reference.py	5368	121	code	atelier	maintenance	None	Référence du paquet, générée depuis les sources : `guides/reference.md`.
+scripts/regard.py	50857	909	code	agent	outil	None	Regard : une fiche de regard par rendu HTML.
+scripts/test_audit_regressions.py	84030	1549	code	atelier	maintenance	None	Témoins de régression : navigation réelle, références opérationnelles, façades, atteignabi
+scripts/test_check_render.py	74076	810	code	atelier	maintenance	None	Tests de comportement de `scripts/check_render.py`.
+scripts/test_core_budget.py	8345	171	code	atelier	maintenance	None	Régressions du budget : fichier complet, seuil, octets UTF-8 et refus sans écriture.
+scripts/test_journal_mobilisation.py	12799	217	code	atelier	maintenance	None	Tests du journal de mobilisation : passif sans DG_JOURNAL, fidèle avec, jamais bloquant.
+scripts/test_parcours.py	110073	1327	code	atelier	maintenance	None	Cas connus de `scripts/parcours.py` : chaque sous-commande retrouve la réponse attendue.
+scripts/test_preparer_livraison.py	11437	180	code	atelier	maintenance	None	Régressions de préparation : périmètre, limites visibles, journaux et restauration exacte.
+scripts/test_read_route.py	50814	910	code	atelier	maintenance	None	Régressions du lecteur : propriété, recherche (littérale, alias, classement), sommaire, pé
+scripts/test_regard.py	24724	337	code	atelier	maintenance	None	Cas connus de `scripts/regard.py` et de `scripts/planche.py` : chaque instrument retrouve 
+scripts/validate_all.py	26193	402	code	atelier	maintenance	None	Orchestre les contrôles de cohérence, de projection et de distribution.
+scripts/validate_design_governance.py	31245	598	code	atelier	maintenance	None	Validation légère et reproductible de Design Governance V1.
+scripts/validate_reading_map.py	43176	764	code	atelier	maintenance	None	Valide les cartes de lecture et les façades, sans créer d’autorité.
+scripts/validate_structure.py	93565	1483	code	atelier	maintenance	None	Validateur de structure : gardes de propriété « une chose, un lieu ».
+scripts/validate_supports.py	4690	80	code	atelier	maintenance	None	Refuse un support périmé ou une cible locale absente. Aucun jugement visuel.
+supports/README.md	3167	40	texte	humain	lecture	None	Quatre vues pour comprendre Design Governance. Elles orientent vers les sections propriéta
+supports/boucle-clair.svg	29664	94	image	humain	lecture	None	
+supports/boucle-sombre.svg	29665	94	image	humain	lecture	None	
+supports/boucle.html	72095	230	page	humain	lecture	None	
+supports/boucle.json	6290	203	données	atelier	maintenance	None	
+supports/boucle.md	2639	84	texte	humain	lecture	None	V1.8.0 expérimentale. Vue dérivée : les sections propriétaires font foi.
+supports/fonts/OFL-manrope.txt	4387	93	licence	atelier	maintenance	None	
+supports/fonts/couverture.json	1063	87	données	atelier	maintenance	None	
+supports/fonts/manrope-supports.woff2	11336	None	police	atelier	maintenance	None	
+supports/fonts/manrope.ttf	164700	None	police	atelier	maintenance	None	
+supports/fonts/requirements.txt	32	2	données	atelier	maintenance	None	
+supports/generer.py	21772	329	code	atelier	maintenance	None	Supports dérivés : une source par carte, une palette, trois formats.
+supports/index.html	70216	230	page	humain	lecture	None	
+supports/lecture-clair.svg	28729	94	image	humain	lecture	None	
+supports/lecture-sombre.svg	28730	94	image	humain	lecture	None	
+supports/lecture.html	70035	230	page	humain	lecture	None	
+supports/lecture.json	5588	193	données	atelier	maintenance	None	
+supports/lecture.md	2125	73	texte	humain	lecture	None	V1.8.0 expérimentale. Vue dérivée : les sections propriétaires font foi.
+supports/page.template.html	12672	41	page	atelier	maintenance	None	
+supports/parcours-clair.svg	29061	94	image	humain	lecture	None	
+supports/parcours-sombre.svg	29062	94	image	humain	lecture	None	
+supports/parcours.html	71156	230	page	humain	lecture	None	
+supports/parcours.json	6051	194	données	atelier	maintenance	None	
+supports/parcours.md	2382	73	texte	humain	lecture	None	V1.8.0 expérimentale. Vue dérivée : les sections propriétaires font foi.
+supports/preparer_police.py	3105	71	code	atelier	maintenance	None	Réduit Manrope aux caractères des supports. Dépendances de fabrication seulement.
+supports/systeme-clair.svg	29735	94	image	humain	lecture	None	
+supports/systeme-sombre.svg	29736	94	image	humain	lecture	None	
+supports/systeme.json	7341	257	données	atelier	maintenance	None	
+supports/systeme.md	1893	56	texte	humain	lecture	None	V1.8.0 expérimentale. Vue dérivée : les sections propriétaires font foi.

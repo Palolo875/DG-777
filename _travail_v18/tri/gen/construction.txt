@@ -1,0 +1,302 @@
+ÉTAPE CONSTRUCTION — DIRECTION, avant le premier build de la direction gardée ; source : DIRECTION/CHARGE ; budget 40000 caractères
+Lis-la une fois, en entier, au moment qu'elle nomme : elle sert à décider, pas à recopier.
+
+SOMMAIRE DU TRONC — à quoi sert chaque route, avant de les lire en entier plus bas
+- SAVOIR/STATE (17.4 k) : Le jugement visuel porte sur le rendu réellement construit, dans son contexte et son périmètre.
+- SAVOIR/CRAFT/CFT-05 (7.2 k) : Cette palette et cette police de titre sont-elles celles que le modèle produirait sans brief (palette : neutres et un seul accent, sombre et doré, dégradé froid ; police : la grotesque large ou la serif de caractère…
+- SAVOIR/CRAFT/CFT-03 (3.8 k) : [REQUIS PAR LE MODULE — surface identitaire, hiérarchie complexe ou revue perceptuelle] La composition rend l’action et le contenu lisibles avant la couleur.
+- BIBLIOTHEQUE/OBJECT (4.4 k) : Un objet donne une forme locale et réutilisable à une preuve, une sélection, une comparaison, une mémoire, un contrôle ou une action.
+- BIBLIOTHEQUE/SECTIONS (5.2 k) : [MÉTHODE] Les sections qui suivent le premier écran sont celles qu’une page livre le plus souvent ordinaires : chacune a une forme réflexe que tout gabarit propose.
+
+======== SAVOIR/STATE (17478 caractères)
+# SAVOIR/STATE — craft, composants et états
+
+> [Déjà dans le noyau de la skill, section 6 : « [REQUIS PAR LE MODULE — composant, état, surface DIRECTION o… » ; --complet l'affiche]
+
+### Jugement visuel situé
+
+Le jugement visuel porte sur le rendu réellement construit, dans son contexte et son périmètre. Il distingue les qualités suivantes sans les transformer en score, en verdict ou en statut :
+
+| Dimension | Question de jugement |
+|---|---|
+| **Direction artistique** | Quelle position visuelle située relie produit, public, contenu, médium et contexte ? |
+| **Craft** | La hiérarchie, la composition, la typographie, la matière, les états et le comportement sont-ils construits avec précision ? |
+| **Polish** | Le rendu est-il résolu dans ses détails, ses transitions, ses erreurs, son responsive et sa cohérence réelle, plutôt que décoré par des effets ? |
+| **Créativité située** | L’écart, la relation ou la reformulation apporte-t-il une réponse spécifique et utile, plutôt qu’une nouveauté forcée ? |
+| **Goût situé** | Les choix sont-ils sélectionnés, proportionnés et retenus pour ce contexte, avec une préférence assumée comme située ? |
+| **Spécificité** | Que resterait-il de pertinent si le logo, la référence ou le template disparaissait ? |
+
+La direction artistique donne le point de vue ; le craft le construit ; le polish le résout ; la créativité ouvre une possibilité pertinente ; le goût sélectionne et retient. Ces termes sont des lentilles de jugement, pas des valeurs de `DIRECTION-STATUS`, de `VERDICT` ou du schéma machine.
+
+Une revue visuelle peut examiner hiérarchie, composition, typographie, matière, premier objet, spécificité, cohérence, retenue et résolution lorsque ces dimensions peuvent modifier la décision. Elle ne les recopie pas toutes par réflexe : une observation nomme l’élément visible, sa conséquence sur la direction ou la décision, son scope et sa limite éventuelle. Une capture, une rationale ou une image générée ne prouve ni le build complet, ni l’usage, ni l’accessibilité, ni la robustesse.
+
+Trois niveaux se complètent :
+
+1. **Correction :** comportement et accessibilité de base fonctionnent.
+2. **Précision :** mesures, alignements, transitions, états et relations sont ajustés.
+3. **Intention :** une décision située répond à une difficulté réelle et produit une différence visible ou d’usage.
+
+En lecture visuelle, ces niveaux décrivent la résolution effectivement atteinte : `Correction` permet de juger la base ; `Précision` permet de juger la construction et le polish pertinent ; `Intention` permet de juger une différence située. Ils ne forment pas une note de beauté. Un rendu peut être précis mais générique, avoir une intention forte mais une finition insuffisante, ou être poli dans une vue tout en restant non vérifié dans ses états secondaires.
+
+La question de niveau 3 est :
+
+> Quel choix résulte ici d’un jugement délibéré, serait absent d’une version par défaut, et quelle contrainte sert-il ?
+
+Le temps investi est un indice, jamais une preuve. Une simplification juste, un ordre de lecture, une microcopie ou un token peuvent être rapides à implémenter et néanmoins intentionnels.
+
+### Vocabulaire perceptuel
+
+Si le défaut vient de l’organisation de la scène, reprends la traduction de `BIBLIOTHEQUE/SELECT` avant un geste de finition. Si la relation est retenue mais ses paramètres restent ouverts, utilise la calibration de `BIBLIOTHEQUE/CONTRACTS` ; le jugement demeure chez SAVOIR et les preuves chez ACTION.
+
+**Activation du craft.** Le système doit aider à produire la finesse, au-delà de la cohérence : **signal visible → savoir pertinent → geste concret et condition → modification de l’artefact → réinspection → conserver, ajuster ou retirer**. Avant le premier build, anticipe la relation fragile à partir du contenu réel et prépare son geste ; après le rendu, confirme ou corrige ce diagnostic. Pour le défaut dominant, utilise une ligne pertinente de la table ; ne déroule pas toutes les lignes. Si le geste reste vague, approfondis la source indiquée selon `DIRECTION/CHARGE` ; ne renvoie pas la résolution au seul « savoir-faire de l’agent » ou à une future revue humaine. Un pixel peut suffire si la relation est déjà juste ; un pixel ne répare pas une direction faible.
+
+| Terme | Signal à traiter | Geste concret et condition | Réinspection et savoir à approfondir |
+|---|---|---|---|
+| Cohérence de rayon | Un cadre et son contenu emboîté paraissent non concentriques. | Pour deux rectangles arrondis à inset uniforme, tester `rayon intérieur = max(0, rayon extérieur − inset)` ; intégrer l’épaisseur de bord à l’inset mesuré. Pour une autre géométrie, ajuster ses courbes propres, sans imposer cette formule. | Inspecter les coins à taille réelle et au viewport étroit ; éviter une rupture de courbe ou un contenu coupé. `SAVOIR/SYSTEM`. |
+| Masse visuelle | Un élément secondaire concurrence la priorité de lecture ou d’action. | Réduire son échelle, sa densité ou son contraste, ou renforcer le foyer par sa position ; choisir le levier qui sert la tâche ou le parti. L’objet de preuve peut être discret ; il n’est pas nécessairement le plus grand. | Relire l’ensemble à faible détail, puis le geste principal à taille réelle ; conserver le rythme expressif utile. `SAVOIR/CRAFT/CFT-03`. |
+| Retenue du système | Beaucoup de décisions concurrentes : six tailles de texte ou plus, cinq couleurs de texte ou plus, des bords d’alignement multipliés ; chaque section ajoute les siennes. | Fusionner les tailles proches en quelques paliers nets ; garder une couleur de texte et un gris par rôle ; aligner sur moins de bords. Le geste qui porte l’idée reste ; le reste se réduit (`DIRECTION/STANDARD`, « Pousser le geste »). | La hiérarchie tient-elle encore à la vue ? Comparer aux références mesurées (`verifier --refs`). |
+| Gestion du vide | Un groupe paraît disloqué, ou deux contenus indépendants paraissent liés. | Rapprocher ce qui appartient à la même unité, ou augmenter la distance entre unités. Préserver les vides qui portent respiration, tension, information ou émotion ; resserrer seulement le vide qui affaiblit la relation voulue. | Comparer le groupement et le rythme dans la page entière, avec contenu long et mobile. `SAVOIR/CRAFT/CFT-03`. |
+| Silhouette | À faible détail, aucun foyer ou ordre de lecture n’émerge. | Déplacer ou redimensionner une masse, modifier un recadrage ou un contraste pour rendre la priorité perceptible ; si la trame reste interchangeable, rouvrir la structure plutôt qu’ajouter un effet. | Comparer les silhouettes au même format puis la lecture normale ; ne pas exiger du spectaculaire dans une vue de gestion. `SAVOIR/CRAFT/CFT-03` ; structure par `BIBLIOTHEQUE/SELECT`. |
+| Surface | Un bloc semble collé, ses bords se perdent, ou ombre et lumière se contredisent. | Si une matière éclairée par le haut est voulue, tester un liseré clair de **1 px CSS** sur son bord supérieur et atténuer l’ombre opposée. Ajuster l’opacité au fond réel. Pour une surface plane, tester plutôt une frontière ou un écart de valeur ; pour plusieurs matières, régler leur relation sans les uniformiser. | Inspecter à taille réelle : séparation accrue sans halo, bord trop dur ni lumière contradictoire ; retirer le liseré s’il ne sert pas la matière. Une hauteur visuelle ne code pas automatiquement l’importance. `SAVOIR/STYLE` ; `SAVOIR/STATE`. |
+| Chiffres | Une valeur changeante saute en largeur, ou une colonne devient difficile à comparer. | Si les chiffres sont alignés ou dynamiques, activer des figures tabulaires (`font-variant-numeric: tabular-nums` en CSS), aligner les nombres sur un axe et garder leur unité liée. Ne pas atténuer un zéro, une décimale ou un identifiant nécessaires à l’interprétation. | Tester changement de valeur, signe, unité, locale et police de repli ; contrôler la stabilité sans effacer de précision utile. `SAVOIR/TYPE`. |
+| Accent | Plusieurs couleurs réclament la même action, ou une couleur critique devient ambiguë. | Réaffecter les couleurs par rôles, distinguer action et statut, puis retirer ou réduire seulement les usages parasites. Une palette multicolore, culturelle ou expressive est recevable ; ne pas la réduire à un accent unique par réflexe. | Inspecter l’action, les états, le contraste mesuré et les indices non chromatiques critiques ; préserver le parti coloré. `SAVOIR/CRAFT/CFT-05`. |
+| Détail révélateur | L’idée est forte mais une jonction, une graduation ou un état paraît laissé par défaut. | Résoudre d’abord ce détail : aligner une graduation à sa mesure, soigner le passage entre deux zones ou la relation d’un repère à l’objet. En conserver plusieurs si chacun a un rôle ; retirer ceux qui n’apportent qu’une impression de finition. | Vérifier la relation à l’idée, à la donnée ou à l’usage, puis l’ensemble sans surcharge. Une graduation doit rester exacte. `SAVOIR/STATE` ; `SAVOIR/CRAFT/CFT-01`. |
+| Texte secondaire | L’appoint disparaît ou concurrence le contenu principal. | Corriger d’abord le contraste texte/fond selon `ACTION/GATE-A`, puis régler graisse, position ou espacement pour établir la hiérarchie. Réduire la taille seulement si la lecture reste confortable dans le contexte ; ne pas résoudre la concurrence par l’illisibilité. | Mesurer le contraste, inspecter à taille réelle, au zoom et sur mobile ; garder lisibles aide, unité et erreur. `SAVOIR/TYPE` ; `SAVOIR/CONTEXT`. |
+| États | Un changement d’état semble improvisé, déplace la scène ou empêche de reprendre. | Réserver la place utile pendant le chargement, conserver la saisie en erreur et placer une reprise explicite près du problème. Dessiner les états nécessaires au composant ; ne pas fabriquer tous les états possibles. | Parcourir l’état et sa sortie avec contenu réel ; une capture seule ne prouve pas la reprise ni le focus. `SAVOIR/STATE` ; preuve par `ACTION/GATE-A`. |
+| Alignement optique | Une icône, un titre ou une courbe semble décentré malgré ses boîtes alignées. | Comparer les contours visibles et la ligne de base ; tester un décalage local de **1 px CSS** ou un ajustement d’approche si le déséquilibre persiste. Conserver la grille et la zone interactive ; ne pas déplacer tous les éléments ni rasteriser le texte par réflexe. | Comparer avant/après à taille réelle, avec la police chargée et son repli ; retirer le décalage s’il corrige une vue mais casse les autres. `SAVOIR/TYPE` ; `SAVOIR/STATE`. |
+| Image intégrée | Le sujet est coupé, l’image ou le logo est flou ou pixellisé, un détourage porte un halo, ou le texte lutte avec l’image. | Pour une image floue ou pixellisée, fournir l’asset à la densité de l’écran (2× au moins), ou en vectoriel pour un logo ou une icône. Ajuster le point focal et le recadrage selon le viewport ; traiter le bord sur son fond réel si un détourage est requis. Pour le texte superposé, choisir une zone calme ou un voile local plutôt qu’assombrir toute l’image par défaut. | Inspecter bord, sujet, texte et raccord sur desktop et mobile ; mesurer le contraste au fond défavorable. Si l’asset est inadéquat, remplacer ou produire par la route autorisée. `SAVOIR/SOURCE` ; `SAVOIR/CRAFT/CFT-03`. |
+| Mouvement | Une transition est saccadée, gratuite ou déstabilise le repère de lecture ; ou le même effet revient partout (fondu sur chaque section, survol sur chaque carte), ou rien ne bouge sur une page faite pour se montrer. | Relier le mouvement à un changement d’état ou à un seul moment orchestré (une entrée, une révélation) ; régler trajectoire, durée ou atténuation sur ce changement précis. Si le mouvement n’apporte rien, supprimer l’animation ; prévoir une alternative réduite selon le contexte. Exécution : recette `mouvement-interface`. | Jouer l’interaction, vérifier interruption, fin d’état et mouvement réduit ; une image fixe n’atteste pas la fluidité. `SAVOIR/CONTEXT`. |
+| Élément de caractère | La page est exacte, propre et cohérente, mais rien ne la distingue : sans son nom, elle irait chez un concurrent. | Tirer du sujet une seule touche (une matière, un objet du métier, un détail de la donnée, une convention empruntée) et la poser sur une limite : un filet, un bord, le passage d’une section à l’autre, l’angle d’un objet. Une dose, pas un motif répété ; elle porte une donnée ou l’idée du produit. | Test de retrait : sans la touche, la page perd-elle quelque chose de spécifique ? Sinon elle était décorative et part. Relire avec `SAVOIR/CRAFT/CFT-01` et `SAVOIR/CRAFT/CFT-03`. |
+| Partie ordinaire | La navigation, le bouton principal, la barre d’onglets ou le pied iraient sur n’importe quel site : pilule par défaut, police système, simple liste de liens. | Emprunter à la direction une seule propriété qui ne change pas le comportement : voix typographique, bord dans la logique de l’objet de preuve, couleur par rôle, alignement sur la grille. Quand l’objet de preuve a ses propres commandes, y placer l’action. Ne pas décorer le contrôle, ni en faire une tache plus forte que l’objet de preuve. Détails avec leurs valeurs : recette `details-composants`. | Logo et titre masqués, la partie appartient-elle encore à la page ? Comportement, focus et contraste inchangés ; relire `BIBLIOTHEQUE/COMPONENTS` « Parties ordinaires ». |
+| Habillage de gabarit | Des marques reviennent quel que soit le sujet : capitales espacées au-dessus de chaque titre, points médians entre des mots, flèche ajoutée aux boutons, numéros 01, 02, 03, libellés « MOT — fragment », un mot mis en couleur dans un titre. | Garder la marque qui encode une information du contenu (une vraie séquence, une rubrique qui situe) ; retirer les autres ou les remplacer par une propriété de la direction (voix typographique, filet de l’objet de preuve). Une occurrence décidée, pas un motif partout. | Sans ces marques, la page perd-elle une information ? Comparer à la vue ; relire la déclaration contre le défaut (`DIRECTION/DIVERGENCE`, « Déclarer la direction »). |
+| Marques de démonstration | Le rendu imite un document ou un objet au lieu d’être un produit : libellés décoratifs en chasse fixe, papier ou kraft simulés, tampons, numéros de pièce (« N° 0412 »), écriture machine, blocs inclinés, mentions d’exemple répétées. | Garder une seule de ces marques, sur l’idée, si elle vient du vrai monde du client et passe le test de retrait ; rendre le reste au produit : voix typographique, composant réel, image ou emplacement conçu pour elle. Les contenus d’exemple se disent une fois, en pied de page. | Passe-t-il pour un produit fini de son genre, livré par un bon studio (`DIRECTION/STANDARD`, « Un vrai produit d’abord ») ? Qu’est-ce qui fait démo ? |
+| Typographie fine | Trois points au lieu des points de suspension, guillemets droits dans le texte, ou, en français, ponctuation haute collée au mot ou précédée d’une espace ordinaire. | Employer `…` et les guillemets du texte (« » en français, “ ” en anglais) ; en français, une espace fine insécable (U+202F) avant ; ! ? et une espace insécable (U+00A0) avant : et à l’intérieur des guillemets. En français, `python3 scripts/parcours.py typo page.html --corriger` pose ces espaces dans le texte visible. | Relire au retour à la ligne : aucune ponctuation seule en début de ligne. `SAVOIR/TYPE`. |
+
+**Choix et contrôle.** Chaque ligne relie un symptôme, une intervention possible et une observation ; elle n’impose pas une esthétique. Choisis le geste qui traite le défaut avec le moins de dommages aux relations déjà réussies ; compare avant/après à taille réelle dans le même scope, puis réinspecte l’ensemble et les états concernés ; sans capacité de rendu ou d’interaction, déclare la limite. La trace existante suffit ; aucun score, nouveau gate ou dossier par geste.
+
+**Planches.** Trois gestes ont leur planche, en avant/après, à ouvrir comme image : « Masse visuelle » (`design/principes/masse-visuelle.png`), « Cohérence de rayon » (`design/principes/rayons.png`) et « Chiffres » (`design/principes/chiffres.png`).
+
+La silhouette n’exige pas une identité spectaculaire. Dans une vue administrative ou transactionnelle, elle vérifie surtout la lecture prioritaire au flou.
+
+### États pertinents
+
+Un composant ne possède pas tous les états imaginables, mais aucun état nécessaire ne peut être implicite : focus clavier, empty de liste, erreur de formulaire, overflow, chargement, permission refusée, image absente, valeur extrême et contenu long lorsque pertinents.
+
+HTML sémantique, nom accessible, focus visible, erreur associée et récupération compréhensible sont des conditions de craft autant que de conformité. `ACTION/GATE-A` vérifie leur présence ; `ACTION/GATE-C` peut ensuite juger leur résolution perceptuelle ; une tâche utilisateur peut être requise lorsque la récupération ou la compréhension est le risque dominant.
+
+**Récupération après erreur.** Un message d’erreur dit ce qui s’est passé, pourquoi si c’est utile, et comment reprendre ; il apparaît près de l’élément concerné, dans la langue du produit. La saisie de la personne est conservée et une action de reprise est proposée : corriger, réessayer ou revenir. Le focus dépend du moment : après une soumission bloquée, il peut aller à l’erreur ou au résumé des erreurs ; pendant la saisie, l’erreur est annoncée de façon accessible (région live) sans déplacer le focus. Une capture montre le message ; seule une interaction montre la reprise : parcours l’erreur, puis la correction, jusqu’au succès, ou jusqu’à une issue claire lorsque la réussite est impossible (alternative ou sortie expliquée).
+
+---
+
+======== SAVOIR/CRAFT/CFT-05 (7228 caractères)
+## CFT-05 — couleur et contraste
+
+> [Déjà dans le noyau de la skill, section 6 : « [REQUIS PAR LE MODULE — couleur, thème, statut ou surface id… » ; --complet l'affiche]
+
+> [Déjà dans le noyau de la skill, section 6 : « Question de convergence. Si la palette et la police de titre… » ; --complet l'affiche]
+
+**Question de convergence.** Cette palette et cette police de titre sont-elles celles que le modèle produirait sans brief (palette : neutres et un seul accent, sombre et doré, dégradé froid ; police : la grotesque large ou la serif de caractère prise par réflexe) ? Si oui, nomme ce qui, dans le produit, les justifie ; si rien ne les justifie, reconsidère-les en prélevant la palette de base sur l’asset principal ou le monde du sujet (sa lumière, sa matière, ses objets) : la liste des marqueurs relève une convergence, elle ne choisit pas à la place du sujet. Pour la police de titre, compare au moins deux voix typographiques distinctes sur le vrai titre avant de choisir (méthode : `SAVOIR/TYPE-VOIX`). La question ne prescrit aucun écart : un choix convergent reste valide s’il tient face aux alternatives sur la planche.
+
+La palette est conditionnelle : elle est documentée lorsqu’elle peut changer la décision, le thème, le statut ou la direction. Si le système existant est conservé et qu’aucun choix de couleur ne change le run, note cette conservation et sa raison.
+
+**Couleur située.** Une palette peut naître du sujet ou de l’asset principal : prélève les teintes dans l’image ou la matière du produit, puis attribue-leur des rôles. Une couleur partagée entre l’image et le texte relie les deux plans. Le fond aussi est une décision : un blanc chaud, froid ou neutre donne le ton avant le reste ; nomme sa température et sa raison. Deux ou trois couleurs tenues valent souvent mieux qu’une palette complète : la retenue est un levier, pas un manque.
+
+OKLCH peut servir d’espace de conception perceptuel. HEX, HSL ou autre format restent des sorties techniques selon le projet. Le dark mode est recomposé — luminosité, saturation et élévation adaptées — et non inversé naïvement.
+
+Le gamut élargi peut enrichir l’expression, mais ne porte jamais une information indispensable. Le contraste est calculé selon la politique d’ACTION ; aucune relation texte/fond ou état/fond ne reçoit un `PASS` à l’œil.
+
+Une relation de couleur peut exprimer un registre ou une hiérarchie, mais ne doit pas porter seule une information critique. Les impressions de statut, chaleur, sérieux ou premium restent des hypothèses de perception à vérifier dans leur contexte.
+
+Les claims sur chroma, statut perçu ou tendances de palette passent par `SAVOIR/TOOLS` et portent source, date, portée et limite dans la trace locale du run.
+
+### Relations de couleur : construire et critiquer une palette
+
+[MÉTHODE] Les relations de couleur servent à fixer un rôle et à nommer ce sur quoi une palette repose ; elles ne fournissent pas de recette.
+
+**La valeur d’abord.** `[À ADAPTER]` Décide la luminosité de chaque rôle avant sa teinte : en OKLCH, fixe L, puis choisis la chroma C et la teinte H ; le contraste se lit alors dans l’écart de L. Pour des neutres, un écart de L d’environ 0,3 à 0,33 donne 3:1 et d’environ 0,37 à 0,43 donne 4,5:1 (sur un noir pur : environ 0,47 et 0,56 ; sur un fond sombre de thème, L entre 0,10 et 0,15 : environ 0,33 à 0,37 et 0,43 à 0,46). Une teinte saturée s’écarte de ces repères, surtout dans les bleus et les jaunes : le calcul d’`ACTION/GATE-A` tranche toujours. Un accent se règle sur ses trois usages, texte sur le fond, fond portant son texte, contour ou anneau de focus à 3:1 ; une seule valeur les tient rarement tous sur un fond clair comme sur un fond sombre, d’où souvent deux valeurs d’accent.
+
+**Nommer la relation.** Une palette repose sur un écart de valeur, de teinte, de chaleur (chaud contre froid), de saturation ou de surface (une couleur étendue, une autre rare) : dis lequel. Test en niveaux de gris : si les rôles ne se distinguent plus, la palette ne tenait que par la teinte et risque de vibrer ou de se confondre.
+
+**Fonds voisins.** Deux fonds de section voisins diffèrent par la luminosité, pas par la seule teinte ; l’écart se vérifie sur la capture réduite passée en niveaux de gris. Planche : `design/principes/fonds-voisins.png` (avant/après, à ouvrir comme image).
+
+**Neutres.** Teinter les neutres (fond, surface, texte atténué) d’une chroma faible, d’environ 0,005 à 0,02, vers la teinte dominante les met dans une même famille. Le noir et le blanc purs restent possibles quand la direction les veut.
+
+**Accent de marque et accent de foyer.** La couleur de marque n’est pas forcément celle qui désigne le foyer d’un écran : si la marque est partout, le foyer prend un autre écart (valeur, surface, matière) ou la marque se raréfie ailleurs. Un accent qui marque tout ne désigne plus rien. Planche : `design/principes/accent-de-foyer.png` (avant/après, à ouvrir comme image).
+
+**Fond sombre.** Remonte la luminosité de l’accent, baisse un peu sa chroma, et fais l’élévation par pas de luminosité des surfaces plutôt que par des lueurs.
+
+**Roue chromatique.** Complémentaire, analogue ou triade décrivent une palette ; elles n’en justifient pas une. Une palette tirée de la roue sans raison propre au sujet relève du réflexe que la question ci-dessus fait nommer. Les effets de la couleur sur l’émotion ou la confiance restent des hypothèses de perception.
+
+Contre-indications : palette ou marque fournie (la conserver et noter les écarts) ; palette née d’un asset (« Couleur située ») ; contraste de teinte seule assumé par la direction (le déclarer et vérifier le contraste calculé). Preuve : contraste calculé par rôle et par fond, capture en niveaux de gris, relevé de palette, vrai contenu. Limite : repères perceptuels approchés, établis sur des neutres ; WCAG reste le critère de contraste et APCA un complément (`ACTION/GATE-A`) ; aucun gain démontré. Références : OKLab, WCAG 2.2 (1.4.3 et 1.4.11).
+
+### Variable visuelle et nature de la donnée
+
+[MÉTHODE] Des chiffres justes ne suffisent pas : la variable visuelle doit dire la même chose que la donnée.
+
+- **Polarité.** Une mauvaise nouvelle (dépense, risque, retard) ne se remplit pas dans la couleur de marque comme une réussite ; une baisse qui est une bonne nouvelle ne prend pas la couleur d’alerte. Nomme le sens de chaque mesure avant de choisir sa couleur.
+- **Grandeur.** L’accent (hachure, couleur pleine, étiquette) va à la plus grande part, ou à la part que la thèse désigne, et cette raison se dit ; une petite part accentuée seule se lit comme la plus importante.
+- **Ordre.** Des catégories sans ordre (services, pays, équipes) prennent une palette catégorielle de teintes distinctes à luminosité voisine ; une grandeur ordonnée (niveau, intensité, âge) prend une rampe séquentielle d’une teinte ; un écart autour d’une référence prend une rampe divergente. Une rampe rouge, orange, jaune sur des catégories sans ordre invente un ordre.
+
+Contre-indications : code couleur imposé par le métier (feux de signalisation, normes), à conserver et à doubler d’un indice non chromatique. Preuve : la légende et le calcul de chaque encodage, recoupés avec `--assert` quand le rendu affiche une valeur.
+
+
+======== SAVOIR/CRAFT/CFT-03 (3861 caractères)
+## CFT-03 — composition, densité et harmonie
+
+[REQUIS PAR LE MODULE — surface identitaire, hiérarchie complexe ou revue perceptuelle] La composition rend l’action et le contenu lisibles avant la couleur. Choisis grille, échelle, densité et hiérarchie selon le contenu ; une valeur de départ n’est jamais une validation universelle.
+
+Colonnes, tailles, espacements et breakpoints sont des diagnostics de cohérence. Adapte-les lorsque contenu, plateforme ou direction produisent une relation plus juste.
+
+> [Déjà dans le noyau de la skill, section 6 : « Les contrôles principaux sont : alignements nets, compensati… » ; --complet l'affiche]
+
+Une vue peut avoir une priorité dominante ou un groupe de priorités liées. Ne force pas une dominante unique dans une surface de comparaison ou de supervision lorsque plusieurs décisions doivent rester simultanément visibles.
+
+**Texte sur image.** Quand un texte est posé sur une photo, une illustration ou une texture, place-le dans la zone calme de l’image ou recadre pour en créer une ; sinon, ajoute un voile ou un dégradé localisé, ou sors le texte de l’image. Mesure le contraste aux points les plus défavorables, à chaque largeur où le recadrage change. Une image sans zone calme demande un autre recadrage ou un autre placement. Le mot peut aussi partager le plan de l’image (`SAVOIR/CRAFT/CFT-03`).
+
+**Mot et image dans le même plan.** Le titre peut former un seul objet avec l’image : un sujet passe devant le mot, l’image remplit les lettres, ou le mot devient la ligne d’horizon de la scène. Choisis-le quand cette relation dit la thèse mieux que le mot et l’image séparés ; écarte-le pour un texte qu’il faut lire vite ou longtemps. Garde le mot reconnaissable en entier, mesure le contraste là où l’image traverse les lettres et recompose la relation sur mobile au lieu de la réduire.
+
+**Échelle et champ calme.** Une seule opération poussée loin, par exemple un objet très petit face à un titre très grand, se lit dans un champ calme qui occupe la plus grande part de la surface. Ce champ n’est pas un vide à remplir : retire ce qui dispute le foyer avant d’ajouter.
+
+**Franchissement et ancrage.** Un élément qui chevauche deux zones, comme le bord d’une image ou la limite entre deux sections, relie ce que les boîtes séparent ; de petits repères placés aux coins peuvent tenir un grand champ sans cadre ni carte. Ces gestes demandent un ordre de plans explicite, un contraste mesuré à l’endroit du chevauchement et une recomposition mobile qui ne coupe ni texte ni objet. Les repères de coin figurent parmi les marqueurs de vague datés (`SAVOIR/TOOLS/CONVERGENCE`) : ils restent permis lorsqu’ils tiennent un champ réel. Test de retrait : sans eux, le champ tient-il encore et la composition perd-elle un point d’ancrage ? Sinon ils sont décoratifs (`DÉCORATIF-SANS-CONSEQUENCE`).
+
+### Cohérence et harmonie
+
+La cohérence vérifie si les éléments suivent les mêmes règles. L’harmonie vérifie si les éléments entretiennent une relation juste. Une interface peut être cohérente et monotone ; elle peut contenir tension, asymétrie ou variation tout en restant harmonieuse si ces écarts sont tenus en relation.
+
+Inspecte sur capture : typographie ↔ espace, image ou matière code-native ↔ hiérarchie, motion ↔ personnalité, densité ↔ usage, détail ↔ ambition. Une direction ambitieuse tenue par un craft faible se lit comme un potentiel non résolu ; une direction calme mais précisément exécutée peut être plus convaincante.
+
+Une matière créée par code — trame d’impression, règle, masque, gradient, SVG, découpe ou composition procédurale — doit expliquer la relation qu’elle porte avant d’être préférée à un asset externe.
+
+Une observation de clarté, d’harmonie ou d’unité est perceptuelle. Pour la nommer utilisabilité, ajoute une tâche, un contexte et une preuve d’usage lorsque le risque U est dominant.
+
+
+======== BIBLIOTHEQUE/OBJECT (4422 caractères)
+## BIBLIOTHEQUE/OBJECT — quelle preuve devient tangible
+
+Un objet donne une forme locale et réutilisable à une preuve, une sélection, une comparaison, une mémoire, un contrôle ou une action. Il possède un rôle informationnel, des slots, des contextes et des états. Il ne compose pas un écran complet.
+
+**Objet du métier.** Un document ou un instrument que le domaine utilise déjà (formulaire, ticket, carnet, relevé, cadran, règle graduée ; hors logiciel, l’ardoise ou le menu d’un restaurant, le tableau des fournées et des horaires d’une boulangerie, le guide des tailles ou la fiche d’entretien d’une boutique, le sommaire ou les notes d’un article, le programme ou le billet d’un événement) peut donner sa forme à l’objet de preuve ou le gabarit d’une section. Choisis-le s’il rend le mécanisme plus clair ; écarte-le s’il n’est qu’un décor ou s’il imite un document officiel au point de tromper. Il tient de trois façons : il est l’objet même de la tâche (le billet d’un événement) ; on emprunte sa convention et on la remplit d’une vraie donnée (le tableau des marées donne les horaires d’un bar de plage) ; un de ses attributs distinctifs se prolonge dans la structure de la page (la bande, la perforation ou le talon qui organise une section).
+
+### Routes d’objet
+
+| Objet | Responsabilité |
+|---|---|
+| `OBJECT/EDITORIAL_SELECTION` | Image, titre, explication courte et action pour une sélection de catégories, cas, experts, parcours ou articles. |
+| `OBJECT/COMPARISON_SPLIT` | Objet traversé par une rupture de thème, fonction, lumière ou donnée lorsque comparaison ou coexistence de modes est réelle. |
+| `OBJECT/MEDIA_ARCHIVE` | Média principal, métadonnées et valeur ou repère mémorable pour archive, événement, collection ou pièce culturelle. |
+| `OBJECT/SYSTEM_DATA_MODULE` | Lignes, réseaux, nœuds, coordonnées ou structure de données encodent une relation de système, flux, couche, module ou économie. |
+| `OBJECT/PROOF_PRODUCT_STAGE` | Promesse en haut et fenêtre produit large comme preuve concrète ; le produit réel rassure mieux qu’un mockup isolé. |
+| `OBJECT/NAV_CONTEXT_CAPSULE` | Navigation compacte dans un châssis, une scène ou une image, avec destinations, utilitaires et action. |
+| `OBJECT/BRAND_GRAMMAR_PLATE` | Planche de logo, contraste, palette, matière, type et application fonctionnelle lorsque l’identité doit devenir une décision répétable. |
+| `OBJECT/CONVERSION_CONTEXT_FIELD` | Promesse entourée d’artefacts de travail réellement contextualisés lorsque le monde concret du visiteur crédibilise la conversion. |
+| `OBJECT/CONTROL_VALUE_TILE` | Valeur principale, statut, contexte limité et actions courtes pour solde, quota, score, capacité ou décision rapide. |
+
+### Contrat d’objet
+
+Chaque objet durable déclare :
+
+| Champ | Contenu |
+|---|---|
+| Rôle | Preuve, sélection, comparaison, mémoire, contrôle ou action. |
+| Contextes autorisés | Où l’objet aide réellement. |
+| Slots | Requis, optionnels et interdits. |
+| Variantes | Sémantiques : `context`, `density`, `emphasis` ; elles ne remplacent pas les états d’exécution. |
+| États | Default, loading, empty, error, unavailable, disabled, focus, permissions, récupération, contenu extrême et autres pertinents ; chaque état est déclaré applicable, non applicable et justifié, ou requis. |
+| Contenu | Longueur, localisation, données et confidentialité. |
+| Risques | A11y, compréhension, performance, confidentialité, permissions et récupération. |
+| `PROOF-TYPE` | Perceptuel, expert, technique, utilisateur/tâche ou combinaison. |
+| Test | Observation, capture, scénario ou résultat attendu, avec `SCOPE`, `METHOD`, `OWNER`, `TRACE-LOCATOR` et date/version lorsque pertinents. |
+| `PROOF-LIMIT` | Ce qui ne peut pas être conclu à partir de ce test. |
+
+Les variantes de maquettage comme `green-hero-v3` ne sont pas des variantes sémantiques. Les objets très situés — campagne, domaine ou projet — restent locaux tant que leur responsabilité ne démontre pas plusieurs usages distincts.
+
+Un objet accessible ou cohérent en isolation ne constitue pas une preuve de scène. Teste son intégration dans le support, la grille, la scène, le contenu, les états, le viewport, les permissions et les interactions réels lorsque le risque le requiert. Pour un objet partagé ou durable, ajoute `OWNER-SCOPE`, `CONSUMERS`, `MOBILE`, `A11Y`, `COMPATIBILITY`, `MIGRATION`, `ROLLBACK`, `ADOPTION-STATUS` et `NEXT-REVIEW` selon le risque.
+
+---
+
+
+======== BIBLIOTHEQUE/SECTIONS (5270 caractères)
+## BIBLIOTHEQUE/SECTIONS — sections ordinaires d’une page
+
+[MÉTHODE] Les sections qui suivent le premier écran sont celles qu’une page livre le plus souvent ordinaires : chacune a une forme réflexe que tout gabarit propose. Pour chacune, voici ce que la personne y cherche, la forme réflexe, les leviers qui la rendent propre au sujet et ce qui se vérifie sur capture. Les règles restent chez leur propriétaire : la preuve jamais inventée (`SAVOIR/CRAFT/CFT-06`, « Preuve sans l’inventer »), les flux d’engagement (`ACTION/UI-UX-REALITY`), les étiquettes de formulaire (`SAVOIR/CONTEXT`) et le comportement des contrôles (`BIBLIOTHEQUE/COMPONENTS`, « Parties ordinaires »). Une forme réflexe n’est pas interdite : elle se garde si elle sert mieux la tâche, et cela se décide comme un marqueur, à l’atelier.
+
+**Fonctionnalités.**
+
+- **La personne cherche** ce que le produit fait pour elle, et comment.
+- **Réflexe :** trois ou six cartes égales, chacune avec une icône, un titre et deux lignes.
+- **Leviers :**
+  - une fonctionnalité à la fois, avec sa vraie vue et ses états (onglets, défilement pas à pas) ;
+  - une liste dense quand il y en a beaucoup ;
+  - un ordre qui suit la tâche de la personne, pas l’inventaire du produit ;
+  - une seule mise en avant : celle qui porte la thèse.
+- **Sur capture :** sans les icônes, rien ne se perd, sinon c’est qu’elles portaient le sens ; deux fonctionnalités voisines ne se confondent pas.
+
+**Preuve : avis, chiffres, logos.**
+
+- **La personne cherche** si d’autres, comme elle, y ont trouvé leur compte.
+- **Réflexe :** trois citations en cartes avec portrait rond et cinq étoiles, et une bande de logos grisés.
+- **Leviers :**
+  - la preuve la plus vérifiable d’abord : un chiffre daté avec sa source, une réalisation montrée, une citation avec nom, fonction et contexte ;
+  - une citation longue qui raconte un usage vaut mieux que trois slogans ;
+  - chaque preuve se place près de l’affirmation qu’elle soutient, pas regroupée en fin de page.
+- **Honnêteté :** sans preuve fournie, la section montre la chose elle-même (une réalisation, une vue du produit) ; un avis, un logo ou une note ne s’invente pas.
+- **Sur capture :** chaque preuve dit qui, quoi et quand.
+
+**Tarifs.**
+
+- **La personne cherche** combien, pour quoi, et ce qui change d’une offre à l’autre.
+- **Réflexe :** trois colonnes, celle du milieu surélevée « la plus populaire », et des listes de coches.
+- **Leviers :**
+  - la différence entre les offres dite en une ligne, puis le détail ;
+  - les coches seulement là où les offres diffèrent ;
+  - le prix réel avec sa période, ses taxes et ce qui n’est pas compris ;
+  - pour un commerce ou un artisan, une carte ou une grille de prestations plutôt que des « offres ».
+- **Honnêteté :** aucun frais révélé plus tard, aucune option présélectionnée, et une résiliation aussi courte que l’inscription.
+- **Sur capture à 390 px :** les offres se comparent sans défilement horizontal.
+
+**Questions fréquentes.**
+
+- **La personne cherche** la réponse à sa question, vite.
+- **Réflexe :** un accordéon de huit questions génériques en bas de page.
+- **Leviers :**
+  - les vraies questions du sujet (délai, annulation, accès, ce qui est inclus), dans les mots de la personne ;
+  - les trois plus fréquentes ouvertes d’emblée ;
+  - une réponse qui commence par oui, par non ou par le chiffre ;
+  - une question qui revient à chaque brief remonte dans la page, là où elle se pose.
+- **Sur capture :** la réponse se lit sans ouvrir trois panneaux, et l’accordéon s’ouvre au clavier.
+
+**Contact et accès.**
+
+- **La personne cherche** comment venir, quand, et comment joindre quelqu’un.
+- **Réflexe :** un formulaire « Contactez-nous » et une carte intégrée en pleine largeur.
+- **Leviers :**
+  - pour un lieu : l’adresse, les horaires du jour et l’accès écrits en texte (lisibles sans carte), un lien d’itinéraire, un numéro qui s’appelle d’un geste ;
+  - pour un service : le délai de réponse annoncé, et le canal le plus direct d’abord ;
+  - les horaires exceptionnels visibles.
+- **Sur capture à 390 px :** l’adresse, les horaires et le numéro tiennent dans un écran.
+
+**Inscription ou demande.**
+
+- **La personne cherche** à s’engager sans surprise.
+- **Réflexe :** un bloc coloré « Prêt à commencer ? » avec un champ e-mail et un bouton.
+- **Leviers :**
+  - ce qui se passe ensuite (ce qu’on reçoit, quand, à quel prix), dit à côté du bouton ;
+  - le moins de champs possible ;
+  - l’action nommée par son objet (« Recevoir le devis ») ;
+  - une fin qui reprend la thèse de l’entrée (`BIBLIOTHEQUE/SEQUENCE`, « Fin »).
+- **Honnêteté :** refuser reste aussi visible qu’accepter, et aucun consentement n’est précoché.
+- **Sur capture :** une erreur s’affiche à côté de son champ.
+
+**Pied de page.**
+
+- **La personne cherche** ce qu’elle n’a pas trouvé plus haut, et les mentions.
+- **Réflexe :** quatre colonnes de liens, les icônes de réseaux et le copyright.
+- **Leviers :**
+  - le colophon de la fin de séquence : marque, phrase de clôture, coordonnées réelles ;
+  - les liens dont la personne a besoin, pas un plan du site ;
+  - une propriété empruntée à la direction ;
+  - les mentions légales attendues pour le lieu et l’activité.
+- **Sur capture :** aucun lien mort, aucun réseau qui n’existe pas.
+
+---
+

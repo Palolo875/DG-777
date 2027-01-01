@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Pour citer Design Governance, utilisez ces métadonnées."
+title: "Design Governance — direction artistique et preuve pour agents de design"
+version: "1.8.0"
+date-released: 2026-11-26
+authors:
+  - name: "Palolo875 et les contributeurs de Design Governance"
+repository-code: "https://github.com/Palolo875/DESIGN-GOVERNANCE1"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Une skill pour agents d'IA qui conçoivent des pages, des écrans et des
+  identités visuelles : diriger avant de construire, regarder le rendu réel,
+  corriger le défaut principal, et garder la trace de ce qui a été vérifié et
+  de ce qui ne l'a pas été.
+keywords:
+  - design
+  - direction artistique
+  - agents
+  - skill
+  - accessibilité

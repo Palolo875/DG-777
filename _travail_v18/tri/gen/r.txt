@@ -1,0 +1,58 @@
+ROUTE: SAVOIR/CRAFT/CFT-00
+OWNER: design/savoir/qualite-creative.md
+HEADING: ## CFT-00 — qualité créative et niveau d’ambition
+---
+## CFT-00 — qualité créative et niveau d’ambition
+
+[DURABLE] Lorsqu’une surface, une identité ou une scène engage directement la perception, la qualité attendue ne se limite pas à l’absence de slop ou à la conformité d’une structure. La proposition doit viser, dans la mesure du possible, une **présence**, un **point de vue**, une **spécificité**, une **culture visuelle transformée**, une **composition maîtrisée**, une **expression cohérente**, une **désirabilité située** et une **résolution proportionnée à l’ambition**.
+
+Ces qualités ne constituent ni un score, ni un verdict automatique, ni une promesse universelle. Elles forment une grille de regard qui aide à choisir, comparer, retirer et polir. Une proposition peut être fonctionnelle sans être expressive, soignée sans être spécifique, créative sans être compréhensible ou premium dans son intention sans atteindre encore le niveau de résolution attendu. Décris alors l’écart observable au lieu de le masquer derrière un adjectif.
+
+| Dimension | Question de critique | Signal observable attendu |
+|---|---|---|
+| **Présence** | Le premier contact possède-t-il une force perceptuelle juste ? | Un foyer, une silhouette ou une relation retient le regard sans effet gratuit. |
+| **Point de vue** | Sent-on une position plutôt qu’une application de composants ? | Des choix de composition, de rythme, de type, de matière ou de contenu sont assumés. |
+| **Culture visuelle** | Les références ont-elles été comprises et transformées ? | Une relation extraite d’un autre domaine devient un choix propre au produit. |
+| **Spécificité** | Qu’est-ce qui appartiendrait moins à un autre produit ? | Contenu, donnée, voix, interaction, structure ou matière portent le contexte réel. |
+| **Composition** | Les masses, vides, axes, échelles et tensions sont-ils maîtrisés ? | Le regard circule avec une hiérarchie et un rythme perceptibles. |
+| **Désirabilité** | Le rendu donne-t-il envie d’entrer, de comprendre ou de continuer ? | La valeur, la confiance ou la curiosité sont soutenues sans manipulation décorative. |
+| **Résolution** | Les détails sont-ils au niveau de l’idée ? | États, responsive, microcopie, transitions, assets et composants tiennent la direction. |
+| **Retenue** | Le design sait-il s’arrêter ? | Les effets, variantes et détails faibles ont été retirés lorsqu’ils n’ajoutent rien. |
+
+> [Déjà dans le noyau de la skill, section 8 : « Revue sur capture : quatre questions vérifiables sur l’image… » ; --complet l'affiche]
+
+**La revue sur capture** pose quatre questions, chacune vérifiable sur l’image de la page entière : où va l’œil en premier, en deuxième, en troisième ? Le plus grand élément l’est-il à juste titre ? Quelle section pourrait s’échanger avec une autre sans rien perdre ? Qu’enlèverait un directeur artistique ? La page réduite de `parcours.py verifier` montre le rythme des sections ; une réponse qui ne se voit pas sur l’image ne compte pas. Une question qui révèle une faiblesse de craft ouvre Gate C (`ACTION/GATE-C`), critère par critère.
+
+Une **proposition premium** se juge avec l’heuristique [« Premium perçu »](fondements.md#premium-perçu-comme-heuristique-de-jugement) (`SAVOIR/FRAME`), sa seule définition ; elle n’est pas définie par une palette sombre, une grande typographie, un espace vide, une matière riche ou un nom de style, et doit survivre au contenu réel, aux états, au mobile, aux contraintes du produit et au geste principal.
+
+**Substance.** La retenue n’est pas le vide. Signaux d’enquête, sans seuil ni score : un écran presque vide qui n’est pas un repos voulu ; une section demandée livrée en quelques mots ; un texte courant petit ou grisé sur toute la page ; une page qui a perdu ses motifs sans rien gagner à la place. Réponse possible : agrandir ce qui compte, livrer le contenu complet à taille lisible (`CNT-01`), mettre une image ou un champ de couleur faits pour ce sujet, ou couper la section ; ne comble pas par un ornement (`FND-01`, retenue avant accumulation). Un vide placé qui porte une relation reste valable (`SAVOIR/CRAFT/CFT-03`, échelle et champ calme).
+
+**Mouvement.** Question de revue, sans quota : qu’est-ce qui bouge sur cette surface, et pourquoi ? Une page faite pour se montrer (lancement, récit, présentation d’une activité) où rien ne répond au regard ni au geste appelle l’enquête ; une page d’outil ou de lecture qui reste fixe n’a rien à justifier. La réponse peut être une apparition, un changement d’état, un défilement qui révèle, ou rien, avec sa raison. Aucun nombre d’éléments animés n’est attendu. Durées et courbes de départ : `SAVOIR/CONTEXT`, « Durées et courbes, points de départ » ; l’alternative sous mouvement réduit reste due (`ACTION/GATE-A`).
+
+### Creative Quality Review
+
+[MÉTHODE] Pour une décision où la qualité visuelle est dominante, conduis une revue courte après la première scène et après la repasse de craft : **ce qui est présent**, **ce qui est spécifique**, **ce qui est culturellement transformé**, **ce qui est encore générique**, **ce qui manque de résolution** et **l’intervention au gain attendu le plus utile**. Relie le défaut à un geste du vocabulaire perceptuel de `SAVOIR/STATE`, avec sa condition et l’effet à réinspecter. Les gestes proposés sont des points de départ, pas une liste fermée ; un autre geste reste recevable s’il traite le défaut et rend son effet observable. Nomme l’objet, le terme et la modification. Une incohérence de direction appelle une réouverture, pas une accumulation de détails. Si aucun geste ne promet de gain utile, justifie la conservation. La revue produit une prochaine action, sans score esthétique ni substitution aux preuves d’ACTION.
+
+**Rattachement des grilles.** La revue créative est la grille de lecture du rendu. En trace légère, la grille de travail de l’agent est la revue sur capture en quatre questions, avec le défaut dominant ; la colonne « Retour si… » du contrat du premier objet sert quand une question révèle une faiblesse. Les autres grilles en sont des vues détaillées, à ouvrir quand leur moment ou leur scope l’exige, en trace complète ou pour une personne :
+
+| Question de la revue | Revue sur capture | `CFT-00` | Contrat du premier objet (`DIRECTION/FIRST-OBJECT`) | Gate C (`ACTION/GATE-C`) | Creative close (`ACTION/CLOSE-PACKAGE`) |
+|---|---|---|---|---|---|
+| Ce qui est présent | 1 (où va l’œil) ; 2 (le plus grand élément) | Présence ; composition ; désirabilité | Présence ; foyer ; désirabilité située | C3 ; C4 | `presence` |
+| Ce qui est spécifique | 3 (section échangeable) | Spécificité ; point de vue | Signature ; intégration | C1 ; C2 | `signature` |
+| Ce qui est culturellement transformé | — | Culture visuelle | — | — | — |
+| Ce qui est encore générique | 3, en négatif | Point de vue et spécificité, en négatif | Signature (« retour si ») | C1 à C3 (« retour si ») | `dominant_defect` |
+| Ce qui manque de résolution | — | Résolution | Résolution ; vérité de scène ; résilience visible | C5 ; C6 | `craft_detail` |
+| L’intervention au gain le plus utile | 4 (ce qu’enlèverait un directeur artistique) | Retenue | — | — | `next_polish_action` |
+
+Deux autres grilles se lisent à leur moment, hors de cette table : le jugement visuel situé (`SAVOIR/STATE`) est la grille des gestes de finition, ouverte sur un défaut de finesse ; le premium perçu (`SAVOIR/FRAME`) traduit le mot « premium » en relations, ouvert quand un brief l’emploie.
+
+Le jugement visuel situé (composition et détails) et le premium perçu (fondements) sont des lentilles de lecture, pas des grilles de verdict ; l’absolu 1 de `DIRECTION/STANDARD` reste un plancher, pas une grille.
+
+Un rendu n’est pas considéré comme suffisamment travaillé parce qu’il contient davantage de détails. Il l’est lorsque chaque détail important renforce la hiérarchie, le sens, la relation au produit ou la qualité de présence. La beauté pertinente peut venir de l’intensité comme de la retenue ; elle peut être éditoriale, technique, tactile, chaleureuse, colorée, ludique ou silencieuse selon le contexte.
+
+Un **composant authored** est un objet visible conçu pour le produit : sa silhouette, son contenu, sa hiérarchie, sa matière et son comportement forment une unité. Il peut être construit à partir de primitives robustes ; authored ne signifie ni inédit dans le code, ni inhabituel par obligation. Les primitives critiques restent sémantiques, accessibles et fiables.
+
+L’**AI slop** désigne ici une production à faible soin par rapport à son but, souvent favorisée par la vitesse et le faible coût de génération, qui peut être générique, répétitive, trompeuse, incomplète ou coûteuse à vérifier et à maintenir. L’origine IA seule ne suffit pas à établir le slop. Une sortie n’est pas améliorée par une étiquette : elle doit rendre une décision, un artefact, une preuve, une limite ou une prochaine action plus clairs.
+
+Une référence, une ancre, un profil, un choix de style ou une présélection de `DESIGN-ATLAS` calibre une possibilité et peut soutenir un jugement de direction. Aucun ne constitue une preuve indépendante. `DECISION-MODIFIED` et `WHEN-USEFUL` sont des hypothèses de sélection ; seule une observation dans le scope déclaré peut alimenter `DECISION-CHANGE` dans `ACTION`.
+

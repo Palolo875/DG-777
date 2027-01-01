@@ -1,0 +1,244 @@
+0 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/brief_bba3.md
+1 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/donnees_fac8.md
+2 get_mc {}
+3 run_te date -u && echo "---" && ls -la /agent/repos/DG-777/_carnet_hark/2-sources/ 2>/dev/null; ls -la /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/; find / -name 'donnees*.md' 2>/dev/null | head -20; find / -name 'brief*.md' 2>/dev/null | head -20
+4 run_te mkdir -p /tmp/v18 /opt/cursor/artifacts /tmp/kola-work && unzip -o /agent/repos/DG-777/_carnet_hark/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip -d /tmp/v18 && echo "=== TREE ===" && find /tmp/v18 -maxdepth 3 -type f | head -80 && echo "=== TOP ===" && ls -la /tmp/v18 && ls -la /tmp/v18/*/ 2>/dev/null | head -40
+5 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/brief_bba3.md
+6 glob_f {}
+7 run_te pip3 install --user pillow scipy playwright && python3 -m playwright install chromium
+8 read_f /tmp/v18/SKILL.md
+9 read_f /tmp/v18/agent/README.md
+10 read_f /tmp/v18/scripts/read_route.py
+11 read_f /tmp/v18/guides/1-utiliser.md
+12 read_f /tmp/v18/agent/chemins.md
+13 read_f /tmp/v18/references/examples.md
+14 run_te cd /tmp/v18 && python3 scripts/read_route.py --tronc DIRECTION --fichier /tmp/kola-work/tronc.txt && wc -c /tmp/kola-work/tronc.txt && echo "==== START TREE ====" && python3 scripts/read_route.py DIRECTION/START/TREE
+15 read_f /tmp/kola-work/tronc.txt
+16 run_te cd /tmp/v18 && python3 scripts/read_route.py --mode DIRECTION && echo "======== DIVERGENCE ========" && python3 scripts/read_route.py DIRECTION/DIVERGENCE && echo "======== EXTERNAL-START ========" && python3 scripts/read_route.py DIRECTION/EXTERNAL-START && echo "======== UI-UX-REALITY ========" && python3 scripts/read_route.py ACTION/UI-UX-REALITY
+17 run_te cd /tmp/v18 && python3 scripts/read_route.py SAVOIR/CRAFT/CFT-01 && echo "======== SELECT ========" && python3 scripts/read_route.py BIBLIOTHEQUE/SELECT && echo "======== SOURCE ========" && python3 scripts/read_route.py SAVOIR/SOURCE && echo "======== TYPE-VOIX ========" && python3 scripts/read_route.py SAVOIR/TYPE-VOIX
+18 run_te cd /tmp/v18 && python3 scripts/read_route.py DIRECTION/STANDARD && echo "======== MOYENS ========" && python3 scripts/read_route.py SAVOIR/TOOLS/MOYENS && echo "======== HANDOFF ========" && python3 scripts/read_route.py ACTION/HANDOFF && echo "======== CONVERGENCE ========" && python3 scripts/read_route.py SAVOIR/TOOLS/CONVERGENCE
+19 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/agent-tools/c0bb6a2a-2367-4ba3-a3b7-1ced43a27933.txt
+20 read_f /tmp/v18/scripts/README.md
+21 read_f /tmp/v18/scripts/parcours.py
+22 run_te cd /tmp/v18 && python3 scripts/read_route.py DIRECTION/DIVERGENCE --complet 2>/dev/null | tail -n +80 | head -n 80; echo "===== MOYENS FULL ====="; python3 scripts/read_route.py SAVOIR/TOOLS/MOYENS --complet 2>/dev/null | head -n 120
+23 run_te cd /tmp/v18 && python3 scripts/read_route.py DIRECTION/DIVERGENCE --complet 2>/dev/null | sed -n '40,120p'
+24 get_mc {}
+25 get_mc {}
+26 run_te cd /tmp/v18 && python3 scripts/parcours.py tirage && echo "==== CHANTIER ====" && python3 scripts/parcours.py chantier --dossier /tmp/kola-work/run && echo "==== POLICES CATALOGUE (extrait) ====" && python3 scripts/parcours.py polices --catalogue 2>/dev/null | head -40
+27 read_f /tmp/v18/design/savoir/qualite-creative.md
+28 run_te cd /tmp/v18 && python3 scripts/read_route.py SAVOIR/CRAFT/CFT-02 | head -80 && echo "==== ATELIER DIRECTION ====" && python3 scripts/read_route.py DIRECTION/DIRECTION-ATELIER | head -60 && echo "==== IDENTITY ====" && python3 scripts/read_route.py SAVOIR/IDENTITY | head -40
+29 web_se {}
+30 run_te cd /tmp/v18 && python3 scripts/parcours.py references --help && echo "==== COMMONS BAFOUSSAM ====" && python3 scripts/parcours.py references --commons "Bafoussam" --commons "Bafoussam Cameroon" --commons "coffee beans" --commons "coffee roasting" --polyhaven "wood" --polyhaven "paper" --polyhaven "fabric" --sortie /tmp/kola-work/run/references --integrable
+31 read_f /tmp/kola-work/run/references/refs-planche.png
+32 read_f /tmp/kola-work/run/travail/chantier.md
+33 run_te cd /tmp/v18 && python3 scripts/parcours.py references --commons "Bafoussam" --commons "Cameroun Ouest" --commons "Dschang" --commons "café grains" --commons "coffee cherry" --commons "Bamboutos" --openverse "Bafoussam" --pexels "coffee" --unsplash "coffee" --pixabay "coffee" --polyhaven "hdri:outdoor" --polyhaven "texture:fabric" --nombre 4 --integrable --sortie /tmp/kola-work/run/references/monde
+34 run_te cd /tmp/v18 && python3 scripts/parcours.py references --url "https://timwendelboe.no" --url "https://onyxcoffeelab.com" --url "https://shop.squaremilecoffee.com" --sortie /tmp/kola-work/run/references/calibration
+35 read_f /tmp/kola-work/run/references/monde/2-image.jpg
+36 read_f /tmp/kola-work/run/references/monde/13-image.jpg
+37 read_f /tmp/kola-work/run/references/monde/7-image.jpg
+38 read_f /tmp/kola-work/run/references/calibration/1-site.png
+39 read_f /tmp/kola-work/run/references/calibration/3-site.png
+40 read_f /tmp/kola-work/run/references/calibration/2-site.png
+41 read_f /tmp/kola-work/run/references/monde/refs-planche.png
+42 read_f /tmp/kola-work/run/references/monde/3-image.jpg
+43 read_f /tmp/kola-work/run/references/calibration/1-site-page.png
+44 read_f /tmp/kola-work/run/references/calibration/3-site-page.png
+45 read_f /tmp/kola-work/run/references/8-image.jpg
+46 search 
+47 run_te cd /tmp/v18 && python3 scripts/read_route.py --etape ESQUISSES --fichier /tmp/kola-work/esquisses.txt && wc -c /tmp/kola-work/esquisses.txt
+48 read_f /tmp/kola-work/run/references/monde/23-image.jpg
+49 read_f /tmp/kola-work/run/references/8-image.jpg
+50 run_te cd /tmp/v18 && python3 scripts/parcours.py references --commons "Foumbot" --commons "Bangangté" --commons "Dschang Cameroon" --commons "marché Cameroun" --commons "calendar" --commons "ardoise" --sortie /tmp/kola-work/run/references/pistes --integrable --nombre 3
+51 read_f /tmp/kola-work/esquisses.txt
+52 read_f /tmp/kola-work/run/references/pistes/3-image.jpg
+53 read_f /tmp/kola-work/run/references/pistes/5-image.jpg
+54 read_f /tmp/v18/scripts/planche.py
+55 run_te cd /tmp/v18 && python3 scripts/planche.py --help | head -30 && mkdir -p /tmp/kola-work/run/travail/esquisses/{modale,a-cooperatives,b-samedi,c-maison}/{fonts,images} && python3 scripts/parcours.py polices "Fraunces:500,600,700" "Source Sans 3:400,600,700" --sortie /tmp/kola-work/run/travail/esquisses/modale/fonts && python3 scripts/parcours.py polices "Literata:500,700" "Schibsted Grotesk:400,600,
+56 read_f /tmp/kola-work/run/references/7-image.jpg
+57 read_f /tmp/kola-work/run/references/monde/21-image.jpg
+58 run_te # Copy shared images into each sketch ⏎ for d in modale a-cooperatives b-samedi c-maison; do ⏎   dest=/tmp/kola-work/run/travail/esquisses/$d/images ⏎   cp /tmp/kola-work/run/references/monde/2-image.jpg "$dest/bafoussam.jpg" ⏎   cp /tmp/kola-work/run/references/monde/7-image.jpg "$dest/grains.jpg" ⏎   cp /tmp/kola-work/run/references/pistes/3-image.jpg "$dest/dschang.jpg" ⏎   cp /tmp/kola-work/ru
+59 search 
+60 search 
+61 search 
+62 search 
+63 search 
+64 run_te cd /tmp/v18 && python3 scripts/planche.py /tmp/kola-work/run/travail/planche.png \ ⏎   /tmp/kola-work/run/travail/esquisses/modale/index.html \ ⏎   /tmp/kola-work/run/travail/esquisses/a-cooperatives/index.html \ ⏎   /tmp/kola-work/run/travail/esquisses/b-samedi/index.html \ ⏎   /tmp/kola-work/run/travail/esquisses/c-maison/index.html \ ⏎   --etiquettes "Modale,A · trois origines,B · premier samed
+65 read_f /tmp/kola-work/run/travail/planche.png
+66 run_te cd /tmp/v18 && python3 scripts/parcours.py captures /tmp/kola-work/run/travail/esquisses/modale/index.html --largeurs 1440 --sortie /tmp/kola-work/run/travail/caps-modale && python3 scripts/parcours.py captures /tmp/kola-work/run/travail/esquisses/a-cooperatives/index.html --largeurs 1440 --sortie /tmp/kola-work/run/travail/caps-a && python3 scripts/parcours.py captures /tmp/kola-work/run/travail/
+67 read_f /tmp/kola-work/run/travail/caps-b/ecran-1440.png
+68 read_f /tmp/kola-work/run/travail/caps-a/ecran-1440.png
+69 read_f /tmp/kola-work/run/travail/caps-modale/ecran-1440.png
+70 read_f /tmp/kola-work/run/travail/caps-c/ecran-1440.png
+71 search 
+72 run_te cd /tmp/v18 && python3 scripts/read_route.py --etape CONSTRUCTION --fichier /tmp/kola-work/construction.txt && wc -c /tmp/kola-work/construction.txt
+73 read_f /tmp/kola-work/construction.txt
+74 read_f /tmp/v18/references/recettes.md
+75 grep {}
+76 run_te python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open("/tmp/kola-work/run/references/monde/2-image.jpg").convert("RGB") ⏎ im = im.resize((80,40)) ⏎ from collections import Counter ⏎ # sample regions: sky top, roofs mid, vegetation ⏎ w,h = im.size ⏎ def avg(box): ⏎     c = im.crop(box) ⏎     px = list(c.getdata()) ⏎     n=len(px) ⏎     r=sum(p[0] for p in px)//n; g=sum(p[1] for p in px)//n; b=
+77 read_f /tmp/v18/references/recettes.md
+78 read_f /tmp/v18/references/recettes.md
+79 run_te python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open("/tmp/kola-work/run/references/monde/2-image.jpg").convert("RGB") ⏎ w,h = im.size ⏎ print(w,h) ⏎ # lower third city ⏎ crop = im.crop((0, int(h*0.55), w, int(h*0.92))).resize((60,20)) ⏎ px = list(crop.getdata()) ⏎ # find warm pixels ⏎ warm = [p for p in px if p[0] > p[2]+15 and p[0] > 80] ⏎ print("warm count", len(warm), "of", len(px)) ⏎ if
+80 search 
+81 run_te cd /tmp/v18 && python3 scripts/check_render.py /tmp/kola-work/run/travail/voix/index.html --largeurs 1440 --sortie /tmp/kola-work/run/travail/voix/rendu 2>/dev/null; python3 - <<'PY' ⏎ from playwright.sync_api import sync_playwright ⏎ from pathlib import Path ⏎ html = Path("/tmp/kola-work/run/travail/voix/index.html").resolve().as_uri() ⏎ with sync_playwright() as p: ⏎     b = p.chromium.launch() 
+82 read_f /tmp/kola-work/run/travail/voix/voix.png
+83 read_f /tmp/v18/design/produit/finition.md
+84 run_te cd /tmp/v18 && python3 scripts/read_route.py ACTION/ATELIER-EDITION | head -80 && echo "==== RECETTE ====" && python3 scripts/read_route.py ACTION/RECETTE-RENDU | head -40
+85 run_te mkdir -p /tmp/kola-work/run/livrable/{fonts,images} && cd /tmp/v18 && python3 scripts/parcours.py polices "Newsreader:500,600,700" "Atkinson Hyperlegible:400,700" --sortie /tmp/kola-work/run/livrable/fonts && cp /tmp/kola-work/run/references/monde/2-image.jpg /tmp/kola-work/run/livrable/images/bafoussam.jpg && python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open("/tmp/kola-work/run/livrable/
+86 read_f /tmp/kola-work/run/livrable/fonts/polices.css
+87 run_te cp /tmp/kola-work/run/references/monde/2-image.jpg /tmp/kola-work/run/livrable/images/bafoussam.jpg && ls /tmp/kola-work/run/livrable/fonts/fonts
+88 run_te # Flatten fonts so polices.css urls resolve from livrable/fonts/polices.css ⏎ mv /tmp/kola-work/run/livrable/fonts/fonts/*.woff2 /tmp/kola-work/run/livrable/fonts/ && rmdir /tmp/kola-work/run/livrable/fonts/fonts ⏎ python3 - <<'PY' ⏎ from pathlib import Path ⏎ p = Path("/tmp/kola-work/run/livrable/fonts/polices.css") ⏎ p.write_text(p.read_text().replace("url(fonts/", "url(")) ⏎ print(p.read_text()
+89 search 
+90 search 
+91 search 
+92 run_te cd /tmp/v18 && python3 scripts/parcours.py typo /tmp/kola-work/run/livrable/index.html --corriger && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --largeurs 1440,768,390 --foyer "#titre" --sortie /tmp/kola-work/run/travail/v1 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v1 --contre /tmp/kola-work/run/travail/esquisses/c-mai
+93 read_f /tmp/kola-work/run/travail/v1/ecran-390.png
+94 read_f /tmp/kola-work/run/travail/v1/ecran-1440.png
+95 read_f /tmp/kola-work/run/travail/v1/page-1440.png
+96 read_f /tmp/kola-work/run/travail/v1.png
+97 read_f /tmp/kola-work/run/travail/v1/foyer-1440@2x.png
+98 read_f /tmp/kola-work/run/travail/v1/ecran-768.png
+99 read_f /tmp/kola-work/run/travail/v1/page-390.png
+100 search 
+101 search 
+102 search 
+103 search 
+104 run_te cd /tmp/v18 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --largeurs 1440,768,390 --foyer "#titre" --sortie /tmp/kola-work/run/travail/v2 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v2 --contre /tmp/kola-work/run/travail/esquisses/c-maison/index.html --sortie /tmp/kola-work/run/travail
+105 read_f /tmp/kola-work/run/travail/v2/ecran-390.png
+106 read_f /tmp/kola-work/run/travail/v2/ecran-768.png
+107 read_f /tmp/kola-work/run/travail/v2/ecran-1440.png
+108 read_f /tmp/kola-work/run/travail/v2/page-1440.png
+109 search 
+110 search 
+111 search 
+112 run_te # atelier variants: retrait and intensification ⏎ mkdir -p /tmp/kola-work/run/travail/atelier/{actuel,retrait,intensifie} ⏎ cp -a /tmp/kola-work/run/livrable/. /tmp/kola-work/run/travail/atelier/actuel/ ⏎ cp -a /tmp/kola-work/run/livrable/. /tmp/kola-work/run/travail/atelier/retrait/ ⏎ cp -a /tmp/kola-work/run/livrable/. /tmp/kola-work/run/travail/atelier/intensifie/ ⏎ # retrait: caption overlay, 
+113 read_f /tmp/kola-work/run/travail/atelier/planche-atelier.png
+114 run_te cd /tmp/v18 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --largeurs 1440,390 --sortie /tmp/kola-work/run/travail/v3
+115 read_f /tmp/kola-work/run/travail/v3/ecran-390.png
+116 read_f /tmp/kola-work/run/travail/v3/ecran-1440.png
+117 read_f /tmp/kola-work/run/travail/v3/page-390.png
+118 read_f /tmp/kola-work/run/travail/v3/page-1440.png
+119 read_f /tmp/kola-work/run/travail/v3/ecran-1440@2x.png
+120 run_te cd /tmp/v18 && python3 scripts/parcours.py verifier /tmp/kola-work/run/livrable/index.html --foyer "#titre" --action "#action-principale" --refs /tmp/kola-work/run/references/calibration --sortie /tmp/kola-work/run/travail/verifier1
+121 read_f /tmp/kola-work/run/travail/verifier1/parcours.md
+122 read_f /tmp/v18/SKILL.md
+123 glob_f {}
+124 read_f /tmp/kola-work/run/travail/verifier1/regard/sans-texte-390.png
+125 get_mc {}
+126 read_f /tmp/kola-work/run/travail/verifier1/regard/sans-texte-1440.png
+127 read_f /tmp/kola-work/run/livrable/app.js
+128 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/brief_bba3.md
+129 read_f /tmp/kola-work/run/livrable/index.html
+130 read_f /tmp/kola-work/run/livrable/styles.css
+131 read_f /tmp/kola-work/run/livrable/fonts/polices.css
+132 read_f /tmp/kola-work/run/references/calibration/refs.md
+133 read_f /tmp/v18/SKILL.md
+134 glob_f {}
+135 read_f /home/ubuntu/.cursor/projects/agent-repos-DG-777/uploads/donnees_fac8.md
+136 read_f /tmp/kola-work/run/travail/verifier1/regard/fiche.md
+137 read_f /tmp/kola-work/run/travail/choix.md
+138 read_f /tmp/v18/references/examples.md
+139 run_te python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open('/tmp/kola-work/run/livrable/images/bafoussam.jpg') ⏎ print(im.size, im.mode, im.format) ⏎ import os ⏎ print('bytes', os.path.getsize('/tmp/kola-work/run/livrable/images/bafoussam.jpg')) ⏎ for f in os.listdir('/tmp/kola-work/run/livrable/fonts'): ⏎     p=os.path.join('/tmp/kola-work/run/livrable/fonts', f) ⏎     print(f, os.path.getsize(p)
+140 grep {}
+141 read_f /tmp/kola-work/run/travail/verifier1/silhouette-1440.png
+142 read_f /tmp/kola-work/run/travail/verifier1/ecran-390-telephone.png
+143 read_f /tmp/kola-work/run/travail/verifier1/contre-references.png
+144 read_f /tmp/v18/scripts/parcours.py
+145 run_te cd /tmp/v18 && python3 scripts/read_route.py ACTION/ATELIER-EDITION --fichier /tmp/kola-work/atelier-edition.txt && python3 scripts/read_route.py SAVOIR/STATE --fichier /tmp/kola-work/state.txt && python3 scripts/read_route.py ACTION/HANDOFF --fichier /tmp/kola-work/handoff.txt && wc -c /tmp/kola-work/atelier-edition.txt /tmp/kola-work/state.txt /tmp/kola-work/handoff.txt && python3 - <<'PY' ⏎ imp
+146 read_f /tmp/kola-work/run/travail/directions.md
+147 read_f /tmp/kola-work/run/travail/verifier1/page-1440.png
+148 glob_f {}
+149 read_f /tmp/kola-work/run/travail/directions.md
+150 read_f /tmp/kola-work/run/travail/esquisses/c-maison/index.html
+151 run_te cd /tmp/v18 && python3 scripts/read_route.py ACTION/ATELIER-EDITION > /tmp/kola-work/atelier-edition.txt && python3 scripts/read_route.py SAVOIR/STATE > /tmp/kola-work/state.txt && python3 scripts/read_route.py ACTION/HANDOFF > /tmp/kola-work/handoff.txt && python3 scripts/read_route.py SAVOIR/CRAFT/CFT-00 > /tmp/kola-work/cft00.txt && wc -c /tmp/kola-work/atelier-edition.txt /tmp/kola-work/state.
+152 grep {}
+153 read_f /tmp/kola-work/run/travail/verifier1/regard/attention-1440.png
+154 read_f /tmp/kola-work/run/travail/verifier1/foyer-1440@2x.png
+155 read_f /tmp/kola-work/atelier-edition.txt
+156 read_f /tmp/kola-work/state.txt
+157 read_f /tmp/kola-work/handoff.txt
+158 read_f /tmp/kola-work/cft00.txt
+159 grep {}
+160 read_f /tmp/kola-work/run/references/monde/refs.md
+161 glob_f {}
+162 read_f /tmp/kola-work/run/references/monde/refs.md
+163 grep {}
+164 read_f /tmp/kola-work/run/travail/v2/ecran-768.png
+165 read_f /tmp/kola-work/run/travail/verifier1/page-390.png
+166 get_mc {}
+167 run_te # original Commons size without downloading the whole file if possible ⏎ curl -sI "https://upload.wikimedia.org/wikipedia/commons/d/df/6._Vue_a%C3%A9rienne_de_la_ville_de_Bafoussam.jpg" | head -20 ⏎ python3 - <<'PY' ⏎ import urllib.request ⏎ url='https://commons.wikimedia.org/w/api.php?action=query&titles=File:6._Vue_a%C3%A9rienne_de_la_ville_de_Bafoussam.jpg&prop=imageinfo&iiprop=url|size|mime&fo
+168 todo_w {}
+169 read_f /tmp/v18/scripts/parcours.py
+170 run_te python3 -c "from PIL import features; print('webp', features.check('webp')); print('jpg', features.check('jpg'))" ⏎ # try compress jpeg under 500k ⏎ python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open('/tmp/kola-work/run/livrable/images/bafoussam.jpg') ⏎ import io, os ⏎ for q in (82, 74, 68, 62, 56): ⏎     buf=io.BytesIO() ⏎     im.save(buf, format='JPEG', quality=q, optimize=True, progress
+171 run_te python3 - <<'PY' ⏎ from PIL import Image ⏎ import io ⏎ im = Image.open('/tmp/kola-work/run/livrable/images/bafoussam.jpg') ⏎ for q in (80, 72, 64, 56): ⏎     buf=io.BytesIO() ⏎     try: ⏎         im.save(buf, format='WEBP', quality=q, method=6) ⏎         print('webp', q, buf.tell()) ⏎     except Exception as e: ⏎         print('fail', e) ⏎         break ⏎ PY ⏎ 
+172 run_te python3 - <<'PY' ⏎ from PIL import Image ⏎ im = Image.open('/tmp/kola-work/run/livrable/images/bafoussam.jpg') ⏎ im.save('/tmp/kola-work/run/livrable/images/bafoussam.webp', format='WEBP', quality=74, method=6) ⏎ import os ⏎ print(os.path.getsize('/tmp/kola-work/run/livrable/images/bafoussam.webp'), im.size) ⏎ PY ⏎ rm -f /tmp/kola-work/run/livrable/images/bafoussam.jpg ⏎ rm -f /tmp/kola-work/run/l
+173 search 
+174 search 
+175 search 
+176 search 
+177 read_f /tmp/v18/scripts/planche.py
+178 run_te cd /tmp/v18 && python3 scripts/parcours.py typo /tmp/kola-work/run/livrable/index.html --corriger && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v4 --contre /tmp/kola-work/run/travail/esquisses/c-maison/index.html --sortie /tmp/kola-work/run/travail
+179 glob_f {}
+180 read_f /tmp/kola-work/run/travail/v4.png
+181 read_f /tmp/v18/scripts/check_render.py
+182 grep {}
+183 run_te cd /tmp/v18 && python3 scripts/check_render.py /tmp/kola-work/run/livrable/index.html --sortie /tmp/kola-work/run/travail/v4-full --largeurs 1440,768,390
+184 run_te cd /tmp/v18 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v4p --pleine --sortie /tmp/kola-work/run/travail && python3 scripts/check_render.py /tmp/kola-work/run/livrable/index.html --widths 1440,768,390 --proof "#titre" --in-frame "#action-principale" --captures /tmp/kola-work/run/travail/v4-full --json /tmp/kola-work/run/travail/v4-recette.json
+185 read_f /tmp/kola-work/run/travail/v4p-1440.png
+186 read_f /tmp/kola-work/run/travail/v4p-390.png
+187 read_f /tmp/kola-work/run/travail/v4-full/capture-768px.png
+188 read_f /tmp/kola-work/run/travail/v4-full/capture-1440px.png
+189 search 
+190 run_te # variante qui retire les 4 marqueurs : papier froid, pas de brun, pas de rouille, autre serif de caractère ⏎ rm -rf /tmp/kola-work/run/travail/vague ⏎ mkdir -p /tmp/kola-work/run/travail/vague/fonts /tmp/kola-work/run/travail/vague/images ⏎ cp /tmp/kola-work/run/livrable/index.html /tmp/kola-work/run/livrable/app.js /tmp/kola-work/run/travail/vague/ ⏎ cp /tmp/kola-work/run/livrable/images/bafouss
+191 read_f /tmp/kola-work/run/travail/planche-vague.png
+192 todo_w {}
+193 run_te cd /tmp/v18 && python3 scripts/parcours.py verifier /tmp/kola-work/run/livrable/index.html --foyer "#titre" --action "#action-principale" --refs /tmp/kola-work/run/references/calibration --sortie /tmp/kola-work/run/travail/verifier2
+194 read_f /tmp/kola-work/run/travail/verifier2/parcours.md
+195 read_f /tmp/kola-work/run/travail/verifier2/regard/sans-texte-390.png
+196 read_f /tmp/kola-work/run/travail/verifier2/mouvement-1440.png
+197 read_f /tmp/kola-work/run/travail/verifier2/ecran-1440.png
+198 read_f /tmp/kola-work/run/travail/verifier2/regard/sans-texte-1440.png
+199 search 
+200 search 
+201 search 
+202 search 
+203 search 
+204 search 
+205 search 
+206 search 
+207 search 
+208 grep {}
+209 run_te cd /tmp/v18 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v5 --sortie /tmp/kola-work/run/travail && python3 scripts/parcours.py verifier /tmp/kola-work/run/livrable/index.html --foyer "#titre" --action "#action-principale" --refs /tmp/kola-work/run/references/calibration --sortie /tmp/kola-work/run/travail/verifier3
+210 read_f /tmp/kola-work/run/travail/verifier3/ecran-390.png
+211 search 
+212 read_f /tmp/kola-work/run/travail/verifier3/ecran-1440.png
+213 read_f /tmp/kola-work/run/travail/verifier3/ecran-390-telephone.png
+214 search 
+215 search 
+216 search 
+217 search 
+218 search 
+219 run_te cd /tmp/v18 && python3 scripts/check_render.py /tmp/kola-work/run/livrable/index.html --widths 1440,768,390 --proof "#titre" --in-frame "#action-principale" --captures /tmp/kola-work/run/travail/v6 && python3 scripts/parcours.py captures /tmp/kola-work/run/livrable/index.html --version v6 --sortie /tmp/kola-work/run/travail
+220 read_f /tmp/kola-work/run/travail/v6/capture-390px.png
+221 read_f /tmp/kola-work/run/travail/v6.png
+222 run_te # crop first screen of 390 full capture for viewing ⏎ python3 - <<'PY' ⏎ from PIL import Image ⏎ im=Image.open('/tmp/kola-work/run/travail/v6/capture-390px.png') ⏎ print(im.size) ⏎ im.crop((0,0,390,844)).save('/tmp/kola-work/run/travail/v6-ecran-390.png') ⏎ im2=Image.open('/tmp/kola-work/run/travail/v6/capture-768px.png') ⏎ print('768', im2.size) ⏎ im2.crop((0,0,768,1024)).save('/tmp/kola-work/run
+223 read_f /tmp/kola-work/run/travail/v6-ecran-390.png
+224 read_f /tmp/kola-work/run/travail/v6-ecran-768.png
+225 read_f /tmp/kola-work/run/travail/v6/capture-1440px.png
+226 run_te cd /tmp/v18 && python3 scripts/parcours.py verifier /tmp/kola-work/run/livrable/index.html --foyer "#titre" --action "#action-principale" --refs /tmp/kola-work/run/references/calibration --sortie /tmp/kola-work/run/travail/verifier4
+227 read_f /tmp/kola-work/run/travail/verifier4/parcours.md
+228 run_te python3 - <<'PY' ⏎ def lin(c): ⏎     c=c/255 ⏎     return c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4 ⏎ def lum(hex): ⏎     h=hex.lstrip('#') ⏎     r,g,b=int(h[0:2],16),int(h[2:4],16),int(h[4:6],16) ⏎     R,G,B=lin(r),lin(g),lin(b) ⏎     return 0.2126*R+0.7152*G+0.0722*B ⏎ def contrast(a,b): ⏎     L1,L2=lum(a),lum(b) ⏎     lighter,darker=max(L1,L2),min(L1,L2) ⏎     return (lighter+0.05)/(dar
+229 read_f /tmp/kola-work/run/travail/verifier4/regard/sans-texte-1440.png
+230 read_f /tmp/kola-work/run/travail/verifier4/regard/sans-texte-390.png
+231 read_f /tmp/kola-work/run/travail/verifier4/parcours.md
+232 read_f /tmp/v18/scripts/parcours.py
+233 read_f /tmp/kola-work/run/travail/verifier4/parcours.md
+234 read_f /tmp/v18/scripts/parcours.py
+235 read_f /tmp/kola-work/construction.txt
+236 grep {}
+237 grep {}
+238 grep {}
+239 search 
+240 run_te cd /tmp/v18 && python3 scripts/parcours.py trace /tmp/kola-work/run/livrable/trace.md ⏎ # line lengths ⏎ python3 - <<'PY' ⏎ from pathlib import Path ⏎ for i,l in enumerate(Path('/tmp/kola-work/run/livrable/trace.md').read_text().splitlines(),1): ⏎     if l.startswith(('RUN:','DIRECTION','MODAL','PLAFOND','DÉFAUT','PROCHAINE')): ⏎         print(i, len(l), l[:40]) ⏎ PY ⏎ 
+241 todo_w {}
+242 run_te mkdir -p /opt/cursor/artifacts/livrable ⏎ rm -rf /opt/cursor/artifacts/livrable ⏎ mkdir -p /opt/cursor/artifacts/livrable ⏎ cp -a /tmp/kola-work/run/livrable/index.html /tmp/kola-work/run/livrable/styles.css /tmp/kola-work/run/livrable/app.js /opt/cursor/artifacts/livrable/ ⏎ mkdir -p /opt/cursor/artifacts/livrable/fonts /opt/cursor/artifacts/livrable/images ⏎ cp -a /tmp/kola-work/run/livrable/fon
+243 run_te tar -tzf /opt/cursor/artifacts/livrable.tgz ⏎ # confirm html references local files that exist ⏎ python3 - <<'PY' ⏎ from pathlib import Path ⏎ root=Path('/opt/cursor/artifacts/livrable') ⏎ html=(root/'index.html').read_text() ⏎ css=(root/'styles.css').read_text() ⏎ pol=(root/'fonts/polices.css').read_text() ⏎ assert (root/'images/bafoussam.webp').is_file() ⏎ assert 'bafoussam.webp' in html ⏎ for n

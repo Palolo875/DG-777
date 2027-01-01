@@ -1,0 +1,85 @@
+DIRECTION/START	agent/chemins.md	9.0	4	au signal	START est le point d’entrée quotidien d’un humain, d’une IA ou d’un pipeline.
+DIRECTION/CHARGE	agent/chemins.md	18.1	1	au signal	Deux gestes.
+DIRECTION/FAST-PATH	agent/chemins.md	0.9	0	au signal	FAST-PATH est une vue dérivée de START, non une porte d’entrée concurrente.
+ACTION/RUN	agent/chemins.md	0.4	5	au signal	Les blocs RUN- donnent l’entrée, la sortie et le contrôle minimal de chaque mode
+ACTION/RUN-LITE	agent/chemins.md	0.8	0	au signal	Entrée.
+ACTION/RUN-ITER	agent/chemins.md	1.0	0	au signal	Entrée.
+ACTION/RUN-STANDARD	agent/chemins.md	1.3	0	au signal	Entrée.
+ACTION/RUN-DIRECTION	agent/chemins.md	2.0	0	tronc	Entrée.
+ACTION/RUN-SYSTEM	agent/chemins.md	1.0	0	au signal	Entrée.
+ACTION/FAST-PATH	agent/chemins.md	1.1	0	au signal	Pour LITE et les petits ITER, arrête le protocole après quatre réponses :
+ACTION/ROUTING	agent/chemins.md	0.8	0	au signal	DIRECTION déclenche la classification générale.
+SAVOIR/READ	agent/chemins.md	3.5	2	au signal	DIRECTION détermine si une route est requise.
+SAVOIR/JUGEMENT-COURT	agent/chemins.md	0.3	0	au signal	Pour un delta local, écris seulement les quatre réponses d’ACTION/FAST-PATH et l
+SAVOIR/ROUTING	agent/chemins.md	0.3	0	au signal	Une question possède une route principale.
+ACTION/HANDOFF	agent/repondre.md	7.9	0	au signal	ACTION est propriétaire de la preuve, des gates, des statuts, des verdicts et de
+DIRECTION/DOUBLE-LOOP	design/direction/boucle.md	9.0	6	au signal	DIRECTION porte la première boucle de création et formule le défaut dominant de 
+DIRECTION/EXTERNAL-START	design/direction/cadrer.md	5.7	1	au signal	Cette vue rend V1 activable lorsqu’un agent externe reçoit un brief court, une s
+DIRECTION/DOMAIN-FRAME	design/direction/cadrer.md	2.7	0	au signal	Pour une demande multi-domaines, nouvelle ou ambiguë, complète le cadrage avec l
+DIRECTION/CREATIVE-BOOT	design/direction/diriger.md	5.9	0	tronc	Pour une décision visuelle ouverte, active avant le build un Creative Boot court
+DIRECTION/VISUAL_TARGET	design/direction/diriger.md	5.9	6	tronc	Sur une surface DIRECTION, la cible visuelle rassemble les décisions nécessaires
+DIRECTION/CADRES	design/direction/diriger.md	2.7	0	au signal	La déclaration, le Creative Boot, l’atelier, le cadrage du noyau, la trace légèr
+DIRECTION/ASSET-ROUTE	design/direction/diriger.md	3.1	0	au signal	Toute génération d’image, asset ou ancre ANCHOR-GENERATED, attend l’accord de la
+DIRECTION/ANCHOR-RESERVE	design/direction/diriger.md	0.8	0	au signal	Lorsque l’enjeu identitaire est élevé et que seule la voie ANCHOR-GENERATED — hy
+DIRECTION/DIRECTION-ATELIER	design/direction/diriger.md	5.6	2	au signal	CREATIVE-BOOT, VISUAL_TARGET et DIRECTION-ATELIER ne demandent pas trois descrip
+DIRECTION/DIVERGENCE	design/direction/diriger.md	13.9	0	au signal	Le mode DIRECTION exige une comparaison de positions réellement distinctes lorsq
+DIRECTION/FIRST-OBJECT	design/direction/premier-objet.md	6.3	3	tronc	Lorsque la priorité du run, la cible visuelle (DIRECTION/VISUAL_TARGET) ou l’ate
+DIRECTION/GROUNDING	design/direction/premier-objet.md	0.7	0	au signal	Charge GROUNDING-DECISION seulement si un fait, claim, asset, terme métier, cont
+DIRECTION/REUSE	design/direction/premier-objet.md	2.1	0	au signal	Charge REUSE-CHALLENGE lorsqu’un ancien projet, une référence interne, une préfé
+DIRECTION/STANDARD	design/direction/standard.md	19.8	14	au signal	Tu es un·e directeur·rice artistique et product designer senior.
+BIBLIOTHEQUE/SUPPORT	design/formes/catalogue.md	3.1	5	esquisses	Le support est la condition spatiale qui précède les composants.
+BIBLIOTHEQUE/GRID	design/formes/catalogue.md	4.6	7	esquisses	Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté
+BIBLIOTHEQUE/SCENE	design/formes/catalogue.md	3.9	7	esquisses	Une scène règle la relation entre promesse, contenu, média, preuve et action.
+BIBLIOTHEQUE/SEQUENCE	design/formes/catalogue.md	4.3	1	tronc	Une page de plusieurs sections est une séquence de scènes.
+BIBLIOTHEQUE/SECTIONS	design/formes/catalogue.md	5.2	0	construction	Les sections qui suivent le premier écran sont celles qu’une page livre le plus 
+BIBLIOTHEQUE/OBJECT	design/formes/catalogue.md	4.4	2	construction	Un objet donne une forme locale et réutilisable à une preuve, une sélection, une
+BIBLIOTHEQUE/MICRO	design/formes/catalogue.md	3.9	1	au signal	Les micro-interfaces suivent la lecture :
+BIBLIOTHEQUE/MODIFIER	design/formes/catalogue.md	1.5	3	au signal	Un modificateur n’est ni un style, ni une scène, ni un objet substitutif.
+BIBLIOTHEQUE/COMPONENTS	design/formes/catalogue.md	4.4	2	au signal	S’applique à un pattern réutilisable, à un composant critique ou à un composant 
+BIBLIOTHEQUE/COMPAT	design/formes/catalogue.md	3.5	1	au signal	La compatibilité indique des combinaisons favorables, non des prescriptions.
+BIBLIOTHEQUE/READ	design/formes/choisir.md	11.1	6	au signal	L’interface ne commence ni avec une « landing premium », ni avec une grille de c
+BIBLIOTHEQUE/TENSION	design/formes/choisir.md	1.6	0	esquisses	Lorsqu’une décision structurelle ou créative est ouverte, déclare un ou deux axe
+BIBLIOTHEQUE/SIGNATURE	design/formes/choisir.md	0.8	0	esquisses	Toute sélection ouverte en mode DIRECTION, ou toute dérivation destinée à produi
+BIBLIOTHEQUE/SELECT	design/formes/choisir.md	13.3	9	au signal	Après DIRECTION/START et, si un registre d’expression doit être choisi, après SA
+BIBLIOTHEQUE/AVANT-SELECTION	design/formes/choisir.md	1.4	0	au signal	Pour un delta local, réponds avant toute sélection aux quatre questions d’ACTION
+BIBLIOTHEQUE/DERIVE	design/formes/choisir.md	2.4	0	au signal	Lorsqu’aucune route existante ne rend suffisamment bien la décision, dérive une 
+ACTION/GATE-C	design/produit/finition.md	4.1	0	au signal	Gate C évalue la présence de décisions perceptibles et la qualité de leur résolu
+ACTION/ANTI-SLOP	design/produit/finition.md	0.6	0	au signal	La matrice canonique motivation/construction appartient à SAVOIR/CRAFT/CFT-01.
+ACTION/ATELIER-EDITION	design/produit/finition.md	6.2	0	au signal	Atelier sur capture.
+ACTION/UI-UX-REALITY	design/produit/interface.md	3.5	0	au signal	Pour une surface UI/UX nouvelle ou substantiellement modifiée, le premier objet 
+DIRECTION/CAPACITY	design/produit/interface.md	2.4	0	au signal	Après le choix du mode, choisis la capacité minimale qui permet de construire ou
+ACTION/GATE-A	design/produit/plancher.md	8.4	4	en partie : tronc	Gate A vérifie les fautes mesurables ou observables.
+ACTION/RECETTE-RENDU	design/produit/plancher.md	10.6	0	au signal	Mode d’emploi de la recette AUTOMATED citée par ACTION/GATE-A.
+ACTION/POLICIES	design/produit/plancher.md	2.2	2	au signal	Calcule le contraste selon WCAG 2.2 et le référentiel applicable lorsque ce réfé
+ACTION/FIRST-RENDER	design/produit/premier-rendu.md	1.8	0	tronc	Le premier rendu n’est pas une simple ébauche destinée à être rendue présentable
+ACTION/VISUAL_PROOF	design/produit/preuve-visuelle.md	1.9	0	au signal	Visual Proof relie DIRECTION/VISUAL_TARGET, l’ancre, la spec et le rendu observé
+SAVOIR/STATE	design/savoir/composition.md	17.6	3	construction	Le craft n’est pas une couche de polish.
+SAVOIR/CONTEXT	design/savoir/contexte.md	7.5	5	au signal	SAVOIR décrit la décision de conception contextualisée.
+SAVOIR/FRAME	design/savoir/fondements.md	12.9	8	au signal	Une interface senior ne cherche pas à paraître différente par défaut.
+SAVOIR/TOOLS	design/savoir/gout-et-tendances.md	15.4	4	au signal	Tout claim utilisé dans un run indique :
+SAVOIR/IDENTITY	design/savoir/identite.md	6.5	4	au signal	Cette route sert quand la demande est une identité de marque :
+SAVOIR/SOURCE	design/savoir/images-et-sources.md	22.7	7	au signal	Regarder n’est pas lire une légende.
+SAVOIR/DESIGN-ATLAS	design/savoir/images-et-sources.md	6.9	4	au signal	SAVOIR/DESIGN-ATLAS est l’index des familles de SAVOIR (médium, style, technique
+SAVOIR/CRAFT	design/savoir/qualite-creative.md	46.2	15	en partie : construction, esquisses	Dans V1, le polish structurel concerne les proportions, la hiérarchie, la densit
+SAVOIR/STYLE	design/savoir/styles.md	12.5	6	esquisses	Un profil de style règle une manière d’exprimer une décision :
+SAVOIR/SYSTEM	design/savoir/systeme-de-design.md	2.1	0	au signal	Sépare tokens primitifs — mesures, palette, familles — et tokens sémantiques — s
+SAVOIR/TECH	design/savoir/techniques.md	12.8	6	au signal	CSS, code, outils et automatisation servent hiérarchie, performance, cohérence e
+SAVOIR/TYPE	design/savoir/typographie.md	5.6	2	tronc	Choisis une typographie pour ses langues, chiffres, ponctuation, graisses, lisib
+SAVOIR/TYPE-VOIX	design/savoir/typographie.md	2.3	0	au signal	Une voix typographique se choisit par ce qu’elle fait au texte, pas par son nom.
+ACTION/CLOSE-PACKAGE	gouvernance/cloture.md	6.8	4	au signal	Livre d’abord l’artefact ou le lien de rendu.
+ACTION/CLOSE-EXIT-CHECK	gouvernance/cloture.md	3.0	1	au signal	Avant de clôturer un run, vérifie :
+DIRECTION/LECTURE-INSTRUMENTEE	gouvernance/cloture.md	1.3	0	au signal	Pour éviter de présenter une hypothèse de proportion comme un gain démontré, dan
+SAVOIR/INTEGRITY	gouvernance/integrite.md	7.8	6	au signal	Avant de conserver un artefact de jugement, demande :
+ACTION/PIPELINE-DIRECTION	gouvernance/pipeline.md	12.7	10	au signal	Ce pipeline s’applique au mode DIRECTION.
+ACTION/AUTHORITY	gouvernance/principes.md	0.9	0	au signal	Une capacité indique ce qui peut être construit ou vérifié ;
+DIRECTION/SERVICE-BOUNDARY	gouvernance/principes.md	1.1	0	au signal	V1 est la couche de contrat de décision, de production et de preuve ;
+ACTION/STATUS	gouvernance/statuts.md	6.5	6	au signal	Cette section définit le vocabulaire canonique d’ACTION.
+BIBLIOTHEQUE/CONTRACTS	gouvernance/structure.md	6.8	1	au signal	En trace légère, les formulaires de BIBLIOTHEQUE (signature, dérivation, grille,
+BIBLIOTHEQUE/GATE	gouvernance/structure.md	4.3	1	au signal	Ce contrôle appartient au périmètre de BIBLIOTHEQUE.
+ACTION/PRECONDITION	gouvernance/travail.md	4.0	3	au signal	Le mode est classé dans DIRECTION/START.
+ACTION/RUN_CARD	gouvernance/travail.md	17.3	5	au signal	La RUN_CARD est un format local extensible, non un document canonique séparé.
+ACTION/STRUCTURED-PROOF	gouvernance/verification.md	7.1	5	au signal	Ces artefacts rendent les décisions inspectables.
+ACTION/GATE-B	gouvernance/verification.md	9.0	8	au signal	Gate B compare, observe et explique les risques restants.
+ACTION/OVERRIDE	gouvernance/verification.md	2.0	2	au signal	Un utilisateur peut demander une diffusion limitée malgré un échec connu lorsque
+ACTION/MAINTENANCE	maintenance/evolution.md	1.7	0	au signal	Tout cycle qui modifie ACTION ou un contrat connexe se clôt par une recette avan
+BIBLIOTHEQUE/EVOLUTION	maintenance/evolution.md	5.0	3	au signal	BIBLIOTHEQUE est stable dans ses responsabilités, mais pilotée dans ses routes.

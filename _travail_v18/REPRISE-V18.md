@@ -1,0 +1,83 @@
+# Reprise — travaux DG base V1.8
+
+Sauvegarde du 1er janvier 2027 (16h30, heure de Douala), sur la branche `travail-v18`, créée depuis `carnet-hark` au commit `f7e2d43`. C'est une copie de sauvegarde : les branches existantes ne sont pas modifiées.
+
+## Objectif
+
+Repartir de V1.8 = `Design_Governance_V1_LOCAL_R2026-11-25k` (164 fichiers), l'alléger lot par lot et y greffer ce que la v4 a prouvé. La v4 n'est pas prouvée pour l'instant ; Junior a décidé le 1/1 à 15h26 de se concentrer sur V1.8.
+
+Méthode : partir d'abord de ce que le dépôt contient déjà (recherches, comparatifs, décisions), compléter uniquement les trous par une recherche fraîche, et avancer pas à pas en discutant chaque décision.
+
+Plan de travail : [Plan de travail DG · base V1.8](https://cursor.com/canvas/store-7f2a4ce6-be06-4d3e-85cd-439beba340ce/e896fcd5-2a71-4e64-9203-04bfe636fb89).
+
+## Contenu
+
+- [`base-v18/`](base-v18/SKILL.md) : copie de travail actuelle, lisible directement.
+- [`base-v18.bundle`](base-v18.bundle) : historique Git complet de cette copie (de `16369c7`, V1.8 telle quelle, à `c68501b`).
+- [`tri/`](tri/inventaire.md) : inventaire (`inventaire.md`, `inventaire.tsv`), savoirs du dépôt (`savoirs-depot.md`), recherche fraîche (`recherche-fraiche.md`), greffes de la v4 (`greffes-v4.md`), avant/après du lot 1 (`lot1-diff.md`) et fichiers intermédiaires.
+
+## Restaurer pour reprendre
+
+Depuis la racine d'un clone de DG-777 sur la branche `travail-v18` :
+
+```sh
+git clone _travail_v18/base-v18.bundle /workspace/dg-v18-base
+cp -a _travail_v18/tri /workspace/dg-v18-tri
+cd /workspace/dg-v18-base
+git remote remove origin
+git log --oneline
+```
+
+Le bundle restaure l'historique avec la même arborescence que `base-v18/`. Les commandes ci-dessus recréent les chemins locaux d'origine (à ne lancer que si ces dossiers n'existent pas déjà). Les fichiers de la v4 restent dans `_carnet_hark/1-vivant/dg-v4/`.
+
+La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en contient seulement des extraits (`kola-*.txt`, `kola-calls.json`). Le résultat et la trace de ce run sont dans [`_carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola-v18/`](../_carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola-v18/RESULTAT.md).
+
+## Plan de travail en 8 phases
+
+1. **Lot 1 — cœur** (en cours) : ce que l'agent lit à chaque run. §3, §4 et §8 sont réécrits ; reste à trancher la fiche de direction et à réduire le reste du cœur.
+2. **Lot 2 — vérité et finition** : copier et adapter les outils du contrôle final (voir [`base-v18/A-FAIRE-lot2.md`](base-v18/A-FAIRE-lot2.md)).
+3. **Lot 3 — idée et divergence**.
+4. **Lot 4 — outils**.
+5. **Lot 5 — savoir restant**.
+6. **Lot 6 — sortir 123 fichiers du paquet agent**, après avoir sauvé les pépites.
+7. **Phase 7 — vérifier** la nouvelle base.
+8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle.
+
+## Décisions prises (lot 1)
+
+- **§3, photo absente** : composer sans elle, jamais « photo à fournir » dans la page ; signaler l'absence dans `## Manque`.
+- **§3, contenu absent** (règle 1, D72 ; choix délégué) : rien d'inventé pour une vraie destination ; composer sans et lister dans `## Manque`. Contenus d'exemple permis seulement pour un produit fictif déclaré.
+- **§4, sans rangs** : divergence sans rangs ni probabilités.
+- **§4, divergence combinée** (1/1, 16h16) : inventaire du sujet, puis cinq directions d'une ligne, chacune tirée d'un fait du sujet. Choix de l'idée sur texte par la personne ; sans personne, l'agent note « choisie sans humain, non vérifiée » et garde les deux suivantes. Rendu de l'idée contre l'ordinaire, à armes égales. Si l'idée ne tient pas à l'écran, repli sur l'idée suivante, puis sur l'ordinaire. Tirage facultatif.
+- **§8, contrôle final** : après `verifier`, lancer `porte.py`, `fini.py` et `contrat.py` ; retour à la dernière version saine si un tour empire. Ces trois outils restent à copier au lot 2.
+
+## État actuel
+
+- `SKILL.md` : 32 866 / 33 000 o.
+- `test_read_route` : 107/107.
+- `validate_structure` : échoue seulement sur DOC-03 (scipy absent).
+- `validate_all.py` signale en plus `A-FAIRE-lot2.md` (fichier inattendu) et le renvoi à `fini.py`, pas encore copié.
+
+## Décisions en attente, dans l'ordre
+
+3. **Fiche de direction** : 9 lignes (V1.8) ou 7 (D133) ? Proposition : les 7 de D133 (matière, honnêteté, geste fort, système, voix, déclinaison, mobile), avec le niveau d'expression dans « voix » et le mouvement dans « système ».
+4. Taille cible de la lecture obligatoire (150 Ko aujourd'hui).
+5. Profils STYLE, CFT-02 et TENSION : réduire ou garder ?
+6. Sans photo : atmosphère construite (V1.8) ou dessin honnête (D134) ?
+7. Livraison : trace écrite par l'agent ou note générée par `note.py` ?
+8. `tirage`, `chantier` et leviers : garder ou sortir ?
+9. L3 : juxtaposition ou transposition ?
+10. `standard.md` et les 6 planches de principes.
+11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
+
+**Prochaine étape : trancher la décision 3.**
+
+## Restes à aligner
+
+- « Emplacement marqué » : `base-v18/design/direction/diriger.md` l. 44 (lié à D134) et l. 123, et `base-v18/design/savoir/images-et-sources.md` l. 131.
+- Titre « Ce qui manque pour la vraie version » à harmoniser avec `## Manque` des §3 et §9.
+
+## Garde-fous
+
+- Aucun run payant sans l'accord de Junior.
+- Rien n'est poussé sur le dépôt sans l'accord de Junior.

@@ -1,0 +1,774 @@
+Tu es le constructeur. Tu appliques le système Design Governance V1.8 en mode DIRECTION pour livrer la page d'accueil complète demandée par le brief client joint. Tu travailles seul, sans personne à qui poser de question : décide et déclare.
+
+Matériel :
+- Paquet V1.8 : dézippe `_carnet_hark/2-sources/Design_Governance_V1_LOCAL_R2026-11-25k.zip` du dépôt dans /tmp/v18 et travaille depuis là. N'utilise RIEN d'autre du dépôt (ni dg-v4, ni carnet, ni bancs, ni pages déjà faites) : c'est un bras de comparaison isolé.
+- Brief et données joints dans ton espace : brief.md et donnees.md (find / -name 'donnees*.md' 2>/dev/null). Ce sont les seuls faits. N'invente ni prix, ni avis, ni chiffre, ni nom, ni photo du client.
+- Installation : pip3 install --user pillow scipy playwright && python3 -m playwright install chromium.
+
+Méthode (V1.8, telle quelle) : lis SKILL.md ; `python3 scripts/read_route.py --tronc DIRECTION --fichier tronc.txt` puis lis-le en entier ; `--etape ESQUISSES` et `--etape CONSTRUCTION` aux moments qu'il nomme. Trace légère, niveau Studio, ne baisse jamais le mode. Divergence, esquisses, planche, direction choisie, construction, atelier sur capture, verifier, finition : comme le dit le paquet.
+Images : PAS de génération d'images (refus de la personne). Sources atteintes lors d'une lecture à sec : Wikimedia Commons (lieu Bafoussam, café générique) et Poly Haven (textures), plus atmosphère codée. Openverse (quota anonyme épuisé), Unsplash/Pexels/Pixabay (clé absente) = non atteints, à déclarer. Une image trouvée montre le monde autour, jamais le produit, l'atelier ou une personne du client ; licence et crédit relevés. Produit/atelier/personnes = emplacements marqués ou rien.
+Livre une proposition (pas d'ACCEPTED autoproclamé).
+
+Livraison :
+- Dossier livrable autonome : index.html + ses CSS/JS/polices/images locales (aucune dépendance réseau au rendu), dans /opt/cursor/artifacts/livrable/ ; plus /opt/cursor/artifacts/livrable.tgz du même dossier ; plus /opt/cursor/artifacts/trace.md (ta trace légère, sources et licences, ce qui est NON VÉRIFIÉ) ; plus /opt/cursor/artifacts/journal.txt avec l'heure de début et de fin (date -u) et le nombre approximatif de tours.
+- Ne commite rien, ne pousse rien, n'ouvre AUCUNE PR, ne touche jamais main.
+- Rapport final court : chemins des artefacts, direction choisie en 2 lignes, sources d'images utilisées, résultats de verifier (bloquants/alertes), durée.
+The user wants me to act as a constructor applying Design Governance V1.8 in DIRECTION mode to deliver a complete homepage based on a client brief.
+
+Je commence par lire attentivement tous les matériaux et suivre les instructions avec précision.
+
+Les contraintes sont claires : dézipper le paquet V1.8 dans /tmp/v18, ignorer tout autre élément du dépôt, ne pas committer ni pousser, et travailler seul en français.
+
+Je vais maintenant enregistrer l'heure de début, lire le brief client, extraire le package V1.8 et suivre la méthode DIRECTION.
+
+Je vais d'abord consulter la supermemory. Le travail porte sur la branche carnet-hark. Je rassemble les matériaux en parallèle.
+Je commence par noter l’heure, lire le brief et les données, puis dézipper le paquet V1.8 dans `/tmp/v18`. Je n’utiliserai rien d’autre du dépôt.
+The user said I should NOT use anything else from the repo except the zip.
+
+Le brief et les données sont les documents joints.
+
+Les fichiers uploadés correspondent bien au brief et aux données attendus. Je vais dézipper le paquet V1.8, installer les dépendances et lire SKILL.md.
+Le brief et les données sont lus. Je dézippe le paquet V1.8 et j’installe les dépendances, sans ouvrir le reste du dépôt.
+Good, the package is unzipped and dependencies are installed.
+
+Je vais lire SKILL.md en entier, puis exécuter read_route.py.
+I've read SKILL.md. Now I need to:
+
+Je consulte le fichier DIRECTION/START/TREE pour classifier le mode.
+
+Je lance `python3 scripts/read_route.py --tronc DIRECTION --fichier tronc.txt` pour lire la route. Je consulte aussi l'aide de ce script.
+Mode classified: DIRECTION - this is a first contact / brand homepage.
+
+Je vais lire le fichier tronc.txt en entier.
+Le mode DIRECTION est classé. Je lis le tronc en entier, une seule fois.
+I've read the full tronc. Now I need to follow the DIRECTION pipeline:
+
+Le mode DIRECTION est classé.
+
+Le brief est court mais complet. Je vérifie si EXTERNAL-START s'applique. La page d'accueil est une surface UI/UX nouvelle, donc ACTION/UI-UX-REALITY est requis. Je vais inventorier les sujets images et établir cinq directions avec probabilité et rang avant de lire ESQUISSES.
+
+Trois esquisses moins probables sont prévues avec leurs sources. La direction finale sera affichée sur le tableau et défendue en une ligne comme produit réel. Je dois d'abord lire CONSTRUCTION, puis atelier et verifier. Calibration par références réelles, test de cadre et déclaration de direction précèdent la construction. Les images proviendront de Wikimedia Commons (Bafoussam, café) et Poly Haven (textures).
+
+Les sources Openverse, Unsplash, Pexels et Pixabay sont inaccessibles pour l'instant. Les images trouvées montrent le monde extérieur sans le produit ni le client. Je conserve les slots réservés pour ces éléments. Le mode reste DIRECTION.
+
+Les signaux DIRECTION/DIVERGENCE et SAVOIR/CFT-01 sont déclenchés. La ligne d'actions s'ouvre sur la décision visuelle ouverte et le sujet réel. Les modules suivants seront consultés au moment de leur apparition : BIBLIOTHEQUE/SELECT, SAVOIR/SOURCE, DIRECTION/STANDARD, SAVOIR/TOOLS/MOYENS et SAVOIR/TYPE-VOIX.
+
+Les modules SELECT, SOURCE, TOOLS/MOYENS, TYPE-VOIX et STANDARD sont chargés en parallèle pour influencer la divergence. Aucune question n'est posée : décision et déclaration se font seuls. Les routes ESQUISSES et CONSTRUCTION seront lues aux moments indiqués.
+
+Je vais charger les modules parcours.py, check_render.py, planche.py et regard.py. Je vérifie les polices disponibles via parcours.py. La calibration visera deux à trois pages d'accueil de marques de café réelles au niveau studio. Les signaux DIRECTION/DIVERGENCE, EXTERNAL-START et ACTION/UI-UX-REALITY seront lus en batch.
+The DIVERGENCE output was truncated.
+
+Je dois lire la suite du fichier DIVERGENCE et les fichiers CFT-01, SELECT, SOURCE et TYPE-VOIX écrits sur le disque.
+
+Je dois aussi lire les fichiers MOYENS et STANDARD.
+I have a solid understanding of the method.
+
+Je déclare la ligne RUN.
+
+L'inventaire des ressources est en cours. Les cinq directions sont à rédiger, suivies d'un tirage et d'une calibration sur des références réelles. Les esquisses restent à lire. Les images seront récupérées depuis Wikimedia Commons et Poly Haven sans génération IA.
+
+Les plateformes Openverse, Unsplash, Pexels et Pixabay sont inaccessibles pour l'instant. Je retiens les sources prévues : Wikimedia Commons et Poly Haven. Les images trouvées doivent montrer le monde extérieur, jamais le produit ni le client. Je cherche des références réelles de marques de café studio pour la calibration.
+
+Les marques de café studio retenues pour la calibration sont Blue Bottle, Onyx Coffee Lab, Counter Culture, Intelligentsia, Square Mile Coffee, Hasbean et Tim Wendelboe. Je vais les capturer via parcours.py.
+
+Une calibration culturelle sur le Cameroun/Bafoussam est nécessaire. Je dois aussi récupérer le texte DIVERGENCE restant, le catalogue des polices et la recette ACTION/RECETTE-RENDU avant de lancer le vérificateur.
+
+Je prévois d'appliquer CFT-02 pour les axes de positionnement et DIRECTION-ATELIER si la tension ou la gestuelle modifie la première scène.
+
+Le plan de travail est structuré en quinze étapes. Je vais écrire un journal de travail. Pour la typographie, je compare des voix comme Fraunces ou Playfair sur fond crème et marron.
+The tirage from the first call was: "son nom, dont les lettres portent une image ; ce qu'il produit, montré tel quel.
+
+Le tirage a été exécuté deux fois : une fois en standalone, une fois via le chantier.
+
+Le tirage standalone a produit les pistes « son nom, dont les lettres portent une image ; ce qu'il produit, montré tel quel » et la dimension « Représentation ». Le tirage du chantier a produit « son opposé ; son rituel » et la dimension « Voix et comportement ». La divergence préconise de garder trois directions moins probables, dont une issue de `python3 scripts/parcours.py tirage`. Je retiens donc le premier tirage.
+
+Je vais d'abord lire CFT-02 et DIRECTION-ATELIER pour calibrer l'idée initiale. Je vais ensuite établir l'inventaire, chercher des images de référence et rédiger les cinq directions. Les sites Blue Bottle Coffee et Onyx Coffee Lab serviront de calibrage studio.
+
+J'ai ajouté trois sites de calibrage supplémentaires : Counter Culture Coffee, Square Mile Coffee et Tim Wendelboe. Je vais aussi chercher des images sur Wikimedia Commons et Poly Haven. L'inventaire des éléments du brief est en cours d'établissement.
+
+L'inventaire des éléments du brief est désormais complet. Il couvre le nom de marque Kola & Fils, la localisation à Bafoussam au Cameroun, les trois coopératives Dschang, Foumbot et Bangangté, le roasting artisanal de 12 kg deux fois par semaine, la fondation en 2019 par Mireille Kola, les prix en FCFA, les deux boutiques, la livraison, les ateliers mensuels et le contact WhatsApp.
+
+L'inventaire s'enrichit des variétés de café : Java de Foumbot, Arabica des Bamboutos et Robusta du Noun. Les sacs de 250 g et les trois profils de torréfaction sont aussi notés. L'absence totale de photos, avis et chiffres de vente est confirmée.
+
+L'idée première est un calendrier de roasting artisanal sur 12 kg deux fois par semaine. La première direction se précise : une page pleine largeur centrée sur une photo de café, le nom de marque, les cartes produits, la section « à propos », les boutiques et le contact.
+
+Les cinq directions sont désormais classées par probabilité et rang de fait. La page pleine largeur reste la piste la plus probable. Le calendrier de roasting artisanal sur 12 kg deux fois par semaine est classé deuxième. Les pistes « lettres du nom portant une image », « produits montrés tels quels » et « lieu » suivent avec des probabilités respectives de 15 %, 20 % et 12 %.
+
+La direction rituelle des ateliers mensuels est classée à 10 %. Les trois directions conservées pour les esquisses sont désormais précisées : les lettres du nom KOLA, les sacs de café montrés tels quels et la géographie des hautes terres de Bafoussam.
+
+Les trois directions conservées doivent différer de la modal et entre elles sur au moins deux dimensions de registre. La modal reste à défendre. Je vais calibrer les sites via parcours.py, puis chercher les images sur Wikimedia Commons et Poly Haven.
+
+Je vais lire CFT-02 et DIRECTION-ATELIER, puis chercher les URLs des marques de café. La calibration culturelle locale s'appuiera sur des photos de Bafoussam sur Wikimedia Commons plutôt que sur des stéréotypes africains. Je vérifie
+Commons search for "Bafoussam" returned no results - that's odd.
+
+Je vais essayer des requêtes plus ciblées.
+
+Les requêtes sur les haricots de café sont restées vides. Je vais capturer les sites de calibration et approfondir la recherche Commons pour Bafoussam, Bamboutos, Dschang et Foumbot. Je vérifierai aussi Openverse pour confirmer l'épuisement des quotas.
+
+Les clés Pexels, Unsplash et Pixabay sont absentes.
+
+Les images de machine à torréfaction ne doivent pas être traitées comme un atelier client. Les emplacements de produits et d'atelier restent réservés ou vides. Les images génériques de café suffisent pour le contexte.
+
+Je vais tenter des requêtes Commons plus précises : marché de Bafoussam, Ouest Cameroun, Bamboutos et hauts plateaux camerounais.
+
+Une famille de police nommée "Kola" existe sur Fontshare. Son utilisation pour le titre principal reste à justifier par la voix réelle du titre.
+
+Je vais examiner les images téléchargées et les captures de calibration.
+Good progress. I need to LOOK at the calibration screenshots and the useful Commons images.
+
+Le tirage du chantier est « son opposé ; son rituel », selon le document chantier.md.
+
+Le tirage officiel du run est celui du chantier : Dimension Voix, GRID/HIERARCHICAL, STYLE/RAW_BRUTALISM. Il remplace le premier tirage dédié.
+
+Le style RAW_BRUTALISM pourrait échouer au test de cohérence pour une marque de café en Bafoussam. Trois directions sont envisagées : atelier rituel, paysage aerial à Bamboutos, ou nom produit direct. Les images de calibration et les photos utiles sont consultées.
+
+Les images autorisées sont l'aéral de Bafoussam, le paysage de Bamboutos, les grains de café torréfiés et la texture noix. Les personnes nettoyant du café, les machines à torréfaction et les grains de café génériques sont interdits car ils ressortent comme le produit ou l'atelier client. Le monde extérieur peut être utilisé, mais jamais le produit, l'atelier ou une personne du client.
+I have calibration and images. Now I need to:
+
+Je rédige l'inventaire et les cinq directions.
+
+Je recherche les sources par piste et je lis les esquisses. J'étudie les pages Tim Wendelboe et Square Mile pour calibrer la séquence. La texture noix est examinée. Les jugements de calibration sont établis : la photographie d'origine de Tim Wendelboe devient le monde, mais pas les fermes ni les campagnes. Le paysage Onyx devient le monde, mais pas les fermes ni le merch.
+
+Square Mile : le catalogue densifie les notes de dégustation, le type de torréfaction et le prix. La campagne London Christmas et les photos de packaging restent hors limites.
+
+Bafoussam en aérien devient le lieu. Les motifs africains génériques de 1973 sont rejetés comme costume de marque.
+
+L'inventaire est classé. Le café torréfié et les trois cafés avec notes de dégustation occupent la première place. Nom Kola & Fils, Bafoussam, les trois coopératives et les lots de 12 kg figurent ensuite.
+
+Les éléments 6 à 12 sont classés. Les prix, les boutiques, les horaires et la livraison complètent l'inventaire. La première idée clé est établie : le lot de 12 kg devient un calendrier de torréfaction. La direction MODAL est définie comme une modale de 75 % de hauteur avec une photo héro, trois cartes produits, à propos et boutiques.
+
+La direction secondaire est un calendrier des fournées de 12 kg. Le rituel de visite du premier samedi est classé rang 3 et marqué RAW_BRUTALISM. L'opposé de ce tirage évoque une maison familiale vendant des sacs à emporter. Bafoussam en aérien, les trois coopératives, le nom KOLA et les trois produits avec prix sont classés rang 2 ou 1-2. Trois directions moins probables sont conservées, dont une issue du tirage.
+
+Les trois directions conservées doivent différer sur deux dimensions de registre. Le tirage comporte une esquisse GRID/HIERARCHICAL et RAW_BRUTALISM. Je vais chercher des sources sur le rituel du premier samedi, le lieu Bafoussam et le nom KOLA, puis consulter les esquisses.
+
+Je vais écrire le fichier directions et chercher les sources par piste. Je vais consulter les pages Square Mile et Wendelboe pour la séquence visuelle, ainsi que les textures chêne et caban. Les polices seront téléchargées après lecture des esquisses, car le
+The 1973 Bamileke house should NOT be used as brand costume - cultural calibration says don't use generic regional motifs.
+
+C'est une maison, pas le lieu du client.
+
+Bafoussam aerial est l'image de lieu correcte.
+
+Je vais chercher les sources par piste : trois coopératives, le rituel du premier samedi, et la maison familiale opposée en FCFA. Je lis ensuite ESQUISSES en entier.
+I need to read the ESQUISSES file in full.
+
+Je vais examiner l'image du lac Dschang.
+
+Je vais ensuite construire les esquisses.
+I have enough to build sketches.
+
+Je vais télécharger des polices distinctes pour les esquisses.
+
+Je prépare les images locales et je vais construire quatre esquisses d'écran d'accueil : une modale et trois alternatives. La modale retenue adoptera le ton studio specialty coffee avec des polices Fraunces/Playfair et du crème. L'image de fond sera une photo de fèves de café. L'utilisateur a signalé que l'image trouvée ne montre jamais le produit.
+
+La modale défendue affichera immédiatement les trois cafés et le geste d'achat. Elle utilisera un fond crème, une police display serif, une image générique de fèves de café et trois cartes produit.
+
+L'esquisse A structure l'écran autour des trois coopératives Dschang, Foumbot et Bangangté. Chacune est associée à un café. La composition repose sur trois colonnes de noms de lieux. Le registre est géographique éditorial et photographique dense.
+
+L'esquisse B présente un tirage hiérarchique du premier samedi. Elle crée un rituel mais risque de retarder l'achat. Le CTA reste visible.
+
+L'esquisse B adoptera un registre brut et brutaliste. Elle présentera un calendrier de tirage sans défauts factices. L'échec serait honnête.
+
+L'esquisse C oppose une vision familiale chaleureuse à la tendance nordique. Elle met en avant les prix FCFA, les deux villes, WhatsApp et le nom de famille. Le ton est commercial vernaculaire dense et local.
+
+L'objectif est de capter immédiatement le geste d'achat. La modale et l'esquisse A sont les plus prometteuses pour ce choix.
+
+Les polices sont désormais précisées : Fraunces et Source Sans pour la modale, Newsreader ou Literata avec une grotesque pour l'esquisse A, une forte grotesque pour l'esquisse B, et une humaniste sans serif avec slab pour l'esquisse C. Les images seront copiées dans chaque dossier d'esquisse. La planche cible 1440 px en bureau seul, mais une version mobile de 390 px est aussi prévue car les vitrines Camerounaises sont souvent consultées sur WhatsApp.
+
+Les quatre esquisses porteront le contenu commun : Kola & Fils, les trois cafés avec leurs prix, le CTA Commander/WhatsApp et l'image de Bafoussam. Les polices locales seront téléchargées en parallèle avant la rédaction des HTML.
+
+Les polices locales sont désormais précisées. La modale utilisera Fraunces et Source Sans. L'esquisse A opte pour Gambarino ou Erode avec Switzer, ou bien Libre Franklin et Newsreader. Les choix se basent sur les conditions OFL de Google Fonts pour éviter les restrictions de redistribution.
+
+Les polices sont finalisées. L'esquisse A utilisera Source Serif 4 et Schibsted Grotesk. L'esquisse B adoptera Oswald et Public Sans. L'esquisse C opte pour Newsreader et Atkinson Hyperlegible.
+
+Les images locales sont identifiées : aérienne de Bafoussam, lac de Dschang, fèves torréfiées génériques, texture noix et texture orange de caban. La modale affichera ces fèves avec une légende honnête indiquant qu'il s'agit d'une photographie générique de la catégorie.
+
+Une texture papier sera récupérée sur Poly Haven. L'écriture des écrans HTML commence par les versions complètes. Le script planche.py est vérifié pour fusionner les quatre esquisses en une seule image. La construction démarre après la sélection finale.
+Les directions sont écrites. Je prépare polices et images locales, puis je construis la modale et les trois esquisses au même niveau.
+Now I'll copy images and write the four sketch HTML files.
+
+Les quatre écrans d'accueil doivent être complets au niveau studio, avec le même contenu.
+
+Je copie les images nécessaires : aérien de Bafoussam, lac de Dschang, graines de café et textures. Chaque écran HTML inclura son CSS complet. Le contenu cible est fixé : marque Kola & Fils, trois cafés avec notes et prix, action commander/WhatsApp et ville de Bafoussam. Le modal défendu affichera immédiatement les trois cafés, le geste d'achat et le verbe idiomatique. La palette du modal est calée sur un fond crème #f4efe6, la police Fraunces et des graines de café en pleine largeur.
+
+L'écran A des coopératives adopte un ton sombre et terroir : vert foncé, terracotta, collines vertes et ciel orageux. Trois colonnes nommées Dschang, Foumbot et Bangangté afficheront chaque cooperative avec son café, ses notes et son prix. Une bande aérienne de Bafoussam et un CTA commander complètent la mise en page.
+
+L'écran B du samedi repose sur une hiérarchie brutale : titre énorme « Premier samedi » à 10 h, détails de visite atelier, puis les cafés et le geste d'achat. Oswald en contraste noir et blanc avec une touche orange évoque le tirage brut.
+
+L'écran C de la maison familiale est en cours de définition.
+
+L'écran C de la maison familiale adopte une voix directe : « Trois cafés de l'Ouest, torréfiés à Bafoussam ». Les prix en FCFA seront affichés en grand. Deux boutiques, un WhatsApp, un journaliste et
+The polices.css uses url(fonts/...) so the HTML should link fonts/polices.css from the sketch root.
+
+Je vais maintenant rédiger les 4 esquisses HTML.
+
+Les 4 esquisses HTML seront des écrans complets et distincts. Les chemins relatifs garantiront leur bon fonctionnement via file://. Chaque page intègre une navigation, une marque et un CTA visible. Les choix de typographie et d'images sont
+I invented a mapping of Bangangté to Robusta du Noun - the brief says three cooperatives Dschang, Foumbot, Bangangté, and three coffees named Arabica des Bamboutos, Java de Foumbot, Robusta du Noun.
+
+Je ne dois pas inventer ce mapping.
+
+Je corrige le sketch A pour retirer l'erreur de mapping. Je vais capturer les quatre premières écrans et préparer la planche.
+I need to LOOK at the planche and each first screen at full size.
+Let me look at each first screen at full size to judge properly.
+
+La miniature de la planche est trop petite.
+Judgment on the board:
+
+**Modal defended**: It does better for this subject by showing the coffee itself immediately and the three products with prices in a familiar shop idiom.
+
+Un acheteur comprend l'offre immédiatement.
+
+Le modal reste le plus direct. Les autres options sont moins pertinentes.
+
+A est distinctive mais incohérent : le titre évoque des coopératives alors que les colonnes montrent des origines. L'écran paraît plat et vide.
+
+B retarde l'achat avec son horaire mensuel. Il laisse trop d'espace vide.
+
+C est une page produit authentique. La place de Bafoussam, les prix en FCFA, le WhatsApp et deux boutiques créent un ton direct et familier. L'image reste honnête et le titre précis. C'est un petit roaster local, pas un clone nordique. Elle manque de la rapidité du modal pour guider l'achat.
+
+La méthode de jugement exige une esquisse qui bat à la vue le modal défendu et qui passe pour un produit fini de son genre tout en se distinguant. C remplit ces deux critères. Elle est retenue comme direction finale : "Maison FCFA" au sein d'une maison familiale à Bafoussam.
+
+La direction est déclarée : « Maison de Bafoussam ». La vision place d'abord la torréfaction et le prix en FCFA. Le registre est éditorial local avec une composition en deux colonnes, une matière photographique du lieu et des prix tabulaires.
+
+Le niveau est Studio. L'expression est affirmée.
+
+L'asset est une vue aérienne de Bafoussam (Commons, CC0). Elle légende le lieu sans jamais montrer l'atelier. Les produits, l'atelier et les personnes sont marqués sur la photo.
+
+La page comporte une navigation, une liste de prix, des boutons Commander et WhatsApp, ainsi que les horaires.
+
+La finition évite les rayons de gabarit, les filets et les contrastes forcés. Aucun fondu de section n'est prévu. Un léger survol peut apparaître sur les boutons.
+
+Sur mobile, la photo passe sous le titre. Les prix restent avant l'action. Le bouton WhatsApp reste accessible.
+
+La palette cream/beige de la direction C est remise en cause. Elle ne correspond pas aux toits terracotta et au ciel gris-bleu de Bafoussam. La teinte orange des toits, le gris du ciel et le vert de la végétation
+I need to read construction.txt in full.
+I've read CONSTRUCTION. Now I need to:
+
+Je compare deux voix de type sur le titre réel.
+
+Je vais prélever la palette sur la photo de Bafoussam. La séquence page d'accueil est établie : accueil avec prix et commande, trois cafés en comparaison, processus de torréfaction, magasins et livraison, atelier, contact WhatsApp, puis pied de page. Je passerai ensuite à la construction complète.
+
+La palette Bafoussam est identifiée : ciel bleu-gris, toits terracotta, végétation verte et terres chaudes. Je vais échantillonner ces couleurs via Python. Le titre réel est « La maison torréfie à Bafoussam. Vous commandez en FCFA ». Je compare Newsreader, Literata et une graisse pour choisir la voix de type.
+
+Je prépare les contraintes d'accessibilité : skip link, focus visible, prefers-reduced-motion, et liens fonctionnels WhatsApp et mailto. Les images seront locales et les avis fictifs sont interdits. Je vais lire ACTION/RECETTE-RENDU et ACTION/ATELIER-EDITION avant de passer à la vérification et à l'atelier.
+
+La direction C est fixée : FOCUS unique, FIELD-MATERIAL image+typography et ACTION central. Les leviers du parcours ciblent la précision et la tension.
+The color sample from the stormy aerial is grey-blue, not terracotta - the roofs didn't dominate the average.
+
+I will sample more carefully from the lower city band where roofs are visible.
+
+Je vais rogner la portion ville et établir un tableau de comparaison de typographie sur le titre réel. Je procèderai ensuite à la construction complète de la page.
+Let me capture the type comparison and then build the full page.
+
+Newsreader est retenu pour le titre français. Il s'agit d'une police serif, mais pas de Fraunces ni Playfair.
+
+La palette Bafoussam est extraite de la photo. Le fond reprend le papier cool-warm #e7e2d8. L'encre est #1e1a17. L'accent action est le terracotta des toits #8a4330.
+
+Le secondaire est le gris ardoise du ciel #3d4450. La photo porte le ton bleu. L'absence de package cream+brown+serif évite une onde 2 trop chargée. Newsreader reste une police serif. Je vais comparer les vo
+Let me look at the voice comparison.
+Newsreader: more literary, slightly tighter, the period after Bafoussam sits well.
+
+Littérata : plus lourd, plus « livre ».
+
+Schibsted est écarté : trop commercial, moins « maison ». Newsreader reste pour les titres et Atkinson pour le corps. Je construis la page complète avec un skip link et un header Kola & Fils, navigation Cafés / Maison / Boutiques / Visite, WhatsApp.
+
+Le hero intègre le titre, l'intro, la liste des prix, les CTA et la photo de Bafoussam. Les sections suivantes sont : trois cafés avec notes et prix, la maison Mireille Kola 2019, les cooperatives, les points de vente, la visite du premier samedi, et les contacts WhatsApp et email. Le footer mentionne les crédits, les photos à fournir et les sources. La palette est fixée : papier #e6e1d6, encre #1c1814, toiture #8a4330, ardoise #3a414c, ligne #cfc6b6, et slot #8a7364.
+
+L'image de Bafoussam est en 3280 px, suffisamment haute résolution. Les espaces insécables seront codés en HTML. Le JavaScript reste minimal : un CTA mobile fixe et des interactions simples sur les boutons. Seule l'entrée de la photo du hero sera animée. Aucune autre animation n'est prévue.
+
+L'inscription à la visite sera un mailto vers commandes@kolaetfils.cm. Le sélecteur `--foyer` ciblera le titre principal ou la liste des prix, et `--action` le bouton Commander. Les polices finales seront copiées dans le dossier livrable. Les images originales de haute résolution seront conservées. Les sacs de grains seront remplacés par des emplacements marqués sans illustration générique. La texture papier de Poly Haven reste optionnelle.
+
+Les sacs de grains seront supprimés partout. Une fine règle de couleur toiture ajoutera un détail visuel.
+
+L'écriture de la page HTML/CSS commence avant les vérifications. Les fichiers ACTION/ATELIER-EDITION et ACTION/RECETTE-RE
+The polices.css is in fonts/polices.css and likely references fonts/xxx.woff2 - wait, the structure is:
+
+Je vérifie les chemins des polices dans polices.css. Je récupère l'image originale de 1,7 Mo pour éviter une recompression. Je prépare les fichiers index.html, styles.css et app.js. Les chemins relatifs des polices doivent être corrigés
+The CSS is at fonts/polices.css and urls are fonts/newsreader...
+
+Je réfléchis aux options pour l'intégration CSS dans le HTML.
+
+Je vais aplatir les polices dans livrable/fonts/ et corriger les chemins du CSS. Je rédige la page d'accueil complète en qualité studio. Le sous-ensemble latin pourrait manquer certains caractères.
+
+Les accents français sont bien couverts par le sous-ensemble latin. L'espace étroite sans césure (U+202F) pourrait être absent de la police ; je préfère utiliser l'espace normale (U+00A0). La direction du livrable est déclarée : Maison de Bafoussam.
+
+La vision est définie : afficher la torréfaction et les prix en FCFA avant l'action de commande. Le registre est éditorial local, avec deux colonnes texte/lieu, une photo légendée de Bafoussam et des tableaux de prix. Le niveau est Studio. Les assets incluent une photo aérienne CC0 de Bafoussam et des slots pour les produits.
+
+La séquence de sept blocs est planifiée :
+- Hero avec photo et prix
+- Les trois cafés
+- L'origine (Mireille 2019, coopératives, 12 kg)
+- Où acheter (livraison et boutiques)
+- Visite du premier samedi
+- WhatsApp
+
+Le CSS cible 1440, 768 et 390 px avec une barre mobile sticky. Les styles de focus et un lien d'évitement sont intégrés. Aucune dépendance externe n'est utilisée.
+
+Un fichier de crédits est
+Now write the full HTML, CSS, JS.
+
+Le rendu sera complet et studio-level.
+Need to fix font path: HTML links fonts/polices.css, CSS urls are relative to CSS file so url(newsreader...) looks in fonts/.
+
+Capture des premiers écrans et de la page complète en cours. L'atelier est le prochain objectif.
+
+Correction de la typographie et vérification rapide du rendu en cours. Les captures suivront.
+The typo tool said nothing to correct - maybe because I used &nbsp; already.
+
+Je consulte les captures.
+Observations:
+
+Desktop first screen: strong, idea reads - Bafoussam + FCFA prices.
+
+Le titre se termine par "FCFA." seul sur la dernière ligne. La directive SAVOIR/TYPE impose ce dernier mot isolé.
+
+Le titre mobile doit être rééquilibré pour éviter que "FCFA." ne soit orphelin. La formulation "en / FCFA." est jugée trop faible.
+
+Sur mobile, la photo se trouve sous le pli et l'idée "grâce à Bafoussam" disparaît. Il faut remonter la photo au-dessus du titre ou dans une bande après celui-ci. La séquence mobile doit être définie.
+
+Le header mobile fait aussi un défaut : le bouton WhatsApp se retrouve seul sur une ligne. La barre sticky duplique "Commander". Sur la page complète, les rectangles de photos sont trop lourds et la section Cafés est répétitive. La section Maison est bonne. Le pied de page mentionne "proposition" sans problème.
+
+La séquence mobile est fixée : titre, bande photo recadrée, prix, CTA. Le titre sera découpé avec un retour à la ligne contrôlé. La photo sera réduite pour alléger les rectangles vides. Le header mobile gardera WhatsApp sur la même ligne ou le masquera. Je vais corriger la composition mobile et le titre, puis recréer l'artefact.
+
+La bande photo mobile sera fixée à 180 px. Le header mobile sera réduit à une ligne avec le bouton WhatsApp masqué. La capture 768 sera vérifiée après correction. L'atelier de retrait/intensification est reporté à la fin.
+
+L'outil de correction orthographique a échoué. Je vais vérifier la ponctuation manuellement. Je vais aussi lire les captures 768 et 390.
+Dominant defects:
+1. Mobile/768: photo almost gone from first screen; idea of place lost
+
+2. Le header se retourne mal aux breakpoints 768 et 390.
+
+Autres problèmes mobiles :
+- Titre orphelin "FCFA."
+- Barre sticky et CTA du hero se dupliquent à 768
+- Les photos dominent le reste de la page
+
+Corrections prévues :
+- Header sans retour à la ligne, navigation réduite, WhatsApp masqué sur petit écran
+- Hero mobile : photo après le titre, hauteur ~200px, avant les prix
+- Titre : séparer "La maison torréfie à Bafoussam" et "Vous commandez en FCFA" sur deux lignes
+- Deux colonnes à 768 pour garder la photo
+
+Le breakpoint change : deux colonnes à partir de 860 px, photo en bande sous le titre au-dessous. Un bug CSS a été identifié sur la barre sticky : l'attribut `[hidden]` est écrasé par `display: flex`, il faut forcer
+Le premier écran mobile perd la vue de Bafoussam, et le titre laisse « FCFA » seul. Je corrige ces deux défauts, puis je recapture.
+On mobile I put photo first (order: -1) so the place is seen immediately.
+
+Le titre et les prix suivent ensuite. L'action reste sur la première écran.
+
+La barre de navigation doit rester visible sur mobile si l'action est en dessous du pli. Je vais recréer la version 2.
+Look at v2 captures.
+Mobile first screen now has photo + title + two prices, but:
+
+L'action "Commander sur WhatsApp" n'est pas sur le premier écran mobile. Elle n'existe que dans la barre fixe.
+
+L'action "Commander" dans la barre fixe satisfait le critère de visibilité sur le premier écran mobile. Le sous-titre photo est trop long et occupe trop d'espace. Le titre h1 force un retour à la ligne sur mobile qui crée une ligne vide isolée ; il faut réduire la police ou supprimer ce saut sur les petits écrans.
+
+Le titre mobile sera réduit à 1,7rem pour éviter le retour à la ligne forcé. Le sous-titre photo sera allégé sur mobile.
+
+L'atelier retrait supprimera l'overlay de légende, le kicker et le bouton secondaire. L'atelier intensification agrandira les prix et la photo pour plus de dominance visuelle.
+
+Une planche comparant les trois versions est prévue.
+
+Les emplacements photo sont vides et ressortent comme des blocs bruns. Une étiquette discrète à l'intérieur de chaque cadre, par exemple « Sachet 250 g », les transformera en cadres de produit réservés.
+
+Le titre sur desktop affiche quatre lignes mais « FCFA. » reste orphelin. Il faudrait forcer la continuité du mot « en FCFA » sans retour à la ligne.
+
+La prochaine étape est d'ajouter ces libellés, de finaliser les variantes atelier, puis de lancer le vérificateur.
+
+Le titre h1 est corrigé : un espace insécable entre « en » et « FCFA » empêche le mot de se retrouver seul à la ligne. Une largeur maximale de 18 caractères est imposée pour verrouiller le retour à la ligne
+The actuel variant was copied BEFORE my last CSS/HTML fixes.
+
+Je dois recopier la variante actuel depuis le livrable après les corrections de titre et d'emplacement, puis recréer l'archive livrable.
+
+Je consulte d'abord le planche de l'atelier, puis je recapture la page en direct.
+Atelier judgment:
+- Retrait: without caption, kicker, secondary button, delivery line - the idea still holds (title + prices + photo).
+
+La légende est nécessaire pour l'honnêteté de la photo.
+
+Intensification rejetée : la photo domine déjà et les prix risquent de se superposer. Le kicker est jugé trop léger. Je consulte les captures v3.
+Mobile first screen now has:
+- photo
+
+Le titre affiche le montant en FCFA sur la même ligne que « Vous commandez en ».
+
+Les trois prix et le bouton Commander sont positionnés sur l'écran mobile. Le titre s'affiche correctement en desktop. Je lance la vérification, le rendu et la finition. Les sections --foyer et --action restent à créer.
+
+Le bouton Commander reste visible sur l'écran mobile. Je lance le vérificateur avec les références.
+The verifier ran. I need to continue the V1.8 process: read parcours.md fully, look at the sans-texte images, do finition, address signals with corrections or reasons, write trace, deliver.
+
+Je relis SKILL.md et parcours.md. Je vérifie l'état actuel des fichiers et du livrable. Je respecte strictement les interdictions : pas de commit, pas de push, pas de PR.
+Verifier n’a rien bloqué. Je lis la fiche complète, les captures sans texte, et les consignes de finition avant de corriger les signaux.
+I need to continue the V1.8 process properly.
+
+Le vérificateur n'a détecté aucun défaut bloquant.
+
+Le vérificateur a repéré plusieurs anomalies. Les polices ne sont pas chargées : zéro déclaration @font-face et aucun fichier intégré. L'image pèse 1714 Ko et son ratio est de 1,9x au lieu de 2x. Des problèmes d'échelle typographique, six couleurs de texte, des points médians et un mot orphelin ont été repérés. Le fichier refs.md reste un template. Le partage d'image est de 9 % contre 45 %. Je vais inspecter les fichiers actuels pour corriger ces problèmes.
+
+Je dois encore lire les documents restants : SKILL.md, construction, ACTION/ATELIER, finition, HANDOFF et le format de trace.
+
+L'image sans texte montre une mise en page séparée. La gauche beige contient des barres de prix. La droite affiche une photo aérienne. Des cartes produit remplacent des images. Une bande sombre termine la composition.
+
+L'idée « maison de café » devient floue sans texte. Les prix et l'emplacement ne se lisent plus. La photo dominante et les emplacements bruns affaiblissent l'attractivité FCFA. Je dois comparer cette direction avec les autres options.
+I need to continue the finition pass.
+
+Le vérificateur ne détecte aucune déclaration de police. Aucun @font-face n'est présent et aucun fichier n'est intégré.
+
+Les @font-face sont dans fonts/polices.css. Il faut les intégrer directement dans styles.css ou vérifier la logique de détection du vérificateur.
+
+L'image fait 1714 Ko. Elle doit être compressée en WebP sous 500 Ko et en double densité.
+
+Le ratio d'affichage est de 1,9x alors que l'image est de 3280 px de large. Je dois vérifier recette.json pour comprendre cette incohérence.
+
+Il faut construire une variante atelier sans les marqueurs d'onde et la comparer à la vue.
+
+Les tailles de police 13, 15, 17, 18, 22, 32, 35, 46 sont trop proches. Il faut les consolider.
+
+Les six couleurs de texte doivent être réduites en rôles plus clairs.
+
+Les points médians dans "Bafoussam · Ouest Cameroun · depuis 2019" doivent être conservés avec leur signification ou supprimés.
+
+Le mot "message." orphelin doit être ajusté pour éviter un saut de ligne isolé.
+
+La page est un showcase sans mouvement. Un moment orchestré discret ou une déclaration de lecture suffirait.
+
+Il faut remplir les lignes de jugement dans refs.md.
+
+Le brief ne doit pas contenir de métadonnées sur les coopératives. C'est du contenu interne à retirer.
+
+Le pied de page mentionne "proposition". C'est du langage de processus interne. Il faut le nettoyer.
+
+La barre mobile risque de clignoter au chargement car son HTML initial n'indique pas l'état masqué.
+
+Le bouton "Appeler" est une invention. Le brief indique WhatsApp. Il faut le remplacer par un lien WhatsApp ou "Écrire".
+
+Les emplacements photo sans texte dominent la page en marron.
+
+Les emplacements photo sans texte ressortent comme des cartes produit vides. Il vaut mieux les transformer en emplacements étiquetés.
+
+Le partage d'image à 9 % est légitime car il n'y a pas de photos de produits. La photo Bafoussam devrait être davantage mise en valeur.
+
+Je dois lire ACTION/ATELIER-EDITION, SAVOIR/STATE, examples.md et les fichiers de direction existants pour finaliser la page.
+
+Le mode "Niveau Studio" ne doit pas être réduit.
+
+Je dois examiner les fichiers ecran-390-telephone, silhouette, contre-references, sections de page, foyer et attention maps pour finaliser la page.
+
+Le rapport final sera court et précis.
+
+Je vais déplacer les déclarations @font-face directement dans styles.css pour que le vérificateur les détecte.
+
+L'image sera convertie en WebP et redimensionnée entre 1600 et 2000 px de large, puis compressée sous 500 Ko.
+
+Le ratio d'affichage de 1,9x est étrange. La photo fait 3280 px sur une colonne de 778 px, ce qui représente 4,2x. Le vérificateur pourrait mesurer la largeur naturelle du bitmap après décodage JPEG ou utiliser le ratio de pixels d'appareil.
+
+Je vais vérifier les dimensions réelles de l'image avec identify/file pour comprendre le ratio d'affichage étrange.
+
+Les titres en italique dans la capture v3 confirment que Newsreader est bien chargé visuellement. Le vérificateur ne compte pas @font-face dans un fichier CSS lié, mais les polices fonctionnent déjà.
+
+Je vais tester une variante des marqueurs d'onde sans les tons beige, bruns et serif pour vérifier si la personnalité du projet se perd. Je relis les captures restantes et le script de finition. Le résultat "polices 0" pourrait signifier un éch
+I need to do the finition pass properly.
+
+Je consulte parcours.py pour vérifier la mesure des poids autour de la ligne 2012.
+
+Les données d'attention à 1440px révèlent un problème de direction : la photo capte 36% de l'attention contre 4% pour le titre déclaré. La photo de Bafoussam domine l'écran principal alors que le titre devrait être le foyer. Il faut vérifier les sections qui ressortent comme des démos et finaliser les contrôles de police.
+
+Deux pistes sont envisagées : renforcer le titre pour le rendre plus dominant, ou rédéclarer l'objet de preuve comme la composition titre + prix + photo. L'écran actuel lit « photo de ville + liste des prix », ce qui correspond à la direction « Maison FCFA ».
+
+Les cinq rectangles marrons répétés en silhouette ressortent comme du contenu manquant ou de la démo. Cela crée l'impression d'une page non finie. La méthode autorise les emplacements marqués, mais cinq blocs identiques ressemblent à un template. Il faut soit réduire ces emplacements à un seul produit, soit abandonner les photos produit pour laisser la typographie et les prix porter le design.
+
+Je penche pour supprimer les trois emplacements photo produit et la façade magasin. Un seul emplacement marqué resterait pour l'atelier. La page serait ainsi plus aboutie et moins ressemblante à une démo.
+
+La direction C a perdu l'image sensorielle des grains. Les emplacements produit vides ne comblent pas ce manque. La section café deviendra un catalogue serré de prix et d'origines. L'emplacement atelier restera marqué pour la visite.
+
+Je détaille les opérations de finition : compression de l'image en webp, insertion des @font-face dans styles.css, suppression de la phrase meta « brief », correction du titre orphelin, consolidation de l'échelle typographique et des couleurs, réécriture des points médians comme une phrase, correction des liens WhatsApp et Appeler, ajout d'un marqueur d'onde pour l'atelier, remplissage de refs.md et éventuelle motion discrète. Je réfléchis aussi à réduire la largeur de la photo sur desktop pour renforcer le titre.
+
+Je conserve la photo de place sur l'écran principal. Le titre reste le foyer déclaré. Je renforce légèrement son typographie pour compenser la dominance visuelle de la photo.
+
+Je consulte page-1440 pour vérifier la visibilité du texte « brief ». Je relis la déclaration de direction de construction et les gestes SAVOIR/STATE. La méthode impose une passe de finition par lots jusqu'à ce que verifier ne laisse aucun signal sans correction ni raison. Un seul geste ne suffit pas pour clore un signal touchant la décision dominante ou l'action principale.
+
+Je prépare une variante sans marqueurs d'onde pour comparaison sur planche. Je consulte les routes concernées.
+The sketches used extra images: caban, noyer, bamboutos, dschang, grains.
+
+Les sources atteignent Wikimedia Commons (Bafoussam, café générique) et Poly Haven (textures).
+
+L'artefact final ne contient que bafoussam.jpg. Les images génériques de café sont réservées à l'environnement extérieur et jamais au produit. La page finale n'utilise pas les photos de grains. Je dois maintenant lire ATELIER et STATE.
+I need to read the atelier, state, handoff, and cft00 files in full as the method requires reading routes when they can change the decision.
+The density issue: densite = min(naturalWidth/displayWidth, naturalHeight/displayHeight).
+
+L'image est 3280×1551. Sur un écran 1440, la largeur affichée fait environ 778 px. La section hero a une hauteur minimale de 520 px mais occupe vraisemblablement ~826 px.
+
+Le ratio de densité atteint environ 1,9×. L'image originale ne permet pas un crop à 2× sur la hauteur affichée. Deux solutions : réduire la boîte d'affichage pour limiter la hauteur à ~775 px, ou éviter de forcer l'image à remplir toute la hauteur du viewport.
+
+L'original Wikimedia Commons est plus grand. Je vais le télécharger et compresser en webp sous 500 Ko. Le défaut dominant est cinq blocs « Photo à fournir » marrons qui rendent la page incomplète.
+
+Le constructeur supprime les quatre rectangles vides répétés. Il conserve un seul emplacement pour l'atelier et supprime les trois autres. La section café devient un catalogue réel avec noms, notes, prix et liens de commande. L'écran principal sans texte affiche une séparation beige et une vue aérienne. Les barres de prix à gauche et la ville à droite transmettent l'idée en un instant. Sur écran 390, une bande photo précède la liste des prix.
+
+Le titre « en FCFA » doit être corrigé sur desktop pour éviter le retour à la ligne. La photo dominante est acceptable car elle situe Bafoussam, mais elle ne doit pas étouffer les prix. Une variante des ondes sera créée sans beige, marron, serif et rust.
+
+L'échelle typographique se réduit à cinq niveaux : 13, 16, 18, 28 et 46 px. Les couleurs se limitent à six tons : encre, encre-2, terre, blanc, #f3efe6 et #fff. Le texte d'origine adopte encre-2 ou gras plutôt que terre. Les points médians deviennent une phrase unique : « Bafoussam, Ouest Cameroun, depuis 2019. » La planche de comparaison vérifie si l'identité de la maison reste claire sans les marqueurs.
+
+Le message « Une commande, un message. » doit être ajusté pour éviter le retour à la ligne. Le mouvement se limite à une seule révélation discrète de la liste des prix après le titre, en respectant les préférences d'accessibilité. L'image originale sera exportée en webp entre 1800 et 2200 px de large et sous 500 Ko, avec une hauteur maximale du hero fixée pour atteindre une densité minimale de 2×. Les poids de police sont déclarés dans le HTML via @font-face, pas dans un CSS externe ; « 0 déclarations » est donc une limite de mesure, non un échec de chargement.
+
+Le fichier refs.md est complété pour calibrer le vérificateur. Le signal faces=0 n'est pas un échec en soi. Les phrases « Le brief ne relie pas... » sont retirées. Aucune correspondance entre coopératives et noms de café n'est inventée : Bamboutos, Foumbot, Noun et Dschang restent des lieux ou des noms sans lien direct.
+
+Le bouton d'appel est désormais réservé à WhatsApp. Le pied de page affiche une ligne discrète indiquant que les photos des sacs, de l'atelier et des boutiques sont encore à venir, sans formulation de proposition. Les liens WhatsApp et le lien Commons restent des ressources externes, non des dépendances de rendu. La barre mobile est masquée dès que le bouton Commander apparaît sur la première écran ; un échec JavaScript la laisse visible par défaut.
+
+La barre mobile reste visible par défaut. Un flash initial est acceptable si JavaScript échoue. La capture tablette à 768 px doit être vérifiée. La variante ondes de l'atelier remplace le beige par un gris-vert frais ou une pierre claire.
+
+Les marqueurs d'onde de l'atelier adoptent une voix sans serif ni rust. La police serif choisie est Source Serif ou Schibsted avec Literata. Le bouton action devient vert foncé ou encre. Une planche compare les variantes. Des captures v4 et esquisse sont requises. Poly Haven n'est pas utilisé sur la page finale. L'atmosphère reste codée en CSS. La photo générique du café est écartée.
+
+Le constructeur vérifie le trace checker de parcours.py pour garantir la trace sur six lignes. Il recherche un fichier de déclaration de construction. La variante ondes de l'atelier sera créée après les corrections principales, afin de comparer la page finale. Le plan d'action est : télécharger et compresser l'image originale, réécrire le HTML/CSS, capturer v4, tester la variante ondes, relancer le vérificateur et corriger les restants.
+
+L'artefact final et le journal sont préparés. Les fichiers de police Newsreader 500 et 700 sont supprimés car inutilisés en CSS ; seul le poids 600 reste actif pour les titres. La capture tablette à 768 px et les références monde restantes sont vérifiées.
+
+Le fichier construction.txt est confirmé lu. Les captures 768 px et 390 px sont vérifiées dans les traces v2/v3. Le trace checker de parcours est consulté.
+Pillow doesn't have WebP support.
+
+Je peux installer Pillow avec WebP ou utiliser un autre outil.
+
+Je réduis la hauteur d'affichage du hero pour respecter le ratio 2x de densité. Le fichier original est déjà trop lourd. Je peux aussi installer Pillow avec WebP.
+
+Je fixe la hauteur du hero à 720 px. La densité atteint alors 2,15 en hauteur et 4,2 en largeur. Je compresse le JPEG sous 500 Ko avec Pillow.
+
+Je ne réduis pas la hauteur de l'image. Je conserve sa résolution naturelle et je compresse le JPEG jusqu'à 500 Ko.
+
+Je vérifie si Pillow supporte WebP via `features.check('webp')`. Sinon j'utiliserai ffmpeg ou imagemagick. Le breakpoint 768 px est validé : le header WhatsApp disparaît sous 900 px et la photo reste en haut. Je passe à l'implémentation de la page. La variante du marqueur d'onde pour l'atelier sera traitée après la recapture principale.
+
+Les entrées en mouvement seront orchestrées avec un léger stagger. Le mode réduit est désactivé.
+
+Je consulte le trace checker aux lignes 2666-2810 pour respecter le format exact.
+
+Je remplis calibration refs.md.
+
+La section café adoptera un catalogue à trois colonnes sur desktop, empilé sur mobile, sans images factices.
+
+La section Maison conserve un seul créneau d'atelier marqué.
+
+Les boutiques afficheront uniquement les adresses, sans image de façade.
+
+Le pied de page incluera les crédits et une ligne indiquant que les photos bag, atelier et boutique restent à fournir. Les polices inutilisées seront retirées.
+
+La largeur maximale du titre hero passera de 16 à 22 caractères pour éviter le retour à la ligne sur la seconde phrase en FCFA.
+
+Je vérifie la déclaration de construction à préserver. Je vais écrire les fichiers, compresser l'image et installer le support webp. La variante du marqueur d'onde reprendra le livrable v4 avec une palette et un type différents. J'utiliserai plan
+WebP is actually True via features.check even though 'WEBP' in Image.SAVE was False?
+
+Je vais tester la sauvegarde WebP. Si cela fonctionne, j'utiliserai ce format.
+
+Je vais compresser les images en WebP sous 500 KB tout en conservant les dimensions complètes. Je réécrirai ensuite le HTML et le CSS. Le catalogue de café comportera trois colonnes sur desktop.
+WebP q=72 is 253KB, good quality likely.
+
+Je vais tester q=74 ou 76, puis vérifier visuellement sur capture.
+
+Je rédige le HTML et le CSS. Je conserve la structure du premier écran et je corrige le reste. J'ajoute une animation discrète. Je supprime les poids de police Newsreader inutilisés. Le titre h1 est ajusté avec un max-width de 22 caractères pour la ligne brisée. Je prépare aussi la section Lieu.
+
+Le paragraphe Lieu affiche Bafoussam, Ouest Cameroun, depuis 2019. La section Café reçoit une grille de trois articles sans images. La section Maison conserve un seul emplacement. Les boutiques n'ont pas d'emplacement. Le titre de fin est équilibré avec text-wrap. Le pied de page est prévu. L'animation CSS montre les prix en cascade via des délais successifs.
+
+L'animation CSS est finalisée. La vérification motion au chargement confirme son bon fonctionnement.
+
+La hauteur de la photo d'accueil est plafonnée à 720 pixels CSS. Elle reste sous le seuil de 775 pixels imposé par la vérification de densité. Les écrans mobiles restent conformes.
+
+La densité de l'image est validée à 768 px. Le fichier source est images/bafoussam.webp. Je vais écrire les fichiers.
+Le premier écran tient. Je corrige ce qui fait encore démo : les rectangles photo répétés, le texte de brief, le poids de l’image, puis je recapture.
+Need to run typo correction, then captures v4 against the sketch.
+
+Vérifier aussi l'utilisation de planche.py pour la variante wave.
+
+Le sketch c-maison est autonome. Les captures --contre fonctionneront malgré le sous-dossier fonts/fonts/. Exécuter aussi parcours.py typo.
+The captures command wrote v4.png.
+
+Je vais examiner les captures.
+
+Les fichiers sont peut-être dans le sous-dossier v4/. Je vais lister et lire les images.
+The v4 comparison shows:
+- Desktop title now wraps better: "Vous commandez en FCFA" is on one line.
+
+La photo est réduite à 720 px. Un espace vide pourrait apparaître sous le hero.
+
+La colonne gauche est plus courte que la photo de 720 px. L'espace vide sous la ligne de livraison reste acceptable si la photo domine en hauteur.
+
+Sur mobile, le bouton Commander est visible et la photo est bien positionnée au-dessus.
+
+Le contenu du sketch est bien conservé : maison, Bafoussam, prix en FCFA.
+
+Le texte de la colonne gauche démarre trop haut. Il faudrait le centrer verticalement pour combler l'espace.
+
+Les captures actuelles ne montrent que l'écran initial. Il faut capturer les pages complètes pour évaluer le catalogue et le parcours.
+
+Une variante du marqueur d'onde est requise. Le beige sera remplacé par #f4f1ea.
+
+La palette de la variante d'onde évolue. Le beige devient un gris froid (#e6e8ea) ou du blanc (#f7f7f5). Les tons bruns disparaissent. Les titres adoptent une police caractéristique comme Literata. Le bouton passe au noir ou au slate. Quatre marqueurs seront supprimés en totalité. Le livrable sera copié dans /tmp/kola-work/run/travail/vague/ pour surcharger le CSS.
+I'll capture full pages with --pleine and check_render --captures.
+Good recipe results. Now look at full page captures.
+The page is cleaner. Remaining issues from the full page view:
+
+L'emplacement photo atelier est toujours un grand rectangle brun. Un seul marqueur est acceptable.
+
+Le contraste du texte sur fond sombre mérite vérification. Le catalogue répète les trois cafés déjà présents sur l'écran d'accueil. Il ajoute néanmoins le niveau de torréfaction et la commande par café. C'est utile. On conserve ce double affichage pour une page boutique.
+
+Le marqueur « Photo à fournir » apparaît deux fois sur le slot photo. Il faut en conserver un seul.
+
+La colonne texte et la photo du hero sont bien alignées en bas.
+
+Le titre « Vous commandez en FCFA » se découpe sur deux lignes sur desktop. La planche v4 le montrait sur une seule ligne.
+
+La vague de l'atelier est toujours requise.
+
+Le rectangle brun reste un marqueur de démonstration. Il devrait être réduit pour ne pas dominer la section maison.
+
+Le catalogue mobile affiche trois cartes empilées avec trois boutons rustiques. C'est répétitif mais fonctionnel.
+
+La planche v4 suffit pour l'écran d'accueil. Je ne cherche pas de capture supplémentaire.
+
+Je vais retirer le marqueur « Photo à fournir » de la légende du slot. Je réduirai légèrement la taille du rectangle. Je construirai ensuite la vague et la planche. Je vérifierai ensuite le titre sur une capture fraîche.
+
+Le titre « Vous commandez en FCFA » est confirmé sur une seule ligne sur la planche v4.
+
+La variante vague adopte un palette froide : papier gris, blanc pâle, terres sombres sans rust. Le fond du slot devient slate. Les titres utilisent la police Literata si elle est disponible, sinon une serif locale.
+
+Les fichiers de la police Literata sont déjà dans le sketch. Je vais les copier directement dans la variante. Elle adopte une voix typographique marquée et non neutre. Je lance ensuite la construction de la planche.
+Look at the planche and decide.
+The variant without markers:
+- Cool gray paper makes the page look like a generic civic/SaaS sheet; the warm paper belongs to a roasting house and to the earth tones already in the Bafoussam roofs.
+
+- Le bouton vert est un reflet du style nordique de specialty-coffee que la direction a explicitement rejeté.
+
+Newsreader est retenu pour la voix de la page. Les marqueurs restent et l'atelier est documenté.
+
+La relecture du vérificateur confirme que le changement de caption reste sous le pli. La photo d'accueil occupe environ 780 px sur un viewport de 1440×900, ce qui laisse une vue d'ensemble sur la section suivante. La densité est calculée à 2,15.
+
+La largeur est suffisante pour dépasser le seuil 1,9x. Le poids reste sous 500 Ko. Les points médians sont retirés. La gestion des orphelins est ajustée. Le contraste du slot Maison est jugé acceptable. La colon
+The motion I added created new signals:
+
+Le contraste des prix pendant le fade-in est un signal clé.
+
+Le fade sur trois éléments de liste crée un signal de contraste bloquant. Je vais supprimer l'animation d'entrée pour éviter ce problème. Une alternative serait une seule animation de photo avec clip, sans changement d'opacité du texte.
+
+Je vais supprimer l'animation de la liste des prix. Si le vérificateur signale qu'aucune motion n'est présente, je justifierai que la page est une page de commande où les prix doivent rester lisibles dès l'ouverture.
+
+Concernant les tailles de police, j'ai repéré sept valeurs : 13, 15, 17, 22, 28, 32 et 46 px. Les paires proches comme 13/15 ou 28/32 pourraient être fusionnées. J'ai vérifié les conversions rem en pixels à la racine 16px : 0.8125rem fait 13px, 0.9375rem fait 15px, 1.0625rem fait 17px, 1.375rem fait 22px
+
+J'ai consolidé les tailles de police en cinq niveaux : 15 px pour les légendes, 17 px pour le corps, 22 px pour la marque, 28 px fixe pour les titres h2 et h3, et 46 px sur desktop avec 30 px sur mobile pour le titre principal. Les anciennes valeurs 13 px et 75 % seront supprimées.
+
+Concernant les couleurs de texte, j'ai identifié cinq rôles légitimes : encre, encre secondaire, blanc, fond #f3efe6 et #f7f4ee.
+
+Je vais unifier la couleur des boutons, du texte « maison » et des libellés de créneau sur #f7f4ee pour réduire le nombre de couleurs. Je consulte la section 6 de parcours.md pour les lignes mesurables restantes et les
+The first screen looks solid. Title still wraps "en FCFA" on its own line.
+
+Widening max-width will keep the title on one line.
+
+Le `<br>` après Bafoussam force le saut de ligne. Je vais supprimer ce saut et augmenter la largeur maximale à 22 caractères pour que le titre reste sur une seule ligne.
+
+Le texte sans-image est validé pour les formats 1440 et 390. Trois corrections sont prévues : suppression du mouvement pour garantir la lisibilité immédiate des prix, fusion des tailles de police (légendes à 15, titres à 28), et unification du texte inversé sur un blanc-offre.
+
+Vérification terminée. Les polices Atkinson, Newsreader et rectangles terres sont cohérents avec la charte. Le titre n'est pas un diagramme. L'image partagée est déclarée : une seule photo de lieu sans photos client. Application des corrections CSS.
+Need to check remaining 0.8125 or small sizes.
+
+Les titres h1 sans saut de ligne risquent de se couper maladroitement.
+
+Vérification du contraste #f7f4ee sur #8a4330. Le caption mobile à 15px est acceptable.
+Blocking defect: at 390px the main action is outside the first screen.
+
+Le titre et la légende ont été agrandis. Le bouton Commander est ainsi poussé hors de l'écran.
+
+Le label de slot passera à 0,9375rem. Je réduirai le titre, le chapo et les marges pour ramener le bouton Commander dans l'écran mobile.
+The button is visually almost on screen but its center is outside the frame.
+
+Il faut le remonter de 40 à 60 pixels sur mobile.
+
+Réduction du titre à 1.75rem, de la photo à 120px, du chapo et du padding de la liste prix. La légende sera raccourcie sur mobile.
+
+Un retour à la ligne sera ajouté après « Bafoussam » sur desktop pour séparer proprement les deux phrases du titre.
+
+La capture 390x844 confirme que le bas du bouton est tronqué. La photo mobile sera réduite à 118px et les marges de la ligne lieu diminuées sur mobile.
+Need to verify the mobile CSS additions landed in the right media query.
+
+Recapture et vérification à venir. Vérification du breakpoint 768 également.
+Action is back in frame. Look at mobile and desktop first screens, then run verifier once more.
+The v6 planche mobile shows Commander AND Voir les boutiques and delivery line on the first screen.
+
+Le titre desktop est propre : « Vous commandez en FCFA. » sur une seule ligne.
+
+Vérification des tailles 390 et 768 pour confirmer que le bouton n'est pas écrasé. Puis vérification.
+Mobile first screen looks good.
+
+La ligne de livraison est légèrement tronquée en bas du crop 844, mais l'action reste visible.
+
+Les vues 768 et 1440 sont terminées. Le slot marron reste la photo marquée. Les prix répétés dans le catalogue sont acceptables pour la commande. La vérification du contraste du bouton est validée. Aucune dépendance réseau n'est requise : polices et images sont locales. L'heure de début est fixée au 1er janvier 2027 à 12h18 UTC.
+
+Je prévois environ 30 tours de travail. Le rapport final sera rédigé en français et copié dans artifacts. Je lance les vérifications finales.
+Verifier exit 0, no blocking defects.
+
+Les signaux restants ont tous une raison.
+
+Les réserves sont identifiées. Le contraste du label « Photo à fournir » n'est pas évalué par le vérificateur et doit être calculé manuellement. Le skip link est exclu. La section 6 du parcours verifier4 est consultée pour les numéros de trace.
+
+Je rédige la trace et je copie les artefacts. Je vérifie rapidement le sans-texte de verifier4. Je calcule manuellement le contraste du pseudo-élément ::after.
+Read parcours section 6 for exact numbers to put in trace if useful.
+
+La trace légère fait 6 lignes, pas les lignes mesurables.
+
+Je vais rédiger un trace.md complet avec les 6 lignes légères, les sources, les licences et la mention NON VÉRIFIÉ. Je vérifie si le script de contrôle accepte ce format.
+Need to read controle_trace fully for required tokens: choisi par, rang, structure, profil, expression.
+I need GRID and STYLE in the modal line.
+
+Vérification de la direction C : GRID et HIERARCHICAL.
+
+La page construite est hiérarchique (hero, catalogue, maison, shops) et éditoriale (profile). Je dois vérifier les codes GRID et STYLE autorisés dans le paquet pour éviter d'inventer des noms.
+
+La direction B est GRID/HIERARCHICAL et RAW_BRUTALISM. Pour C, la page est split puis hiérarchique. Je cherche les codes GRID et STYLE valides dans le paquet.
+There's already a trace.md gabarit.
+
+Je rédige la trace réelle. Les lignes ne dépasseront pas 600 caractères.
+
+Direction C retenue : opposé, rang 3 (prix FCFA, maison familiale). Structure SCENE/SPLIT_PROOF pour le premier écran. Expression affirmée. Je vais créer les fichiers et les copies.
+
+La trace reste hors du livrable. Le journal indiquera le début, la fin et environ 32 tours. Je vérifie que le dépôt n'a pas été modifié.
+
+Le bloc RUN de la trace est rédigé. Il formalise la décision : page d'accueil Kola & Fils, risque de remplacement par un café, preuves planche, atelier et vérifier, aucun bloquant, action au premier écran.
+
+La thèse « Maison FCFA » est formalisée. Le registre combine papier chaud et liste de prix avec un modificateur lieu aérien. Les prix doivent rester lisibles dès l’ouverture sans mouvement. La page affichera trois cafés avec prix FCFA, une photo du lieu et un appel à action WhatsApp. Je vérifie la longueur des lignes avant de passer au bloc MODAL.
+
+Le bloc MODAL est structuré : photo de grains, titre centré, trois cartes. La trame héros (cafés, histoire, boutiques, contact) reste réservée à l’achat. Elle est rompue au premier écran par la liste FCFA et Bafoussam. Les marqueurs beige, brun, serif et rouille sont conservés contre une variante froide. La structure est GRID/HIERARCHICAL avec profil STYLE/EDITORIAL_PRECISION. Le choix est validé par l’auteur du rendu sur la planche.
+
+Le bloc PLAFOND est rédigé. Les polices libres sont validées sur capture. Les références Wendelboe, Onyx et Square Mile sont examinées. L'image Commons Bafoussam CC0 est intégrée. Les grains génériques sont rejetés pour ne pas ressembler au produit. Openverse est en erreur 429. Un emplacement « Photo à fournir » est prévu pour l'atelier. Les prix et contacts du brief sont conservés.
+
+Le bloc DÉFAUT confirme l'absence de bloquant. La liste FCFA face à Bafoussam reste le principal point de vigilance. Les rectangles photo répétés ont été retirés et l'action mobile ramenée dans le cadre. L'atelier conserve ses marqueurs.
+
+La prochaine preuve prévoit des photos réelles des sachets, de l'atelier et d'une devanture, puis une capture mobile.
+
+Les éléments non vérifiés sont notés : lecteur d'écran réel, téléphone natif, et le contraste du pseudo-élément mesuré à la main à 6,14.
+
+Les sources d'images sont intégrées en local. L'ancre direction reste exploratoire. Je vais copier le livrable proprement et vérifier la trace avec parcours.py. Le rapport final sera court : chemins, direction en deux lignes, sources, résultats verifier et durée.
+
+Le travail s'est étalé sur environ 35 tours. La date de fin sera capturée avec `date -u`.
+The user asked for livrable to contain index.html + css/js/fonts/images.
+
+Le livrable sera copié dans le dossier artifacts sans trace.md. Ce fichier sera placé à /opt/cursor/artifacts/trace.md.
+The cp -a failed on directory permissions but files were copied (find shows them).
+
+Le tarball a été créé après. Je vérifie son contenu et la lisibilité des fichiers.
+The user asked for a short final report in French.
+
+Aucune PR ni commit n'a été effectué. Le rapport final listera les chemins des artefacts.
+
+Le rapport final précisera la direction en deux lignes, les sources d'images, les résultats de vérification et la durée totale (environ 16 minutes). Il sera rédigé en français de manière affirmative et concise.
+La proposition d’accueil de Kola & Fils est livrée. Elle reste une proposition, sans acceptation.
+
+**Artefacts**
+- `/opt/cursor/artifacts/livrable/`
+- `/opt/cursor/artifacts/livrable.tgz`
+- `/opt/cursor/artifacts/trace.md`
+- `/opt/cursor/artifacts/journal.txt`
+
+**Direction choisie**
+Maison FCFA : le premier écran pose les trois cafés avec leurs prix en francs, face à une vue aérienne de Bafoussam. La commande part sur WhatsApp ; les sachets, l’atelier et les boutiques restent des contenus du brief, sans photo inventée.
+
+**Images**
+Une seule image est intégrée : la vue aérienne de Bafoussam de PENdjeng, Wikimedia Commons, CC0, créditée comme le lieu, pas l’atelier ni la boutique. Les grains génériques de Commons et les textures Poly Haven ont été regardés, puis écartés. Openverse (quota), Unsplash, Pexels et Pixabay (clés absentes) n’ont pas été atteints. Aucune image n’a été générée.
+
+**Verifier**
+Aucun défaut bloquant. Une réserve : le contraste du libellé « Photo à fournir », non mesuré par la recette (calcul manuel 6,14:1). Les quatre marqueurs de vague ont été gardés après comparaison avec une variante froide. L’action « Commander sur WhatsApp » est dans le premier écran à 1440, 768 et 390 px.
+
+**Durée**
+De 00:18:16 à 00:34:32 UTC, environ 36 tours.

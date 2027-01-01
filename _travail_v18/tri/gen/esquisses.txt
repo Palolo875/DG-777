@@ -1,0 +1,417 @@
+ÉTAPE ESQUISSES — DIRECTION, une fois les directions écrites ; source : DIRECTION/CHARGE ; budget 40000 caractères
+Lis-la une fois, en entier, au moment qu'elle nomme : elle sert à décider, pas à recopier.
+
+SOMMAIRE DU TRONC — à quoi sert chaque route, avant de les lire en entier plus bas
+- BIBLIOTHEQUE/TENSION (1.6 k) : Lorsqu’une décision structurelle ou créative est ouverte, déclare un ou deux axes de tension observables avant de choisir une route.
+- BIBLIOTHEQUE/SUPPORT (3.1 k) : Le support est la condition spatiale qui précède les composants.
+- BIBLIOTHEQUE/GRID (4.6 k) : Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté après les composants.
+- BIBLIOTHEQUE/SCENE (3.9 k) : Une scène règle la relation entre promesse, contenu, média, preuve et action.
+- BIBLIOTHEQUE/SIGNATURE (0.8 k) : Toute sélection ouverte en mode DIRECTION, ou toute dérivation destinée à produire un écart perceptible, nomme une signature structurelle :
+- SAVOIR/STYLE (12.5 k) : Un profil de style règle une manière d’exprimer une décision : rapport au type, matière, densité, contraste et mouvement.
+- SAVOIR/CRAFT/CFT-02 (4.2 k) : [MÉTHODE] Une direction n’est pas un nom de style.
+
+======== BIBLIOTHEQUE/TENSION (1646 caractères)
+### BIBLIOTHEQUE/TENSION — diverger avant de sélectionner
+
+Lorsqu’une décision structurelle ou créative est ouverte, déclare un ou deux axes de tension observables avant de choisir une route. Ils décrivent la structure ; les axes d’expression sont ceux de `SAVOIR/CRAFT/CFT-02`. Ces axes ne sont ni des styles, ni des scores, ni des verdicts ; ils décrivent la relation que la composition doit rendre perceptible.
+
+```text
+DENSITY: respiration ↔ compression
+FOCUS: unique ↔ distribué
+PROOF-POSITION: intégrée ↔ latérale ↔ textuelle
+TEMPORALITY: immédiate ↔ séquencée
+FIELD-MATERIAL: plan ↔ image ↔ typographie
+NAVIGATION: guidée ↔ exploratoire
+ACTION: centrale ↔ contextuelle
+```
+
+La route devient une conséquence de cette tension, de la tâche, du contenu réel, du mécanisme de preuve et du risque ; elle ne constitue pas la direction créative à elle seule. Une tension est retenue seulement si son pôle choisi change une décision d’espace, de hiérarchie, de comportement, de preuve ou de mémoire et peut être observé dans le premier objet. Si aucun axe ne peut modifier la prochaine décision, conserve l’héritage ou justifie `N/A-JUSTIFIED`.
+
+En trace légère, l’axe retenu se lit dans l’artefact. En trace complète, la trace persiste `TENSION-AXES`, `SELECTED-POLE`, `DECISION-IMPACT`, `OWNER`, `SCOPE`, `NEXT-OBSERVATION` et `EXIT-CONDITION`. Pour un axe à trois pôles comme `PROOF-POSITION`, le pôle retenu et sa conséquence doivent être explicites. Une absence de tension structurelle relève d’un héritage ou d’un cas documentaire ; elle ne devient `N/A-JUSTIFIED` que si un contrôle ou une preuve est réellement non applicable selon ACTION.
+
+
+======== BIBLIOTHEQUE/SUPPORT (3145 caractères)
+## BIBLIOTHEQUE/SUPPORT — où la surface vit
+
+Le support est la condition spatiale qui précède les composants. Il règle air, limites, navigation et entrée d’une donnée, d’un média ou d’une fenêtre produit dans le champ.
+
+### `SUPPORT/FREE_FIELD`
+
+Grand champ sans châssis apparent ; scène, matière ou paysage remplissent le viewport.
+
+**Choisir lorsque :** une promesse, une illustration ou un geste de marque doit prendre l’espace avant la preuve détaillée.
+
+**Éviter lorsque :** comparaison dense, tâche opérationnelle ou contexte critique exigent des repères continus.
+
+**Preuve :** foyer, circulation et zone de preuve restent lisibles sans châssis explicite. Type prioritaire : `PERCEPTUAL`, puis `USER/TASK` si l’espace porte une action.
+
+### `SUPPORT/ARCHITECTED_FRAME`
+
+Zone active encadrée dans un espace plus calme ; bordures, axes, lignes ou seuils rendent la construction sensible.
+
+**Choisir lorsque :** la surface doit rendre perceptibles construction, soin, institution ou maturité produit.
+
+**Éviter lorsque :** le JTBD exige spontanéité, intimité ou récit organique refroidi par un châssis.
+
+**Preuve :** le cadre organise une relation d’usage ou de preuve ; il ne sert pas seulement de prestige.
+
+### `SUPPORT/OPERATIONAL_CANVAS`
+
+Surface continue et instrumentée (tableau de bord, console, outil d’administration) ; contrôles, contexte et données forment la première lecture. Sa densité se règle sur la tâche et le public : elle se justifie quand il faut lire, comparer ou manipuler plusieurs informations à la fois, et reste calme sinon.
+
+**Choisir lorsque :** le travail consiste à observer, analyser, comparer, administrer ou décider.
+
+**Éviter lorsque :** projection émotionnelle, manifeste ou pièce média unique constitue la tâche dominante.
+
+**Preuve :** contrôles et données restent récupérables sans décor concurrent ; type `USER/TASK` lorsque la surface porte une décision.
+
+### `SUPPORT/COLLECTION_PLINTH`
+
+Pièces, archives ou preuves mises en scène dans un vide généreux et des proportions d’objet.
+
+**Choisir lorsque :** collection, portfolio, cas d’usage ou média doivent se distinguer et être retenus comme pièces distinctes.
+
+**Éviter lorsque :** les éléments doivent être comparés à grande vitesse ou manipulés avec forte densité.
+
+**Preuve :** chaque pièce conserve identité, métadonnées et relation à l’action. Cette inspection montre la différenciation et l’accès, pas ce qu’une personne retient : une amélioration de mémorisation revendiquée demande une observation de lecteurs.
+
+### Test de support
+
+Si texte, données et images sont masqués, cadre, vide, axes et foyer doivent encore indiquer un parti de composition. Ce test est `PERCEPTUAL` ou `EXPERT` ; il ne prouve pas seul l’utilisabilité de la surface. Si la composition dépend de ce qui est masqué par une relation déclarée, avec un repli, la dépendance est recevable (`BIBLIOTHEQUE/GATE`, non-généricité) ; le masquage sert à diagnostiquer, pas à exiger un décor indépendant du contenu.
+
+Le support et la scène ne sont pas le même niveau : le support est le champ spatial ; la scène est le scénario de lecture et de preuve qui y prend place.
+
+---
+
+
+======== BIBLIOTHEQUE/GRID (4659 caractères)
+## BIBLIOTHEQUE/GRID — comment le regard circule
+
+Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté après les composants. Elle organise la circulation dans le support et donne à la scène ses axes, son rythme, son foyer et ses relations.
+
+### `GRID/MODULAR`
+
+Unités répétables : cellules, blocs, images, chiffres et texte s’assemblent dans une grille.
+
+**Choisir lorsque :** collection, plans, cartes, dashboard, archive ou système avec plusieurs éléments de poids proche.
+
+**Preuve :** les cellules créent rythme et priorité ; elles ne forment pas une galerie de boîtes équivalentes.
+
+**Construire :** `parcours.py recette grille-modulaire` (schéma en code, proportions, adaptation mobile, pièges).
+
+### `GRID/COLUMN`
+
+Axes verticaux pour largeur de texte, média, navigation et alignements durables.
+
+**Choisir lorsque :** lecture éditoriale, contenu dense, responsive ou guidage de plusieurs sections.
+
+**Preuve :** éléments critiques reviennent sur des axes identifiables.
+
+**Construire :** `parcours.py recette grille-colonnes` (schéma en code, proportions, adaptation mobile, pièges).
+
+### `GRID/RADIAL`
+
+Lignes ou panneaux convergent vers un foyer.
+
+**Choisir lorsque :** choix, signal, communauté, produit ou action doivent devenir centre de gravité.
+
+**Preuve :** le foyer reste perceptible sans les rayons visibles et les périphéries le renforcent.
+
+**Construire :** `parcours.py recette grille-radiale` (schéma en code, proportions, adaptation mobile, pièges).
+
+### `GRID/HIERARCHICAL`
+
+Tailles et positions inégales selon priorité, avec ruptures contrôlées de grille.
+
+**Choisir lorsque :** page narrative, annonce, pièce forte ou relation promesse/artefact/preuve.
+
+**Preuve :** l’œil trouve sujet, contexte puis détail ; chaque rupture change réellement la priorité.
+
+**Construire :** `parcours.py recette grille-hierarchique` (schéma en code, proportions, adaptation mobile, pièges).
+
+### `GRID/BASELINE`
+
+Typographie, métadonnées et blancs suivent une cadence commune.
+
+**Choisir lorsque :** lecture, langage type et précision éditoriale portent l’identité.
+
+**Preuve :** titres, textes et microcopie partagent un rythme sans compresser le contenu.
+
+**Construire :** `parcours.py recette grille-ligne-de-base` (schéma en code, proportions, adaptation mobile, pièges).
+
+### `GRID/AXIAL`
+
+Axe horizontal, vertical ou diagonal qui porte passage, orientation, énergie ou tension.
+
+**Choisir lorsque :** le produit ou la marque raconte une progression, un déplacement ou une force.
+
+**Preuve :** l’axe guide réellement le chemin vers l’artefact et l’action sans compromettre lecture et focus.
+
+**Construire :** `parcours.py recette grille-axiale` (schéma en code, proportions, adaptation mobile, pièges).
+
+### Contrat de grille
+
+Une déclaration de grille précise :
+
+- `GRID` ;
+- `UNIT` ;
+- `MARGIN + GUTTER` ;
+- `ANCHORS` ;
+- `RHYTHM` ;
+- `FOCUS` lorsque radialité, axialité ou hiérarchie le requièrent ;
+- `ORIGIN` : l’objet du sujet qui fixe le foyer, l’axe ou le module (un visage, une tête, un nom, un produit), lorsque la grille en tient une ; une grille sans origine dans le sujet se justifie par la lecture ;
+- les familles `MOBILE-*`, lorsque le mobile est dans le scope ou qu’un risque responsive est réel ; sinon `N/A-JUSTIFIED` :
+  - `MOBILE-PRIORITY` ;
+  - `MOBILE-NEIGHBORHOOD` ;
+  - `MOBILE-ACTION` ;
+  - `MOBILE-STATE` ;
+  - `MOBILE-CONTENT` ;
+  - `MOBILE-PERFORMANCE` ;
+  - `MOBILE-COVERAGE-LIMIT` ;
+- fallback et condition de sortie si la relation ne survit pas au contexte.
+
+Les valeurs comme « 12 colonnes » ou « baseline 8 » sont des points de départ adaptables, jamais des validations universelles. `MOBILE-STATE`, `MOBILE-CONTENT` et `MOBILE-PERFORMANCE` sont conditionnels au risque : renseigne-les lorsque la grille porte directement une décision d’état, de contenu ou de performance ; sinon conserve la responsabilité dans la scène, l’objet ou `SAVOIR/CONTEXT` et justifie le périmètre, le scope et la prochaine preuve.
+
+Le mobile préserve priorité, voisinage, cadence, foyer et action plutôt que le nombre de colonnes. Une radialité peut devenir séquence, une mosaïque rail, une ligne de mesure étiquette et une hiérarchie conserver sa dominante sans uniformiser tous les éléments.
+
+La preuve de grille distingue ce qui est établi des méthodes et statuts ACTION ; aucun niveau ne vaut `PASS` par lui-même :
+
+| Niveau | Question |
+|---|---|
+| `PERCEPTUAL` | Foyer, axes, masses et rythme sont-ils reconnaissables ? |
+| `EXPERT` | La circulation est-elle cohérente avec la tâche déclarée ? |
+| `USER/TASK` | La personne comprend-elle ou accomplit-elle la tâche avec le résultat attendu ? |
+
+---
+
+
+======== BIBLIOTHEQUE/SCENE (3994 caractères)
+## BIBLIOTHEQUE/SCENE — comment la promesse devient une surface
+
+Une scène règle la relation entre promesse, contenu, média, preuve et action. Une scène durable déclare sa responsabilité distinctive : ce qu’elle rend possible qu’une autre scène ne rend pas.
+
+Le support reste la condition spatiale ; la scène est le scénario de lecture et de preuve.
+
+**Portée du catalogue.** Les scènes, objets et micro-unités de ce catalogue viennent surtout du produit logiciel et du B2B. Pour un commerce local, une boutique en ligne, une lecture ou un événement, pars de l’objet du métier (`BIBLIOTHEQUE/OBJECT`), de la dérivation locale (`BIBLIOTHEQUE/DERIVE`) et des sections ordinaires (`BIBLIOTHEQUE/SECTIONS`) plutôt que d’une scène de logiciel ; une scène de ce catalogue n’y entre que si elle sert la tâche.
+
+### `SCENE/INSTRUMENT`
+
+Champ expressif et panneau de mesure fonctionnel au premier plan.
+
+**Choisir lorsque :** signaux, scores, états, risques ou décisions doivent être compris comme lecture concrète.
+
+**Éviter lorsque :** l’image ne ferait qu’habiller une carte sans donnée, statut ou geste réel.
+
+`SCENE/INSTRUMENT` peut contenir un `OBJECT/SYSTEM_DATA_MODULE` ou une `MICRO/QUERY_HEALTH`; il ne remplace pas l’objet local de mesure.
+
+### `SCENE/EDITORIAL_FIELD`
+
+Espace visuel souverain, manifeste compact, repère ou navigation intégrée ; l’image ou l’illustration doit porter une relation de produit.
+
+**Choisir lorsque :** projection émotionnelle ou culturelle précède une preuve produit ultérieure, ou lorsqu’une métaphore visuelle explique et oriente.
+
+**Éviter lorsque :** prix, capacités ou données doivent être comparés immédiatement.
+
+`SCENE/EDITORIAL_FIELD` est un scénario de lecture ; `SUPPORT/FREE_FIELD` est le champ spatial qui peut l’accueillir.
+
+### `SCENE/FRAMED_PRODUCT`
+
+Page traitée comme objet dans un châssis : marge extérieure, cadre et contenu immersif.
+
+**Choisir lorsque :** qualité de produit, confiance ou expérience intégrée doivent être perçues avant l’explication.
+
+**Éviter lorsque :** le châssis ne hiérarchise ni contenu ni interaction.
+
+`SCENE/FRAMED_PRODUCT` est une relation narrative et produit ; `SUPPORT/ARCHITECTED_FRAME` est la condition spatiale encadrée.
+
+### `SCENE/OPERATING_GRID`
+
+Grande grille porteuse, cellules nommées, métriques, texte et module analytique.
+
+**Choisir lorsque :** système, réseau, plateforme B2B ou opération doivent se présenter avec sérieux et lisibilité.
+
+**Éviter lorsque :** sujet sensible, narratif ou singulier serait aplati par une grille bureaucratique.
+
+`SUPPORT/OPERATIONAL_CANVAS` décrit le champ dense ; `SCENE/OPERATING_GRID` décrit le scénario opérationnel dans ce champ.
+
+### `SCENE/SPLIT_PROOF`
+
+Artefact, matière ou code d’un côté ; promesse et action de l’autre, sans faux équilibre imposé.
+
+**Choisir lorsque :** une idée peut être prouvée par un artefact concret unique.
+
+**Éviter lorsque :** le produit exige démonstration large ou que le split force un 50/50 artificiel.
+
+`SCENE/SPLIT_PROOF` est une composition relationnelle ; `OBJECT/COMPARISON_SPLIT` est une unité locale de comparaison.
+
+### `SCENE/PRODUCT_NARRATIVE`
+
+Fenêtre applicative ou état produit qui fait progresser l’histoire.
+
+**Choisir lorsque :** interaction réelle — assistant, analyse, cockpit, collaboration — constitue la preuve la plus forte.
+
+**Éviter lorsque :** fenêtre générique, trop petite ou sans réponse au titre.
+
+`SCENE/PRODUCT_NARRATIVE` est une séquence de preuve ; `OBJECT/PROOF_PRODUCT_STAGE` est une fenêtre produit réutilisable.
+
+### Test de scène
+
+Une scène échoue si elle conserve `titre + sous-texte + CTA + image décorative` alors que sa responsabilité exige instrument, fenêtre, grille ou preuve.
+
+Une illustration souveraine porte une métaphore produit, une navigation ou une relation précise à la preuve ; elle ne sert pas seulement de fond.
+
+La preuve de scène doit indiquer son type et sa limite. Une relation perceptuellement convaincante ne produit pas automatiquement une preuve de tâche.
+
+---
+
+
+======== BIBLIOTHEQUE/SIGNATURE (859 caractères)
+### BIBLIOTHEQUE/SIGNATURE — rendre l’écart vérifiable
+
+Toute sélection ouverte en mode `DIRECTION`, ou toute dérivation destinée à produire un écart perceptible, nomme une signature structurelle :
+
+```text
+STRUCTURAL-SIGNATURE: relation rendue possible par la structure choisie
+PREVIOUS-LIMIT: limite de l’héritage ou de la structure précédente
+OBSERVABLE-CONSEQUENCE: manifestation attendue dans le premier objet
+EXIT-CONDITION: observation qui impose l’abandon ou la recomposition
+```
+
+La signature ne signifie pas nouveauté forcée. Elle peut être une relation de foyer, de voisinage, de révélation, de temporalité, de preuve, de geste ou de retenue qui sert mieux le produit et le public. Si aucune différence structurelle utile ne peut être nommée, la sélection est documentaire ou héritée ; elle ne doit pas être présentée comme une nouvelle direction.
+
+
+======== SAVOIR/STYLE (12592 caractères)
+# SAVOIR/STYLE — profils contrôlés et dials
+
+Un profil de style règle une manière d’exprimer une décision : rapport au type, matière, densité, contraste et mouvement. Il ne choisit ni JTBD, ni support, ni grille, ni scène.
+
+Le parcours est : `DIRECTION/START → SAVOIR/FRAME si le cadrage est à éclaircir → SAVOIR/STYLE si nécessaire → ACTION/RUN-*`. Ajoute `BIBLIOTHEQUE/SELECT` uniquement lorsque la structure d’écran ou la combinaison de routes est ouverte ; si la structure existante suffit, justifie le non-chargement dans la trace.
+
+### Règle de sélection
+
+Un profil est retenu seulement s’il modifie une décision que le run doit réellement prendre et soutient le public, la tâche, le positionnement ou le contexte. Aucun profil n’est choisi par défaut.
+
+Le registre, lui, se nomme toujours en `DIRECTION` : la ligne `REGISTRE` de la déclaration (`DIRECTION/DIVERGENCE`, « Déclarer la direction ») le compose avec les dimensions de la taxonomie ci-dessous, une base et un modificateur pris dans deux dimensions différentes, sans retenir forcément un profil du catalogue. Un mélange (« éditorial industriel », « produit soigné tactile », « illustré plat sportif ») est valide s’il forme une thèse ; le test de style ci-dessous dit s’il change la surface ou s’il n’est qu’une étiquette.
+
+La `RUN_CARD` ou la trace locale note, sans créer de nouveau schéma :
+
+```text
+PROFILE-DECISION — décision réellement modifiée.
+DIALS — dials relevés, abaissés ou inchangés.
+COUNTERINDICATION — situation où le profil devient nuisible.
+EVIDENCE — capture, observation ou preuve montrant son effet.
+```
+
+`PROFILE-DECISION` se lit en deux temps : le profil retenu, qui est une intention (vers `DECISION-INTENT`), puis l’effet constaté après capture (vers `DECISION-CHANGE`). Ces libellés se mappent aux champs canoniques d’ACTION : `PROFILE-DECISION` vers `DECISION-INTENT` puis `DECISION-CHANGE`, `DIALS` vers la décision perceptuelle et son scope, `COUNTERINDICATION` vers `RISK` et `LIMIT`, et `EVIDENCE` vers `PROOF/TRACE-LOCATOR` avec méthode, résultat, owner et `NEXT-PROOF`. Ils ne sont ni des états de run, ni des issues, ni des verdicts.
+
+Un profil est refusé lorsqu’il sert de raccourci pour un genre, un ensemble de composants, une esthétique « premium » ou une collection de motifs. Les profils ci-dessous sont des profils internes d’expression ; ils ne sont ni des catégories scientifiques, ni des packs de composants, ni des styles prêts à appliquer.
+
+Le catalogue est **borné et non exhaustif** : l’absence d’un profil ne justifie ni d’en choisir un par confort, ni d’en inventer un nouveau pour chaque brief. Un profil peut être réutilisé seulement si la décision, le public, le contexte et la relation produit restent suffisamment comparables ; la trace doit alors dire `WHY-NOW`, ce qui reste identique et ce qui change. Une répétition due à la disponibilité d’un profil ou à la réussite d’un run précédent n’est pas une décision située. Lorsqu’un profil précédent est disponible, `REUSE-CHALLENGE` s’applique aussi au style, et l’absence de profil reste une sortie valide.
+
+Un profil observé dans une référence réelle, découvert par recherche ou construit pour la décision peut être préféré aux profils internes ci-dessous lorsqu’il sert mieux le JTBD, le public ou le contexte. Il suit la même discipline : intention, axes d’expression, contre-indication, transformation de la référence et `PROFILE-DECISION` dans la trace. Le catalogue interne n’est ni exhaustif ni prioritaire par défaut ; une référence n’est jamais une recette, un profil externe n’est jamais une autorisation de copier une marque, une interface, un asset ou un composant tel quel.
+
+### Taxonomie transversale
+
+Les profils ne sont pas tous du même type. Avant de choisir un profil, distingue sa dimension principale et les dimensions qu’il influence réellement :
+
+| Dimension | Exemples | Question de décision | Axes de `CFT-02` |
+|---|---|---|---|
+| Composition | `EDITORIAL_PRECISION`, Swiss, modulaire, radial, asymétrique | Comment le regard circule-t-il et où se situe le foyer ? | Structure, Rythme |
+| Matière et rendu | `RAW_BRUTALISM`, `TACTILE_VOLUME`, imprimé, plat, métallique | Quelle matérialité ou quel degré de planéité sert le produit ? | Matière |
+| Représentation | `PICTORIAL_UTILITY`, pixel art, collage, vectoriel, photographie, 3D | Que rend visible ou compréhensible le mode de représentation ? | Matière, Texte / image |
+| Époque et culture | rétro, Y2K, cyberpunk, moderniste, vernaculaire | Quelle mémoire ou relation culturelle est activée, pour quel public ? | Temporalité |
+| Densité et énergie | minimaliste, maximaliste, silencieuse, énergique, contemplative | Quelle quantité de signal et de variation la tâche peut-elle porter ? | Densité, Intensité émotionnelle |
+| Interaction et temps | instrumentale, ludique, cinétique, réactive, séquentielle | Que change le geste, la transition ou le temps dans la compréhension ? | Mouvement |
+| Voix et comportement | populaire, institutionnelle, expérimentale, chaleureuse, radicale | Quelle relation la surface établit-elle avec la personne ? | Voix, Formalité |
+
+Les sept dimensions du registre regroupent dix des douze axes d’expression de `SAVOIR/CRAFT/CFT-02`, leur seul propriétaire ; la dernière colonne donne la correspondance. Contraste et convention ↔ écart ne sont pas des dimensions du registre.
+
+Ces dimensions peuvent être combinées, mais leur combinaison doit produire une thèse. `Y2K`, `cyberpunk`, `rétro`, `pop art`, `Swiss` ou `brutalisme` peuvent être des références culturelles, des influences ou des dials ; ils ne sont pas automatiquement des profils canoniques ni des prescriptions de surface.
+
+| Profil | Intention | Expression possible | Contre-indications |
+|---|---|---|---|
+| `STYLE/RAW_BRUTALISM` | Rendre une position, contrainte ou matière impossible à ignorer. | Structure tendue, type frontal mais lisible, matière franche, contraste net, densité concentrée. | Contexte critique, première fois, données sensibles ou friction qui masque état/action. Ne jamais imiter un défaut d’accessibilité. |
+| `STYLE/EDITORIAL_PRECISION` | Donner au langage, au rythme et à la sélection le poids principal. | Baseline, colonnes, blancs calibrés, hiérarchie typo, métadonnées précises, densité séquencée. | Dashboard temps réel, comparaison très rapide ou données dominantes. Éviter la préciosité. |
+| `STYLE/PICTORIAL_UTILITY` | Transformer image, illustration ou scène en explication ou repère. | Composition autour d’un artefact, type sobre, matière visuelle porteuse d’une relation produit. | Image sans fonction explicative, droits/provenance/alternative/performance non maîtrisés. |
+| `STYLE/QUIET_SYSTEM` | Rendre un système fiable, calme et opérable sans neutralité vide. | Colonnes, baseline, modules réglés, type rationnel, matière réduite à des seuils et états utiles. | Campagne, manifeste ou objet de collection à présence émotionnelle autonome. |
+| `STYLE/MAXIMAL_EXPRESSION` | Donner à l’abondance, à l’énergie ou à la pluralité une hiérarchie lisible et mémorable. | Contrastes de masse, couleurs ou matières coordonnées, rythme dense, superposition maîtrisée, contenu riche et points de repos. | Tâche urgente, surcharge cognitive, statut critique ambigu ou public non préparé. |
+| `STYLE/DIGITAL_MEMORY` | Transformer une mémoire numérique ou une culture d’écran en relation utile au produit. | Pixel, raster, scanline, interface rétro, signal, néon ou artefact de compression soumis à une hiérarchie actuelle. | Nostalgie plaquée, cliché cyberpunk, faible lisibilité, motion agressive ou performance non maîtrisée. |
+| `STYLE/TACTILE_VOLUME` | Donner chaleur, proximité et matérialité à une interaction ou une identité. | Volume doux, ombres calibrées, surface tactile, objets authored, feedback physique et profondeur mesurée. | Contraste faible, affordance ambiguë, interface dense, donnée critique ou poids de rendu excessif. |
+| `STYLE/COLLAGE_ASSEMBLY` | Rendre visibles l’archive, la pluralité, la tension ou l’assemblage de sources. | Fragments, découpes, superpositions, échelles disjointes, annotations et provenance intégrées à la composition. | Provenance ou droits incertains, hiérarchie confuse, lecture linéaire indispensable ou collage purement décoratif. |
+
+### Usage et test
+
+BIBLIOTHEQUE fournit l’architecture, pas l’habillage. Un même objet ou une même scène peut recevoir des expressions différentes sans changer sa responsabilité de preuve.
+
+> **Test de style.** Masque les couleurs de marque, l’image et le logo. Si hiérarchie, type, densité et matière ne traduisent plus une différence substantielle, le profil dépend du médium masqué. Il est légitime si ce médium porte une relation déclarée et dispose d’un fallback. Sinon, il n’y avait pas de profil choisi, seulement une étiquette.
+
+### Dials
+
+[À ADAPTER] Les dials sont des relations perceptuelles qualitatives, non des recettes de layout, des valeurs machine ou des scores. Un dial peut rester inchangé si aucune décision du run ne le concerne ; sa position, sa contre-indication, son médium, son scope et sa conséquence observable doivent être formulés sans fabriquer de seuil esthétique.
+
+Les dials sont les axes d’expression de `SAVOIR/CRAFT/CFT-02`, seule liste d’axes : variance et originalité y forment l’axe « convention ↔ écart », la voix typographique l’axe « voix », la matérialité l’axe « matière » ; motion, densité, contraste, formalité et intensité émotionnelle y ont leur ligne.
+
+Aucun dial ne neutralise une exigence d’accessibilité, de contexte critique, de preuve ou de direction retenue. Les dials sont des hypothèses de jugement de SAVOIR ; ACTION vérifie leurs conséquences avec ses méthodes, gates, statuts et verdicts. Ils sont choisis après `DOMAIN-FRAME` et `CREATIVE-BOOT`, seulement s’ils changent une décision ; une position extrême est une décision à défendre, non un style à démontrer. La position retenue, l’alternative ou l’absence justifiée, la contre-indication et la conséquence observable doivent pouvoir être reliées au premier objet.
+
+### Styles visuels, culturels et multi-médias
+
+Un profil peut s’exprimer dans le graphique, l’interface, l’image, le mouvement, le son, l’espace ou la matière, selon le médium. Le nom du profil ne fixe donc pas une technique. `STYLE/DIGITAL_MEMORY` peut conduire à une typographie, une animation, un son, une texture ou une logique de navigation ; `STYLE/TACTILE_VOLUME` peut concerner une illustration, une interaction, une scène 3D ou un feedback haptique. Toute traduction doit déclarer le médium, les capacités disponibles, les contraintes de production et la preuve adaptée.
+
+Le style est une hypothèse de direction, jamais un raccourci de secteur. Ne déduis pas qu’une marque culturelle doit être maximaliste, qu’un outil financier doit être minimaliste ou qu’un produit technique doit être cyberpunk. Le produit, le JTBD, le public, la donnée, la culture et la contrainte déterminent si une expression est pertinente.
+
+### Vocabulaire à rendre observable
+
+Les termes ci-dessous ne sont pas interdits comme citations, hypothèses ou langage de marque. Ils sont insuffisants comme décision seuls. Lorsqu’ils apparaissent dans une justification, ajoute leur conséquence perceptible, comportementale ou technique et leur contre-indication.
+
+| Terme faible seul | À préciser par | À éviter comme preuve de |
+|---|---|---|
+| « premium », « luxe », « haut de gamme » | proportion, matière, rareté, prix, public, tâche et signal observé | qualité universelle ou statut automatique |
+| « moderne », « contemporain », « actuel » | contraste avec une convention datée, public, usage ou contrainte réelle | nouveauté ou pertinence par défaut |
+| « beau », « élégant », « propre » | relation de forme, hiérarchie, rythme, lisibilité ou défaut retiré | direction ou efficacité |
+| « original », « créatif », « audacieux » | position choisie, parti (écart au modal), risque assumé et différence perceptible | divergence simplement décorative |
+| « intuitif », « simple », « fluide », « seamless » | tâche, étape, état, effort, erreur et preuve d’usage | utilisabilité sans observation |
+| « cohérent », « harmonieux », « aligné » | relation précise entre éléments, règle de système et exception | approbation globale non vérifiable |
+| « immersif », « impactant », « émotionnel » | effet attendu, contexte, durée, risque de surcharge et preuve située | effet garanti sur tout public |
+
+Cette table ne remplace pas le jugement de contexte. Elle empêche seulement le vocabulaire d’acquitter une décision qu’aucun objet, changement ou test ne soutient.
+
+---
+
+======== SAVOIR/CRAFT/CFT-02 (4263 caractères)
+## CFT-02 — registres et alternative située
+
+[MÉTHODE] Une direction n’est pas un nom de style. C’est une position relative sur plusieurs axes.
+
+| Axe | Pôles possibles | Question utile |
+|---|---|---|
+| Structure | Grille stricte ↔ tension sur grille ↔ hors grille | Où la lecture est-elle stabilisée puis décalée ? |
+| Matière | Plat ↔ texturé ↔ photographique ↔ illustré/peint/spatial | Quelle matérialité transmet une information ou un registre ? |
+| Voix, dont la voix typographique | Neutre ↔ expressif ↔ bruyant | Quelle intensité aide la tâche et le public, et survit-elle à la locale, au contenu long et au reflow ? |
+| Temporalité | Intemporel ↔ contemporain ↔ nostalgique ↔ prospectif | Quelle relation au temps est justifiée ? |
+| Densité | Respiration focalisée ↔ information concentrée | Quelle densité sert la décision ? |
+| Texte / image | Texte souverain ↔ preuve souveraine ↔ relation équilibrée | Quel élément porte la crédibilité ? |
+| Rythme | Régulier ↔ cadencé ↔ rompu | Comment le regard, la lecture ou la révélation progressent-ils ? |
+| Contraste | Différence contenue, hiérarchie calme ↔ seuils nets, signal prioritaire | Le contraste clarifie-t-il sans écraser les états ou la lecture ? |
+| Mouvement | Continuité minimale, feedback discret ↔ expressivité au service du repérage, de la causalité ou de la matière | Le mouvement améliore-t-il la compréhension ? |
+| Formalité | Proximité, adresse directe ↔ institution, précision, distance maîtrisée | Le registre correspond-il au contexte de confiance et au public ? |
+| Intensité émotionnelle | Retenue, calme ↔ énergie, chaleur, impact immédiat | L’intensité sert-elle la relation sans masquer la tâche ? |
+| Convention ↔ écart | Repères familiers, prévisibilité ↔ surprise, écart structurel ou expressif défendu | L’écart produit-il une compréhension, une mémoire ou une valeur située ? |
+
+Ces axes servent à produire une **alternative située**, jamais un menu de styles ni une obligation de marginalité. C’est la seule liste d’axes d’expression : les dials de `SAVOIR/STYLE`, les dimensions du registre (correspondance dans `SAVOIR/STYLE`) et les positions du pipeline de direction y renvoient. Les axes de tension (`BIBLIOTHEQUE/TENSION`) décrivent la structure, et l’axe de variation de la boucle (ci-dessous) choisit ce que l’on fait varier, produit compris (public, JTBD, promesse, geste).
+
+> **Alternative située :** position différente parce qu’elle répond à une contrainte, un public, un JTBD ou une opportunité distincte.
+
+Pour produire du beau varié sans produire du bruit, fais varier **un axe situé à la fois** : public, JTBD, promesse, geste, ou un axe d’expression de `SAVOIR/CRAFT/CFT-02` (structure, densité, matière, ton…). Pour chaque alternative, précise en trace complète (en trace légère, la première proposition nomme l’alternative écartée) :
+
+- la décision qu’elle peut changer ;
+- le public, le contexte, le risque ou le JTBD qui la justifie ;
+- le niveau de matérialisation nécessaire ;
+- la comparaison ou la preuve prévue ;
+- la condition de retrait.
+
+Une alternative n’a pas à être matérialisée si elle ne peut modifier aucune décision. Lorsque le choix est ouvert et qu’une position différente peut réellement changer le résultat, développe-la au niveau nécessaire pour comparer : phrase, schéma, cible ou rendu.
+
+**Comparer des choix plausibles.** Les positions comparées répondent à la demande et aux mêmes contraintes connues. Un contre-choix qui suppose un autre produit ou des capacités absentes éclaire une limite, mais ne départage pas deux solutions viables. Lorsque le doute porte sur une relation visible — accès au geste, densité, séquence ou place du résultat — matérialise cette relation au niveau utile : esquisse, fragment ou état construit. Conserve contenu et scope comparables ; note ce qui devient plus clair, ce qui perd en présence ou en confort et pourquoi tu retiens l’un des choix. Un changement de couleur seul ne teste pas la structure ; davantage de données n’améliore pas nécessairement la compréhension. Cette méthode précise la comparaison existante, sans quota de variantes ni second produit complet.
+
+Les axes survivent aux tendances ; les étiquettes culturelles et les exemples doivent être révisés dans `SAVOIR/TOOLS`.
+
