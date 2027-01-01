@@ -41,9 +41,11 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
    - D142 : ajouter, à la demande dans CFT-01 (design/savoir/qualite-creative.md, près de « Idée par rapprochement », l. 100), la phrase facultative sur la transposition (195/196 o) : « Une idée peut aussi transposer une relation prise à un autre domaine sur un fait vérifié du brief ; elle s’ajoute aux faits croisés du brief, sans les remplacer, et passe les mêmes tests. »
 4. **Lot 4 — outils**.
 5. **Lot 5 — savoir restant**.
+   - D143 : corriger la tension entre design/direction/standard.md:105 et D111 : retirer « , sans plafond » (−14 o) et adapter scripts/test_audit_regressions.py:1161.
 6. **Lot 6 — sortir 123 fichiers du paquet agent**, après avoir sauvé les pépites.
+   - D143 : les 6 planches de principes (163 235 o, 5,26 % des 158 fichiers du paquet agent ; aucune ouverte à Kola) peuvent sortir du paquet avec leurs renvois : design/savoir/typographie.md:36, design/savoir/qualite-creative.md:293 et :297, design/savoir/composition.md:76, guides/2-comprendre.md:19, scripts/README.md:20, PLA-01 (scripts/validate_design_governance.py:478-493), scripts/test_audit_regressions.py:1124-1133, scripts/package_manifest.json:41-46 et :205-210. Avant de les sortir, mesurer au prochain run autorisé (phase 8) si elles sont ouvertes. Les fichiers restent conservés hors du paquet agent. Le lot 6 précède la phase 8 dans ce plan : la sortie éventuelle des planches attend donc la mesure de la phase 8.
 7. **Phase 7 — vérifier** la nouvelle base.
-8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle.
+8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle. Mesurer aussi si les 6 planches de principes sont ouvertes, avant toute sortie de ces planches (D143).
 
 ## Décisions prises (lot 1)
 
@@ -64,6 +66,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 - D140 (décision 7) appliquée le 2/1/2027 : livraison par la trace de l’agent, exemples alignés, signal de verdict. SKILL.md : 32 702 / 33 000 o.
 - D141 (décision 8) appliquée le 2/1/2027 : un seul tirage par page, relu par le chantier ; les leviers restent si --poles manque ; un style imposé par le client prime sur le tirage. SKILL.md : 32 702 / 33 000 o.
 - D142 (décision 9) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Défaut de Kola inscrit au lot 3. SKILL.md : 32 702 / 33 000 o.
+- D143 (décision 10) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. standard.md et les 6 planches de principes restent pour l’instant ; corrections inscrites aux lots 5 et 6. SKILL.md : 32 702 / 33 000 o.
 - `build_core.py --check` : conforme.
 - `validate_structure.py` (venv avec scipy) : passe.
 - `validate_reading_map.py` : passe.
@@ -83,10 +86,10 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 7. Livraison : tranchée par D140, trace écrite par l’agent ; note.py reste un candidat du lot 2.
 8. `tirage`, `chantier` et leviers : tranchée par D141, outils gardés, un seul tirage par page.
 9. L3 : tranchée par D142, décision de journal, sans effet sur le paquet ; la transposition s’ajoute à la juxtaposition, elle ne la remplace pas.
-10. `standard.md` et les 6 planches de principes.
+10. `standard.md` et les 6 planches de principes : tranchée par D143, décision de journal, sans effet sur le paquet ; gardés pour l’instant.
 11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
 
-**Prochaine étape : trancher la décision 10** (`standard.md` et les 6 planches de principes).
+**Prochaine étape : trancher la décision 11**, la dernière du lot 1 (sortir les 12 fichiers de gouvernance du paquet agent).
 
 ## Restes à aligner
 

@@ -14,6 +14,8 @@
 
 **Mise à jour D142.** Décision 9 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Le défaut de Kola (idées restées des dispositions du premier écran) n’est pas traité par D142 ; il est inscrit au lot 3, avec la phrase facultative de CFT-01. 0 o sur SKILL.md et sur les lectures plafonnées. SKILL.md : 32 702 / 33 000 o. Le détail est dans _carnet_hark/1-vivant/decisions.md et _travail_v18/REPRISE-V18.md.
 
+**Mise à jour D143.** Décision 10 : décision de journal, sans effet sur le paquet. standard.md et les 6 planches de principes restent pour l’instant. Lot 5 : retirer « , sans plafond » de design/direction/standard.md:105 (−14 o) et adapter scripts/test_audit_regressions.py:1161 ; cette expression porte sur le coût réel annoncé, sans conflit avec D138. Lot 6 : les 6 planches (163 235 o, 5,26 % du paquet de 158 fichiers) peuvent sortir avec leurs renvois, après avoir mesuré au prochain run autorisé (phase 8) si elles sont ouvertes. La variante des 258 o de renvois n’est pas faite. Décision 11 séparée, prochaine et dernière décision du lot 1. 0 o sur le paquet. Le détail est dans _carnet_hark/1-vivant/decisions.md et _travail_v18/REPRISE-V18.md.
+
 
 
 
