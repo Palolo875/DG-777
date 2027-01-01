@@ -213,12 +213,13 @@ def trancher(a):
         elif len(rep) == 2 and all(r for r in rep):
             idee_ok = all(r.get("idee_visible") in ("nouvelle", "les_deux") for r in rep)
             plancher_ok = all(r.get("defaut_plancher") not in ("nouvelle", "les_deux") for r in rep)
-            if idee_ok and plancher_ok and not juge_ancienne:
+            # P9 : le duel ne choisit plus ; la préférence des juges (meilleure) ne recale pas l'idée
+            if idee_ok and plancher_ok:
                 dec["gardee"], dec["repli"] = "nouvelle", False
                 dec["note"] = f"idée vérifiée à l'écran sans défaut de plancher ; {etiquette_gout(st, palier)}"
             else:
                 dec["gardee"], dec["repli"] = "ancienne", True
-                motif = "défaut de plancher" if not plancher_ok else ("idée invisible à l'écran" if not idee_ok else "l'ordinaire préféré dans les deux ordres")
+                motif = "défaut de plancher" if not plancher_ok else "idée invisible à l'écran"
                 dec["note"] = f"idée recalée ({motif}) : repli sur l'idée suivante de idee.md (ordinaire seulement si le repli échoue)"
         else:
             dec["gardee"], dec["repli"], dec["note"] = "ancienne", True, "réponse manquante au duel d'idée : repli sur l'idée suivante ; NON VÉRIFIÉ"
