@@ -1,3 +1,9 @@
+## POINT 1/1/2027 01h48 — bras V1.8 sur Kola
+Run V1.8 mode DIRECTION décidé par Junior (01h12 lecture à sec, 01h17 run sans génération d'images) : 16,27 min écoulées, ~36 tours, ≈ 1,11× A (indicatif) ; 2 bloquants, 6 alertes (D128).
+Aveugle levé : P = A (modèle seul), Q = V18 ; les deux juges machines préfèrent A, V18 ne gagne pas. Junior (avis informé, pas aveugle) trouve V18 la plus juste des trois, mais non livrable.
+Leçon (n = 1, rien de prouvé) : ni v4 ni V1.8 ne bat le modèle seul sur le désir ; il manque la matière et l'idée. Piste : direction V1.8 + règles d'honnêteté et de finition de la v4.
+Prochaine action : corriger les 9 défauts de run-1/defauts-harnais.md avant tout autre test ; aucun lancement payant sans l'accord de Junior. Détails : 3-preuves/bancs/test1-studio-autonome/run-1/kola-v18/RESULTAT.md.
+
 ## POINT 1/1/2027 01h06 — Kola tranché
 Verdict aveugle de Junior : la page crème gagne nettement ; aucune des deux pages n'est au niveau studio. Aveugle levé : X = B (DG), Y = A (modèle seul) ; les deux juges machines préfèrent aussi Y (accord 1/1).
 DG perd Kola ; garde de coût déjà échouée (3,14× > 3). Test 1 clos à 0/1 brief (arrêt D126, D127).

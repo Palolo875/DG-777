@@ -1,0 +1,275 @@
+:root {
+  --papier: #e4e0d6;
+  --papier-2: #d9d3c6;
+  --encre: #1c1814;
+  --encre-2: #3d3832;
+  --terre: #8a4330;
+  --terre-2: #6e3424;
+  --ardoise: #2f3640;
+  --ligne: #c4bbae;
+  --blanc: #f7f4ee;
+  --focus: #1c1814;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--papier);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  background: var(--encre);
+  color: var(--blanc);
+  padding: 8px 12px;
+  z-index: 20;
+}
+.skip:focus { top: 12px; }
+[hidden] { display: none !important; }
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 40px;
+  border-bottom: 1px solid var(--ligne);
+}
+.marque {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.375rem;
+  text-decoration: none;
+}
+.entete nav { display: flex; gap: 18px; margin-left: auto; }
+.entete nav a, .entete-wa { text-decoration: none; font-size: 0.9375rem; }
+.entete-wa { font-weight: 700; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(340px, 1.08fr);
+  min-height: 0;
+}
+.hero-copy { padding: 36px 40px 40px; display: flex; flex-direction: column; justify-content: center; }
+.lieu { margin: 0 0 12px; color: var(--encre-2); font-size: 0.9375rem; }
+h1 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.05rem, 3.2vw, 2.875rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  max-width: 22ch;
+}
+.chapo { margin: 0 0 22px; max-width: 38ch; color: var(--encre-2); }
+
+.prix-liste { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--ligne); }
+.prix-liste a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ligne);
+  text-decoration: none;
+}
+.prix-liste .nom { font-weight: 700; }
+.prix-liste .note { grid-column: 1; color: var(--encre-2); font-size: 0.9375rem; }
+.prix-liste .prix {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.btn-terre { background: var(--terre); color: #f7f4ee; }
+.btn-terre:hover { background: var(--terre-2); }
+.btn-ligne { border-color: var(--encre); background: transparent; }
+.btn-ligne:hover { background: var(--papier-2); }
+.livraison { margin: 14px 0 0; font-size: 0.9375rem; color: var(--encre-2); }
+
+.hero-photo { margin: 0; position: relative; background: #8d919c; }
+.hero-photo img { width: 100%; height: 720px; object-fit: cover; object-position: center 58%; }
+.hero-photo figcaption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgb(247 244 238 / 0.92);
+  color: var(--encre);
+  padding: 8px 10px;
+  font-size: 0.9375rem;
+}
+
+.section-tete { padding: 56px 40px 12px; max-width: 40rem; }
+h2 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+.section-tete p, .maison-copy p, .visite p, .fin p, .catalogue p { color: var(--encre-2); }
+
+.cafes { background: var(--blanc); padding-bottom: 48px; }
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 8px 40px 0;
+  border-top: 1px solid var(--ligne);
+}
+.catalogue article {
+  padding: 28px 28px 8px 0;
+  border-bottom: 1px solid var(--ligne);
+}
+.catalogue article + article { padding-left: 28px; border-left: 1px solid var(--ligne); }
+.origine { margin: 0 0 6px; color: var(--encre); font-weight: 700; font-size: 0.9375rem; }
+.catalogue h3 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  color: var(--encre);
+}
+.catalogue p { margin: 0 0 10px; }
+.prix-grand {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.375rem;
+  color: var(--encre) !important;
+  margin-bottom: 16px !important;
+}
+
+.emplacement-photo { margin: 0; }
+.emplacement-photo .cadre {
+  aspect-ratio: var(--ratio);
+  background: #6a584c;
+  display: grid;
+  place-items: end start;
+  padding: 12px;
+  color: #f7f4ee;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.emplacement-photo .cadre::after { content: "Photo à fournir"; }
+.emplacement-photo figcaption { font-size: 0.9375rem; margin-top: 0.5rem; color: #f7f4ee; }
+.emplacement-photo .consigne { font-weight: 700; margin-right: 0.4em; }
+
+.maison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 56px 40px;
+  background: var(--ardoise);
+  color: #f7f4ee;
+}
+.maison h2, .maison p, .maison dt, .maison dd { color: #f7f4ee; }
+.maison-copy p { max-width: 46ch; }
+.faits { display: grid; gap: 12px; margin: 24px 0 0; }
+.faits div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; border-top: 1px solid rgb(243 239 230 / 0.25); padding-top: 10px; }
+.faits dt { font-weight: 700; }
+.faits dd { margin: 0; }
+
+.boutiques { padding-bottom: 24px; }
+.lieux {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 12px 40px 28px;
+  border-top: 1px solid var(--ligne);
+}
+.lieux article { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--ligne); }
+.lieux h3 { font-family: Newsreader, Georgia, serif; font-weight: 600; margin: 0 0 8px; font-size: 1.375rem; }
+.lieux p { margin: 0 0 6px; color: var(--encre-2); }
+
+.visite {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 36px 40px;
+  background: var(--papier-2);
+}
+.visite h2 { margin-bottom: 6px; }
+.visite p { margin: 0; }
+
+.fin { padding: 56px 40px 72px; }
+.fin h2 { text-wrap: balance; }
+.fin p { font-size: 1.0625rem; }
+.fin a { font-weight: 700; }
+
+.pied {
+  padding: 28px 40px 40px;
+  border-top: 1px solid var(--ligne);
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+.pied .marque { color: var(--encre); margin: 0 0 8px; }
+.pied p { max-width: 70ch; }
+
+.barre-mobile { display: none; }
+
+@media (max-width: 900px) {
+  .entete { padding: 12px 18px; gap: 12px; }
+  .entete nav { gap: 12px; }
+  .entete-wa { display: none; }
+  .hero, .maison, .lieux, .catalogue { grid-template-columns: 1fr; }
+  .hero-copy { padding: 14px 18px 12px; }
+  .hero-photo { order: -1; }
+  .hero-copy, .section-tete, .visite, .fin, .pied, .maison { padding-left: 18px; padding-right: 18px; }
+  .hero-photo img { height: 112px; object-position: center 62%; }
+  .hero-photo figcaption { position: static; font-size: 0.9375rem; padding: 6px 18px 0; }
+  h1 { font-size: 1.75rem; max-width: none; margin-bottom: 10px; }
+  .chapo { margin-bottom: 12px; }
+  .prix-liste { margin-bottom: 12px; }
+  .prix-liste a { padding: 8px 0; }
+  .lieu { margin-bottom: 8px; }
+  .catalogue, .lieux { margin-left: 18px; margin-right: 18px; }
+  .catalogue article, .catalogue article + article { padding: 22px 0; border-left: 0; }
+  .visite { flex-direction: column; align-items: flex-start; }
+  .barre-mobile {
+    display: flex;
+    gap: 8px;
+    position: sticky;
+    bottom: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgb(228 224 214 / 0.96);
+    border-top: 1px solid var(--ligne);
+  }
+  .barre-mobile .btn { flex: 1; }
+  .pied { padding-bottom: 28px; }
+}
+
+@media (max-width: 560px) {
+  .entete { flex-wrap: wrap; }
+  .entete nav { width: 100%; margin: 0; }
+}

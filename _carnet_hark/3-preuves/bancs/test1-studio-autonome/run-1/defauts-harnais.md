@@ -6,3 +6,6 @@
 4. `duel.py poser --brief` attend le texte du brief, pas un chemin : un chemin passe tel quel dans la consigne des juges. Vu au verdict, rattrapé avant tout lancement.
 5. Coût : le seul rendu toute-IA du bras B pèse 15 min sur 46 (D96). Avec lui, Kola dépasse la garde (3,14× pour 3×).
 6. Police abîmée au rendu non détectée : Junior a vu, dans les titres de la page DG de Kola, des traits fins qui disparaissent ; « Foumbot » se lit « Γoumbot » et « des » ressemble à « dcs ». Aucun contrôle ne l'a signalé (B : 0 bloquant). La police a chargé, donc `contrat.py` ne le voit pas. À ajouter : une épreuve de rendu des titres, par exemple relire le texte sur une capture et le comparer au DOM (D127, [kola/RESULTAT.md](kola/RESULTAT.md)).
+7. Trois défauts mobiles vus par Junior sur la page V1.8 de Kola et non détectés par les contrôles : la photo est réduite à une bande de 112 px, presque toute en ciel et toits lointains ; WhatsApp est absent de l'en-tête mobile ; le lien « Aller au contenu » est mal caché et dépasse de 2 px (D128, [kola-v18/RESULTAT.md](kola-v18/RESULTAT.md)).
+8. `duel.py` ne montre aux juges que 4 tranches par largeur : le bas des pages mobiles n'est pas vu.
+9. `aveugle.py` n'accepte que X/Y : il ne gère pas d'autres lettres, comme P/Q utilisées pour le duel du bras V1.8.

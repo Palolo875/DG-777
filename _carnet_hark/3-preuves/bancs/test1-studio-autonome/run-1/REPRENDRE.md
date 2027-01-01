@@ -8,6 +8,7 @@
 - Quota : 19,8 % (21h13) → 40,2 % (22h27). Kola ≈ 12 points pour le bras B après la phase 1.
 - Verdict : juges machine Grok 4.6 rendus (deux ordres) ; verdict aveugle de Junior en attente au moment de cette sauvegarde. Les pages, la clé et les avis sont publiés ici après son verdict seulement (l'aveugle l'exige).
 - **Kola tranché** (1/1/2027) : aveugle levé, Junior et les deux juges machines préfèrent Y (A, modèle seul) ; DG perd, test 1 clos à 0/1 brief (D127). Voir [kola/RESULTAT.md](kola/RESULTAT.md).
+- **Bras V1.8 sur Kola** (1/1/2027, D128) : mode DIRECTION, sans génération d'images ; aveugle levé, les deux juges machines préfèrent P (A, modèle seul) à Q (V18) ; Junior, en avis informé, trouve V18 la plus juste des trois mais non livrable ; 2 bloquants, V18 ne gagne pas. Voir [kola-v18/RESULTAT.md](kola-v18/RESULTAT.md).
 
 ## Où sont les travaux
 - Machine de l'agent Review : `/workspace/test1/` (un dossier par brief : source/, A/, toute-ia/, B/ ; clé aveugle `secret/cle.json` ; verdict `verdict/kola/`).
