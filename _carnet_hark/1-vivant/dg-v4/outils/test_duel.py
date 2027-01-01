@@ -111,4 +111,11 @@ r = run("trancher", Id, "--nature", "idee")
 dj = json.loads((Id / "decision.json").read_text())
 t("D130 : défaut du plancher → repli sur l'idée suivante", r.returncode == 1 and dj.get("repli") is True and "idée suivante" in dj["note"])
 
+# P9 (D130) : le duel d'idée ne choisit plus ; la préférence des juges pour l'ordinaire ne recale pas une idée visible et sans défaut
+idee_rep(("ancienne", "ancienne"))
+r = run("trancher", Id, "--nature", "idee")
+dj = json.loads((Id / "decision.json").read_text())
+t("P9 : idée visible sans défaut, ordinaire préféré dans les deux ordres → idée gardée, sans repli",
+  r.returncode == 0 and dj["gardee"] == "nouvelle" and dj.get("repli") is False and "ordinaire préféré" not in dj["note"])
+
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)
