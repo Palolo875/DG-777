@@ -76,4 +76,39 @@ cj_rec = json.loads((E / "choix-juge.json").read_text())
 t("choix : juge recalé → A reste + design non jugé", cj_rec["choisi"] == "A" and "design non jugé" in cj_rec["note"])
 choix_rep("C-contre-A", "égalité", "nouvelle"); run("trancher-choix", P)
 t("choix : B et C battent A, rien ne les départage → A reste", json.loads((E / "choix-juge.json").read_text())["choisi"] == "A")
+
+# Défauts 4 et 8 : le brief peut être un fichier ; le duel montre le bas d'une longue page
+longue = T / "longue.html"
+longue.write_text("<!doctype html><html><head><meta charset='utf-8'></head><body style='margin:0'><main><h1>Haut</h1><div style='height:4200px'></div><p id='bas' style='margin:0;height:40px;background:#ff0000'>Bas de page</p></main></body></html>", encoding="utf-8")
+bf = T / "brief-def4.md"; bf.write_text("\nTorréfaction Kola & Fils.\nSuite.\n", encoding="utf-8")
+Id = T / "duel-idee"
+r = run("poser", anc, longue, "--brief", bf, "--sortie", Id, "--question", "idee")
+ik = json.loads(Path(str(Id) + ".cle.json").read_text()) if r.returncode == 0 else {"agents": {}}
+t("défaut 4 : --brief sur un fichier transmet son contenu", r.returncode == 0 and all(
+    "Demande : « Torréfaction Kola & Fils. »" in (Id / f"agent-{n}" / "consigne.md").read_text(encoding="utf-8") for n in ("1", "2")))
+from PIL import Image
+def bas_vu(n, m):
+    l = next(k for k, v in m.items() if v == "nouvelle")
+    fs = sorted((Id / f"agent-{n}").glob(f"{l}-t-390-*.png"))
+    if not fs: return False
+    im = Image.open(fs[-1]).convert("RGB")
+    return im.getpixel((im.width - 5, im.height - 5))[0] > 200 and im.getpixel((im.width - 5, im.height - 5))[1] < 60
+t("défaut 8 : le duel montre le bas de la page mobile", r.returncode == 0 and all(bas_vu(n, m) for n, m in ik["agents"].items()))
+
+def idee_rep(prefs, plancher=False):
+    for k, (n, m) in enumerate(sorted(ik["agents"].items())):
+        i = {v: l for l, v in m.items()}
+        (Id / f"agent-{n}" / "reponse.json").write_text(json.dumps({
+            "meilleure": i[prefs[k]], "idee_visible": i["nouvelle"],
+            "defaut_plancher": i["nouvelle"] if plancher else "aucune", "raison": "x"}))
+idee_rep(("nouvelle", "ancienne"))
+r = run("trancher", Id, "--nature", "idee")
+dj = json.loads((Id / "decision.json").read_text())
+t("D130 : idée visible sans défaut gardée malgré des préférences différentes, note cohérente",
+  r.returncode == 0 and dj["gardee"] == "nouvelle" and dj.get("repli") is False and "l'ancienne reste" not in dj["note"])
+idee_rep(("ancienne", "ancienne"), plancher=True)
+r = run("trancher", Id, "--nature", "idee")
+dj = json.loads((Id / "decision.json").read_text())
+t("D130 : défaut du plancher → repli sur l'idée suivante", r.returncode == 1 and dj.get("repli") is True and "idée suivante" in dj["note"])
+
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)

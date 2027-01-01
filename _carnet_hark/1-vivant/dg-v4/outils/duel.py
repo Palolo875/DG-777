@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """duel.py — le duel croisé (pièce 8, D86). Le harnais garantit les deux ordres ; aucun appel de modèle ici. 0 jeton.
 
-  duel.py poser ANCIENNE NOUVELLE --brief "…" --sortie DIR [--question duel|choix]
+  duel.py poser ANCIENNE NOUVELLE --brief "…" --sortie DIR [--question duel|choix|idee]
       Deux dossiers pour deux agents neufs distincts : DIR/agent-1 (l'ancienne présentée d'abord) et DIR/agent-2
       (la nouvelle d'abord), lettres tirées au hasard et différentes d'un agent à l'autre. Chacun : premier écran et
-      tranches (390 et 1440, 4 au plus par largeur), consigne.md. Aucun ne voit l'autre réponse.
+      tranches (390 et 1440, 8 au plus par largeur), consigne.md. Aucun ne voit l'autre réponse.
       La clé part dans DIR.cle.json, hors des dossiers des agents.
       --question choix : deux questions (lequel passe le mieux pour un produit fini de son genre ; lequel se distingue
       le plus sans cesser de l'être), pour le choix de la phase 1 (D82).
-  duel.py trancher DIR [--nature gout|reparation] [--statut juge-statut.json]
+  duel.py trancher DIR [--nature gout|reparation|idee] [--statut juge-statut.json]
                    [--oeil oeil.json --cite "texte du tour"] [--portee portee.json] [--tribunal tribunal.json]
       Écrit DIR/decision.json. Code 0 : la nouvelle est gardée ; 1 : l'ancienne reste ; 2 : panne (l'ancienne reste).
   duel.py choix DOSSIER --brief "…"         Pose B contre A, C contre A, B contre C (esquisses/A,B,C.html), question choix.
@@ -231,7 +231,9 @@ def trancher(a):
     else:
         dec["note"] = "ne gagne pas dans les deux ordres : l'ancienne reste"
     if st != "recale" and palier != "sans-juge":
-        if a.nature != "reparation":
+        if a.nature == "idee":
+            pass  # D130 : conserver la note de vérification de l'idée
+        elif a.nature != "reparation":
             dec["resultat"] = resultat_duel(avis)
             if dec["resultat"] in ("manquant", "ordre"):
                 dec["note"] = "l'ancienne reste ; " + etiquette_resultat(dec["resultat"], st, palier)

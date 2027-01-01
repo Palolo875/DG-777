@@ -50,6 +50,6 @@ porte	mouvement réduit	techniques#mouvement	Quand le mouvement réduit est dema
 porte	nom accessible	techniques#perf-a11y	Chaque contrôle a un nom accessible qui dit son action.
 porte	structure du document	techniques#perf-a11y	Le document déclare sa langue et son titre ; chaque image porteuse a un texte de remplacement.
 fini	phrase spatiale	atelier-finition#lecture	À chaque largeur, la phrase qui situe un élément (ci-dessous, à droite) doit dire vrai.
-fini	image réduite en bande	media-image#matiere	À 390 px, garde à l'image principale une hauteur suffisante pour montrer le sujet au lieu d'une mince bande.
+fini	image réduite en bande	media-image#matiere	Sur mobile, garde à l'image principale une hauteur suffisante pour montrer le sujet au lieu d'une mince bande.
 fini	action d'en-tête masquée	etats-formulaire#mobile	Garde l'action principale accessible dans l'en-tête mobile comme sur ordinateur.
 fini	lien d'évitement qui dépasse	techniques#perf-a11y	Cache complètement le lien d'évitement hors focus (ex. clip-path ou top < -hauteur), puis montre-le au focus.
