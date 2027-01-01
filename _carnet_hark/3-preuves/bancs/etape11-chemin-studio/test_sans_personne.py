@@ -208,9 +208,9 @@ sp("clore-critique", D, 1)
 (D / "livrable/index.html").write_text(page_reparee("9 900", "Changement de goût"))
 v = phase(D)
 dec = json.loads((D / "duels-critique/tour-1/decision.json").read_text()) if (D / "duels-critique/tour-1/decision.json").is_file() else {}
-t("6. phase 3 : changement sans duel → version précédente remise avant l'enregistrement",
-  v.returncode == 0 and livre(D) == page_reparee("9 900")
-  and (D / "rendus/apres-phase-3/index.html").read_text() == page_reparee("9 900") and dec.get("resultat") == "sans-duel",
+t("6. phase 3 (défaut 3) : changement sans duel → arrêt en code 1, livrable conservé, message clair",
+  v.returncode == 1 and livre(D) == page_reparee("9 900", "Changement de goût")
+  and "trancher-duel" in (v.stdout + v.stderr),
   v.stdout + v.stderr)
 
 def juger_tour(D, n, pref=("nouvelle", "nouvelle")):
@@ -232,7 +232,7 @@ t("6. phase 3 : changement gagnant gardé", r.returncode == 0 and v.returncode =
 (D / "livrable/index.html").write_text(page_reparee("9 900", "Encore un changement"))
 r = sp("poser-duel", D, 2)
 v = sp("clore-phase", D, 4)
-t("6. phase 4 : duel posé sans verdict → version précédente remise", v.returncode == 0 and livre(D) == gagnante, v.stdout + v.stderr)
+t("6. phase 4 (défaut 3) : duel posé sans verdict → arrêt en code 1, livrable conservé", v.returncode == 1 and livre(D) == page_reparee("9 900", "Encore un changement") and "trancher-duel" in (v.stdout + v.stderr), v.stdout + v.stderr)
 
 D = dossier_reparation("apres-verdict", "autre-famille", "eprouve")
 sp("clore-critique", D, 1)

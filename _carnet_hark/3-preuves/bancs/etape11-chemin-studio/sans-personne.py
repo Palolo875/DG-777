@@ -492,6 +492,10 @@ def clore_tour(D, n):
         return 0
     if actuel is not None and actuel == version_autorisee(D, n):
         return 0
+    dec_f = D / "duels-critique" / f"tour-{n}" / "decision.json"
+    if not dec_f.is_file():
+        print(f"GARDE tour {n} : livrable modifié sans verdict ; lance poser-duel puis trancher-duel avant verifier-phase.sh (livrable conservé)")
+        return 1
     rejete = D / "rendus" / f"rejete-tour-{n}"
     if (D / "livrable").is_dir():
         remplacer(D / "livrable", rejete)
