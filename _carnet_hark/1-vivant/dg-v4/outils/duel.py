@@ -65,6 +65,15 @@ def _captures(page, dest, lettre):
         b.close()
 
 
+def _lire_brief(brief):
+    p = Path(brief)
+    if p.is_file():
+        for l in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            if l.strip():
+                return l.strip()
+    return brief
+
+
 def poser(anc, nouv, brief, D, question="duel"):
     D = Path(D); shutil.rmtree(D, ignore_errors=True); D.mkdir(parents=True)
     cle = {"ancienne": str(anc), "nouvelle": str(nouv), "question": question, "agents": {}}
@@ -76,7 +85,7 @@ def poser(anc, nouv, brief, D, question="duel"):
         except Exception as e:
             print(f"DUEL : PANNE ({type(e).__name__}: {e}) : NON VÉRIFIÉ, l'ancienne reste"); return 2
         q, g = (Q_CHOIX, G_CHOIX) if question == "choix" else (Q_DUEL, G_DUEL)
-        (A / "consigne.md").write_text(CONSIGNE.format(brief=brief, l1=l1, l2=l2, question=q, gabarit=g.format(l1=l1, l2=l2)), encoding="utf-8")
+        (A / "consigne.md").write_text(CONSIGNE.format(brief=_lire_brief(brief), l1=l1, l2=l2, question=q, gabarit=g.format(l1=l1, l2=l2)), encoding="utf-8")
         cle["agents"][str(n)] = {l1: ordre[0][0], l2: ordre[1][0]}
     Path(str(D) + ".cle.json").write_text(json.dumps(cle, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"DUEL : deux agents neufs distincts, un par dossier : {D / 'agent-1'} et {D / 'agent-2'} ; message : leur consigne.md")
