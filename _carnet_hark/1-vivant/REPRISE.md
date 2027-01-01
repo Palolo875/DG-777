@@ -1,3 +1,7 @@
+## POINT 1/1/2027 09h56 — chantier plafond publié (papier, zéro run)
+Dossier 1-vivant/plafond/ (LISEZMOI.md d'abord) : carte, recherche, grille validée (9 critères, trois choix), 14 leviers, essai de la grille sur Kola, bloc idée sur papier (Junior : F, B, puis rien ; même F « prometteuse, pas encore propre à Kola »). Décisions P1 à P7 dans chantier-plafond.md.
+Prochaine action : protections (L12, L13, L15) avec correction des 9 défauts du harnais, puis direction (L6 à L11), puis une preuve sur un brief réel ; aucun lancement payant sans l'accord de Junior.
+
 ## POINT 1/1/2027 01h48 — bras V1.8 sur Kola
 Run V1.8 mode DIRECTION décidé par Junior (01h12 lecture à sec, 01h17 run sans génération d'images) : 16,27 min écoulées, ~36 tours, ≈ 1,11× A (indicatif) ; 2 bloquants, 6 alertes (D128).
 Aveugle levé : P = A (modèle seul), Q = V18 ; les deux juges machines préfèrent A, V18 ne gagne pas. Junior (avis informé, pas aveugle) trouve V18 la plus juste des trois, mais non livrable.
