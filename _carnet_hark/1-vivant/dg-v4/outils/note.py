@@ -198,7 +198,7 @@ def main():
             etiquettes.append("plafond limité par le brief")
         if etiquettes:
             li.append("Étiquettes : " + " · ".join(etiquettes))
-        for cle_s in ("Idée retenue", "Autres pistes", "Idées conditionnelles"):
+        for cle_s in ("Idée retenue", "Direction", "Autres pistes", "Idées conditionnelles"):
             if sec_i.get(cle_s.lower()):
                 li.append(f"### {cle_s}\n" + "\n".join(sec_i[cle_s.lower()]))
         di = D / "duels-idee" / "decision.json"

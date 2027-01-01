@@ -41,4 +41,4 @@ Source : design/formes/catalogue.md · Parties ordinaires (l. 515).
 ## demandes
 **Signal.** Toute remarque de l'œil ou de la personne en critique ou finition (P10, L15).
 **Geste.** Inscris chaque demande dans `demandes.md` avec sa nature (`défaut`, `idée`, `matière`) et son état (`ouverte`, `faite`, `refusée` avec raison écrite). Aucune demande ne reste ouverte à la livraison (`note.py` refuse en code 1). Les demandes `idée` et `matière` passent dans les lots de finition existants, sans tour de critique supplémentaire. La portée d'une réparation est jugée sur les éléments atteints à l'écran (`portee.py --ecran`).
-À la fin, l'œil dit en aveugle quelle idée il voit sur la page (`oeil.py`, champ `idee_vue`) sans lire `idee.md`, puis `note.py` rapproche les deux (L15).
+À la fin, l'œil dit en aveugle quelle idée il voit sur la page (`oeil.py`, champ `idee_vue`) sans lire `idee.md`, puis `note.py` rapproche les deux (L15). La fiche de direction de `idee.md` (P12) sert de référence pour juger une demande `idée` ou `matière`, sans être montrée à l'œil.

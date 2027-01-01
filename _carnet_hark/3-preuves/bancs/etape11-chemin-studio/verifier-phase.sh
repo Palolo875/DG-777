@@ -40,7 +40,13 @@ case "$N" in
   1) if [ -d "$W/outils" ]; then
        python3 "$W/outils/sujet.py" "$W" --mode studio --brief "$W/donnees.md" || { echo "sujet.py bloque : phase 1 incomplète"; exit 1; }
      fi
-     test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
+     if [ -s "$W/idee.md" ]; then  # P9, P12 : idée choisie sur texte, puis fiche de direction avant le premier rendu
+       python3 "$W/outils/direction.py" "$W" || { echo "fiche de direction incomplète dans idee.md : phase 1 incomplète (P12)"; exit 1; }
+       test -s "$W/esquisses/A.html" || { echo "ordinaire A absent : phase 1 incomplète"; exit 1; }
+       test -s "$W/esquisses/I.html" || { echo "idée retenue I absente : phase 1 incomplète"; exit 1; }
+     else
+       test -s "$W/esquisses/planche.png" || { echo "planche absente : phase 1 incomplète"; exit 1; }
+     fi
      test ! -s "$P" || { echo "page entière construite avant le choix : arrêt sauté"; exit 1; }
      grep -q "CHOIX ATTENDU" "$W/journal.md" || echo "alerte : « CHOIX ATTENDU » absent du journal"
      [ "$PRESENCE" = "sans-personne" ] && echo "Suite sans-personne : python3 $ICI/sans-personne.py preparer-choix $W";;

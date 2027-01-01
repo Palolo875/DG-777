@@ -122,6 +122,7 @@ Dp = T / "p8-p9"
 (Dp / "presence.txt").write_text("sans-personne\n", encoding="utf-8")
 (Dp / "idee.md").write_text(
     "## Idée retenue\nB — Carte d'origine des lots de Bafoussam.\n\n"
+    "## Direction\n- MATIÈRE : carte des lots dessinée en aplats.\n- MOBILE : la carte sous le titre.\n\n"
     "## Autres pistes\n- C — Calendrier de torréfaction.\n- D — Carnet de dégustation.\n\n"
     "## Idées conditionnelles\n- Traçabilité par producteur (question : pouvez-vous fournir le nom des coopératives ?)\n",
     encoding="utf-8"
@@ -132,6 +133,9 @@ c, b = relire("p8-p9")
 t("P8/P9 : étiquettes, idées conditionnelles et duel d'idée dans bulletin.md",
   c == 0 and "choisie sans humain, non vérifiée" in b and "plafond limité par le brief" in b
   and "coopératives" in b and "idée vérifiée" in b)
+c, b = relire("p8-p9")
+t("P12 : fiche de direction de idee.md reportée dans bulletin.md",
+  c == 0 and "### Direction" in b and "carte des lots dessinée en aplats" in b)
 
 # P10 (L13) : registre demandes.md (ouverte → code 1, soldé → code 0)
 cas("p10-ouvert", "autre-famille", "eprouve", True)
