@@ -116,5 +116,22 @@ cas("sans-verdict", "autre-famille", "eprouve", True)
 c, b = relire("sans-verdict")
 t("juge éprouvé sans verdict consigné → pas de goût vérifié", c == 0 and "goût vérifié par le juge" not in b)
 
+# P8 & P9 (L12) : idee.md dans bulletin.md (étiquettes + idées conditionnelles + duel d'idée)
+cas("p8-p9", "autre-famille", "eprouve", True)
+Dp = T / "p8-p9"
+(Dp / "presence.txt").write_text("sans-personne\n", encoding="utf-8")
+(Dp / "idee.md").write_text(
+    "## Idée retenue\nB — Carte d'origine des lots de Bafoussam.\n\n"
+    "## Autres pistes\n- C — Calendrier de torréfaction.\n- D — Carnet de dégustation.\n\n"
+    "## Idées conditionnelles\n- Traçabilité par producteur (question : pouvez-vous fournir le nom des coopératives ?)\n",
+    encoding="utf-8"
+)
+(Dp / "duels-idee").mkdir(exist_ok=True)
+(Dp / "duels-idee/decision.json").write_text(json.dumps({"gardee": "nouvelle", "repli": False, "note": "idée vérifiée à l'écran sans défaut de plancher"}), encoding="utf-8")
+c, b = relire("p8-p9")
+t("P8/P9 : étiquettes, idées conditionnelles et duel d'idée dans bulletin.md",
+  c == 0 and "choisie sans humain, non vérifiée" in b and "plafond limité par le brief" in b
+  and "coopératives" in b and "idée vérifiée" in b)
+
 shutil.rmtree(T)
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)

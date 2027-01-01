@@ -160,6 +160,30 @@ def main():
     out += [f"- {d['texte']}" for d in details]
     out += [""]
     # Ce qui manque
+    # P8 & P9 (L12, amende D82) : choix d'idée sur texte, idées conditionnelles, étiquettes et duel de vérification
+    idee_txt = (D / "idee.md").read_text(encoding="utf-8") if (D / "idee.md").is_file() else ""
+    if idee_txt:
+        sec_i = sections(idee_txt)
+        li = ["## Idée (P8, P9)"]
+        etiquettes = []
+        if pres == "sans-personne":
+            etiquettes.append("choisie sans humain, non vérifiée")
+        if "plafond limité par le brief" in idee_txt.lower() or (sec_i.get("idées conditionnelles") and not sec_i.get("fait propre")):
+            etiquettes.append("plafond limité par le brief")
+        if etiquettes:
+            li.append("Étiquettes : " + " · ".join(etiquettes))
+        for cle_s in ("Idée retenue", "Autres pistes", "Idées conditionnelles"):
+            if sec_i.get(cle_s.lower()):
+                li.append(f"### {cle_s}\n" + "\n".join(sec_i[cle_s.lower()]))
+        di = D / "duels-idee" / "decision.json"
+        if di.is_file():
+            try:
+                dj = json.loads(di.read_text(encoding="utf-8"))
+                li.append(f"Duel de vérification (idée contre ordinaire) : {dj.get('gardee', '?')} · {dj.get('note', '')}")
+            except Exception:
+                li.append("Duel de vérification : decision.json illisible (NON VÉRIFIÉ)")
+        out += ["", "\n".join(li)]
+
     out.append("## Ce qui manque")
     manque = list(agent.get("manque", []))
     suj = (D / "sujet.md").read_text(encoding="utf-8") if (D / "sujet.md").exists() else ""

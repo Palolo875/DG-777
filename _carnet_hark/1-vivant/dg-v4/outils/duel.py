@@ -48,6 +48,8 @@ G_DUEL = '{{"meilleure": "{l1}|{l2}|égalité", "raison": ""}}'
 Q_CHOIX = ("1. Laquelle passe le mieux pour un produit fini de son genre, pour cette demande ?\n"
            "2. Laquelle se distingue le plus, sans cesser d'être un produit fini ?\n« égalité » est permis à chaque question.")
 G_CHOIX = '{{"plus_fini": "{l1}|{l2}|égalité", "plus_distinctif": "{l1}|{l2}|égalité", "raison": ""}}'
+Q_IDEE = "Deux versions du même sujet, à armes égales. Laquelle porte une idée visuelle singulière qui tient à l'écran sans défaut de plancher (mise en page cassée, texte illisible, hiérarchie brouillée) ? Réponds en JSON."
+G_IDEE = '{{"meilleure": "{l1}|{l2}|égalité", "idee_visible": "{l1}|{l2}|les_deux|aucune", "defaut_plancher": "{l1}|{l2}|les_deux|aucune", "raison": ""}}'
 
 
 def _lettres():
@@ -84,7 +86,7 @@ def poser(anc, nouv, brief, D, question="duel"):
             _captures(ordre[0][1], A, l1); _captures(ordre[1][1], A, l2)
         except Exception as e:
             print(f"DUEL : PANNE ({type(e).__name__}: {e}) : NON VÉRIFIÉ, l'ancienne reste"); return 2
-        q, g = (Q_CHOIX, G_CHOIX) if question == "choix" else (Q_DUEL, G_DUEL)
+        q, g = (Q_CHOIX, G_CHOIX) if question == "choix" else (Q_IDEE, G_IDEE) if question == "idee" else (Q_DUEL, G_DUEL)
         (A / "consigne.md").write_text(CONSIGNE.format(brief=_lire_brief(brief), l1=l1, l2=l2, question=q, gabarit=g.format(l1=l1, l2=l2)), encoding="utf-8")
         cle["agents"][str(n)] = {l1: ordre[0][0], l2: ordre[1][0]}
     Path(str(D) + ".cle.json").write_text(json.dumps(cle, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -104,6 +106,9 @@ def lire(D):
         t = lambda v: m.get((v or "").strip().upper()[:1]) if (v or "").strip().upper()[:1] in m else ("égalité" if "gal" in (v or "") else None)
         if cle["question"] == "choix":
             rep.append({"fini": t(r.get("plus_fini")), "distinctif": t(r.get("plus_distinctif"))})
+        elif cle["question"] == "idee":
+            t2 = lambda v: ("les_deux" if "deux" in (v or "").lower() else "aucune" if "aucun" in (v or "").lower() else t(v))
+            rep.append({"meilleure": t(r.get("meilleure")), "idee_visible": t2(r.get("idee_visible")), "defaut_plancher": t2(r.get("defaut_plancher"))})
         else:
             rep.append({"meilleure": t(r.get("meilleure"))})
     return cle, rep
@@ -200,6 +205,23 @@ def trancher(a):
             dec["gardee"], dec["note"] = "nouvelle", "réparation gardée, goût NON VÉRIFIÉ"
         else:
             dec["note"] = "réparation non prouvée : l'ancienne reste" if not ok else "les deux agents préfèrent l'ancienne : elle reste"
+    elif a.nature == "idee":
+        # P9 (amende D82) : le duel vérifie que l'idée choisie (nouvelle = I) tient à l'écran sans défaut de plancher ; sinon repli sur l'idée suivante
+        if st == "recale" or palier == "sans-juge":
+            dec["palier_effectif"] = "sans-juge"
+            dec["gardee"], dec["repli"], dec["note"] = "nouvelle", False, "palier sans juge : idée conservée sans vérification visuelle (NON VÉRIFIÉE)"
+        elif len(rep) == 2 and all(r for r in rep):
+            idee_ok = all(r.get("idee_visible") in ("nouvelle", "les_deux") for r in rep)
+            plancher_ok = all(r.get("defaut_plancher") not in ("nouvelle", "les_deux") for r in rep)
+            if idee_ok and plancher_ok and not juge_ancienne:
+                dec["gardee"], dec["repli"] = "nouvelle", False
+                dec["note"] = f"idée vérifiée à l'écran sans défaut de plancher ; {etiquette_gout(st, palier)}"
+            else:
+                dec["gardee"], dec["repli"] = "ancienne", True
+                motif = "défaut de plancher" if not plancher_ok else ("idée invisible à l'écran" if not idee_ok else "l'ordinaire préféré dans les deux ordres")
+                dec["note"] = f"idée recalée ({motif}) : repli sur l'idée suivante de idee.md (ordinaire seulement si le repli échoue)"
+        else:
+            dec["gardee"], dec["repli"], dec["note"] = "ancienne", True, "réponse manquante au duel d'idée : repli sur l'idée suivante ; NON VÉRIFIÉ"
     elif st == "recale" or palier == "sans-juge":
         dec["palier_effectif"] = "sans-juge"
         motif = "juge recalé → palier sans juge" if st == "recale" else "palier sans juge"
@@ -288,8 +310,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     s = ap.add_subparsers(dest="cmd", required=True)
     p = s.add_parser("poser"); p.add_argument("ancienne"); p.add_argument("nouvelle"); p.add_argument("--brief", required=True)
-    p.add_argument("--sortie", required=True); p.add_argument("--question", choices=["duel", "choix"], default="duel")
-    t = s.add_parser("trancher"); t.add_argument("dossier"); t.add_argument("--nature", choices=["gout", "reparation"], default="gout")
+    p.add_argument("--sortie", required=True); p.add_argument("--question", choices=["duel", "choix", "idee"], default="duel")
+    t = s.add_parser("trancher"); t.add_argument("dossier"); t.add_argument("--nature", choices=["gout", "reparation", "idee"], default="gout")
     for o in ("--statut", "--palier", "--oeil", "--cite", "--portee", "--tribunal"):
         t.add_argument(o)
     c = s.add_parser("choix"); c.add_argument("dossier"); c.add_argument("--brief", required=True)
