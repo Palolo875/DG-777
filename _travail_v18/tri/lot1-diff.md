@@ -4,6 +4,9 @@
 
 **Mise à jour D137.** Décisions 3 et 6 : la déclaration de direction passe aux sept lignes de D133, et sans photo utilisable la matière peut être un dessin honnête (D134). SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
 
+**Mise à jour D138.** Décision 4 : plafonds de lecture obligatoire en octets et blocs à la demande. Le vocabulaire perceptuel de SAVOIR/STATE et les entrées SUPPORT, GRID et SCENE sortent des étapes, sans suppression ; la lecture directe les sert encore. Somme DIRECTION : 143 921 → 123 362 o. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
+
+
 Copie de travail : `/workspace/dg-v18-base/`. Base : commit `16369c7` « V1.8 LOCAL R2026-11-25k telle quelle ». Lot 1 : commit `8be0941` « Lot 1 : §3, §4, §8 ».
 
 SKILL.md : 32923 o avant, 32741 o après (budget du cœur : 33 000 o). Tailles de section : du titre `###` à la ligne vide avant le titre suivant, en octets UTF-8.

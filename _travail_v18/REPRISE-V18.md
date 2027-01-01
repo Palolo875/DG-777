@@ -57,6 +57,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 
 - `SKILL.md` : 32 931 / 33 000 o, après restauration de « Observe à taille réelle et au zoom, pas seulement en vignette. » dans le §8.
 - D137 (décisions 3 et 6) appliquée le 1/1/2027 : fiche de direction en sept lignes, dessin honnête sans photo utilisable. `SKILL.md` : 32 702 / 33 000 o.
+- D138 (décision 4) appliquée le 1/1/2027 : plafonds de lecture en octets, vocabulaire et catalogues à la demande. Somme DIRECTION 123 362 o. `SKILL.md` : 32 702 / 33 000 o.
 - `build_core.py --check` : conforme.
 - `validate_structure.py` (venv avec scipy) : passe.
 - `validate_reading_map.py` : passe.
@@ -70,7 +71,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 ## Décisions en attente, dans l'ordre
 
 3. **Fiche de direction** : tranchée par D137, sept lignes de D133.
-4. Taille cible de la lecture obligatoire (150 Ko aujourd'hui).
+4. Taille cible de la lecture obligatoire : tranchée par D138, plafonds en octets et blocs à la demande.
 5. Profils STYLE, CFT-02 et TENSION : réduire ou garder ?
 6. Sans photo : tranchée par D137, dessin honnête (D134), atmosphère seulement en fond secondaire.
 7. Livraison : trace écrite par l'agent ou note générée par `note.py` ?
@@ -79,11 +80,12 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 10. `standard.md` et les 6 planches de principes.
 11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
 
-**Prochaine étape : trancher la décision 4** (taille cible de la lecture obligatoire).
+**Prochaine étape : trancher la décision 5** (profils STYLE, CFT-02 et TENSION).
 
 ## Restes à aligner
 
 - Phase 8, comparaison à l’aveugle : inclure un brief austère sans photo où aucun dessin n’est attendu, et vérifier que chaque ancien champ de la fiche de direction est rempli.
+- Phase 8, D138 : pour chaque bloc passé à la demande (vocabulaire perceptuel de SAVOIR/STATE ; entrées SUPPORT, GRID et SCENE), noter s’il a été rouvert, et quand : avant les esquisses, pendant la construction, ou seulement après un défaut.
 - Titre « Ce qui manque pour la vraie version » à harmoniser avec `## Manque` des §3 et §9 : décision 7.
 - `SKILL.md` l. 64 et `premier-objet.md` l. 19 : « ou marquées comme exemple et cohérentes » peut se lire comme une autorisation d’exemple sur une destination réelle. Non modifié par D136 (coût en octets du cœur).
 

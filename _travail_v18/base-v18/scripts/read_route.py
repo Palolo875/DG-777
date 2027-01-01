@@ -519,6 +519,53 @@ def etapes(mode: str = ETAPE_MODE) -> dict[str, tuple[str, list[str]]]:
     return sortie
 
 
+# D138 : blocs différés lus à la demande. Ils restent servis par leur route
+# (lecture directe) ; le tronc et les étapes ne les servent pas. Les routes
+# elles-mêmes restent listées dans l'étape : seules leurs sous-sections sortent.
+A_LA_DEMANDE = frozenset({"COMP-VOCABULAIRE", "SUPPORT-ENTREES", "GRID-ENTREES", "SCENE-ENTREES"})
+DEMANDE_MARK = re.compile(r"^\s*<!-- différé:(début|fin) ([A-Z0-9\-]+) -->\s*$")
+
+
+def lignes_a_la_demande(lines: list[str]) -> set[int]:
+    """Index source des lignes intérieures aux blocs différés lus à la demande."""
+    out, current = set(), None
+    for i, line in enumerate(lines):
+        m = DEMANDE_MARK.match(line)
+        if m and m.group(1) == "début" and m.group(2) in A_LA_DEMANDE:
+            current = m.group(2)
+            continue
+        if m and m.group(1) == "fin" and current == m.group(2):
+            current = None
+            continue
+        if current:
+            out.add(i)
+    return out
+
+
+def fold_obligatoire(lines: list[str], index: int) -> list[str]:
+    """Comme fold_core, sans les blocs différés lus à la demande."""
+    bloques = lignes_a_la_demande(lines)
+    if not bloques:
+        return fold_core(lines, index)
+    block_of = core_blocks(lines)
+    out, seen = [], set()
+    for i, text in served_lines(lines, index):
+        if i in bloques:
+            continue
+        name = block_of.get(i)
+        if name is None:
+            out.append(text)
+        elif name not in seen:
+            seen.add(name)
+            first = next((lines[k] for k in sorted(k for k, n in block_of.items() if n == name)
+                          if lines[k].strip() and not CONCEPT_MARKER.match(lines[k])), "")
+            section = core_section(first)
+            where = f", section {section.split('.')[0]}" if section else ""
+            words = re.sub(r"[*`" + ">]", "", first).strip()
+            out.append(f"> [Déjà dans le noyau de la skill{where} : « {words[:60]}… » ; --complet l'affiche]")
+    return out
+
+
 def etape_text(nom: str, mode: str = ETAPE_MODE) -> tuple[str, list[tuple[str, str]], int]:
     """Moment, texte servi de chaque route de l'étape (blocs du noyau repliés) et total."""
     connues = etapes(mode)
@@ -530,7 +577,7 @@ def etape_text(nom: str, mode: str = ETAPE_MODE) -> tuple[str, list[tuple[str, s
     chunks = []
     for locator in routes:
         _, lines, index = resolve(locator)
-        chunks.append((locator, "\n".join(fold_core(lines, index))))
+        chunks.append((locator, "\n".join(fold_obligatoire(lines, index))))
     return moment, chunks, sum(len(text) for _, text in chunks)
 
 
@@ -574,7 +621,7 @@ def tronc_text(mode: str) -> tuple[list[tuple[str, str]], int]:
     chunks = []
     for locator in tronc_routes(mode):
         _, lines, index = resolve(locator)
-        chunks.append((locator, "\n".join(fold_core(lines, index))))
+        chunks.append((locator, "\n".join(fold_obligatoire(lines, index))))
     return chunks, sum(len(text) for _, text in chunks)
 
 

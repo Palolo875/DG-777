@@ -319,6 +319,67 @@ class D137DirectionTests(unittest.TestCase):
                     restes.append(f"{relatif} : « {formule} » (remplacée par {decision})")
         self.assertEqual(restes, [], "\n".join(restes))
 
+
+    def _sortie(self, *args):
+        import subprocess
+        out = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "read_route.py"), *args],
+                             capture_output=True)
+        self.assertEqual(out.returncode, 0, out.stderr.decode("utf-8", "replace"))
+        return out.stdout
+
+    def test_d138_plafonds_en_octets(self):
+        skill = (Path(__file__).resolve().parents[1] / "SKILL.md").read_bytes()
+        self.assertEqual(len(skill), 32702)
+        self.assertLessEqual(len(skill), 33000)
+        plafonds = {
+            ("--tronc", "DIRECTION"): 39000,
+            ("--etape", "ESQUISSES"): 27000,
+            ("--etape", "CONSTRUCTION"): 29000,
+            ("--tronc", "STANDARD"): 7800,
+            ("--tronc", "ITER"): 6300,
+            ("--tronc", "LITE"): 8900,
+            ("--tronc", "SYSTÈME"): 8600,
+        }
+        tailles = {args: len(self._sortie(*args)) for args in plafonds}
+        for args, plafond in plafonds.items():
+            with self.subTest(lecture=" ".join(args)):
+                self.assertLess(tailles[args], plafond, f"{' '.join(args)} : {tailles[args]} octets, plafond {plafond}")
+        somme = len(skill) + tailles[("--tronc", "DIRECTION")] + tailles[("--etape", "ESQUISSES")] + tailles[("--etape", "CONSTRUCTION")]
+        self.assertLess(somme, 126000, f"somme DIRECTION {somme} octets")
+        self.assertEqual(rr.TRONC_BUDGET, 40000)
+
+    def test_d138_blocs_a_la_demande(self):
+        bt = chr(96)
+        esq = self._sortie("--etape", "ESQUISSES").decode("utf-8")
+        con = self._sortie("--etape", "CONSTRUCTION").decode("utf-8")
+        for route in ("BIBLIOTHEQUE/SUPPORT", "BIBLIOTHEQUE/GRID", "BIBLIOTHEQUE/SCENE"):
+            self.assertIn(f"======== {route} ", esq)
+        self.assertIn("======== SAVOIR/STATE ", con)
+        self.assertIn("Avant les esquisses", esq)
+        for absent in ("SUPPORT/FREE_FIELD", "GRID/RADIAL", "SCENE/INSTRUMENT"):
+            self.assertNotIn(f"### {bt}{absent}{bt}", esq)
+        self.assertIn("Test de support", esq)
+        self.assertIn("Contrat de grille", esq)
+        self.assertIn("Test de scène", esq)
+        self.assertNotIn("### Vocabulaire perceptuel", con)
+        self.assertNotIn("| Cohérence de rayon |", con)
+        self.assertIn("Cohérence de rayon", con)
+        self.assertIn("Typographie fine", con)
+        self.assertIn("### États pertinents", con)
+        direct = {
+            "BIBLIOTHEQUE/SUPPORT": f"### {bt}SUPPORT/FREE_FIELD{bt}",
+            "BIBLIOTHEQUE/GRID": f"### {bt}GRID/RADIAL{bt}",
+            "BIBLIOTHEQUE/SCENE": f"### {bt}SCENE/INSTRUMENT{bt}",
+            "SAVOIR/STATE": "### Vocabulaire perceptuel",
+        }
+        for loc, needle in direct.items():
+            with self.subTest(route=loc):
+                self.assertIn(needle, self._sortie(loc).decode("utf-8"))
+        etapes = rr.etapes()
+        self.assertEqual(etapes["ESQUISSES"][1], ["BIBLIOTHEQUE/TENSION", "BIBLIOTHEQUE/SUPPORT", "BIBLIOTHEQUE/GRID", "BIBLIOTHEQUE/SCENE", "BIBLIOTHEQUE/SIGNATURE", "SAVOIR/STYLE", "SAVOIR/CRAFT/CFT-02"])
+        self.assertIn("SAVOIR/STATE", etapes["CONSTRUCTION"][1])
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")

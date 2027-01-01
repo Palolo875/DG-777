@@ -39,11 +39,13 @@ La question de niveau 3 est :
 
 Le temps investi est un indice, jamais une preuve. Une simplification juste, un ordre de lecture, une microcopie ou un token peuvent être rapides à implémenter et néanmoins intentionnels.
 
+Avant de construire, la table des gestes de finition se lit à la demande dans `SAVOIR/STATE` : Cohérence de rayon, Masse visuelle, Retenue du système, Gestion du vide, Silhouette, Surface, Chiffres, Accent, Détail révélateur, Texte secondaire, États, Alignement optique, Image intégrée, Mouvement, Élément de caractère, Partie ordinaire, Habillage de gabarit, Marques de démonstration, Typographie fine.
+
+<!-- différé:début COMP-VOCABULAIRE -->
 ### Vocabulaire perceptuel
 
 Si le défaut vient de l’organisation de la scène, reprends la traduction de `BIBLIOTHEQUE/SELECT` avant un geste de finition. Si la relation est retenue mais ses paramètres restent ouverts, utilise la calibration de `BIBLIOTHEQUE/CONTRACTS` ; le jugement demeure chez SAVOIR et les preuves chez ACTION.
 
-<!-- différé:début COMP-VOCABULAIRE -->
 <!-- concept:FIN-01 -->
 **Activation du craft.** Le système doit aider à produire la finesse, au-delà de la cohérence : **signal visible → savoir pertinent → geste concret et condition → modification de l’artefact → réinspection → conserver, ajuster ou retirer**. Avant le premier build, anticipe la relation fragile à partir du contenu réel et prépare son geste ; après le rendu, confirme ou corrige ce diagnostic. Pour le défaut dominant, utilise une ligne pertinente de la table ; ne déroule pas toutes les lignes. Si le geste reste vague, approfondis la source indiquée selon `DIRECTION/CHARGE` ; ne renvoie pas la résolution au seul « savoir-faire de l’agent » ou à une future revue humaine. Un pixel peut suffire si la relation est déjà juste ; un pixel ne répare pas une direction faible.
 
@@ -72,9 +74,9 @@ Si le défaut vient de l’organisation de la scène, reprends la traduction de 
 **Choix et contrôle.** Chaque ligne relie un symptôme, une intervention possible et une observation ; elle n’impose pas une esthétique. Choisis le geste qui traite le défaut avec le moins de dommages aux relations déjà réussies ; compare avant/après à taille réelle dans le même scope, puis réinspecte l’ensemble et les états concernés ; sans capacité de rendu ou d’interaction, déclare la limite. La trace existante suffit ; aucun score, nouveau gate ou dossier par geste.
 
 **Planches.** Trois gestes ont leur planche, en avant/après, à ouvrir comme image : « Masse visuelle » (`design/principes/masse-visuelle.png`), « Cohérence de rayon » (`design/principes/rayons.png`) et « Chiffres » (`design/principes/chiffres.png`).
-<!-- différé:fin COMP-VOCABULAIRE -->
 
 La silhouette n’exige pas une identité spectaculaire. Dans une vue administrative ou transactionnelle, elle vérifie surtout la lecture prioritaire au flou.
+<!-- différé:fin COMP-VOCABULAIRE -->
 
 ### États pertinents
 

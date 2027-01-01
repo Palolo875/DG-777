@@ -6,6 +6,9 @@ Supports, grilles, scènes, séquence, objets, micro-unités, modificateurs, com
 
 Le support est la condition spatiale qui précède les composants. Il règle air, limites, navigation et entrée d’une donnée, d’un média ou d’une fenêtre produit dans le champ.
 
+Avant les esquisses, ouvre à la demande `BIBLIOTHEQUE/SUPPORT`, `BIBLIOTHEQUE/GRID` et `BIBLIOTHEQUE/SCENE` : support print, affiche ou vidéo ; grille radiale ou axiale ; scène 3D.
+
+<!-- différé:début SUPPORT-ENTREES -->
 ### `SUPPORT/FREE_FIELD`
 
 Grand champ sans châssis apparent ; scène, matière ou paysage remplissent le viewport.
@@ -46,6 +49,7 @@ Pièces, archives ou preuves mises en scène dans un vide généreux et des prop
 
 **Preuve :** chaque pièce conserve identité, métadonnées et relation à l’action. Cette inspection montre la différenciation et l’accès, pas ce qu’une personne retient : une amélioration de mémorisation revendiquée demande une observation de lecteurs.
 
+<!-- différé:fin SUPPORT-ENTREES -->
 ### Test de support
 
 Si texte, données et images sont masqués, cadre, vide, axes et foyer doivent encore indiquer un parti de composition. Ce test est `PERCEPTUAL` ou `EXPERT` ; il ne prouve pas seul l’utilisabilité de la surface. Si la composition dépend de ce qui est masqué par une relation déclarée, avec un repli, la dépendance est recevable (`BIBLIOTHEQUE/GATE`, non-généricité) ; le masquage sert à diagnostiquer, pas à exiger un décor indépendant du contenu.
@@ -58,6 +62,7 @@ Le support et la scène ne sont pas le même niveau : le support est le champ sp
 
 Une grille est une infrastructure de lecture, jamais un overlay décoratif ajouté après les composants. Elle organise la circulation dans le support et donne à la scène ses axes, son rythme, son foyer et ses relations.
 
+<!-- différé:début GRID-ENTREES -->
 ### `GRID/MODULAR`
 
 Unités répétables : cellules, blocs, images, chiffres et texte s’assemblent dans une grille.
@@ -118,6 +123,7 @@ Axe horizontal, vertical ou diagonal qui porte passage, orientation, énergie ou
 
 **Construire :** `parcours.py recette grille-axiale` (schéma en code, proportions, adaptation mobile, pièges).
 
+<!-- différé:fin GRID-ENTREES -->
 ### Contrat de grille
 
 Une déclaration de grille précise :
@@ -161,6 +167,7 @@ Le support reste la condition spatiale ; la scène est le scénario de lecture e
 
 **Portée du catalogue.** Les scènes, objets et micro-unités de ce catalogue viennent surtout du produit logiciel et du B2B. Pour un commerce local, une boutique en ligne, une lecture ou un événement, pars de l’objet du métier (`BIBLIOTHEQUE/OBJECT`), de la dérivation locale (`BIBLIOTHEQUE/DERIVE`) et des sections ordinaires (`BIBLIOTHEQUE/SECTIONS`) plutôt que d’une scène de logiciel ; une scène de ce catalogue n’y entre que si elle sert la tâche.
 
+<!-- différé:début SCENE-ENTREES -->
 ### `SCENE/INSTRUMENT`
 
 Champ expressif et panneau de mesure fonctionnel au premier plan.
@@ -221,6 +228,7 @@ Fenêtre applicative ou état produit qui fait progresser l’histoire.
 
 `SCENE/PRODUCT_NARRATIVE` est une séquence de preuve ; `OBJECT/PROOF_PRODUCT_STAGE` est une fenêtre produit réutilisable.
 
+<!-- différé:fin SCENE-ENTREES -->
 ### Test de scène
 
 Une scène échoue si elle conserve `titre + sous-texte + CTA + image décorative` alors que sa responsabilité exige instrument, fenêtre, grille ou preuve.
