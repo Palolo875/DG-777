@@ -61,7 +61,7 @@ def _captures(page, dest, lettre):
     with sync_playwright() as p:
         b = p.chromium.launch()
         premiers(b, page, dest, f"{lettre}-premier")
-        tranches(b, page, dest, f"{lettre}-t", maxn=4)
+        tranches(b, page, dest, f"{lettre}-t")
         b.close()
 
 
