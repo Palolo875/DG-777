@@ -37,6 +37,8 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 1. **Lot 1 — cœur** (en cours) : ce que l'agent lit à chaque run. §3, §4 et §8 sont réécrits ; reste à trancher la fiche de direction et à réduire le reste du cœur.
 2. **Lot 2 — vérité et finition** : copier et adapter les outils du contrôle final (voir [`base-v18/A-FAIRE-lot2.md`](base-v18/A-FAIRE-lot2.md)).
 3. **Lot 3 — idée et divergence**.
+   - Défaut de Kola, non traité par D142 (D127 decisions.md:195 ; D128 ; idées restées des dispositions du premier écran, _carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola/B/esquisses/carte.md:4, :9, :14) : ajouter dans design/savoir/qualite-creative.md:108 que le dispositif n’est pas seulement une disposition du premier écran ; coût en octets à mesurer au lot 3 ; aucune obligation de trace.
+   - D142 : ajouter, à la demande dans CFT-01 (design/savoir/qualite-creative.md, près de « Idée par rapprochement », l. 100), la phrase facultative sur la transposition (195/196 o) : « Une idée peut aussi transposer une relation prise à un autre domaine sur un fait vérifié du brief ; elle s’ajoute aux faits croisés du brief, sans les remplacer, et passe les mêmes tests. »
 4. **Lot 4 — outils**.
 5. **Lot 5 — savoir restant**.
 6. **Lot 6 — sortir 123 fichiers du paquet agent**, après avoir sauvé les pépites.
@@ -61,6 +63,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 - D139 (décision 5) appliquée le 1/1/2027 : profils STYLE à la demande, CFT-02 et TENSION gardés. ESQUISSES 20 793 o. Somme DIRECTION 118 631 o. `SKILL.md` : 32 702 / 33 000 o.
 - D140 (décision 7) appliquée le 2/1/2027 : livraison par la trace de l’agent, exemples alignés, signal de verdict. SKILL.md : 32 702 / 33 000 o.
 - D141 (décision 8) appliquée le 2/1/2027 : un seul tirage par page, relu par le chantier ; les leviers restent si --poles manque ; un style imposé par le client prime sur le tirage. SKILL.md : 32 702 / 33 000 o.
+- D142 (décision 9) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Défaut de Kola inscrit au lot 3. SKILL.md : 32 702 / 33 000 o.
 - `build_core.py --check` : conforme.
 - `validate_structure.py` (venv avec scipy) : passe.
 - `validate_reading_map.py` : passe.
@@ -79,11 +82,11 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 6. Sans photo : tranchée par D137, dessin honnête (D134), atmosphère seulement en fond secondaire.
 7. Livraison : tranchée par D140, trace écrite par l’agent ; note.py reste un candidat du lot 2.
 8. `tirage`, `chantier` et leviers : tranchée par D141, outils gardés, un seul tirage par page.
-9. L3 : juxtaposition ou transposition ?
+9. L3 : tranchée par D142, décision de journal, sans effet sur le paquet ; la transposition s’ajoute à la juxtaposition, elle ne la remplace pas.
 10. `standard.md` et les 6 planches de principes.
 11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
 
-**Prochaine étape : trancher la décision 9** (L3 : juxtaposition ou transposition).
+**Prochaine étape : trancher la décision 10** (`standard.md` et les 6 planches de principes).
 
 ## Restes à aligner
 

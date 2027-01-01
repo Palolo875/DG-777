@@ -12,6 +12,8 @@
 
 **Mise à jour D141.** Décision 8 : tirage, chantier et leviers restent facultatifs. tirage écrit travail/tirage-<page>.md, daté et nommé par page ; chantier relit ce tirage au lieu d’en refaire un. --nouveau-tirage force un nouveau tirage. Un chantier sans --poles garde les leviers. diriger.md dit qu’un style imposé par le client prime sur le tirage, hors lectures plafonnées. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
 
+**Mise à jour D142.** Décision 9 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Le défaut de Kola (idées restées des dispositions du premier écran) n’est pas traité par D142 ; il est inscrit au lot 3, avec la phrase facultative de CFT-01. 0 o sur SKILL.md et sur les lectures plafonnées. SKILL.md : 32 702 / 33 000 o. Le détail est dans _carnet_hark/1-vivant/decisions.md et _travail_v18/REPRISE-V18.md.
+
 
 
 
