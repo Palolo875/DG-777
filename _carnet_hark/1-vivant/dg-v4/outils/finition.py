@@ -215,7 +215,7 @@ def lot(D, a):
         z = zones(cites)
         if cites and not L["raisons"]:
             if z:
-                r = subprocess.run([PY, str(O / "portee.py"), str(Vp / "livrable" / "index.html"), str(D / "livrable" / "index.html"), "--json"]
+                r = subprocess.run([PY, str(O / "portee.py"), str(Vp / "livrable" / "index.html"), str(D / "livrable" / "index.html"), "--json", "--ecran"]
                                    + sum((["--zone", x] for x in z), []), capture_output=True, text=True, timeout=300)
                 try:
                     p = json.loads(r.stdout)

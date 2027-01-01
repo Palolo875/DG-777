@@ -328,7 +328,7 @@ def trancher_reparation(D, a):
     sortie.mkdir(parents=True, exist_ok=True)
     pf = sortie / "portee.json"
     if zones and anc.is_dir() and (D / "livrable/index.html").is_file():
-        r = run_outil("portee.py", anc / "index.html", D / "livrable/index.html", "--json",
+        r = run_outil("portee.py", anc / "index.html", D / "livrable/index.html", "--json", "--ecran",
                       *sum((["--zone", z] for z in sorted(zones)), []))
         try:
             po = json.loads(r.stdout)

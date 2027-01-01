@@ -44,5 +44,11 @@ if not (r and r["BLOQUANT"] and len(r["ALERTE"]) >= 10):
     echecs.append("L2 C : l'élargissement connu n'est pas vu")
 if subprocess.run(V + ["absent.html", str(AV2)], capture_output=True).returncode != 2:
     echecs.append("panne : fichier absent ne rend pas 2")
+c, r = run(F / "portee-ecran-avant.html", F / "portee-ecran-contraste.html", "--zone", "#cafes", "--ecran")
+if c != 0 or r["BLOQUANT"]:
+    echecs.append("défaut 1 --ecran contraste (:root + article dans zone) : attendu 0 bloquant, obtenu %s" % (r and r["BLOQUANT"]))
+c, r = run(F / "portee-ecran-avant.html", F / "portee-ecran-piege.html", "--zone", "#cafes", "--ecran")
+if c != 1 or not r["BLOQUANT"]:
+    echecs.append("défaut 1 --ecran piège (--espace hors zone) : attendu bloquant, obtenu %s" % r)
 print("\n".join(echecs) if echecs else "Recette portee.py RÉUSSIE : piège vu, bulletin et retouche.md pris en compte, étape 10 conforme, panne en code 2.")
 sys.exit(1 if echecs else 0)

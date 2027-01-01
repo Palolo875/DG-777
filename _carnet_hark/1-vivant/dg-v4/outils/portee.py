@@ -5,7 +5,10 @@ Compare la page d'avant et la page d'apres. Tout changement hors de la zone
 demandee doit etre declare dans le bulletin de l'agent, avec sa raison.
 
 Usage :
-  python3 portee.py AVANT.html APRES.html [--zone "#avis" ...] [--declare checkpoint.md] [--retouche retouche.md] [--json]
+  python3 portee.py AVANT.html APRES.html [--zone "#avis" ...] [--declare checkpoint.md] [--retouche retouche.md] [--ecran] [--json]
+
+--ecran (défaut n°1, P10) : juge les règles CSS (:root, sélecteurs sans #id/.classe) sur les éléments réellement
+atteints à l'écran dans la page rendue, plutôt que sur le seul nom du sélecteur.
 
 --retouche (D78) : le contrat de Retouche écrit avant le changement. Les id (#…) de sa section
 « Change » deviennent des zones ; le fichier entier sert de bulletin. Un changement imprévu
@@ -182,6 +185,108 @@ def sous_suite(a, b):
     return all(m in it for m in a)
 
 
+
+def analyser_ecran(avant, apres, zones, regles_hors_zone):
+    """Évalue à l'écran (défaut n°1, P10) quelles règles CSS hors sélecteur ne touchent que la zone ou un contraste sain."""
+    if not zones or not regles_hors_zone:
+        return set()
+    from pathlib import Path
+    from playwright.sync_api import sync_playwright
+    JS_SEL = r"""([sels, zones]) => {
+      const inZone = el => zones.some(z => { try { return !!(el.matches(z) || el.closest(z)); } catch (e) { return false; } });
+      const res = {};
+      for (const s of sels) {
+        try {
+          const els = [...document.querySelectorAll(s)];
+          res[s] = [els.length, els.every(inZone)];
+        } catch (e) { res[s] = [0, false]; }
+      }
+      return res;
+    }"""
+    JS_HORS = r"""(zones) => {
+      const inZone = el => zones.some(z => { try { return !!(el.matches(z) || el.closest(z)); } catch (e) { return false; } });
+      const lum = c => {
+        const m = (c || '').match(/[\d.]+/g);
+        if (!m || m.length < 3) return null;
+        const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(+m[0]) + 0.7152 * f(+m[1]) + 0.0722 * f(+m[2]);
+      };
+      const bgOf = el => {
+        for (let x = el; x; x = x.parentElement) {
+          const bg = getComputedStyle(x).backgroundColor;
+          if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+        }
+        return 'rgb(255, 255, 255)';
+      };
+      const out = [];
+      for (const el of document.querySelectorAll('body, body *')) {
+        if (inZone(el)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        const s = getComputedStyle(el);
+        out.push({
+          tag: el.tagName,
+          txt: (el.innerText || '').trim().slice(0, 30),
+          geom: [Math.round(r.width), Math.round(r.height), s.fontSize, s.padding, s.margin, s.display],
+          col: s.color, bg: bgOf(el),
+          lumCol: lum(s.color), lumBg: lum(bgOf(el)),
+          brd: s.borderTopColor
+        });
+      }
+      return out;
+    }"""
+    def cr(l1, l2):
+        if l1 is None or l2 is None: return 1.0
+        a, b = max(l1, l2), min(l1, l2)
+        return (a + 0.05) / (b + 0.05)
+    sels = sorted({sel for _, sel, prop, _, _ in regles_hors_zone if sel != ":root"})
+    root_vars = [(k, va, vp) for k, sel, prop, va, vp in regles_hors_zone if sel == ":root" and prop.startswith("--")]
+    COUL_RE = re.compile(r"^(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color)\([^)]*\))$")
+    ok_keys = set()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        try:
+            pgA = b.new_page(viewport={"width": 1440, "height": 900})
+            pgP = b.new_page(viewport={"width": 1440, "height": 900})
+            pgA.goto(Path(avant).resolve().as_uri(), wait_until="load"); pgA.wait_for_timeout(300)
+            pgP.goto(Path(apres).resolve().as_uri(), wait_until="load"); pgP.wait_for_timeout(300)
+            mA = pgA.evaluate(JS_SEL, [sels, zones]) if sels else {}
+            mP = pgP.evaluate(JS_SEL, [sels, zones]) if sels else {}
+            for k, sel, prop, va, vp in regles_hors_zone:
+                if sel == ":root": continue
+                nA, zA = mA.get(sel, [0, False])
+                nP, zP = mP.get(sel, [0, False])
+                if (nA + nP) > 0 and zA and zP:
+                    ok_keys.add(k)
+            if root_vars:
+                hA = pgA.evaluate(JS_HORS, zones)
+                hP = pgP.evaluate(JS_HORS, zones)
+                # Compare non-zone elements by (tag, txt)
+                mapA = {}
+                for x in hA: mapA.setdefault((x["tag"], x["txt"]), []).append(x)
+                geom_changed = False
+                contrast_worsened = False
+                for x in hP:
+                    cand = mapA.get((x["tag"], x["txt"]))
+                    if not cand: continue
+                    y = cand[0]
+                    if x["geom"] != y["geom"]:
+                        geom_changed = True
+                    if x["col"] != y["col"] or x["bg"] != y["bg"]:
+                        if cr(x["lumCol"], x["lumBg"]) + 0.05 < cr(y["lumCol"], y["lumBg"]):
+                            contrast_worsened = True
+                for k, va, vp in root_vars:
+                    est_coul = bool(va and vp and COUL_RE.match(va.strip()) and COUL_RE.match(vp.strip()))
+                    if est_coul and not contrast_worsened:
+                        ok_keys.add(k)
+                    elif not est_coul and not geom_changed:
+                        ok_keys.add(k)
+            pgA.close(); pgP.close()
+        finally:
+            b.close()
+    return ok_keys
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("avant")
@@ -189,6 +294,7 @@ def main():
     ap.add_argument("--zone", action="append", default=[])
     ap.add_argument("--declare")
     ap.add_argument("--retouche")
+    ap.add_argument("--ecran", action="store_true")
     ap.add_argument("--json", action="store_true")
     o = ap.parse_args()
     try:
@@ -252,6 +358,7 @@ def main():
         changes.append((typ, cle, " ".join(diff)[:70], {cle, titre(p)} | (p.reperes() ^ a.reperes())))
 
     ra, rp = regles("".join(A.css)), regles("".join(P.css))
+    css_diffs = []
     for k in sorted(set(ra) | set(rp)):
         va, vp = ra.get(k), rp.get(k)
         if va == vp:
@@ -260,6 +367,13 @@ def main():
         toks = set(re.findall(r"[#.][\w-]+", sel))
         nouveau = toks and not (toks & avant_reperes)
         dans_zone = nouveau or (toks and toks <= zone_reperes)
+        css_diffs.append((k, media, sel, prop, va, vp, toks, dans_zone))
+    ecran_ok = set()
+    if o.ecran and o.zone:
+        hors = [(k, sel, prop, va, vp) for k, _, sel, prop, va, vp, _, dz in css_diffs if not dz]
+        ecran_ok = analyser_ecran(o.avant, o.apres, o.zone, hors)
+    for k, media, sel, prop, va, vp, toks, dans_zone in css_diffs:
+        dans_zone = dans_zone or (k in ecran_ok)
         detail = "%s%s { %s: %s → %s }" % ((media + " ") if media else "", sel, prop, va or "∅", vp or "∅")
         reps = {sel, va or "", vp or ""} | toks | ({prop} if prop.startswith("--") else set())
         changes.append(("css" if not dans_zone else "css (zone)", "css", detail, reps))
