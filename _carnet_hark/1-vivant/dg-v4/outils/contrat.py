@@ -6,9 +6,11 @@
    Conversion par canvas (formats color(srgb …), oklch… compris). Exemptés : [data-logo-tiers] et leur contenu.
 3. Police réellement affichée (CDP CSS.getPlatformFontsForNode) : alerte si ce n'est pas la première famille
    déclarée de l'élément (police non chargée, repli silencieux). Familles génériques ignorées.
+4. Rendu des titres (défaut n°6, D127) : compare chaque h1/h2/h3 visible à 1440 px entre rendu 1× et 4×
+   réduit ; alerte si des traits fins disparaissent (ex. Noto Serif Display en graisse 700).
 Ne couvre pas : survol, focus, pseudo-éléments, dégradés. Mesure la cohérence, pas le fini.
 """
-import json, math, re, sys
+import io, json, math, re, sys
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 
@@ -109,6 +111,52 @@ def polices(pg):
     return out
 
 
+
+def rendu_titres(b, page):
+    """Épreuve de rendu des titres (défaut n°6, D127) : repère les traits fins qui disparaissent au rendu 1×."""
+    import numpy as np
+    from PIL import Image
+    out = []
+    uri = Path(page).resolve().as_uri()
+    pg1 = b.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+    pg4 = b.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=4)
+    try:
+        pg1.goto(uri, wait_until="load"); pg1.wait_for_timeout(400)
+        pg4.goto(uri, wait_until="load"); pg4.wait_for_timeout(400)
+        hs1 = pg1.locator("h1, h2, h3").all()
+        hs4 = pg4.locator("h1, h2, h3").all()
+        for h1, h4 in zip(hs1[:8], hs4[:8]):
+            if not h1.is_visible(): continue
+            bb = h1.bounding_box()
+            if not bb or bb["width"] < 20 or bb["height"] < 10: continue
+            im1 = Image.open(io.BytesIO(h1.screenshot())).convert("L")
+            im4 = Image.open(io.BytesIO(h4.screenshot())).convert("L").resize(im1.size, Image.LANCZOS)
+            a1, a4 = np.asarray(im1, float), np.asarray(im4, float)
+            bg = float(np.median(np.concatenate([a1[0], a1[-1], a1[:, 0], a1[:, -1]])))
+            ink1, ink4 = np.abs(a1 - bg), np.abs(a4 - bg)
+            H, W = ink1.shape
+            n_van, n_m4 = 0, 0
+            for x0 in range(0, W, 100):
+                x1 = min(W, x0 + 100)
+                c1, c4 = ink1[:, x0:x1], ink4[:, x0:x1]
+                if c1.shape[1] < 8: continue
+                best_dx = min(range(-4, 5), key=lambda dx: np.abs(np.roll(c1, dx, axis=1) - c4).mean())
+                s1 = np.roll(c1, best_dx, axis=1)
+                pad = np.pad(s1, 1, mode="edge")
+                dil = np.maximum.reduce([pad[dy:dy + H, dx:dx + s1.shape[1]] for dy in range(3) for dx in range(3)])
+                m4 = c4 > 40
+                n_m4 += int(m4.sum())
+                n_van += int((m4 & (dil < 20)).sum())
+            if n_m4 < 20: continue
+            ratio = n_van / n_m4
+            if n_van >= 3 and ratio >= 0.003:
+                info = h1.evaluate("e => { const s = getComputedStyle(e); return [s.fontFamily.split(',')[0].trim(), s.fontSize, s.fontWeight]; }")
+                txt = re.sub(r"\s+", " ", h1.inner_text()).strip()[:40]
+                out.append(f"rendu des titres : traits fins disparus sur « {txt} » ({info[0]}, {info[1]}, graisse {info[2]})")
+    finally:
+        pg1.close(); pg4.close()
+    return out
+
 def rendu(page):
     from playwright.sync_api import sync_playwright
     al = []
@@ -126,6 +174,7 @@ def rendu(page):
                     vu.add((quoi, brut)); al.append(f"{w}px : {quoi} {brut} hors charte ({lab_})")
             if w == 390: al += polices(pg)
             pg.close()
+        al += rendu_titres(b, page)
         b.close()
     return al
 

@@ -34,6 +34,7 @@ fini	bloc vide	media-image#routes	Un bloc vide ressemble à une image qui n'a pa
 fini	titre	typo#titre	Le titre se lit d'un bloc : raccourcis-le ou change sa taille selon la largeur.
 fini	source	brief#contenu-exemple	Une source citée dans le texte doit servir la lecture ; sinon, elle va dans la note.
 contrat	couleur|police|durée|déclarée	identite#seuils	Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+contrat	rendu des titres	typo#titre	Les traits fins disparaissent au rendu : change de police ou de graisse, puis contrôle le titre au zoom.
 contrat	px	identite#seuils	Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
 etats	.	etats-formulaire#etats	L'état demandé doit exister à l'écran : vide, chargement, erreur ou succès, avec un mot qui dit quoi faire.
 fidelite	.	direction#reouvrir	La page livrée s'éloigne de l'écran choisi : rétablis ce qui portait l'idée, ou dis dans la note pourquoi il a changé.
