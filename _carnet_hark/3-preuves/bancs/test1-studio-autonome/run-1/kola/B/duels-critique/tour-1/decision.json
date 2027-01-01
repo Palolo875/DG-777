@@ -1,0 +1,17 @@
+{
+ "nature": "reparation",
+ "statut_juge": "non eprouve",
+ "palier": "meme-modele",
+ "palier_effectif": "meme-modele",
+ "cite": "porte|texte collé à un contrôle|390,1440 ; cartes produits et paragraphes : Texte gris et cartes blanches presque du même ton ; bande sous les cartes, puis sections et pied : « Ouest Cameroun » posé comme une troisième boutique",
+ "zones": [
+  "#atelier",
+  "#boutiques",
+  "#cafes"
+ ],
+ "gardee": "ancienne",
+ "raisons": [
+  "changement hors de la zone (portee.py)"
+ ],
+ "note": "réparation non prouvée : l'ancienne reste"
+}

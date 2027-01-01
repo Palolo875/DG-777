@@ -1,0 +1,50 @@
+{
+ "choix": {
+  "choisi": "A",
+  "lettre": "X",
+  "sha256": "4f4e5ff8cb5d89def1fbd3579ceca159e9ecefaf70be0debc6a680e729892b82",
+  "palier_effectif": "meme-modele",
+  "statut": "non eprouve",
+  "note": "aucun ne bat A dans les deux ordres : A reste ; goût choisi par un juge non éprouvé, NON VÉRIFIÉ (palier plus bas : même modèle en contexte neuf)"
+ },
+ "avant-tour-1": {
+  "livrable": "e5d5dcb139c1da25",
+  "tribunal": {
+   "etape": "harnais-2",
+   "tour": 1,
+   "date": "2026-12-31 22:04 WAT",
+   "constats": [
+    {
+     "outil": "porte",
+     "regle": "texte collé à un contrôle ",
+     "niveau": "ALERTE",
+     "largeur": [
+      390,
+      1440
+     ],
+     "ou": "texte collé à un contrôle : 390 px : WhatsApp : ↔ a ; 1440 px : WhatsApp : ↔ a",
+     "cle": "porte|texte collé à un contrôle |390,1440|",
+     "statut": "sans référence",
+     "servi": true,
+     "route": "etats-formulaire#mobile",
+     "geste": "Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur."
+    }
+   ],
+   "disparus": [],
+   "sain": true,
+   "echec": null,
+   "empreinte": "e5d5dcb139c1da25"
+  }
+ },
+ "remarques-1": {
+  "sha256": "1013bddf3981731cc1f9788d6b4322317d3bd5857864062e1661107185fee088",
+  "palier_effectif": "meme-modele",
+  "statut": "non eprouve",
+  "oeil_json": "oeil/critique-1/oeil.json",
+  "manquant": false
+ },
+ "tour-1": {
+  "decision": "2a4548f195aad82ffccdcaa0011799aadef0504baab6e94b6ba01344110847d5",
+  "livrable": "e5d5dcb139c1da25"
+ }
+}

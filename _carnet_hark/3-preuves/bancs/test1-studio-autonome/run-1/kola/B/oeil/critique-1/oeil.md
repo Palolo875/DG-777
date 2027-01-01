@@ -1,0 +1,6 @@
+# Œil neuf · critique · REVIEWER-RELATION UNINVOLVED · REVIEW-EXPOSURE BLIND · goût NON VÉRIFIÉ
+Regard libre : 3 défaut(s) · après les gros plans : 0 de plus · livrer : non → non
+- [libre] 1440 px · hero, haut de page : Un titre et des paragraphes gris sur un champ pâle uni, sans grain, sac ni atelier. → Une photographie ou un dessin du café (grains, sachet ou torréfaction) qui occupe la masse principale, visible avant le texte.
+- [libre] 390 px · cartes produits et paragraphes : Texte gris et cartes blanches presque du même ton que le fond ; les bords des cartes se lisent à peine. → Texte plus sombre et cartes nettement séparées du fond, par contraste de valeur ou par un filet plus marqué.
+- [libre] 1440 px · bande sous les cartes, puis sections et pied : « Ouest Cameroun » posé comme une troisième boutique, et livraison, WhatsApp et adresses répétés plus bas. → Seulement les deux boutiques dans cette bande, et chaque fait une seule fois, à un seul endroit.
+Premier écran, l'élément qui porte l'idée se voit : en partie (À 1440, le titre et les trois fiches sont sur le premier écran. À 390, le paragraphe d'intro, les deux boutons et le bloc livraison, courriel, WhatsApp et visite occupent le haut : seule la fiche Arabica est entière, Java est coupée, Robusta est plus bas.)

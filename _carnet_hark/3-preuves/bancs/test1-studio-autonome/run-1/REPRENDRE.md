@@ -7,6 +7,7 @@
 - Coût Kola (durée, span des outils par session, même mesure pour les deux bras) : A 14,64 min ; B 45,97 min (19 agents, toute-IA 15,07 compris). Ratio 3,14 > 3 : **garde de coût manquée**, Kola ne peut pas être gagné par DG (D119).
 - Quota : 19,8 % (21h13) → 40,2 % (22h27). Kola ≈ 12 points pour le bras B après la phase 1.
 - Verdict : juges machine Grok 4.6 rendus (deux ordres) ; verdict aveugle de Junior en attente au moment de cette sauvegarde. Les pages, la clé et les avis sont publiés ici après son verdict seulement (l'aveugle l'exige).
+- **Kola tranché** (1/1/2027) : aveugle levé, Junior et les deux juges machines préfèrent Y (A, modèle seul) ; DG perd, test 1 clos à 0/1 brief (D127). Voir [kola/RESULTAT.md](kola/RESULTAT.md).
 
 ## Où sont les travaux
 - Machine de l'agent Review : `/workspace/test1/` (un dossier par brief : source/, A/, toute-ia/, B/ ; clé aveugle `secret/cle.json` ; verdict `verdict/kola/`).

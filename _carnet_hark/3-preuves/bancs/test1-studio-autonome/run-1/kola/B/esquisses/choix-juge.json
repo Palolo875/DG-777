@@ -1,0 +1,39 @@
+{
+ "statut_juge": "non eprouve",
+ "palier": "meme-modele",
+ "choisi": "A",
+ "note": "aucun ne bat A dans les deux ordres : A reste ; goût choisi par un juge non éprouvé, NON VÉRIFIÉ (palier plus bas : même modèle en contexte neuf)",
+ "avis": {
+  "B-contre-A": [
+   {
+    "fini": "ancienne",
+    "distinctif": "nouvelle"
+   },
+   {
+    "fini": "ancienne",
+    "distinctif": "nouvelle"
+   }
+  ],
+  "C-contre-A": [
+   {
+    "fini": "ancienne",
+    "distinctif": "nouvelle"
+   },
+   {
+    "fini": "ancienne",
+    "distinctif": "nouvelle"
+   }
+  ],
+  "C-contre-B": [
+   {
+    "fini": "ancienne",
+    "distinctif": "ancienne"
+   },
+   {
+    "fini": "ancienne",
+    "distinctif": "ancienne"
+   }
+  ]
+ },
+ "resultat": "ancienne"
+}

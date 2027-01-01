@@ -1,0 +1,35 @@
+{
+ "mode": "critique",
+ "relation": "UNINVOLVED",
+ "exposure": "BLIND",
+ "gout": "NON VÉRIFIÉ",
+ "defauts_libre": [
+  {
+   "ou": "hero, haut de page",
+   "largeur": 1440,
+   "on_voit": "Un titre et des paragraphes gris sur un champ pâle uni, sans grain, sac ni atelier.",
+   "on_doit_voir": "Une photographie ou un dessin du café (grains, sachet ou torréfaction) qui occupe la masse principale, visible avant le texte."
+  },
+  {
+   "ou": "cartes produits et paragraphes",
+   "largeur": 390,
+   "on_voit": "Texte gris et cartes blanches presque du même ton que le fond ; les bords des cartes se lisent à peine.",
+   "on_doit_voir": "Texte plus sombre et cartes nettement séparées du fond, par contraste de valeur ou par un filet plus marqué."
+  },
+  {
+   "ou": "bande sous les cartes, puis sections et pied",
+   "largeur": 1440,
+   "on_voit": "« Ouest Cameroun » posé comme une troisième boutique, et livraison, WhatsApp et adresses répétés plus bas.",
+   "on_doit_voir": "Seulement les deux boutiques dans cette bande, et chaque fait une seule fois, à un seul endroit."
+  }
+ ],
+ "defauts_questions": [],
+ "livrer_libre": "non",
+ "livrer_final": "non",
+ "trop_de_defauts": false,
+ "panne_questions": null,
+ "premier_ecran": {
+  "porte_idee": "en partie",
+  "pourquoi": "À 1440, le titre et les trois fiches sont sur le premier écran. À 390, le paragraphe d'intro, les deux boutons et le bloc livraison, courriel, WhatsApp et visite occupent le haut : seule la fiche Arabica est entière, Java est coupée, Robusta est plus bas."
+ }
+}

@@ -1,0 +1,2 @@
+agent 1 -> Y
+agent 2 -> Y

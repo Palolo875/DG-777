@@ -1,0 +1,84 @@
+{
+ "mode": "studio",
+ "bruit": {
+  "390": 0.0,
+  "1440": 0.0
+ },
+ "courante": 3,
+ "versions": [
+  {
+   "n": 0,
+   "type": "départ",
+   "empreinte": "e5d5dcb139c1da25"
+  },
+  {
+   "n": 1,
+   "type": "réparation",
+   "empreinte": "db550f850e0c4974"
+  },
+  {
+   "n": 3,
+   "type": "amélioration",
+   "empreinte": "410e337fe1a0c490"
+  }
+ ],
+ "lots": [
+  {
+   "n": 1,
+   "declare": "reparation",
+   "cite": [
+    "porte|texte collé à un contrôle |390,1440|"
+   ],
+   "type": "reparation",
+   "issue": "gardé",
+   "raisons": [],
+   "ecart": {
+    "390": 0.012373521882238206,
+    "1440": 0.00690503451480154
+   },
+   "zone": "NON VÉRIFIÉE (constat sans id ni classe)"
+  },
+  {
+   "n": 2,
+   "declare": "amelioration",
+   "cite": [],
+   "type": "amelioration",
+   "issue": "proposition",
+   "raisons": [
+    "ne gagne pas dans les deux ordres : l'avant reste"
+   ],
+   "ecart": {
+    "390": 0.5004774675931569,
+    "1440": 0.4840452011150936
+   },
+   "statut_juge": "non eprouve",
+   "avis_par_ordre": [
+    "ancienne",
+    "ancienne"
+   ],
+   "resultat": "ancienne"
+  },
+  {
+   "n": 3,
+   "declare": "amelioration",
+   "cite": [],
+   "type": "amelioration",
+   "issue": "gardé",
+   "raisons": [
+    "gagne dans les deux ordres ; goût choisi par un juge non éprouvé, NON VÉRIFIÉ (palier plus bas : même modèle en contexte neuf)"
+   ],
+   "ecart": {
+    "390": 0.20866044942907067,
+    "1440": 0.03694037899907075
+   },
+   "statut_juge": "non eprouve",
+   "avis_par_ordre": [
+    "nouvelle",
+    "nouvelle"
+   ],
+   "resultat": "nouvelle"
+  }
+ ],
+ "attente": null,
+ "arret": null
+}

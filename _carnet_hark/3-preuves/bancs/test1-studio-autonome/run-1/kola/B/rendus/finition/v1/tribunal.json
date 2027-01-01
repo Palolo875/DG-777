@@ -1,0 +1,26 @@
+{
+ "etape": "finition-1",
+ "tour": 1,
+ "date": "2026-12-31 22:14 WAT",
+ "constats": [],
+ "disparus": [
+  {
+   "outil": "porte",
+   "regle": "texte collé à un contrôle ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390,
+    1440
+   ],
+   "ou": "texte collé à un contrôle : 390 px : WhatsApp : ↔ a ; 1440 px : WhatsApp : ↔ a",
+   "cle": "porte|texte collé à un contrôle |390,1440|",
+   "statut": "sans référence",
+   "servi": true,
+   "route": "etats-formulaire#mobile",
+   "geste": "Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur."
+  }
+ ],
+ "sain": true,
+ "echec": null,
+ "empreinte": "db550f850e0c4974"
+}

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kola &amp; Fils — Torréfacteur à Bafoussam</title>
+  <meta name="description" content="Kola &amp; Fils, torréfacteur de café fondé en 2019 par Mireille Kola à Bafoussam. Achat direct auprès de trois coopératives de l'Ouest Cameroun.">
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --paper: #f3ebdf;
+      --paper-2: #e7d9c6;
+      --cream: #fbf7f1;
+      --ink: #1b1612;
+      --ink-soft: #4d433b;
+      --forest: #1b322b;
+      --forest-2: #27463c;
+      --kola: #9d3a28;
+      --kola-deep: #74281c;
+      --gold: #a67c4e;
+      --line: rgba(27, 22, 18, 0.12);
+      --line-strong: rgba(27, 22, 18, 0.22);
+      --shadow: 0 24px 60px rgba(27, 22, 18, 0.12);
+      --radius: 22px;
+      --header: 72px;
+      --pad: 20px;
+      --max: 1280px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 12px); }
+    section, .hero { scroll-margin-top: calc(var(--header) + 12px); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Outfit, "Noto Sans", sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--kola);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 10px 14px;
+      z-index: 80;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - (var(--pad) * 2)));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header);
+      background: rgba(243, 235, 223, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .mark {
+      width: 38px;
+      height: 38px;
+      flex: none;
+    }
+    .brand-name {
+      font-family: Fraunces, "Noto Serif", serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--ink); }
+    .header-cta.btn {
+      display: none;
+    }
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      background: var(--cream);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .menu-btn span,
+    .menu-btn span::before,
+    .menu-btn span::after {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--ink);
+      position: relative;
+    }
+    .menu-btn span::before,
+    .menu-btn span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .menu-btn span::before { top: -5px; }
+    .menu-btn span::after { top: 5px; }
+    .menu-btn[aria-expanded="true"] span { background: transparent; }
+    .menu-btn[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      inset: var(--header) 0 auto;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      padding: 12px var(--pad) 20px;
+    }
+    .mobile-nav.open { display: grid; gap: 4px; }
+    .mobile-nav a {
+      text-decoration: none;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--kola);
+      color: #fff8f3;
+    }
+    .btn-primary:hover { background: var(--kola-deep); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-light {
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .btn-forest {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .hero {
+      padding: 36px 0 96px;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--kola);
+      font-weight: 500;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--kola);
+    }
+    h1, h2, h3 { font-family: Fraunces, "Noto Serif", serif; font-weight: 560; margin: 0; }
+    h1 {
+      margin-top: 16px;
+      font-size: clamp(40px, 11vw, 84px);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--forest);
+    }
+    .lead {
+      margin: 18px 0 0;
+      max-width: 38rem;
+      color: var(--ink-soft);
+      font-size: 17px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-meta div {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta dt {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .hero-meta dd {
+      margin: 4px 0 0;
+      font-family: Fraunces, serif;
+      font-size: 20px;
+    }
+
+    .bags {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .bag {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 18px 18px 10px 10px;
+      padding: 12px 10px 14px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .bag:nth-child(2) { transform: translateY(-14px); }
+    .bag-art { width: 100%; height: 118px; }
+    .bag small {
+      margin-top: auto;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .bag strong {
+      display: block;
+      margin-top: 4px;
+      font-family: Fraunces, serif;
+      font-size: 15px;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .band {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 18px 0;
+    }
+    .band-row {
+      display: grid;
+      gap: 14px;
+    }
+    .band-item {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+    .band-item b {
+      font-family: Fraunces, serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+    .band-item span { color: rgba(251, 247, 241, 0.78); font-size: 14px; }
+
+    section { padding: 64px 0; }
+    .section-head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: clamp(32px, 7vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 40rem;
+      color: var(--ink-soft);
+    }
+
+    .origin-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .origin-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .origin-card .num {
+      font-family: Fraunces, serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+    .origin-card h3 {
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    .origin-card p { margin: 8px 0 0; color: var(--ink-soft); }
+
+    .coffee-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .coffee {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+    }
+    .coffee-visual {
+      min-height: 180px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--cream);
+    }
+    .coffee-visual.bamboutos { background: linear-gradient(160deg, #3d2a22, #7a4630 58%, #c4844a); }
+    .coffee-visual.foumbot { background: linear-gradient(160deg, #2a3324, #5d6a3a 60%, #c2b07a); }
+    .coffee-visual.noun { background: linear-gradient(160deg, #241814, #5a2c22 55%, #8d3d2c); }
+    .roast-pill {
+      background: rgba(251, 247, 241, 0.16);
+      border: 1px solid rgba(251, 247, 241, 0.28);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .coffee-visual h3 {
+      font-size: 30px;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+    }
+    .coffee-body { padding: 20px 20px 22px; }
+    .notes {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+    .coffee-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .price {
+      font-family: Fraunces, serif;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    .price span {
+      display: block;
+      font-family: Outfit, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .format {
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .atelier {
+      background: var(--forest);
+      color: var(--cream);
+    }
+    .atelier .section-head p { color: rgba(251, 247, 241, 0.76); }
+    .atelier-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .atelier-panel {
+      border: 1px solid rgba(251, 247, 241, 0.14);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .atelier-panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    .atelier-panel p { color: rgba(251, 247, 241, 0.78); }
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .steps b {
+      font-family: Fraunces, serif;
+      color: #e2c39a;
+    }
+
+    .places {
+      display: grid;
+      gap: 14px;
+    }
+    .place {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .place .tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kola);
+      font-weight: 500;
+    }
+    .place h3 {
+      margin-top: 8px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    .place p { margin: 10px 0 0; color: var(--ink-soft); }
+    .place ul {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .order {
+      background: var(--paper-2);
+    }
+    .order-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .order-card {
+      background: var(--cream);
+      border-radius: 26px;
+      padding: 22px;
+      border: 1px solid var(--line);
+    }
+    .fields {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    select, input[type="number"] {
+      min-height: 48px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: #fff;
+      padding: 0 12px;
+      color: var(--ink);
+    }
+    .choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .choice label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .choice input { position: absolute; opacity: 0; }
+    .choice label:has(input:checked) {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: var(--forest);
+    }
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 16px 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+    .contact-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .contact-card {
+      display: block;
+      text-decoration: none;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .contact-card strong {
+      display: block;
+      margin-top: 8px;
+      font-family: Fraunces, serif;
+      font-size: 24px;
+      font-weight: 560;
+    }
+
+    .site-footer {
+      padding: 28px 0 112px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    .footer-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+    }
+    .dock .btn { flex: 1; box-shadow: var(--shadow); }
+
+    @media (min-width: 860px) {
+      :root { --pad: 40px; --header: 84px; }
+      .nav { display: flex; }
+      .header-cta.btn { display: inline-flex; }
+      .menu-btn, .mobile-nav, .dock { display: none; }
+      .site-footer { padding-bottom: 40px; }
+      .hero { padding: 56px 0 40px; }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: end;
+      }
+      .hero-meta { grid-template-columns: repeat(3, 1fr); }
+      .band-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .origin-grid, .coffee-grid, .places, .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .atelier-grid, .order-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .section-head {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+      }
+      section { padding: 88px 0; }
+      .bag { min-height: 280px; }
+      .bag-art { height: 168px; }
+      .bag strong { font-size: 18px; }
+    }
+
+    @media (min-width: 1200px) {
+      :root { --pad: 80px; }
+    }
+
+    @media (max-width: 859px) {
+      main { padding-bottom: 12px; }
+      section { padding-bottom: 88px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-sub { letter-spacing: 0.08em; }
+      h1 { font-size: 36px; }
+      .lead { margin-top: 14px; font-size: 15px; }
+      .hero { padding: 22px 0 100px; }
+      .hero-actions { margin-top: 18px; }
+      .hero-meta {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .hero-meta dd { font-size: 16px; }
+      .bags { gap: 8px; margin-top: 4px; }
+      .bag { min-height: 0; padding: 8px 7px 10px; }
+      .bag:nth-child(2) { transform: translateY(-8px); }
+      .bag-art { height: 78px; }
+      .bag strong { font-size: 12px; }
+      .coffee-visual { flex-direction: column; align-items: flex-start; }
+      .place { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#haut">
+        <svg class="mark" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" rx="12" fill="#1b322b"/>
+          <ellipse cx="19" cy="20" rx="8.2" ry="11" fill="#c9a36a"/>
+          <path d="M19 10.5c1.8 3.2 1.8 15.8 0 19" stroke="#1b322b" stroke-width="1.4" fill="none"/>
+        </svg>
+        <span>
+          <span class="brand-name">Kola &amp; Fils</span>
+          <span class="brand-sub">Torréfacteur · Bafoussam</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#cafes">Cafés</a>
+        <a href="#origine">Origine</a>
+        <a href="#boutiques">Boutiques</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="#commander">Commander</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+        <span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="menu-mobile" aria-label="Navigation mobile">
+      <a href="#cafes">Cafés</a>
+      <a href="#origine">Origine</a>
+      <a href="#boutiques">Boutiques</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#commander">Commander</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="haut">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Depuis 2019 · Ouest Cameroun</p>
+          <h1>Le café de l’Ouest, <em>torréfié à Bafoussam.</em></h1>
+          <p class="lead">Kola &amp; Fils achète directement auprès de trois coopératives de l’Ouest — Dschang, Foumbot et Bangangté — puis torréfie par petits lots de 12&nbsp;kg, deux fois par semaine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cafes">Voir les trois cafés</a>
+            <a class="btn btn-ghost" href="#boutiques">Où acheter</a>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Fondatrice</dt>
+              <dd>Mireille Kola</dd>
+            </div>
+            <div>
+              <dt>Atelier</dt>
+              <dd>Bafoussam</dd>
+            </div>
+            <div>
+              <dt>Sachet</dt>
+              <dd>250&nbsp;g</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="bags" aria-hidden="true">
+          <article class="bag">
+            <svg class="bag-art" viewBox="0 0 120 150">
+              <path d="M28 28h64l8 18v86c0 8-8 14-18 14H38c-10 0-18-6-18-14V46z" fill="#7a4630"/>
+              <path d="M28 28h64l-6-12H34z" fill="#5c3224"/>
+              <rect x="40" y="62" width="40" height="46" rx="4" fill="#f3ebdf"/>
+              <text x="60" y="82" text-anchor="middle" font-size="8" fill="#1b1612" font-family="Fraunces, serif">BAMBOUTOS</text>
+              <text x="60" y="96" text-anchor="middle" font-size="7" fill="#9d3a28" font-family="Outfit, sans-serif">ARABICA</text>
+            </svg>
+            <small>Moyenne</small>
+            <strong>Arabica des Bamboutos</strong>
+          </article>
+          <article class="bag">
+            <svg class="bag-art" viewBox="0 0 120 150">
+              <path d="M28 28h64l8 18v86c0 8-8 14-18 14H38c-10 0-18-6-18-14V46z" fill="#5d6a3a"/>
+              <path d="M28 28h64l-6-12H34z" fill="#3f4a28"/>
+              <rect x="40" y="62" width="40" height="46" rx="4" fill="#f3ebdf"/>
+              <text x="60" y="82" text-anchor="middle" font-size="8" fill="#1b1612" font-family="Fraunces, serif">FOUMBOT</text>
+              <text x="60" y="96" text-anchor="middle" font-size="7" fill="#9d3a28" font-family="Outfit, sans-serif">JAVA</text>
+            </svg>
+            <small>Moyenne-claire</small>
+            <strong>Java de Foumbot</strong>
+          </article>
+          <article class="bag">
+            <svg class="bag-art" viewBox="0 0 120 150">
+              <path d="M28 28h64l8 18v86c0 8-8 14-18 14H38c-10 0-18-6-18-14V46z" fill="#6d2f24"/>
+              <path d="M28 28h64l-6-12H34z" fill="#4d2119"/>
+              <rect x="40" y="62" width="40" height="46" rx="4" fill="#f3ebdf"/>
+              <text x="60" y="82" text-anchor="middle" font-size="8" fill="#1b1612" font-family="Fraunces, serif">NOUN</text>
+              <text x="60" y="96" text-anchor="middle" font-size="7" fill="#9d3a28" font-family="Outfit, sans-serif">ROBUSTA</text>
+            </svg>
+            <small>Corsé</small>
+            <strong>Robusta du Noun</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap band-row">
+        <div class="band-item"><b>03</b><span>coopératives, achat direct</span></div>
+        <div class="band-item"><b>12 kg</b><span>par lot de torréfaction</span></div>
+        <div class="band-item"><b>2×</b><span>torréfaction chaque semaine</span></div>
+      </div>
+    </div>
+
+    <section id="origine">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Trois coopératives de l’Ouest.</h2>
+          <p>Kola &amp; Fils achète directement auprès de trois coopératives de l’Ouest&nbsp;: Dschang, Foumbot et Bangangté.</p>
+        </div>
+        <div class="origin-grid">
+          <article class="origin-card">
+            <span class="num">01</span>
+            <div>
+              <h3>Dschang</h3>
+              <p>Coopérative de l’Ouest, partenaire d’achat direct.</p>
+            </div>
+          </article>
+          <article class="origin-card">
+            <span class="num">02</span>
+            <div>
+              <h3>Foumbot</h3>
+              <p>Coopérative de l’Ouest, partenaire d’achat direct.</p>
+            </div>
+          </article>
+          <article class="origin-card">
+            <span class="num">03</span>
+            <div>
+              <h3>Bangangté</h3>
+              <p>Coopérative de l’Ouest, partenaire d’achat direct.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cafes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Trois cafés, en sachet de 250&nbsp;g.</h2>
+          <p>Chaque café se vend en grains ou moulu. Les prix sont ceux du sachet.</p>
+        </div>
+        <div class="coffee-grid">
+          <article class="coffee">
+            <div class="coffee-visual bamboutos">
+              <h3>Arabica des Bamboutos</h3>
+              <span class="roast-pill">Torréfaction moyenne</span>
+            </div>
+            <div class="coffee-body">
+              <p class="notes">Notes de cacao et d’agrume.</p>
+              <div class="coffee-foot">
+                <p class="price">6 500 FCFA<span>le sachet</span></p>
+                <p class="format">250 g<br>Grains ou moulu</p>
+              </div>
+            </div>
+          </article>
+          <article class="coffee">
+            <div class="coffee-visual foumbot">
+              <h3>Java de Foumbot</h3>
+              <span class="roast-pill">Torréfaction moyenne-claire</span>
+            </div>
+            <div class="coffee-body">
+              <p class="notes">Notes de noisette et de miel.</p>
+              <div class="coffee-foot">
+                <p class="price">7 000 FCFA<span>le sachet</span></p>
+                <p class="format">250 g<br>Grains ou moulu</p>
+              </div>
+            </div>
+          </article>
+          <article class="coffee">
+            <div class="coffee-visual noun">
+              <h3>Robusta du Noun</h3>
+              <span class="roast-pill">Corsé</span>
+            </div>
+            <div class="coffee-body">
+              <p class="notes">Pour le café au lait.</p>
+              <div class="coffee-foot">
+                <p class="price">4 500 FCFA<span>le sachet</span></p>
+                <p class="format">250 g<br>Grains ou moulu</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="atelier" id="atelier">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>L’atelier de Bafoussam.</h2>
+          <p>La torréfaction se fait sur place, par petits lots, deux fois par semaine. L’atelier ouvre aussi ses portes une fois par mois.</p>
+        </div>
+        <div class="atelier-grid">
+          <div class="atelier-panel">
+            <h3>Petits lots, deux fois par semaine</h3>
+            <ol class="steps">
+              <li><b>01</b><span>Achat direct auprès des coopératives de Dschang, Foumbot et Bangangté.</span></li>
+              <li><b>02</b><span>Torréfaction par lots de 12&nbsp;kg, deux fois par semaine.</span></li>
+              <li><b>03</b><span>Mise en sachet de 250&nbsp;g, en grains ou moulu.</span></li>
+            </ol>
+          </div>
+          <div class="atelier-panel">
+            <h3>Visite de l’atelier</h3>
+            <p>Le premier samedi du mois à 10&nbsp;h, à Bafoussam. Visite gratuite, sur inscription.</p>
+            <p>
+              <a class="btn btn-light" href="https://wa.me/237677451290?text=Bonjour%2C%20je%20souhaite%20m%27inscrire%20%C3%A0%20la%20visite%20de%20l%27atelier.">S’inscrire sur WhatsApp</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boutiques">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Où acheter.</h2>
+          <p>En ligne, avec livraison à Douala et Yaoundé, ou dans l’une des deux boutiques.</p>
+        </div>
+        <div class="places">
+          <article class="place">
+            <span class="tag">En ligne</span>
+            <h3>Livraison</h3>
+            <p>Douala et Yaoundé.</p>
+            <ul>
+              <li>Frais de livraison&nbsp;: 1 500 FCFA</li>
+              <li>Livraison gratuite dès 20 000 FCFA</li>
+            </ul>
+          </article>
+          <article class="place">
+            <span class="tag">Douala</span>
+            <h3>Bonapriso</h3>
+            <p>Rue Njo-Njo.</p>
+            <ul>
+              <li>Du mardi au samedi</li>
+              <li>9 h – 19 h</li>
+            </ul>
+          </article>
+          <article class="place">
+            <span class="tag">Bafoussam</span>
+            <h3>Tamdja</h3>
+            <p>Quartier Tamdja.</p>
+            <ul>
+              <li>Du lundi au samedi</li>
+              <li>8 h – 18 h</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="commander">
+      <div class="wrap order-grid">
+        <div>
+          <p class="eyebrow">Commande</p>
+          <h2>Préparer un message WhatsApp.</h2>
+          <p class="lead">Choisissez le café, le format et la quantité. Le message s’ouvre vers le numéro de commandes. La livraison en ligne concerne Douala et Yaoundé.</p>
+        </div>
+        <form class="order-card" id="order-form">
+          <div class="fields">
+            <label>Café
+              <select id="cafe" name="cafe">
+                <option value="Arabica des Bamboutos" data-price="6500">Arabica des Bamboutos — 6 500 FCFA</option>
+                <option value="Java de Foumbot" data-price="7000">Java de Foumbot — 7 000 FCFA</option>
+                <option value="Robusta du Noun" data-price="4500">Robusta du Noun — 4 500 FCFA</option>
+              </select>
+            </label>
+            <div>
+              <span style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Format</span>
+              <div class="choice">
+                <label><input type="radio" name="format" value="grains" checked> Grains</label>
+                <label><input type="radio" name="format" value="moulu"> Moulu</label>
+              </div>
+            </div>
+            <label>Quantité de sachets de 250 g
+              <input id="qty" type="number" min="1" max="24" value="1">
+            </label>
+          </div>
+          <div class="order-total">
+            <span>Total cafés</span>
+            <strong class="price" id="total">6 500 FCFA</strong>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Envoyer sur WhatsApp</button>
+          <p class="hint">Livraison&nbsp;: 1 500 FCFA, gratuite dès 20 000 FCFA. Le total ci-dessus ne comprend que les sachets.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Écrire ou appeler.</h2>
+          <p>Les commandes se font par e-mail ou par WhatsApp.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:commandes@kolaetfils.cm">
+            <span class="tag">E-mail</span>
+            <strong>commandes@kolaetfils.cm</strong>
+          </a>
+          <a class="contact-card" href="https://wa.me/237677451290">
+            <span class="tag">WhatsApp</span>
+            <strong>+237 6 77 45 12 90</strong>
+          </a>
+          <a class="contact-card" href="tel:+237677451290">
+            <span class="tag">Téléphone</span>
+            <strong>+237 6 77 45 12 90</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>Kola &amp; Fils · Fondé en 2019 par Mireille Kola · Bafoussam, Ouest Cameroun</div>
+      <div>Boutique de Bonapriso, Douala · Boutique de Tamdja, Bafoussam</div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn-ghost" href="#cafes">Cafés</a>
+    <a class="btn btn-primary" href="https://wa.me/237677451290">WhatsApp</a>
+  </div>
+
+  <script>
+    const menuBtn = document.querySelector(".menu-btn");
+    const mobileNav = document.querySelector("#menu-mobile");
+    menuBtn.addEventListener("click", () => {
+      const open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!open));
+      menuBtn.setAttribute("aria-label", open ? "Ouvrir le menu" : "Fermer le menu");
+      mobileNav.classList.toggle("open", !open);
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+        mobileNav.classList.remove("open");
+      });
+    });
+
+    const cafe = document.querySelector("#cafe");
+    const qty = document.querySelector("#qty");
+    const total = document.querySelector("#total");
+    const formatPrice = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    const updateTotal = () => {
+      const price = Number(cafe.selectedOptions[0].dataset.price);
+      const count = Math.max(1, Number(qty.value) || 1);
+      total.textContent = formatPrice(price * count);
+    };
+    cafe.addEventListener("change", updateTotal);
+    qty.addEventListener("input", updateTotal);
+
+    document.querySelector("#order-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = cafe.value;
+      const format = document.querySelector("input[name=format]:checked").value;
+      const count = Math.max(1, Number(qty.value) || 1);
+      const price = Number(cafe.selectedOptions[0].dataset.price) * count;
+      const text = `Bonjour, je souhaite commander ${count} sachet${count > 1 ? "s" : ""} de ${name} (${format}), 250 g. Total cafés : ${formatPrice(price)}.`;
+      window.open("https://wa.me/237677451290?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>

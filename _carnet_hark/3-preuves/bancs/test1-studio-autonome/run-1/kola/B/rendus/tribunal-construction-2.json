@@ -1,0 +1,102 @@
+{
+ "etape": "construction",
+ "tour": 2,
+ "date": "2026-12-31 22:01 WAT",
+ "constats": [
+  {
+   "outil": "porte",
+   "regle": "RÉSILIENCE (D10) 390 px, texte doublé et images retirées ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390
+   ],
+   "ou": "RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 1 débordement(s), ex. a.ghost 477>390 → etats-formulaire#troncature, etats-formulaire#mobile",
+   "cle": "porte|RÉSILIENCE (D10) 390 px, texte doublé et images retirées |390|a.ghost,formulaire#mobile,formulaire#troncature",
+   "statut": "introduit",
+   "element_cle": "a.ghost@390",
+   "servi": true,
+   "route": "atelier-finition#lecture",
+   "geste": "Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.",
+   "element": {
+    "present": true,
+    "visible": true,
+    "tag": "a",
+    "aire": 4097,
+    "h": "edcc0db89d56"
+   }
+  },
+  {
+   "outil": "porte",
+   "regle": "texte collé à un contrôle ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390
+   ],
+   "ou": "texte collé à un contrôle : 390 px : (WhatsApp) ↔ a ; 390 px : L’atelier de Bafoussam se visi ↔ a ; 390 px : ou ↔ a ; 390 px : . ↔ a",
+   "cle": "porte|texte collé à un contrôle |390|",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "etats-formulaire#mobile",
+   "geste": "Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur."
+  },
+  {
+   "outil": "porte",
+   "regle": "390 px, premier écran ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390
+   ],
+   "ou": "390 px, premier écran : 6 tailles de texte (plafond 5)",
+   "cle": "porte|390 px, premier écran |390|",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "atelier-finition#lecture",
+   "geste": "Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher."
+  },
+  {
+   "outil": "porte",
+   "regle": "1440 px, premier écran ",
+   "niveau": "ALERTE",
+   "largeur": [
+    1440
+   ],
+   "ou": "1440 px, premier écran : 6 tailles de texte (plafond 5)",
+   "cle": "porte|1440 px, premier écran |1440|",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "atelier-finition#lecture",
+   "geste": "Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher."
+  },
+  {
+   "outil": "sujet",
+   "regle": "faits ",
+   "niveau": "ALERTE",
+   "largeur": [],
+   "ou": "faits : 14 > 12 (garde les plus propres au sujet)",
+   "cle": "sujet|faits |||faits : 14 > 12 (garde les plus propres au sujet)",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "brief#external-start",
+   "geste": "Chaque fait affiché vient du brief ou d'une source citée, marqué comme tel dans sujet.md."
+  }
+ ],
+ "disparus": [
+  {
+   "outil": "porte",
+   "regle": "Habillage de gabarit (390 px) ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390
+   ],
+   "ou": "Habillage de gabarit (390 px) : 7 points médians entre des mots (« Cacao et agrume · torréfaction moyenne · ») → garde la marque qui encode une information du contenu, retire les autres",
+   "cle": "porte|Habillage de gabarit (390 px) |390|",
+   "statut": "sans référence",
+   "servi": true,
+   "route": "atelier-finition#parties-ordinaires",
+   "geste": "Les parties ordinaires empruntent une propriété de la direction au lieu de garder l'habit du gabarit."
+  }
+ ],
+ "sain": true,
+ "echec": null,
+ "empreinte": "fa9f644a8d598450"
+}

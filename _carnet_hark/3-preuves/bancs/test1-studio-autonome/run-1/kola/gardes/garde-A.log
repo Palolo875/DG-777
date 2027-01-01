@@ -1,0 +1,136 @@
+# Tribunal · étape garde · tour 1/3 · 2026-12-31 22:26 WAT
+Bloquants 4 · alertes 54 · questions pour l'œil 1 · non vérifié 4 · disparus 0
+
+## BLOQUANT
+- [sans référence] porte · Contraste du texte sur fond uni · 390,1440 px · span.num #a67c4e sur #fbf7f1 = 3.5:1 (seuil 4.5:1, 13 px, « 01 ») ; 390 px : 108 texte(s) évalué(s), 134 candidat(s), 12 exclu(s) ; 1440 px : 112 texte(s) évalué(s), 134 candidat(s), 8 exclu(s) ; 390 px : texte non évalué : #cafe (texte de contrôle natif), #qty (valeur courante de contrôle) ; 390 px
+  → typo#lecture-echelle : Rends le texte lisible sur son fond : contraste d'au moins 4,5:1 (3:1 pour un grand texte) ; sur une image ou un dégradé, donne au texte un fond à lui.
+- [sans référence] porte · Contraste du texte sur fond en image ou en dégradé (capture) · - px · span.roast-pill « Torréfaction moyenne-claire » : pire 3.3:1, médian 3.94:1 (seuil 4.5:1, 12 px) ; span.roast-pill « Torréfaction moyenne » : pire 4.37:1, médian 4.93:1 (seuil 4.5:1, 12 px)
+  → typo#lecture-echelle : Rends le texte lisible sur son fond : contraste d'au moins 4,5:1 (3:1 pour un grand texte) ; sur une image ou un dégradé, donne au texte un fond à lui.
+- [sans référence] porte · Débordement à 320 px (reflow, zoom 400 %, WCAG 1.4.10) · - px · 5 élément(s) : div 340>320 ; form#order-form.order-card 340>320 ; a.contact-card 384>320 ; a.contact-card 384>320 ; a.contact-card 384>320 → etats-formulaire#mobile
+  → etats-formulaire#mobile : Laisse le contenu se replier dans la largeur (reflow 320 px) : une largeur fixe ou un mot trop long ne doivent pas pousser la page.
+- [sans référence] porte · Texte masqué au premier écran (scroll 0) sous un élément fixe ou flottant · 390 px · 390 px : 03 sous a.btn ; 390 px : coopératives, achat direct sous a.btn
+  → etats-formulaire#mobile : Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur.
+
+## ALERTE
+- [sans référence] porte · RÉSILIENCE (D10) 390 px, texte doublé et images retirées  · 390 px · RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 2 débordement(s), ex. div 571>390 ; form#order-form.order-card 571>390 → etats-formulaire#troncature, etats-formulaire#mobile
+  → atelier-finition#lecture : Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+- [sans référence] porte · Habillage de gabarit (390 px)  · 390 px · Habillage de gabarit (390 px) : 4 points médians entre des mots (« Torréfacteur · Bafoussam ») ; 5 sur-titres en capitales espacées au-dessus d'un titre (« Depuis 2019 · Ouest Cameroun ») ; 7  → garde la marque qui encode une information du contenu, retire les autres
+  → atelier-finition#parties-ordinaires : Les parties ordinaires empruntent une propriété de la direction au lieu de garder l'habit du gabarit.
+- [sans référence] porte · 390 px, premier écran  · 390 px · 390 px, premier écran : 10 tailles de texte (plafond 5)
+  → atelier-finition#lecture : Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+- [sans référence] porte · 390 px, premier écran  · 390 px · 390 px, premier écran : 6 couleurs de texte (plafond 4)
+  → atelier-finition#lecture : Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+- [sans référence] porte · 1440 px, premier écran  · 1440 px · 1440 px, premier écran : 12 tailles de texte (plafond 5)
+  → atelier-finition#lecture : Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+- [sans référence] porte · 1440 px, premier écran  · 1440 px · 1440 px, premier écran : 6 couleurs de texte (plafond 4)
+  → atelier-finition#lecture : Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.
+- [sans référence] porte · 4 accent(s) sans rôle déclaré  · - px · 4 accent(s) sans rôle déclaré : #9d3a28, #a67c4e, #e2c39a, #e7d9c6
+  → donnees-micro#accent : Chaque accent porte un rôle déclaré, et un rôle garde la même teinte partout.
+- [sans référence] etats · chargement · 390 px · ÉCHEC : aucun repère de chargement visible
+  → etats-formulaire#etats : L'état demandé doit exister à l'écran : vide, chargement, erreur ou succès, avec un mot qui dit quoi faire.
+- [sans référence] etats · erreur · 390 px · ÉCHEC : aucun message d'erreur visible
+  → etats-formulaire#etats : L'état demandé doit exister à l'écran : vide, chargement, erreur ou succès, avec un mot qui dit quoi faire.
+- [sans référence] detecteur · meta · 390 px · 390 px : og:image absente ; 390 px : favicon absent
+  → brief#contenu-exemple : Un site livré a son titre, sa description, son image de partage et son icône.
+- [sans référence] contrat · police en dur  · - px · police en dur : body { font-family: Outfit, "Noto Sans", sans-serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .site-header { background: rgba(243, 235, 223, 0.92) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .brand-name { font-family: Fraunces, "Noto Serif", serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · durée en dur  · - px · durée en dur : .btn { transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .btn-primary { color: #fff8f3 }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : h1, h2, h3 { font-family: Fraunces, "Noto Serif", serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .hero-meta dd { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .bag strong { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .band-item b { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .band-item span { color: rgba(251, 247, 241, 0.78) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .origin-card .num { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .coffee-visual.bamboutos { background: linear-gradient(160deg, #3d2a22, #7a4630 58%, #c4844a) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .coffee-visual.foumbot { background: linear-gradient(160deg, #2a3324, #5d6a3a 60%, #c2b07a) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .coffee-visual.noun { background: linear-gradient(160deg, #241814, #5a2c22 55%, #8d3d2c) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .roast-pill { background: rgba(251, 247, 241, 0.16) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .roast-pill { border: 1px solid rgba(251, 247, 241, 0.28) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .price { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .price span { font-family: Outfit, sans-serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .atelier .section-head p { color: rgba(251, 247, 241, 0.76) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .atelier-panel { border: 1px solid rgba(251, 247, 241, 0.14) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .atelier-panel { background: rgba(255, 255, 255, 0.03) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .atelier-panel p { color: rgba(251, 247, 241, 0.78) }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .steps b { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .steps b { color: #e2c39a }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : select, input[type="number"] { background: #fff }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · couleur en dur  · - px · couleur en dur : .choice label { background: #fff }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · police en dur  · - px · police en dur : .contact-card strong { font-family: Fraunces, serif }
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · 390px  · 390 px · 390px : fill rgb(0, 0, 0) hors charte (svg.mark)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fill rgb(201, 163, 106) hors charte (ellipse)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fill rgb(122, 70, 48) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fill rgb(93, 106, 58) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fill rgb(63, 74, 40) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fond rgba(255, 255, 255, 0.03) hors charte (div.atelier-panel)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : color rgb(226, 195, 154) hors charte (b)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 390px  · 390 px · 390px : fond rgb(255, 255, 255) hors charte (select#cafe)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · police affichée « Fraunces SemiBold » au lieu de « Outfit »  · - px · police affichée « Fraunces SemiBold » au lieu de « Outfit » (non chargée ou absente)
+  → identite#seuils : Passe par la charte : chaque couleur, police et durée vient d'une variable de :root.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fill rgb(0, 0, 0) hors charte (svg.mark)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fill rgb(201, 163, 106) hors charte (ellipse)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fill rgb(122, 70, 48) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fill rgb(93, 106, 58) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fill rgb(63, 74, 40) hors charte (path)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fond rgba(255, 255, 255, 0.03) hors charte (div.atelier-panel)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : color rgb(226, 195, 154) hors charte (b)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+- [sans référence] contrat · 1440px  · 1440 px · 1440px : fond rgb(255, 255, 255) hors charte (select#cafe)
+  → identite#seuils : Une mesure en dur hors de la charte : reprends la valeur de l'échelle déclarée.
+
+## QUESTION
+- [sans référence] fini · phrase spatiale : la mise en page la tient-elle à cette largeur ? · 390 px · ite dès 20 000 FCFA. Le total ci-dessus ne comprend que les
+  → atelier-finition#lecture : À chaque largeur, la phrase qui situe un élément (ci-dessous, à droite) doit dire vrai.
+
+## NON VÉRIFIÉ
+- [sans référence] verite · dérivé possible : 9 - 6 · - px · 03 « Noun                              03 coopératives, »
+- [sans référence] verite · dérivé possible : 9 - 8 · - px · 01 « ots, deux fois par semaine         01 Achat direct a »
+- [sans référence] verite · dérivé possible : 8 - 6 · - px · 02 « ang, Foumbot et Bangangté.         02 Torréfaction p »
+- [sans référence] verite · dérivé possible : 9 - 6 · - px · 03 « kg, deux fois par semaine.         03 Mise en sachet »
+
+Œil neuf (règle 6) : oeil.py, hors de ce tribunal ; juge non éprouvé tant que l'épreuve n'est pas jouée. Sain = zéro bloquant.
+
+code 1

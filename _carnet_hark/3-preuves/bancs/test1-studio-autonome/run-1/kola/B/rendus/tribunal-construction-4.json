@@ -1,0 +1,61 @@
+{
+ "etape": "construction",
+ "tour": 4,
+ "date": "2026-12-31 22:03 WAT",
+ "constats": [
+  {
+   "outil": "porte",
+   "regle": "texte collé à un contrôle ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390,
+    1440
+   ],
+   "ou": "texte collé à un contrôle : 390 px : WhatsApp : ↔ a ; 1440 px : WhatsApp : ↔ a",
+   "cle": "porte|texte collé à un contrôle |390,1440|",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "etats-formulaire#mobile",
+   "geste": "Rien ne recouvre ni ne colle le texte : réserve la place de l'élément fixe, ou retire-le de cette largeur."
+  }
+ ],
+ "disparus": [
+  {
+   "outil": "porte",
+   "regle": "RÉSILIENCE (D10) 390 px, texte doublé et images retirées ",
+   "niveau": "ALERTE",
+   "largeur": [
+    390
+   ],
+   "ou": "RÉSILIENCE (D10) 390 px, texte doublé et images retirées : 2 débordement(s), ex. a.cta 410>390 ; a.ghost 524>390 → etats-formulaire#troncature, etats-formulaire#mobile",
+   "cle": "porte|RÉSILIENCE (D10) 390 px, texte doublé et images retirées |390|a.cta,a.ghost,formulaire#mobile,formulaire#troncature",
+   "statut": "introduit",
+   "element_cle": "a.cta@390",
+   "servi": true,
+   "route": "atelier-finition#lecture",
+   "geste": "Le premier écran doit tenir quand le texte s'allonge : laisse les blocs grandir au lieu de couper ou de chevaucher.",
+   "element": {
+    "present": true,
+    "visible": true,
+    "tag": "a",
+    "aire": 5012,
+    "h": "ead6a220af20"
+   }
+  },
+  {
+   "outil": "sujet",
+   "regle": "faits ",
+   "niveau": "ALERTE",
+   "largeur": [],
+   "ou": "faits : 14 > 12 (garde les plus propres au sujet)",
+   "cle": "sujet|faits |||faits : 14 > 12 (garde les plus propres au sujet)",
+   "statut": "préexistant",
+   "servi": true,
+   "route": "brief#external-start",
+   "geste": "Chaque fait affiché vient du brief ou d'une source citée, marqué comme tel dans sujet.md."
+  }
+ ],
+ "sain": true,
+ "echec": null,
+ "empreinte": "e5d5dcb139c1da25"
+}

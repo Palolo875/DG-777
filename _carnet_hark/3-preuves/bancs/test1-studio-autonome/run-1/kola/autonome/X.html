@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kola &amp; Fils — Café torréfié à Bafoussam</title>
+  <meta name="description" content="Kola &amp; Fils, torréfacteur à Bafoussam depuis 2019. Trois cafés en sachets de 250 g, boutiques à Douala et Bafoussam, livraison à Douala et Yaoundé.">
+  <meta property="og:title" content="Kola &amp; Fils — Café torréfié à Bafoussam">
+  <meta property="og:description" content="Trois cafés torréfiés par petits lots de 12 kg. Sachets de 250 g, grains ou moulu.">
+  <meta property="og:image" content="og.png">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMWMxZDFhIi8+CiAgPHRleHQgeD0iMTYiIHk9IjIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iTm90byBTZXJpZiBEaXNwbGF5LCBzZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2Y0ZjVmMiI+SzwvdGV4dD4KPC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+    :root {
+      --fond: #f4f5f2;
+      --encre: #1c1d1a;
+      --attenue: #2c3129;
+      --trait: #5c6158;
+      --accent: #6b2430;
+      --papier: #ffffff;
+      --bouton: #1c1d1a;
+      --bouton-texte: #f4f5f2;
+      --police-texte: "Source Sans 3", "Noto Sans", sans-serif;
+      --police-titre: "Noto Serif Display", "Noto Serif", serif;
+      --taille-texte: 1rem;
+      --taille-petit: 1rem;
+      --taille-nav: 1rem;
+      --taille-marque: 1.2rem;
+      --taille-bouton: 1rem;
+      --taille-titre: clamp(2rem, 6vw, 3.4rem);
+      --taille-titre-bureau: 4.1rem;
+      --taille-h2: 1.2rem;
+      --taille-cafe: 1.45rem;
+      --taille-prix: 1.35rem;
+      --taille-prix-bureau: 1.45rem;
+      --interligne: 1.5;
+      --interligne-titre: 1.08;
+      --espace-page: 1.25rem;
+      --espace-xs: 0.35rem;
+      --espace-s: 0.6rem;
+      --espace-sm: 0.75rem;
+      --espace-m: 1rem;
+      --espace-ml: 1.25rem;
+      --espace-l: 1.5rem;
+      --espace-carte: 1.05rem;
+      --espace-xl: 2rem;
+      --espace-hero: 2.2rem;
+      --espace-2xl: 3rem;
+      --espace-hero-haut: 3.2rem;
+      --espace-meta: 1.4rem;
+      --espace-boutique: 1.4rem;
+      --espace-bouton: 0.95rem;
+      --largeur: 1120px;
+      --mesure-lead: 38rem;
+      --mesure-bloc: 42rem;
+      --mesure-titre: 16ch;
+      --seuil-bureau: 900px;
+      --largeur-menu: 11rem;
+      --cible: 2.75rem;
+      --rayon: 0;
+      --duree: 0ms;
+      --trait-fin: 1px;
+      --focus: 2px;
+      --focus-ecart: 3px;
+      --carte-min: 11.5rem;
+      --approche-marque: -0.02em;
+      --approche-titre: -0.03em;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--encre);
+    }
+    body {
+      font-family: var(--police-texte);
+      font-size: var(--taille-texte);
+      line-height: var(--interligne);
+      overflow-wrap: anywhere;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: var(--focus) solid var(--accent);
+      outline-offset: var(--focus-ecart);
+    }
+    .saut {
+      position: absolute;
+      left: var(--espace-page);
+      top: calc(var(--espace-s) * -8);
+      background: var(--bouton);
+      color: var(--bouton-texte);
+      padding: var(--espace-s) var(--espace-m);
+      z-index: 2;
+    }
+    .saut:focus { top: var(--espace-s); }
+    .wrap {
+      max-width: var(--largeur);
+      margin: 0 auto;
+      padding: 0 var(--espace-page);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--espace-m);
+      padding: var(--espace-m) 0;
+      border-bottom: var(--trait-fin) solid var(--trait);
+    }
+    a[href^="tel"] { white-space: nowrap; }
+    .tel-ligne {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--espace-s);
+    }
+    .ghost { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+    .brand {
+      font-family: var(--police-titre);
+      font-weight: 700;
+      font-size: var(--taille-marque);
+      text-decoration: none;
+      letter-spacing: var(--approche-marque);
+      white-space: nowrap;
+    }
+    nav.principal { display: none; gap: var(--espace-page); font-size: var(--taille-nav); }
+    nav.principal a { text-decoration: none; color: var(--attenue); }
+    .menu { position: relative; }
+    .menu summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--cible);
+      padding: 0 var(--espace-m);
+      border: var(--trait-fin) solid var(--encre);
+      font-weight: 600;
+      font-size: var(--taille-bouton);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu:not([open]) nav { display: none; }
+    .menu[open] nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + var(--espace-xs));
+      display: grid;
+      gap: var(--espace-s);
+      min-width: var(--largeur-menu);
+      padding: var(--espace-m);
+      background: var(--papier);
+      border: var(--trait-fin) solid var(--trait);
+      z-index: 3;
+    }
+    .menu nav a {
+      display: flex;
+      align-items: center;
+      min-height: var(--cible);
+      text-decoration: none;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--cible);
+      padding: 0 var(--espace-bouton);
+      background: var(--bouton);
+      color: var(--bouton-texte);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: var(--taille-bouton);
+      border-radius: var(--rayon);
+      max-width: 100%;
+    }
+    .hero { padding: var(--espace-xl) 0 var(--espace-l); }
+    h1 {
+      margin: 0;
+      font-family: var(--police-titre);
+      font-weight: 700;
+      font-size: var(--taille-titre);
+      line-height: var(--interligne-titre);
+      letter-spacing: var(--approche-titre);
+      max-width: var(--mesure-titre);
+    }
+    .lead { margin: var(--espace-m) 0 0; max-width: var(--mesure-lead); color: var(--attenue); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--espace-s); margin-top: var(--espace-ml); }
+    .ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--cible);
+      padding: 0 var(--espace-bouton);
+      border: var(--trait-fin) solid var(--encre);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: var(--taille-bouton);
+      border-radius: var(--rayon);
+    }
+    .meta {
+      display: grid;
+      gap: var(--espace-s);
+      margin: var(--espace-meta) 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--attenue);
+      font-size: var(--taille-petit);
+    }
+    .cafes {
+      display: grid;
+      gap: var(--espace-sm);
+      padding: 0 0 var(--espace-l);
+    }
+    article {
+      background: var(--papier);
+      border: var(--trait-fin) solid var(--encre);
+      padding: var(--espace-m) var(--espace-carte) var(--espace-carte);
+      border-radius: var(--rayon);
+      min-width: 0;
+    }
+    article h2, .bloc h2, footer h2 {
+      margin: 0;
+      font-family: var(--police-titre);
+      font-size: var(--taille-h2);
+      font-weight: 700;
+    }
+    article h2 { font-size: var(--taille-cafe); }
+    article p, .bloc p, footer p { margin: var(--espace-xs) 0 0; color: var(--attenue); font-size: var(--taille-texte); }
+    article strong {
+      display: block;
+      margin-top: var(--espace-sm);
+      font-size: var(--taille-prix);
+    }
+    .shops {
+      border-top: var(--trait-fin) solid var(--trait);
+      padding: var(--espace-m) 0 var(--espace-boutique);
+      display: grid;
+      gap: var(--espace-sm);
+      font-size: var(--taille-petit);
+      color: var(--attenue);
+    }
+    .shops strong { color: var(--encre); display: block; }
+    .shops p { margin: 0; }
+    .suite { padding: var(--espace-xl) 0; border-top: var(--trait-fin) solid var(--trait); }
+    .bloc { max-width: var(--mesure-bloc); }
+    .bloc + .bloc { margin-top: var(--espace-xl); }
+    .liste {
+      margin: var(--espace-m) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--espace-s);
+    }
+    .liste li { color: var(--attenue); }
+    .deux {
+      display: grid;
+      gap: var(--espace-m);
+      margin-top: var(--espace-m);
+    }
+    footer {
+      border-top: var(--trait-fin) solid var(--trait);
+      padding: var(--espace-xl) 0 var(--espace-2xl);
+      color: var(--attenue);
+      font-size: var(--taille-petit);
+    }
+    footer .marque-pied {
+      font-family: var(--police-titre);
+      color: var(--encre);
+      font-size: var(--taille-marque);
+      font-weight: 700;
+      margin: 0;
+    }
+    footer a { color: var(--encre); }
+    @media (min-width: 900px) {
+      header { padding: var(--espace-ml) 0; }
+      nav.principal { display: flex; }
+      .menu { display: none; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: var(--espace-2xl);
+        align-items: end;
+        padding: var(--espace-hero-haut) 0 var(--espace-hero);
+      }
+      h1 { font-size: var(--taille-titre-bureau); }
+      article {
+        min-height: var(--carte-min);
+        display: grid;
+        align-content: space-between;
+      }
+      article strong { font-size: var(--taille-prix-bureau); }
+      .cafes { grid-template-columns: repeat(3, 1fr); gap: var(--espace-m); padding-bottom: var(--espace-xl); }
+      .shops { grid-template-columns: 1fr 1fr; }
+      .deux { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saut" href="#accueil">Aller au contenu</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#accueil">Kola &amp; Fils</a>
+      <nav class="principal" aria-label="Navigation principale">
+        <a href="#cafes">Cafés</a>
+        <a href="#boutiques">Boutiques</a>
+        <a href="#visite">Visite</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Navigation mobile">
+          <a href="#cafes">Cafés</a>
+          <a href="#boutiques">Boutiques</a>
+          <a href="#visite">Visite</a>
+        </nav>
+      </details>
+      <a class="cta" href="https://wa.me/237677451290">Commander</a>
+    </header>
+    <main id="accueil">
+      <section class="hero">
+        <div>
+          <h1>Café torréfié à Bafoussam</h1>
+          <p class="lead">Kola &amp; Fils, fondé en 2019 par Mireille Kola. Achat direct auprès des coopératives de Dschang, Foumbot et Bangangté. Lots de 12&nbsp;kg, deux fois par semaine. Sachets de 250&nbsp;g, grains ou moulu.</p>
+          <div class="actions">
+            <a class="cta" href="#cafes">Voir les trois cafés</a>
+            <a class="ghost" href="https://wa.me/237677451290">WhatsApp</a>
+          </div>
+        </div>
+        <ul class="meta">
+          <li>Livraison Douala et Yaoundé : 1&nbsp;500&nbsp;FCFA, gratuite dès 20&nbsp;000&nbsp;FCFA.</li>
+          <li><a href="mailto:commandes@kolaetfils.cm">commandes@kolaetfils.cm</a></li>
+          <li class="tel-ligne">WhatsApp : <a href="tel:+237677451290">+237 6 77 45 12 90</a></li>
+          <li>Visite de l’atelier : premier samedi du mois, 10&nbsp;h, Bafoussam, gratuite, sur inscription.</li>
+        </ul>
+      </section>
+      <section class="cafes" id="cafes" aria-label="Les trois cafés">
+        <article>
+          <h2>Arabica des Bamboutos</h2>
+          <p>Cacao et agrume, torréfaction moyenne, 250&nbsp;g, grains ou moulu</p>
+          <strong>6&nbsp;500&nbsp;FCFA</strong>
+        </article>
+        <article>
+          <h2>Java de Foumbot</h2>
+          <p>Noisette et miel, moyenne-claire, 250&nbsp;g, grains ou moulu</p>
+          <strong>7&nbsp;000&nbsp;FCFA</strong>
+        </article>
+        <article>
+          <h2>Robusta du Noun</h2>
+          <p>Corsé, pour le café au lait, 250&nbsp;g, grains ou moulu</p>
+          <strong>4&nbsp;500&nbsp;FCFA</strong>
+        </article>
+      </section>
+      <section class="shops" id="boutiques">
+        <p><strong>Bonapriso, Douala</strong> rue Njo-Njo, mardi–samedi, 9&nbsp;h–19&nbsp;h</p>
+        <p><strong>Tamdja, Bafoussam</strong> quartier Tamdja, lundi–samedi, 8&nbsp;h–18&nbsp;h</p>
+      </section>
+      <section class="suite" id="atelier">
+        <div class="bloc">
+          <h2>Torréfaction à Bafoussam</h2>
+          <p>Mireille Kola a fondé Kola &amp; Fils en 2019, à Bafoussam, dans l’Ouest Cameroun. Le café est acheté directement auprès de trois coopératives de l’Ouest : Dschang, Foumbot et Bangangté. La torréfaction se fait par petits lots de 12&nbsp;kg, deux fois par semaine.</p>
+        </div>
+        <div class="bloc" id="livraison">
+          <h2>Livraison et commande</h2>
+          <p>La livraison se fait à Douala et Yaoundé : 1&nbsp;500&nbsp;FCFA, gratuite dès 20&nbsp;000&nbsp;FCFA. Les sachets de 250&nbsp;g se commandent en grains ou moulu, par WhatsApp ou par courriel.</p>
+          <div class="actions">
+            <a class="cta" href="https://wa.me/237677451290">Commander sur WhatsApp</a>
+            <a class="ghost" href="mailto:commandes@kolaetfils.cm">Écrire à commandes@kolaetfils.cm</a>
+          </div>
+        </div>
+        <div class="bloc" id="visite">
+          <h2>Visite de l’atelier</h2>
+          <p>L’atelier de Bafoussam se visite le premier samedi du mois à 10&nbsp;h. La visite est gratuite, sur inscription.</p>
+          <p><a href="mailto:commandes@kolaetfils.cm">commandes@kolaetfils.cm</a></p>
+          <p><a href="https://wa.me/237677451290">WhatsApp +237 6 77 45 12 90</a></p>
+        </div>
+        <div class="bloc">
+          <h2>Les deux boutiques</h2>
+          <div class="deux">
+            <p><strong>Bonapriso, Douala</strong><br>rue Njo-Njo<br>mardi–samedi, 9&nbsp;h–19&nbsp;h</p>
+            <p><strong>Tamdja, Bafoussam</strong><br>quartier Tamdja<br>lundi–samedi, 8&nbsp;h–18&nbsp;h</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p class="marque-pied">Kola &amp; Fils</p>
+      <p>Torréfacteur de café à Bafoussam. Sachets de 250&nbsp;g, grains ou moulu.</p>
+      <p><a href="mailto:commandes@kolaetfils.cm">commandes@kolaetfils.cm</a></p>
+      <p class="tel-ligne">WhatsApp : <a href="tel:+237677451290">+237 6 77 45 12 90</a></p>
+      <p>Boutique de Bonapriso, rue Njo-Njo, Douala · boutique de Bafoussam, quartier Tamdja.</p>
+    </footer>
+  </div>
+</body>
+</html>

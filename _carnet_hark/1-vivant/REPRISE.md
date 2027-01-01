@@ -1,3 +1,8 @@
+## POINT 1/1/2027 01h06 — Kola tranché
+Verdict aveugle de Junior : la page crème gagne nettement ; aucune des deux pages n'est au niveau studio. Aveugle levé : X = B (DG), Y = A (modèle seul) ; les deux juges machines préfèrent aussi Y (accord 1/1).
+DG perd Kola ; garde de coût déjà échouée (3,14× > 3). Test 1 clos à 0/1 brief (arrêt D126, D127).
+Prochaine action : corriger les 6 défauts de run-1/defauts-harnais.md, dont la nouvelle épreuve de rendu des titres, et réduire le coût avant tout autre test ; aucun lancement payant sans l'accord de Junior. Détails : 3-preuves/bancs/test1-studio-autonome/run-1/kola/RESULTAT.md.
+
 ## POINT 31/12/2026 23h59 — test 1 arrêté après Kola (D125, D126), branche carnet-hark
 Fait : lectures à sec 1 et 2 (D123, D124), répétition à blanc, bras A en page complète (D125, protocole v4), puis le test sur Kola & Fils seul. B fini (phases 1-4, 0 bloquant) ; A : 4 bloquants d'accessibilité ; coût B 45,97 min contre A 14,64 min = 3,14× (garde 3× manquée, Kola non gagnable par DG). Arrêt décidé par Junior après Kola (D126). Juges machine du verdict rendus ; verdict aveugle de Junior en attente. Travaux d'analyse (branche revue/v1-13) regroupés ici.
 Prochaine action : verdict aveugle de Junior sur Kola, puis publier pages, clé et avis dans run-1/ ; corriger les 5 défauts de run-1/defauts-harnais.md avant tout autre test. Détails : 3-preuves/bancs/test1-studio-autonome/run-1/REPRENDRE.md.

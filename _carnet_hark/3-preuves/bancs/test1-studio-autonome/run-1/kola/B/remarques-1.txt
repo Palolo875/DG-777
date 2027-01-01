@@ -1,0 +1,5 @@
+# Source : œil neuf (sans personne, palier=meme-modele, statut=non eprouve)
+# Règle Studio 6 : réparation d'un défaut nommé gardée si rien hors zone et 0 bloquant nouveau ; changement de goût gardé seulement s'il gagne dans les deux ordres.
+1. [1440 px, hero, haut de page] On voit : Un titre et des paragraphes gris sur un champ pâle uni, sans grain, sac ni atelier. → On doit voir : Une photographie ou un dessin du café (grains, sachet ou torréfaction) qui occupe la masse principale, visible avant le texte.
+2. [390 px, cartes produits et paragraphes] On voit : Texte gris et cartes blanches presque du même ton que le fond ; les bords des cartes se lisent à peine. → On doit voir : Texte plus sombre et cartes nettement séparées du fond, par contraste de valeur ou par un filet plus marqué.
+3. [1440 px, bande sous les cartes, puis sections et pied] On voit : « Ouest Cameroun » posé comme une troisième boutique, et livraison, WhatsApp et adresses répétés plus bas. → On doit voir : Seulement les deux boutiques dans cette bande, et chaque fait une seule fois, à un seul endroit.

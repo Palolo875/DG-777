@@ -1,0 +1,15 @@
+{
+ "ancienne": "kola/X/livrable/index.html",
+ "nouvelle": "kola/Y/livrable/index.html",
+ "question": "duel",
+ "agents": {
+  "1": {
+   "E": "ancienne",
+   "F": "nouvelle"
+  },
+  "2": {
+   "E": "nouvelle",
+   "L": "ancienne"
+  }
+ }
+}

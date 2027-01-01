@@ -1,0 +1,207 @@
+{
+ "BLOQUANT": [
+  [
+   "texte",
+   "section « Café torréfié à Bafous »",
+   "WhatsApp+237"
+  ],
+  [
+   "css",
+   "css",
+   ":root { --attenue: #4d5248 → #2a2e28 }"
+  ],
+  [
+   "css",
+   "css",
+   ":root { --trait: #c9cdc4 → #5c6158 }"
+  ],
+  [
+   "css",
+   "css",
+   "article { border: var(--trait-fin) solid var(--trait) → var(--trait-fin) solid var(--encre) }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2 { font-family: ∅ → var(--police-titre) }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2 { font-size: ∅ → var(--taille-h2) }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2 { font-weight: ∅ → 700 }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2 { margin: ∅ → 0 }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, footer p { color: ∅ → var(--attenue) }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, footer p { font-size: ∅ → var(--taille-texte) }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, footer p { margin: ∅ → var(--espace-xs) 0 0 }"
+  ]
+ ],
+ "ALERTE": [],
+ "ZONE": [
+  [
+   "texte",
+   "div « Café torréfié à Bafous »",
+   "WhatsApp+237"
+  ],
+  [
+   "texte",
+   "#boutiques",
+   "quartier"
+  ],
+  [
+   "bloc retiré",
+   "#atelier",
+   "Torréfaction à Bafoussam Mireille Kola a fondé Kola & Fils en 2019, à "
+  ],
+  [
+   "css",
+   "css",
+   ".bloc { max-width: var(--mesure-bloc) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".bloc + .bloc { margin-top: var(--espace-xl) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".deux { display: grid → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".deux { gap: var(--espace-m) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".deux { margin-top: var(--espace-m) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste { display: grid → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste { gap: var(--espace-s) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste { list-style: none → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste { margin: var(--espace-m) 0 0 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste { padding: 0 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".liste li { color: var(--attenue) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".suite { border-top: var(--trait-fin) solid var(--trait) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".suite { padding: var(--espace-xl) 0 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   ".tel-ligne { align-items: ∅ → baseline }"
+  ],
+  [
+   "css",
+   "css",
+   ".tel-ligne { display: ∅ → flex }"
+  ],
+  [
+   "css",
+   "css",
+   ".tel-ligne { flex-wrap: ∅ → wrap }"
+  ],
+  [
+   "css",
+   "css",
+   ".tel-ligne { gap: ∅ → var(--espace-s) }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2, .bloc h2, footer h2 { font-family: var(--police-titre) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2, .bloc h2, footer h2 { font-size: var(--taille-h2) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2, .bloc h2, footer h2 { font-weight: 700 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article h2, .bloc h2, footer h2 { margin: 0 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, .bloc p, footer p { color: var(--attenue) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, .bloc p, footer p { font-size: var(--taille-texte) → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "article p, .bloc p, footer p { margin: var(--espace-xs) 0 0 → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "@media (min-width: 900px) .deux { grid-template-columns: 1fr 1fr → ∅ }"
+  ],
+  [
+   "css",
+   "css",
+   "@media (min-width: 900px) .shops { grid-template-columns: 1fr 1fr 1fr → 1fr 1fr }"
+  ]
+ ]
+}

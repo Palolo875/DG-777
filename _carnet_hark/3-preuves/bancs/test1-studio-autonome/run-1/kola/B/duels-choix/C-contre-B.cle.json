@@ -1,0 +1,15 @@
+{
+ "ancienne": "/workspace/test1/kola/B/esquisses/B.html",
+ "nouvelle": "/workspace/test1/kola/B/esquisses/C.html",
+ "question": "choix",
+ "agents": {
+  "1": {
+   "M": "ancienne",
+   "X": "nouvelle"
+  },
+  "2": {
+   "E": "nouvelle",
+   "F": "ancienne"
+  }
+ }
+}

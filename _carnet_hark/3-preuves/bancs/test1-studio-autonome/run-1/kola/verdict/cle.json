@@ -1,0 +1,10 @@
+{
+  "kola": {
+    "X": "/workspace/test1/kola/B",
+    "Y": "/workspace/test1/kola/A",
+    "bras": {
+      "X": "B",
+      "Y": "A"
+    }
+  }
+}

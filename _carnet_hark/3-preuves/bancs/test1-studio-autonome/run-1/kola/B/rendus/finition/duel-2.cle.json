@@ -1,0 +1,15 @@
+{
+ "ancienne": "/tmp/run/rendus/finition/v1/livrable/index.html",
+ "nouvelle": "/tmp/run/rendus/finition/propositions/lot-2/livrable/index.html",
+ "question": "duel",
+ "agents": {
+  "1": {
+   "P": "ancienne",
+   "J": "nouvelle"
+  },
+  "2": {
+   "J": "nouvelle",
+   "V": "ancienne"
+  }
+ }
+}
