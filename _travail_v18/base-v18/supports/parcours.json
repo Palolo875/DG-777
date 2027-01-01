@@ -24,7 +24,7 @@
       "target": "design/direction/diriger.md",
       "lines": [
         "Une position et un premier objet concrets.",
-        "Si le choix est ouvert, comparer sur image."
+        "Si le choix est ouvert, choisir l’idée sur texte."
       ],
       "color": "design"
     },
@@ -139,7 +139,7 @@
       "id": "diriger",
       "label": "02 · Diriger",
       "title": "Choisir un point de vue",
-      "description": "Une position et un premier objet concrets. Si le choix est ouvert, comparer sur image.",
+      "description": "Une position et un premier objet concrets. Si le choix est ouvert, choisir l’idée sur texte.",
       "target": "design/direction/diriger.md",
       "link": "Lire la section propriétaire",
       "focus": [

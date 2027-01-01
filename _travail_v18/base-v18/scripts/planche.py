@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Planche de comparaison : plusieurs premiers écrans côte à côte, en bureau et en mobile.
 
-Sert le levier « Diverger sur image » (`DIRECTION/DIVERGENCE`) : la modale en référence, puis les esquisses,
-même contenu, rendues aux mêmes largeurs. La planche ne juge rien ; elle rend le choix possible sur image.
+Sert le levier « Diverger, puis choisir sur texte » (`DIRECTION/DIVERGENCE`) : l’ordinaire en référence, puis l’idée choisie sur texte,
+à contenu égal, rendus aux mêmes largeurs. La planche ne juge rien ; elle sert à vérifier à l’écran que l’idée tient.
 
 Usage :
   python3 scripts/planche.py planche.png modale.html a.html b.html c.html
@@ -147,7 +147,7 @@ def main(argv=None) -> int:
     print(f"Planche écrite : {a.sortie} ({len(pages)} pages, {largeurs}).")
     for n in notes:
         print("Signal : " + n)
-    print("La planche ne juge rien : le choix se fait à la vue, et la trace dit pourquoi.")
+    print("La planche ne juge rien : l’idée se choisit sur texte ; à l’écran, on vérifie qu’elle tient, et la trace dit pourquoi.")
     return 0
 
 

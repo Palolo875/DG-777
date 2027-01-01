@@ -181,6 +181,13 @@ def statiques(parcours, attendre) -> None:
     import numpy as np
     rng = np.random.default_rng(1)
     attendre(parcours.plat(128 + rng.normal(0, 2.5, (16, 16))), "vide : le grain d'une matière s'efface au lissage")
+    # D136 : la recette emplacement-photo n'a plus de code ; elle dit de composer sans la photo absente.
+    recette_photo = parcours.recettes().get("emplacement-photo", "")
+    attendre(bool(recette_photo) and not parcours.code_recette(recette_photo)
+             and "Compose sans la photo absente" in recette_photo
+             and "## Manque" in recette_photo
+             and "aucun cadre vide" in recette_photo,
+             "recette emplacement-photo : composer sans la photo absente et signaler son absence")
     attendre(parcours.plat(np.vstack([np.full((8, 16), 200.0), np.full((8, 16), 90.0)])),
              "vide : la limite nette entre deux bandes de fond reste plate")
     detail = "1440 px : intersection verticale 520.5 px sur 520.5, horizontale 392 px sur 392; 390 px : intersection verticale 0 px sur 446"
@@ -951,8 +958,8 @@ input{display:block;width:100%;height:120px;margin:0 0 24px;border:0;background:
         R = parcours.recettes()
         attendre(set(R) == {"graphique", "grand-chiffre", "moment-orchestre", "focus", "controles", "matiere", "police-variable",
                             "reponse-courriel", "agenda", "objet-en-scene", "emplacement-photo"} | set(RECETTES_CONSTRUCTION)
-                 and all(parcours.code_recette(t) for t in R.values()),
-                 "recettes : vingt-cinq recettes, chacune avec son code")
+                 and all(parcours.code_recette(t) for nom, t in R.items() if nom != "emplacement-photo"),
+                 "recettes : vingt-cinq recettes, chacune avec son code sauf emplacement-photo (texte seul, D136)")
         # Pages d'essai : une image réelle pour l'objet, un mot long pour la graisse, un texte long pour l'agenda (pliage).
         IMG = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1500'%3E%3Crect width='1200' height='1500' fill='%23cb9'/%3E"
                "%3Ccircle cx='600' cy='600' r='300' fill='%23345'/%3E%3C/svg%3E")
@@ -1048,11 +1055,6 @@ input{display:block;width:100%;height:120px;margin:0 0 24px;border:0;background:
                             q.width === r.width && q.height === r.height, i.hasAttribute('width') && i.hasAttribute('height') && i.alt.length > 0]; }"""))
             attendre(cadres == [[0.8, 2, True, True], [1.0, 2, True, True]],
                      f"recette objet-en-scene : cadre au rapport fixé, recadré à 390 px, deux ombres, image dimensionnée et décrite ({cadres})")
-            places = []
-            for L in (1440, 390):
-                places.append(ouvrir("emplacement-photo", L).evaluate("""() => { const c = document.querySelector('.emplacement-photo .cadre'), r = c.getBoundingClientRect();
-                    return [Math.round(r.width / r.height * 100) / 100, c.getAttribute('role') === 'img' && (c.getAttribute('aria-label') || '').length > 20,
-                            !!document.querySelector('.emplacement-photo figcaption .consigne'), document.querySelectorAll('img').length]; }"""))
             constr = {}
             for nom, js in RECETTES_CONSTRUCTION.items():
                 for L in (1440, 390):
@@ -1091,8 +1093,6 @@ input{display:block;width:100%;height:120px;margin:0 0 24px;border:0;background:
             for nom in RECETTES_CONSTRUCTION:
                 ok = all(constr[(nom, L)][0] and attendu[(nom, L)](constr[(nom, L)][1]) for L in (1440, 390))
                 attendre(ok, f"recette {nom} : sa promesse tenue à 1440 et 390 px, sans débordement ({constr[(nom, 1440)]} | {constr[(nom, 390)]})")
-            attendre(places == [[0.8, True, True, 0], [1.0, True, True, 0]],
-                     f"recette emplacement-photo : ratio tenu, recadré à 390 px, décrit pour la lecture d'écran, consigne présente, aucune image ({places})")
             nav.close()
         for nom in ("controles", "police-variable", "reponse-courriel", "agenda"):
             m = parcours.acces(d / f"r-{nom}.html")

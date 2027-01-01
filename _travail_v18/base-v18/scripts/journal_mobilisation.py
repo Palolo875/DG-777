@@ -74,7 +74,7 @@ def resumer(outil: str, texte: str, argv: list[str] | None = None) -> dict:
         proposees = [r for r in re.findall(rf"^\s*({ROUTE})\s{{2,}}\d+ ligne", texte, re.M) if r not in lues]
         return {"routes_lues": list(dict.fromkeys(lues)), "routes_proposees": list(dict.fromkeys(proposees)),
                 "caracteres": len(texte), **({"tailles": tailles} if tailles else {})}
-    if outil in ("planche", "regard"):  # instruments du levier « Diverger sur image » : leur exécution suffit à la fiche
+    if outil in ("planche", "regard"):  # instruments du levier « Diverger, puis choisir sur texte » : leur exécution suffit à la fiche
         pages = [ligne for ligne in texte.splitlines() if ligne.startswith(("Planche écrite", "# Fiche de regard"))]
         return {"resultats": {}, "non_verifie": False, "routes_proposees": [], "sortie": pages[:1]}
     if outil == "parcours":
@@ -342,8 +342,8 @@ def fiche(entrees: list[dict]) -> str:
         manques.append("- Rendu observé sans ligne de mode servie (`--mode` ou `--tronc`) : le run n'a pas chargé son mode.")
     if "DIRECTION" in modes:
         if not any(e.get("outil") == "planche" and e.get("code") == 0 for e in entrees):
-            manques.append("- Mode DIRECTION sans planche : le levier « Diverger sur image » (directions écrites, esquisses "
-                           "face à la modale) n'a pas été exécuté ; à justifier s'il s'agissait d'un correctif local.")
+            manques.append("- Mode DIRECTION sans planche : le levier « Diverger, puis choisir sur texte » (directions écrites, idée retenue "
+                           "face à l’ordinaire) n'a pas été exécuté ; à justifier s'il s'agissait d'un correctif local.")
         if not any(e.get("outil") == "regard" and e.get("code") == 0 for e in entrees):
             manques.append("- Mode DIRECTION sans regard : la version gardée n'a pas été mesurée (`scripts/regard.py`).")
     if hors_journal:

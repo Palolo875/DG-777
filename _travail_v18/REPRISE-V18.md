@@ -53,10 +53,18 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 
 ## État actuel
 
-- `SKILL.md` : 32 866 / 33 000 o.
-- `test_read_route` : 107/107.
-- `validate_structure` : échoue seulement sur DOC-03 (scipy absent).
-- `validate_all.py` signale en plus `A-FAIRE-lot2.md` (fichier inattendu) et le renvoi à `fini.py`, pas encore copié.
+D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
+
+- `SKILL.md` : 32 931 / 33 000 o, après restauration de « Observe à taille réelle et au zoom, pas seulement en vignette. » dans le §8.
+- `build_core.py --check` : conforme.
+- `validate_structure.py` (venv avec scipy) : passe.
+- `validate_reading_map.py` : passe.
+- `validate_supports.py` : passe.
+- `test_core_budget.py` : 22 cas, passe.
+- Contrôles rapides des tests modifiés : le cas mobile de `test_audit_regressions` passe ; les contrôles statiques de `test_parcours` passent.
+- À relancer en fin de lot : `test_parcours.py` et `test_audit_regressions.py` en entier (navigateur), et `test_read_route.py`.
+- `validate_all.py` signale encore `A-FAIRE-lot2.md` (fichier inattendu) et le renvoi à `fini.py`, pas encore copié (lot 2).
+- `base-v18.bundle` reste l’historique jusqu’à `c68501b` ; la copie de travail à jour est `base-v18/`.
 
 ## Décisions en attente, dans l'ordre
 
@@ -74,8 +82,9 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 
 ## Restes à aligner
 
-- « Emplacement marqué » : `base-v18/design/direction/diriger.md` l. 44 (lié à D134) et l. 123, et `base-v18/design/savoir/images-et-sources.md` l. 131.
-- Titre « Ce qui manque pour la vraie version » à harmoniser avec `## Manque` des §3 et §9.
+- Atmosphère de `base-v18/design/direction/diriger.md` l. 44 (« Sans photo, une atmosphère construite… ») : décision 6, liée à D134. L’« emplacement marqué » de cette ligne a été retiré par D136.
+- Titre « Ce qui manque pour la vraie version » à harmoniser avec `## Manque` des §3 et §9 : décision 7.
+- `SKILL.md` l. 64 et `premier-objet.md` l. 19 : « ou marquées comme exemple et cohérentes » peut se lire comme une autorisation d’exemple sur une destination réelle. Non modifié par D136 (coût en octets du cœur).
 
 ## Garde-fous
 

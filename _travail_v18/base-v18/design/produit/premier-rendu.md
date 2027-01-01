@@ -11,7 +11,7 @@ Le premier rendu n’est pas une simple ébauche destinée à être rendue prés
 | `LITE` | Le delta est propre, lisible, cohérent avec le système et ne dégrade pas le rendu existant. |
 | `ITER` | Le delta est visible, intentionnel, fidèle à la direction retrouvable et inspectable dans les états touchés. |
 | `STANDARD` | La vue ou le flow est déjà composé : contenu crédible, hiérarchie, typographie, états pertinents, responsive applicable et finition suffisante pour juger la proposition. |
-| `DIRECTION` | La première scène porte déjà la présence, le point de vue, la composition, la typographie, la matière ou la retenue, l’objet de preuve et l’intégration d’asset nécessaires à la décision ; en divergence sur image, chaque esquisse tient ce niveau au premier écran bureau, et la direction gardée le tient à toutes ses largeurs. |
+| `DIRECTION` | La première scène porte déjà la présence, le point de vue, la composition, la typographie, la matière ou la retenue, l’objet de preuve et l’intégration d’asset nécessaires à la décision ; en divergence combinée, l’idée retenue et l’ordinaire tiennent ce niveau au premier écran bureau, et la direction gardée le tient à toutes ses largeurs. |
 | `SYSTÈME` | Le composant ou token est montré dans ses usages réels, avec baseline, états, consommateurs et risque de régression identifiables. |
 
 Un rendu peut rester `EXPLORATORY` lorsqu’une preuve manque, mais ce statut ne justifie pas un artefact volontairement creux lorsque les capacités nécessaires sont disponibles ; sinon, plafond déclaré avant le build (`FABRICATION`). La qualité initiale est une cible de construction, non un score et non un verdict esthétique.

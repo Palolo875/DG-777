@@ -128,7 +128,7 @@ Une trame d’impression ou un grain proches des marqueurs de vague datés (`SAV
 - **À éviter** : le `MODAL` nommé, les clichés du sujet, tout texte dans l’image.
 - **Format et rôle** : proportion, définition (le double de la largeur d’affichage), et le rôle déclaré : hypothèse à comparer ou asset.
 
-Produis trois ou quatre variantes et choisis sur une planche, à la vue. Écarte une image aux défauts de génération (mains, texte, objets impossibles, culture approximative), même séduisante. L’image retenue s’exploite : recadrée au cadrage réel, texte posé dans sa zone calme au contraste mesuré, étalonnée avec les autres images du lot, vérifiée intégrée au bureau et en mobile ; le regard séparé peut la juger sur images. Elle est marquée générée dans la page et dans la trace. Si aucune variante n’est à la hauteur, retiens `CODE-NATIVE`, `SANS-ASSET` ou un emplacement marqué : un bon prompt ne garantit pas un bon résultat, qui dépend aussi du générateur.
+Produis trois ou quatre variantes et choisis sur une planche, à la vue. Écarte une image aux défauts de génération (mains, texte, objets impossibles, culture approximative), même séduisante. L’image retenue s’exploite : recadrée au cadrage réel, texte posé dans sa zone calme au contraste mesuré, étalonnée avec les autres images du lot, vérifiée intégrée au bureau et en mobile ; le regard séparé peut la juger sur images. Elle est marquée générée dans la page et dans la trace. Si aucune variante n’est à la hauteur, retiens `CODE-NATIVE` ou `SANS-ASSET`, l’absence signalée dans `## Manque` : un bon prompt ne garantit pas un bon résultat, qui dépend aussi du générateur.
 
 ### Construire une atmosphère
 

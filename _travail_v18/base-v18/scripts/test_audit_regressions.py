@@ -870,8 +870,12 @@ class CoreFloorTests(unittest.TestCase):
     def test_gate_c_activation_cannot_leave_the_core(self):
         self.assertTrue(any("Gate C" in e for e in self.floor_errors("ouvre Gate C (`ACTION/GATE-C`)", "se note")))
 
-    def test_mobile_sketches_cannot_leave_the_core(self):
-        self.assertTrue(any("mobile" in e for e in self.floor_errors("aussi à 390 px pour un produit d’abord mobile", "au bureau")))
+    def test_texte_et_mobile_restent_dans_la_divergence(self):
+        # D136 : l'idée se choisit sur texte ; le 390 px initial est dans le détail DIRECTION/DIVERGENCE.
+        self.assertTrue(any("idée choisie sur texte (D130)" in e for e in self.floor_errors("choisir sur texte", "choisir")))
+        self.assertTrue(any("choix de l’idée avant tout rendu (D130)" in e for e in self.floor_errors("avant tout rendu", "ensuite")))
+        detail = (structure.SKILL_DIR / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+        self.assertIn("aussi à 390 px pour un produit d’abord mobile", detail)
 
 
 class HonestGuardsTests(unittest.TestCase):

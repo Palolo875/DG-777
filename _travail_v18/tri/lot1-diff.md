@@ -1,5 +1,7 @@
 # Lot 1 — avant / après
 
+**Mise à jour D136.** La première partie décrit `8be0941`. Le contenu manquant y autorisait encore des exemples marqués ; `3659746` a remplacé cette règle dans `SKILL.md`, `design/direction/cadrer.md` et `design/direction/premier-objet.md` : rien d’inventé pour une destination réelle, exemples seulement pour un produit fictif déclaré. L’état final du lot 1 est `c68501b`, corrigé par D136. Les restes actuels sont dans `_travail_v18/REPRISE-V18.md`.
+
 Copie de travail : `/workspace/dg-v18-base/`. Base : commit `16369c7` « V1.8 LOCAL R2026-11-25k telle quelle ». Lot 1 : commit `8be0941` « Lot 1 : §3, §4, §8 ».
 
 SKILL.md : 32923 o avant, 32741 o après (budget du cœur : 33 000 o). Tailles de section : du titre `###` à la ligne vide avant le titre suivant, en octets UTF-8.
@@ -143,6 +145,8 @@ La boucle commune est : **préparer → construire → observer → isoler le d�
 | `scripts/validate_structure.py` | garde CORE-01 : la phrase exigée « tirées d’un fait de deuxième rang ou au-delà » devient « tirées d’un fait propre au sujet ». Sans cela, la validation échouait sur la nouvelle rédaction. | D37 |
 
 ## Laissé tel quel, à signaler
+
+*Liste correspondant à 8be0941 ; voir la mise à jour D136.*
 
 - `design/direction/diriger.md` l. 44 (« Pas de figuratif de mémoire ») : « un emplacement marqué » et « Sans photo, une atmosphère construite… vaut mieux qu’un aplat ou qu’un dessin ». Lié au conflit D134 (matière tirée, style d’abord), non tranché.
 - `design/direction/diriger.md` l. 123 : « un asset manquant devient une route `CODE-NATIVE` ou `SANS-ASSET` ou un emplacement marqué ».
@@ -298,6 +302,17 @@ index af0767a..41de179 100644
 
 ---
 
+
+# Lot 1 — §3 contenu absent (`3659746`)
+
+Commit `3659746` « Lot 1 : §3 contenu absent aligné sur la règle 1 ». Trois fichiers, une ligne chacun : `SKILL.md`, `design/direction/cadrer.md`, `design/direction/premier-objet.md`.
+
+**Avant.** Pour une destination réelle sans contenu, le §3 disait de remplir la page d’un contenu plausible **marqué comme exemple**, et de garder l’action principale fonctionnelle avec une valeur d’exemple marquée.
+
+**Après.** Rien d’inventé, même marqué comme exemple : seuls le fourni et le sourcé s’affichent comme vrais. Composer sans, sans emplacement vide, et lister dans `## Manque`. Sans canal fourni, l’action principale est retirée. Un produit fictif ou non encore construit, déclaré comme tel, peut porter des contenus d’exemple marqués visiblement « données d’exemple ».
+
+Le diff brut reste dans le bundle (`base-v18.bundle`, historique jusqu’à `c68501b`).
+
 # Lot 1 — divergence combinée (§4)
 
 Base : commit `3659746` « Lot 1 : §3 contenu absent aligné sur la règle 1 ». Le §3 de ce commit n’est pas touché.
@@ -359,7 +374,7 @@ Non modifiés : l’étape ESQUISSES (`agent/chemins.md`, « une fois les direct
 
 - `build_core.py --check` : conforme, 32 866 / 33 000 o.
 - `validate_structure.py` : seul échec DOC-03 (scipy absent), préexistant.
-- `test_parcours.py` : passe. Avant ce lot, trois cas échouaient depuis le lot 1 (P25, P88, P92 : phrases de rang et de probabilité) ; ils sont corrigés ici.
+- `test_parcours.py` : la mention initiale « passe » était inexacte. L’audit a relevé P136 et l’arrêt du test de `emplacement-photo` ; tests adaptés par D136, suite complète à relancer en fin de lot. Avant ce lot, trois cas échouaient depuis le lot 1 (P25, P88, P92 : phrases de rang et de probabilité) ; ils sont corrigés ici.
 - `validate_all.py` s’arrête sur deux points venus du lot 1 : `A-FAIRE-lot2.md` compté comme fichier inattendu, et `references/recettes.md` renvoie à `fini.py`, pas encore copié.
 
 ## Diff brut des fichiers liés

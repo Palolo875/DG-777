@@ -835,7 +835,8 @@ CORE_FLOOR = [("python3 scripts/read_route.py --mode MODE", "activation de la li
               ("sauf avec `--allow-external`", "recette check_render et son blocage externe par défaut"),
               ("où va l’œil en premier", "revue sur capture en quatre questions, grille de travail en trace légère"),
               ("ouvre Gate C (`ACTION/GATE-C`)", "activation de Gate C par la revue sur capture"),
-              ("choix sur texte" and "avant tout rendu", "idée choisie sur texte avant tout rendu (D130)"),
+              ("choisir sur texte", "idée choisie sur texte (D130)"),
+              ("avant tout rendu", "choix de l’idée avant tout rendu (D130)"),
               ("`python3 scripts/parcours.py trace FICHIER`", "contrôle de la forme de la trace légère")]
 
 

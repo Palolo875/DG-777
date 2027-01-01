@@ -165,6 +165,77 @@ class DeferredKnowledgeTests(unittest.TestCase):
                     bc.compile_core()
 
 
+
+# D136 : anciennes formulations retirées du lot 1, avec la décision qui les remplace.
+# Les fichiers d'historique (CHANGELOG.md, maintenance/) ne sont pas contrôlés.
+D136_INTERDITS = [
+    ("marque les contenus d’exemple", "D72, règle 1"),
+    ("numéro d’exemple", "D72, règle 1"),
+    ("marqués « exemple »", "D72, règle 1"),
+    ("avec des exemples marqués", "D72, règle 1"),
+    ("sinon exemples marqués", "D72, règle 1"),
+    ("contenus d’exemple marqués", "D72, règle 1"),
+    ("un emplacement illustratif", "D72, règle 1"),
+    ("Le marquage est discret dans l’interface", "D72, règle 1"),
+    ("détails d’exemple", "D72, règle 1"),
+    ("exemple à remplacer", "D72, règle 1"),
+    ("emplacement marqué", "D72"),
+    ("Diverger sur image", "D130"),
+    ("divergence sur image", "D130"),
+    ("entre deux esquisses", "D130"),
+    ("le choix se fait à la vue", "D130"),
+    ("comparer sur image", "D130"),
+]
+D136_HORS_CONTROLE = {"CHANGELOG.md", "maintenance"}
+
+
+class D136AlignementTests(unittest.TestCase):
+    """D136 : aucune ancienne formulation du lot 1 ne reste dans les fichiers actifs."""
+
+    def fichiers_actifs(self):
+        racine = Path(__file__).resolve().parents[1]
+        for chemin in sorted(racine.rglob("*")):
+            if not chemin.is_file() or chemin.suffix not in {".md", ".py", ".json", ".html", ".svg", ".txt"}:
+                continue
+            relatif = chemin.relative_to(racine)
+            if relatif.parts[0] in D136_HORS_CONTROLE or "__pycache__" in relatif.parts:
+                continue
+            if chemin.resolve() == Path(__file__).resolve():
+                continue  # ce fichier porte lui-même la liste
+            yield relatif, chemin.read_text(encoding="utf-8", errors="replace")
+
+    def test_anciennes_formulations_absentes(self):
+        restes = []
+        for relatif, texte in self.fichiers_actifs():
+            bas = texte.lower()
+            # D136 : la seule mention permise réserve les détails d'exemple au produit fictif déclaré.
+            bas = bas.replace("des détails d’exemple ne sont permis que pour un produit fictif déclaré", "")
+            for formule, decision in D136_INTERDITS:
+                if formule.lower() in bas:
+                    restes.append(f"{relatif} : « {formule} » (remplacée par {decision})")
+        self.assertEqual(restes, [], "\n".join(restes))
+
+    def test_gardes_du_noyau_sont_des_chaines(self):
+        import ast
+        source = (Path(__file__).resolve().parent / "validate_structure.py").read_text(encoding="utf-8")
+        arbre = ast.parse(source)
+        listes = [n.value for n in ast.walk(arbre) if isinstance(n, ast.Assign)
+                  and any(isinstance(c, ast.Name) and c.id == "CORE_FLOOR" for c in n.targets)]
+        self.assertEqual(len(listes), 1)
+        fautes = []
+        for element in listes[0].elts:
+            aiguille = element.elts[0] if isinstance(element, ast.Tuple) and element.elts else None
+            if not (isinstance(aiguille, ast.Constant) and isinstance(aiguille.value, str)):
+                fautes.append(ast.unparse(aiguille) if aiguille is not None else ast.unparse(element))
+        self.assertEqual(fautes, [], "garde CORE-01 qui n'est pas une chaîne littérale : " + "; ".join(fautes))
+
+    def test_observation_a_taille_reelle_dans_le_noyau(self):
+        skill = (Path(__file__).resolve().parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        noyau = skill[skill.find("<!-- noyau:compilé début -->"):skill.find("<!-- noyau:compilé fin -->")]
+        self.assertIn("Observe à taille réelle et au zoom, pas seulement en vignette.", noyau)
+
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")

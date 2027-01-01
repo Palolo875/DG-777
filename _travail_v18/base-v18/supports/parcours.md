@@ -13,7 +13,7 @@ Vue de lecture : les retours et protections adaptent le parcours.
 
 ## 02 · Diriger
 
-**Choisir un point de vue**. Une position et un premier objet concrets. Si le choix est ouvert, comparer sur image.
+**Choisir un point de vue**. Une position et un premier objet concrets. Si le choix est ouvert, choisir l’idée sur texte.
 
 
 [Section propriétaire](../design/direction/diriger.md).
