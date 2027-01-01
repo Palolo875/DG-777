@@ -17,4 +17,9 @@ verif("propre (popovertarget, écouteur sur le document, ancre, fond dégradé) 
 sys.path.insert(0, str(O)); import porte
 verif("SVG dont l'encre se touche : reste bloquant", porte.svg_faux(F / "svg-encre-touche.html", "390 px : « Robusta » et « du Noun » (100×20 px)") is False)
 verif("SVG aux boîtes qui se touchent, encre séparée : requalifié", porte.svg_faux(F / "svg-encre-touche.html", "390 px : « Arabica » et « des monts » (100×4 px)") is True)
+r = subprocess.run([sys.executable, O / "fini.py", F / "fini-mobile-piege.html", "--json"], capture_output=True, text=True); d = json.loads(r.stdout)
+verif("défaut 7 mobile piège : bande image, action d'en-tête masquée et lien d'évitement signalés",
+      {"image réduite en bande à 390 px", "action d'en-tête masquée à 390 px", "lien d'évitement qui dépasse"} <= {x["regle"] for x in d["ALERTE"]}, d)
+r = subprocess.run([sys.executable, O / "fini.py", F / "fini-mobile-propre.html", "--json"], capture_output=True, text=True); d = json.loads(r.stdout)
+verif("défaut 7 mobile propre : 0 alerte", r.returncode == 0 and not any(d.values()), d)
 print("RECETTE", "RÉUSSIE" if ok else "ÉCHOUÉE"); sys.exit(0 if ok else 1)

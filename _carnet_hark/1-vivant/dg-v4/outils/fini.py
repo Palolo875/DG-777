@@ -9,7 +9,9 @@ ALERTE :
     Aucun effet : alerte (un effet réseau seul n'est pas vu ; le focus seul ne compte pas) ;
   - note de source dans le texte (« source : », « d'après ») : une source citée honnêtement n'est pas un défaut ;
   - bloc visible de 120 px de haut ou plus sans texte, image, SVG, canvas, vidéo ni fond image ;
-  - titre h1 ou h2 de plus de 4 lignes.
+  - titre h1 ou h2 de plus de 4 lignes ;
+  - défauts mobiles (défaut n°7, D128) : image principale réduite en bande à 390 px, action d'en-tête visible
+    à 1440 px et masquée à 390 px, lien d'évitement qui dépasse hors focus.
 QUESTION POUR L'ŒIL : phrase spatiale (ci-dessous, ci-dessus, à gauche, à droite, côte à côte, ci-contre) :
   vérifier la mise en page à chaque largeur, ne pas supprimer la phrase d'office.
 Code : 0 sans bloquant, 1 bloquant, 2 panne.
@@ -25,7 +27,7 @@ SPATIAL = re.compile(r"\bci-(?:dessous|dessus|contre)\b|\bà (?:gauche|droite)\b
 JS = r"""() => {
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
-  const out = {texte: document.body.innerText, cassees: [], vides: [], titres: []};
+  const out = {texte: document.body.innerText, cassees: [], vides: [], titres: [], bandes: [], header_actions: [], skip_depasse: []};
   for (const i of document.images) if (vis(i) && i.complete && i.naturalWidth === 0) out.cassees.push(i.getAttribute('src') || '(sans src)');
   const nom = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList[0] ? '.' + e.classList[0] : '');
   for (const e of document.querySelectorAll('body div, body section, body figure, body article, body aside')) {
@@ -40,6 +42,34 @@ JS = r"""() => {
   for (const h of document.querySelectorAll('h1,h2')) { if (!vis(h)) continue;
     const s = getComputedStyle(h), lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2;
     const n = Math.round(h.getBoundingClientRect().height / lh); if (n > 4) out.titres.push(h.innerText.trim().slice(0, 40) + ' (' + n + ' lignes)'); }
+
+  for (const i of document.images) {
+    if (!vis(i) || i.closest('header,footer')) continue;
+    const r = i.getBoundingClientRect();
+    const natR = i.naturalHeight ? i.naturalWidth / i.naturalHeight : 0;
+    if (innerWidth <= 420 && r.width >= 200 && r.height > 0 && r.height < 160 && (r.width / r.height) >= 2.4 && natR < 2.4) {
+      out.bandes.push((i.getAttribute('src') || '(image)') + ' (' + Math.round(r.width) + '×' + Math.round(r.height) + ' px)');
+    }
+  }
+  const hdr = document.querySelector('header, [role="banner"]');
+  if (hdr) {
+    for (const a of hdr.querySelectorAll('a, button')) {
+      if (a.closest('nav')) continue;
+      const href = (a.getAttribute('href') || '').trim();
+      if (a === hdr.querySelector('a') && ['#', '#contenu', '#main', '/', 'index.html'].includes(href)) continue;
+      const txt = (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 40);
+      if (txt && vis(a)) out.header_actions.push(txt + '|' + href);
+    }
+  }
+  for (const a of document.querySelectorAll('a[href^="#"]')) {
+    const s = getComputedStyle(a), r = a.getBoundingClientRect();
+    if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity <= 0.05) continue;
+    if ((s.clip && s.clip !== 'auto') || /inset|rect/.test(s.clipPath || '')) continue;
+    if ((s.position === 'absolute' || s.position === 'fixed') && r.top < -2 && r.bottom > 0.5 && r.width > 4) {
+      const txt = (a.innerText || a.getAttribute('aria-label') || 'lien').trim().slice(0, 40);
+      out.skip_depasse.push('« ' + txt + ' » dépasse de ' + (Math.round(r.bottom * 10) / 10) + ' px hors focus');
+    }
+  }
   return out; }"""
 
 CIBLES = r"""() => { const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -89,6 +119,7 @@ def mesurer(page):
     with sync_playwright() as p:
         b = p.chromium.launch()
         vu = set()
+        hdr_actions = {}
         for w in (390, 1440):
             pg = b.new_page(viewport={"width": w, "height": 900})
             pg.goto(url, wait_until="load"); pg.wait_for_timeout(1200)
@@ -106,10 +137,18 @@ def mesurer(page):
                 ajoute("ALERTE", "bloc vide", v)
             for t in d["titres"]:
                 ajoute("ALERTE", "titre de plus de 4 lignes", t)
+            for bd in d.get("bandes", []):
+                ajoute("ALERTE", "image réduite en bande à 390 px", bd)
+            for sk in d.get("skip_depasse", []):
+                ajoute("ALERTE", "lien d'évitement qui dépasse", sk)
+            hdr_actions[w] = set(d.get("header_actions", []))
             for m in SPATIAL.finditer(d["texte"]):
                 ajoute("QUESTION", "phrase spatiale : la mise en page la tient-elle à cette largeur ?", d["texte"][max(0, m.start() - 30):m.end() + 20].replace("\n", " "))
             for n in inerte(b, url, w):
                 ajoute("ALERTE", "lien ou bouton sans effet visible", n)
+        for act in sorted(hdr_actions.get(1440, set()) - hdr_actions.get(390, set())):
+            txt = act.split("|", 1)[0]
+            res["ALERTE"].append({"regle": "action d'en-tête masquée à 390 px", "largeur": 390, "ou": f"« {txt} » visible à 1440 px, absente de l'en-tête à 390 px"})
         b.close()
     return res
 
