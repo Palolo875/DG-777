@@ -18,6 +18,13 @@ import validate_structure as structure
 B = bc.CORE_BUDGET_BYTES
 
 
+# D140 : les exemples de trace ne disent plus « aucun bloquant ». Les interdictions légitimes
+# (« Ne déclare jamais « aucun bloquant » ») et le signal de parcours.py restent permis.
+D140_INTERDITS = [
+    ("arrêt : aucun défaut bloquant", "D140"),
+    ("DÉFAUT DOMINANT RESTANT: aucun bloquant", "D140"),
+]
+
 class BudgetTests(unittest.TestCase):
     def test_below_limit_accepted(self):
         self.assertEqual(bc.check_budget(b"x" * (B - 1)), B - 1)
@@ -302,6 +309,7 @@ class D137DirectionTests(unittest.TestCase):
         self.assertIn("### Construire une atmosphère", images)
         self.assertIn("fond secondaire", images)
 
+
     def test_anciennes_formulations_d137_absentes(self):
         restes = []
         racine = self.racine
@@ -409,6 +417,61 @@ class D137DirectionTests(unittest.TestCase):
         self.assertIn("STYLE-PROFILS", rr.A_LA_DEMANDE)
         self.assertIn("STYLE-DIALS", rr.A_LA_DEMANDE)
         self.assertIn("STYLE-MEDIAS", rr.A_LA_DEMANDE)
+
+
+
+    def test_d140_exemples_sans_aucun_bloquant(self):
+        racine = Path(__file__).resolve().parents[1]
+        for rel in ("references/examples.md", "guides/3-maitriser.md"):
+            texte = (racine / rel).read_text(encoding="utf-8")
+            self.assertNotIn("aucun défaut bloquant", texte, rel)
+            self.assertNotIn("aucun bloquant", texte, rel)
+            self.assertIn("verdict de verifier recopié", texte, rel)
+
+    def test_d140_signal_de_verdict(self):
+        import json
+        import os
+        import parcours
+        trace = (
+            "RUN: DIRECTION · décision : x · risque : y · preuve : z · arrêt : verdict de verifier recopié\n"
+            "DIRECTION DÉCLARÉE ET THÈSE: a\n"
+            "MODAL, TRAME ET PARTI: b\n"
+            "PLAFOND, ESSAIS ET CONTENUS MARQUÉS: c\n"
+            "DÉFAUT DOMINANT RESTANT: aucun bloquant ; reste\n"
+            "PROCHAINE PREUVE: d\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            fichier = dossier / "trace.md"
+            fichier.write_text(trace, encoding="utf-8")
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertTrue(any("verdict non trouvé" in s and "non vérifié" in s for s in signaux), signaux)
+            rec = dossier / "parcours-page"
+            rec.mkdir()
+            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "RETURN"}]}), encoding="utf-8")
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertTrue(any("RETURN" in s for s in signaux), signaux)
+            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "WARN"}]}), encoding="utf-8")
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertFalse(any("RETURN" in s or "verdict non trouvé" in s for s in signaux), signaux)
+            page = dossier / "index.html"
+            page.write_text("<html></html>", encoding="utf-8")
+            vieux = page.stat().st_mtime - 100
+            os.utime(rec / "recette.json", (vieux, vieux))
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertTrue(any("périmé" in s for s in signaux), signaux)
+
+
+
+    def test_anciennes_formulations_d140_absentes(self):
+        restes = []
+        racine = Path(__file__).resolve().parents[1]
+        for rel in ("references/examples.md", "guides/3-maitriser.md"):
+            bas = (racine / rel).read_text(encoding="utf-8")
+            for formule, decision in D140_INTERDITS:
+                if formule in bas:
+                    restes.append(f"{rel} : « {formule} » (remplacée par {decision})")
+        self.assertEqual(restes, [], " | ".join(restes))
 
 
 if __name__ == "__main__":

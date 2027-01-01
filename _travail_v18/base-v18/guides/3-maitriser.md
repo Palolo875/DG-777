@@ -116,7 +116,7 @@ Pour savoir ce que les outils du paquet ont servi à l’agent et ce qu’il a l
 Une nouvelle page d’accueil dont la direction visuelle est ouverte, en trace légère, la forme que le système produit par défaut :
 
 ```text
-RUN: DIRECTION · décision : rendre la promesse mémorable sans ralentir la compréhension · risque : identité et usage · preuve : captures à 1440 et 390 px, `parcours.py verifier` · arrêt : aucun défaut bloquant, premier geste lu en premier
+RUN: DIRECTION · décision : rendre la promesse mémorable sans ralentir la compréhension · risque : identité et usage · preuve : captures à 1440 et 390 px, `parcours.py verifier` · arrêt : verdict de verifier recopié, premier geste lu en premier
 DIRECTION DÉCLARÉE ET THÈSE: « [nom tiré du sujet] » : la preuve du produit porte la première scène ; registre : [base et modificateur] ; expression : affirmée ; mouvement : aucun, la preuve suffit ; lignes non vues : aucune ; ce que la personne veut savoir → l’objet de preuve → le premier geste
 MODAL, TRAME ET PARTI: titre centré, sous-titre, deux boutons, trois cartes de bénéfices ; trame promesse → bénéfices → preuve → contact, rompue : la preuve ouvre la page ; s’écarter pour la première scène seulement ; idée : un fait de l’inventaire ; choisi par : auteur du rendu
 PLAFOND, ESSAIS ET CONTENUS MARQUÉS: typographie et couleur au plafond ; objet de preuve codé ; contenus absents listés dans `## Manque`

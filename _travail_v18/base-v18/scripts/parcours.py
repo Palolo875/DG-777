@@ -2735,7 +2735,47 @@ def chantier(dossier: Path, poles: str | None = None) -> tuple[str, Path]:
     return (resume if len(resume) <= CHANTIER_MAX else resume[:CHANTIER_MAX - 1] + "…"), fichier
 
 
-def controle_trace(texte: str) -> tuple[list[str], list[str]]:
+
+# D140 : signal seulement. Il compare une trace qui dit « aucun bloquant » au recette.json
+# écrit par verifier. Il ne couvre pas porte.py ni fini.py : la ligne de verdict machine
+# du lot 2 reste la vraie correction. Un signal ne change pas le code de sortie.
+_SANS_BLOQUANT = re.compile(
+    r"(aucun|0|zéro|pas de|rien de|sans)\s+(défauts?\s+)?bloquants?",
+    re.I,
+)
+
+
+def signal_verdict_trace(texte: str, fichier: Path) -> list[str]:
+    """Signaux si la trace affirme l'absence de bloquant et que verifier dit autre chose."""
+    if not _SANS_BLOQUANT.search(texte):
+        return []
+    recettes = [p for p in fichier.parent.glob("parcours-*/recette.json") if p.is_file()]
+    if not recettes:
+        return ["verdict non trouvé : écris « non vérifié »"]
+    recette = max(recettes, key=lambda p: p.stat().st_mtime)
+    try:
+        import json
+        checks = json.loads(recette.read_text(encoding="utf-8")).get("checks", [])
+    except (OSError, ValueError):
+        return ["verdict non trouvé : écris « non vérifié »"]
+    signaux = []
+    bloquants = [c for c in checks if isinstance(c, dict) and c.get("status") == "RETURN"]
+    if bloquants:
+        signaux.append(
+            f"la trace dit qu'il n'y a pas de bloquant, mais {recette.parent.name}/recette.json "
+            f"en compte {len(bloquants)} (RETURN) : recopie le verdict de verifier"
+        )
+    pages = [p for p in fichier.parent.glob("*.html") if p.is_file()]
+    if pages:
+        page = max(pages, key=lambda p: p.stat().st_mtime)
+        if recette.stat().st_mtime + 1 < page.stat().st_mtime:
+            signaux.append(
+                "le verdict de verifier peut être périmé : recette.json est plus ancien que la page"
+            )
+    return signaux
+
+
+def controle_trace(texte: str, fichier: Path | None = None) -> tuple[list[str], list[str]]:
     """Échecs (lignes manquantes, répétées ou dans le désordre) et signaux (longueur, geste envisagé)."""
     vues: list[tuple[str, int, str]] = []
     for i, ligne in enumerate(texte.splitlines(), 1):
@@ -2777,6 +2817,8 @@ def controle_trace(texte: str) -> tuple[list[str], list[str]]:
             signaux.append(f"{n}: (ligne {i}) décrit un geste envisagé, pas appliqué. S'il touche la décision dominante, "
                            "l'action principale ou ce qui reste générique au premier écran, appliquez-le et recapturez, "
                            "ou tranchez par l'atelier.")
+    if fichier is not None:
+        signaux.extend(signal_verdict_trace(texte, fichier))
     if not vues:
         echecs = ["aucune ligne de trace légère (six lignes nommées, de RUN: à PROCHAINE PREUVE: ; forme : references/examples.md)"]
     return echecs, signaux
@@ -2800,7 +2842,7 @@ def trace(fichier: Path) -> int:
     if not fichier.is_file():
         print(f"trace introuvable : {fichier}", file=sys.stderr)
         return 2
-    echecs, signaux = controle_trace(fichier.read_text(encoding="utf-8", errors="replace"))
+    echecs, signaux = controle_trace(fichier.read_text(encoding="utf-8", errors="replace"), fichier)
     print(f"Trace légère — {fichier}")
     if echecs:
         print("ÉCHEC — forme de la trace légère (exemple : references/examples.md) :")

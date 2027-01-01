@@ -8,6 +8,9 @@
 
 **Mise à jour D139.** Décision 5 : la table des profils STYLE, les dials et les styles multi-médias passent à la demande ; CFT-02 et TENSION restent dans ESQUISSES. ESQUISSES : 25 524 → 20 793 o. Somme DIRECTION : 123 362 → 118 631 o. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
 
+**Mise à jour D140.** Décision 7 : la livraison reste la trace écrite par l’agent ; note.py reste dehors. Les exemples de trace disent « verdict de verifier recopié » au lieu de « aucun bloquant » (+46 o, hors lectures plafonnées). parcours.py signale une trace qui nie un bloquant quand recette.json de verifier en contient, manque, ou est périmé. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
+
+
 
 
 Copie de travail : `/workspace/dg-v18-base/`. Base : commit `16369c7` « V1.8 LOCAL R2026-11-25k telle quelle ». Lot 1 : commit `8be0941` « Lot 1 : §3, §4, §8 ».
