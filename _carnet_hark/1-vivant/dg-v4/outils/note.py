@@ -208,6 +208,14 @@ def main():
                 li.append(f"Duel de vérification (idée contre ordinaire) : {dj.get('gardee', '?')} · {dj.get('note', '')}")
             except Exception:
                 li.append("Duel de vérification : decision.json illisible (NON VÉRIFIÉ)")
+        # L15 : comparaison entre l'idée écrite (idee.md) et l'idée vue en aveugle par le dernier œil
+        vues = []
+        for of in sorted(oeils):
+            oj = lire(of) or {}
+            if oj.get("idee_vue"):
+                vues.append(oj["idee_vue"])
+        if vues:
+            li.append(f"Vérification finale à l'œil en aveugle (L15) : œil voit « {vues[-1]} » (à comparer à l'idée retenue ci-dessus).")
         out += ["", "\n".join(li)]
 
     out.append("## Ce qui manque")

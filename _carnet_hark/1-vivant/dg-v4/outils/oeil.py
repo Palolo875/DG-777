@@ -68,8 +68,10 @@ Voici maintenant des gros plans d'endroits que la machine a marqués, sans te di
 
 Puis, sur les tranches `t-390-01` et `t-1440-01` (le premier écran) : l'élément qui porte l'idée de la page se voit-il dès le premier écran ? Réponds oui, en partie ou non, et ce qui le cache, le réduit ou le repousse plus bas (D97).
 
+Enfin, sans connaître la phrase d'idée de l'auteur (L15) : en une phrase, quelle idée singulière vois-tu portée par cette page (ou « aucune ») ?
+
 Écris ta réponse dans `questions.json`, et rien d'autre :
-{{"gros_plans": [{{"image": "", "defaut": false, "ou": "", "largeur": 390, "on_voit": "", "on_doit_voir": ""}}], "premier_ecran": {{"porte_idee": "oui|en partie|non", "pourquoi": ""}}, "livrer": "oui|non"}}
+{{"gros_plans": [{{"image": "", "defaut": false, "ou": "", "largeur": 390, "on_voit": "", "on_doit_voir": ""}}], "premier_ecran": {{"porte_idee": "oui|en partie|non", "pourquoi": ""}}, "idee_vue": "", "livrer": "oui|non"}}
 `livrer` : ta réponse après ces gros plans, qu'elle change ou non.
 """
 
@@ -251,7 +253,7 @@ def clore(D):
         dq = [g for g in q.get("gros_plans", []) if g.get("defaut")]
         out |= {"defauts_libre": dl, "defauts_questions": dq, "livrer_libre": libre.get("livrer"),
                 "livrer_final": q.get("livrer", libre.get("livrer")), "trop_de_defauts": len(libre.get("defauts", [])) > 3,
-                "panne_questions": q.get("panne"), "premier_ecran": q.get("premier_ecran")}
+                "panne_questions": q.get("panne"), "premier_ecran": q.get("premier_ecran"), "idee_vue": q.get("idee_vue") or (libre.get("une_seconde") or {}).get("idee") or ""}
     (D / "oeil.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     L = [f"# Œil neuf · {out['mode']} · REVIEWER-RELATION {out['relation']} · REVIEW-EXPOSURE BLIND · goût NON VÉRIFIÉ"]
     if meta["mode"] == "choix":
@@ -263,6 +265,8 @@ def clore(D):
         pe = out.get("premier_ecran") or {}
         if pe.get("porte_idee"):
             L.append(f"Premier écran, l'élément qui porte l'idée se voit : {pe.get('porte_idee')}" + (f" ({pe.get('pourquoi')})" if pe.get("pourquoi") else ""))
+        if out.get("idee_vue"):
+            L.append(f"Idée vue par l'œil en aveugle (L15) : {out['idee_vue']}")
         if out["panne_questions"]:
             L.append(f"Questions : NON VÉRIFIÉ ({out['panne_questions']})")
     (D / "oeil.md").write_text("\n".join(L) + "\n", encoding="utf-8")

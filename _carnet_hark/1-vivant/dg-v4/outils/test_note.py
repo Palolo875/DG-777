@@ -152,5 +152,11 @@ c, b = relire("p10-solde")
 t("P10 : demandes.md soldé (faite + refusée avec raison) → code 0",
   c == 0 and "1 faite(s), 1 refusée(s), 0 ouverte(s)" in b)
 
+# L15 : comparaison finale à l'œil en aveugle (idee.md vs oeil.json idee_vue)
+(T / "p8-p9" / "oeil.json").write_text(json.dumps({"idee_vue": "Carte des lots de Bafoussam"}), encoding="utf-8")
+c, b = relire("p8-p9")
+t("L15 : idée vue en aveugle par l'œil reportée en face de l'idée retenue dans bulletin.md",
+  c == 0 and "Vérification finale à l'œil en aveugle (L15)" in b and "Carte des lots de Bafoussam" in b)
+
 shutil.rmtree(T)
 print(f"{sum(ok)}/{len(ok)}"); print("RECETTE RÉUSSIE" if all(ok) else "RECETTE ÉCHOUÉE"); sys.exit(0 if all(ok) else 1)

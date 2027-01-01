@@ -44,15 +44,15 @@ t("figer sans libre.json : panne, code 2", run("figer", D).returncode == 2)
 (L / "libre.json").write_text(json.dumps({"defauts": [{"ou": "tranche 1", "largeur": 390, "on_voit": "titre collé au bord", "on_doit_voir": "marge de 24 px"}], "livrer": "non"}))
 r = run("figer", D)
 t("figer : code 0 et questions/ déposé après le gel", r.returncode == 0 and (D / "questions" / "consigne-questions.md").exists() and len(list((D / "questions").glob("g-*.png"))) == 2)
-(D / "questions" / "questions.json").write_text(json.dumps({"gros_plans": [{"image": "g-02-1440.png", "defaut": True, "ou": "h2", "largeur": 1440, "on_voit": "empilés", "on_doit_voir": "côte à côte"}], "premier_ecran": {"porte_idee": "non", "pourquoi": "photo repoussée sous le titre"}, "livrer": "non"}))
+(D / "questions" / "questions.json").write_text(json.dumps({"gros_plans": [{"image": "g-02-1440.png", "defaut": True, "ou": "h2", "largeur": 1440, "on_voit": "empilés", "on_doit_voir": "côte à côte"}], "premier_ecran": {"porte_idee": "non", "pourquoi": "photo repoussée sous le titre"}, "idee_vue": "Une carte d'origine des cafés de Bafoussam.", "livrer": "non"}))
 (L / "libre.json").write_text(json.dumps({"defauts": [], "livrer": "oui"}))
 t("clore : libre.json réécrit après le gel → code 4", run("clore", D).returncode == 4)
 (L / "libre.json").write_text(json.dumps({"defauts": [{"ou": "tranche 1", "largeur": 390, "on_voit": "titre collé au bord", "on_doit_voir": "marge de 24 px"}], "livrer": "non"}))
 t("second gel refusé : code 4", run("figer", D).returncode == 4)
 r = run("clore", D)
 o = json.loads((D / "oeil.json").read_text())
-t("clore : libre et questions comptés à part, relation et goût notés",
-  r.returncode == 0 and len(o["defauts_libre"]) == 1 and len(o["defauts_questions"]) == 1 and o["relation"] == "UNINVOLVED" and o["gout"] == "NON VÉRIFIÉ")
+t("clore : libre et questions comptés à part, relation, goût et idee_vue (L15) notés",
+  r.returncode == 0 and len(o["defauts_libre"]) == 1 and len(o["defauts_questions"]) == 1 and o["relation"] == "UNINVOLVED" and o["gout"] == "NON VÉRIFIÉ" and "Bafoussam" in o.get("idee_vue", ""))
 Dt = T / "oeil" / "temoin-1"
 r = run("preparer", page, "--brief", "Une page test.", "--sortie", Dt, "--temoin")
 t("témoin : l'auteur se critique, SAME-AUTHOR", r.returncode == 0 and "tu as construit" in (Dt / "libre" / "consigne-libre.md").read_text()
