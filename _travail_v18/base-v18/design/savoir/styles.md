@@ -49,6 +49,9 @@ Les sept dimensions du registre regroupent dix des douze axes d’expression de 
 
 Ces dimensions peuvent être combinées, mais leur combinaison doit produire une thèse. `Y2K`, `cyberpunk`, `rétro`, `pop art`, `Swiss` ou `brutalisme` peuvent être des références culturelles, des influences ou des dials ; ils ne sont pas automatiquement des profils canoniques ni des prescriptions de surface.
 
+À la demande, si un profil peut changer la composition, la voix, la matière ou le contraste, ou si un profil est tiré ou imposé : la table des profils `STYLE/*`, les dials et les styles multi-médias de `SAVOIR/STYLE`.
+
+<!-- différé:début STYLE-PROFILS -->
 | Profil | Intention | Expression possible | Contre-indications |
 |---|---|---|---|
 | `STYLE/RAW_BRUTALISM` | Rendre une position, contrainte ou matière impossible à ignorer. | Structure tendue, type frontal mais lisible, matière franche, contraste net, densité concentrée. | Contexte critique, première fois, données sensibles ou friction qui masque état/action. Ne jamais imiter un défaut d’accessibilité. |
@@ -59,6 +62,7 @@ Ces dimensions peuvent être combinées, mais leur combinaison doit produire une
 | `STYLE/DIGITAL_MEMORY` | Transformer une mémoire numérique ou une culture d’écran en relation utile au produit. | Pixel, raster, scanline, interface rétro, signal, néon ou artefact de compression soumis à une hiérarchie actuelle. | Nostalgie plaquée, cliché cyberpunk, faible lisibilité, motion agressive ou performance non maîtrisée. |
 | `STYLE/TACTILE_VOLUME` | Donner chaleur, proximité et matérialité à une interaction ou une identité. | Volume doux, ombres calibrées, surface tactile, objets authored, feedback physique et profondeur mesurée. | Contraste faible, affordance ambiguë, interface dense, donnée critique ou poids de rendu excessif. |
 | `STYLE/COLLAGE_ASSEMBLY` | Rendre visibles l’archive, la pluralité, la tension ou l’assemblage de sources. | Fragments, découpes, superpositions, échelles disjointes, annotations et provenance intégrées à la composition. | Provenance ou droits incertains, hiérarchie confuse, lecture linéaire indispensable ou collage purement décoratif. |
+<!-- différé:fin STYLE-PROFILS -->
 
 ### Usage et test
 
@@ -66,6 +70,7 @@ BIBLIOTHEQUE fournit l’architecture, pas l’habillage. Un même objet ou une 
 
 > **Test de style.** Masque les couleurs de marque, l’image et le logo. Si hiérarchie, type, densité et matière ne traduisent plus une différence substantielle, le profil dépend du médium masqué. Il est légitime si ce médium porte une relation déclarée et dispose d’un fallback. Sinon, il n’y avait pas de profil choisi, seulement une étiquette.
 
+<!-- différé:début STYLE-DIALS -->
 ### Dials
 
 [À ADAPTER] Les dials sont des relations perceptuelles qualitatives, non des recettes de layout, des valeurs machine ou des scores. Un dial peut rester inchangé si aucune décision du run ne le concerne ; sa position, sa contre-indication, son médium, son scope et sa conséquence observable doivent être formulés sans fabriquer de seuil esthétique.
@@ -74,12 +79,15 @@ Les dials sont les axes d’expression de `SAVOIR/CRAFT/CFT-02`, seule liste d�
 
 Aucun dial ne neutralise une exigence d’accessibilité, de contexte critique, de preuve ou de direction retenue. Les dials sont des hypothèses de jugement de SAVOIR ; ACTION vérifie leurs conséquences avec ses méthodes, gates, statuts et verdicts. Ils sont choisis après `DOMAIN-FRAME` et `CREATIVE-BOOT`, seulement s’ils changent une décision ; une position extrême est une décision à défendre, non un style à démontrer. La position retenue, l’alternative ou l’absence justifiée, la contre-indication et la conséquence observable doivent pouvoir être reliées au premier objet.
 
+<!-- différé:fin STYLE-DIALS -->
+<!-- différé:début STYLE-MEDIAS -->
 ### Styles visuels, culturels et multi-médias
 
 Un profil peut s’exprimer dans le graphique, l’interface, l’image, le mouvement, le son, l’espace ou la matière, selon le médium. Le nom du profil ne fixe donc pas une technique. `STYLE/DIGITAL_MEMORY` peut conduire à une typographie, une animation, un son, une texture ou une logique de navigation ; `STYLE/TACTILE_VOLUME` peut concerner une illustration, une interaction, une scène 3D ou un feedback haptique. Toute traduction doit déclarer le médium, les capacités disponibles, les contraintes de production et la preuve adaptée.
 
 Le style est une hypothèse de direction, jamais un raccourci de secteur. Ne déduis pas qu’une marque culturelle doit être maximaliste, qu’un outil financier doit être minimaliste ou qu’un produit technique doit être cyberpunk. Le produit, le JTBD, le public, la donnée, la culture et la contrainte déterminent si une expression est pertinente.
 
+<!-- différé:fin STYLE-MEDIAS -->
 ### Vocabulaire à rendre observable
 
 Les termes ci-dessous ne sont pas interdits comme citations, hypothèses ou langage de marque. Ils sont insuffisants comme décision seuls. Lorsqu’ils apparaissent dans une justification, ajoute leur conséquence perceptible, comportementale ou technique et leur contre-indication.

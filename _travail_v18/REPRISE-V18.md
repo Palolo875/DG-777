@@ -58,6 +58,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 - `SKILL.md` : 32 931 / 33 000 o, après restauration de « Observe à taille réelle et au zoom, pas seulement en vignette. » dans le §8.
 - D137 (décisions 3 et 6) appliquée le 1/1/2027 : fiche de direction en sept lignes, dessin honnête sans photo utilisable. `SKILL.md` : 32 702 / 33 000 o.
 - D138 (décision 4) appliquée le 1/1/2027 : plafonds de lecture en octets, vocabulaire et catalogues à la demande. Somme DIRECTION 123 362 o. `SKILL.md` : 32 702 / 33 000 o.
+- D139 (décision 5) appliquée le 1/1/2027 : profils STYLE à la demande, CFT-02 et TENSION gardés. ESQUISSES 20 793 o. Somme DIRECTION 118 631 o. `SKILL.md` : 32 702 / 33 000 o.
 - `build_core.py --check` : conforme.
 - `validate_structure.py` (venv avec scipy) : passe.
 - `validate_reading_map.py` : passe.
@@ -72,7 +73,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 
 3. **Fiche de direction** : tranchée par D137, sept lignes de D133.
 4. Taille cible de la lecture obligatoire : tranchée par D138, plafonds en octets et blocs à la demande.
-5. Profils STYLE, CFT-02 et TENSION : réduire ou garder ?
+5. Profils STYLE, CFT-02 et TENSION : tranchée par D139, profils STYLE à la demande, CFT-02 et TENSION gardés.
 6. Sans photo : tranchée par D137, dessin honnête (D134), atmosphère seulement en fond secondaire.
 7. Livraison : trace écrite par l'agent ou note générée par `note.py` ?
 8. `tirage`, `chantier` et leviers : garder ou sortir ?
@@ -80,7 +81,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 10. `standard.md` et les 6 planches de principes.
 11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
 
-**Prochaine étape : trancher la décision 5** (profils STYLE, CFT-02 et TENSION).
+**Prochaine étape : trancher la décision 7** (livraison : trace écrite par l’agent ou note générée par `note.py`). La décision 6 est tranchée par D137.
 
 ## Restes à aligner
 

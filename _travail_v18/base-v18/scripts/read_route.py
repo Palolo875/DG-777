@@ -522,7 +522,7 @@ def etapes(mode: str = ETAPE_MODE) -> dict[str, tuple[str, list[str]]]:
 # D138 : blocs différés lus à la demande. Ils restent servis par leur route
 # (lecture directe) ; le tronc et les étapes ne les servent pas. Les routes
 # elles-mêmes restent listées dans l'étape : seules leurs sous-sections sortent.
-A_LA_DEMANDE = frozenset({"COMP-VOCABULAIRE", "SUPPORT-ENTREES", "GRID-ENTREES", "SCENE-ENTREES"})
+A_LA_DEMANDE = frozenset({"COMP-VOCABULAIRE", "SUPPORT-ENTREES", "GRID-ENTREES", "SCENE-ENTREES", "STYLE-PROFILS", "STYLE-DIALS", "STYLE-MEDIAS"})
 DEMANDE_MARK = re.compile(r"^\s*<!-- différé:(début|fin) ([A-Z0-9\-]+) -->\s*$")
 
 

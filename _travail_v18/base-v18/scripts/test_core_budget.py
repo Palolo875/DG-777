@@ -380,6 +380,37 @@ class D137DirectionTests(unittest.TestCase):
         self.assertIn("SAVOIR/STATE", etapes["CONSTRUCTION"][1])
 
 
+
+    def test_d139_profils_style_a_la_demande(self):
+        bt = chr(96)
+        esq = self._sortie("--etape", "ESQUISSES").decode("utf-8")
+        for route in ("SAVOIR/STYLE", "SAVOIR/CRAFT/CFT-02", "BIBLIOTHEQUE/TENSION"):
+            self.assertIn(f"======== {route} ", esq)
+        self.assertNotIn(f"| {bt}STYLE/RAW_BRUTALISM{bt} |", esq)
+        self.assertNotIn("### Dials", esq)
+        self.assertNotIn("### Styles visuels, culturels et multi-médias", esq)
+        self.assertIn("ou si un profil est tiré ou imposé", esq)
+        self.assertIn("Taxonomie transversale", esq)
+        self.assertIn("Test de style", esq)
+        self.assertIn("### Vocabulaire à rendre observable", esq)
+        self.assertIn("CFT-02", esq)
+        self.assertIn("DENSITY: respiration", esq)
+        direct = self._sortie("SAVOIR/STYLE").decode("utf-8")
+        self.assertIn(f"| {bt}STYLE/RAW_BRUTALISM{bt} |", direct)
+        self.assertIn("Ne jamais imiter un défaut d’accessibilité", direct)
+        self.assertIn("### Dials", direct)
+        self.assertIn("### Styles visuels, culturels et multi-médias", direct)
+        import parcours
+        (_, _), (profil, _) = parcours.tirage_structure()
+        self.assertTrue(profil.startswith("STYLE/"), profil)
+        source = (Path(__file__).resolve().parent / "parcours.py").read_text(encoding="utf-8")
+        self.assertIn("dans SAVOIR/STYLE", source)
+        self.assertNotIn("choisis-les dans l'étape ESQUISSES", source)
+        self.assertIn("STYLE-PROFILS", rr.A_LA_DEMANDE)
+        self.assertIn("STYLE-DIALS", rr.A_LA_DEMANDE)
+        self.assertIn("STYLE-MEDIAS", rr.A_LA_DEMANDE)
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")

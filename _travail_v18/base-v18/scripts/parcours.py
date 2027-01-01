@@ -2766,7 +2766,7 @@ def controle_trace(texte: str) -> tuple[list[str], list[str]]:
                            "un choix fait par l'auteur du rendu est une auto-comparaison, pas un regard externe (`ACTION/GATE-B`, B3).")
         if n == "MODAL, TRAME ET PARTI" and direction and not (_STRUCTURE.search(contenu) and _PROFIL.search(contenu)):
             signaux.append(f"{n}: (ligne {i}) ne nomme pas la structure (`GRID/…`, `SCENE/…` ou `SUPPORT/…`) et le profil (`STYLE/…` ou un mélange) "
-                           "de la direction gardée : choisis-les dans l'étape ESQUISSES (`read_route.py --etape ESQUISSES`), sinon la composition se fait de mémoire.")
+                           "de la direction gardée : choisis-les dans SAVOIR/STYLE (`read_route.py SAVOIR/STYLE`), sinon la composition se fait de mémoire.")
         if n == "MODAL, TRAME ET PARTI" and not _RANG.search(contenu):
             signaux.append(f"{n}: (ligne {i}) ne dit pas de quel fait de l'inventaire vient l'idée gardée : "
                            "la trace nomme le fait propre au sujet (`DIRECTION/DIVERGENCE`) ; sans objet en décision étroite.")

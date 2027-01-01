@@ -56,7 +56,7 @@ NOYAU: list[tuple[str, list[str]]] = [
     ("En construisant — composition, typographie et couleur", ["COMP-GRAMMAIRE", "COMP-SINGULARITE-LIGNE", "COMP-SINGULARITE",
                      "COMP-FORME", "COMP-CONTROLES", "STATE-PLANCHER",
                      "COMP-TYPO", "COMP-TITRE-LIGNE", "COMP-TITRE", "COMP-TEXTE-IMAGE",
-                     "COMP-VOCABULAIRE", "SUPPORT-ENTREES", "GRID-ENTREES", "SCENE-ENTREES",
+                     "COMP-VOCABULAIRE", "SUPPORT-ENTREES", "GRID-ENTREES", "SCENE-ENTREES", "STYLE-PROFILS", "STYLE-DIALS", "STYLE-MEDIAS",
                      "COMP-COULEUR", "COMP-CONVERGENCE-LIGNE", "COMP-CONVERGENCE", "COMP-VAGUES"]),
     ("En construisant — moyens et vérité", ["ANCRE-LIGNE", "ANCRE", "MOY-CARTE",
                           "MOY-ASSETS", "MOY-CALIBRATION",
@@ -111,6 +111,9 @@ DETAILS = {
     "SUPPORT-ENTREES": "BIBLIOTHEQUE/SUPPORT",
     "GRID-ENTREES": "BIBLIOTHEQUE/GRID",
     "SCENE-ENTREES": "BIBLIOTHEQUE/SCENE",
+    "STYLE-PROFILS": "SAVOIR/STYLE",
+    "STYLE-DIALS": "SAVOIR/STYLE",
+    "STYLE-MEDIAS": "SAVOIR/STYLE",
     "BOUCLE-QUESTIONS": "DIRECTION/DOUBLE-LOOP",
     "BOUCLE-REPASSE": "SAVOIR/INTEGRITY/REPASSE",
     # Repliés : servis par leur route, signalés dans la table des signaux
