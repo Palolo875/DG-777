@@ -260,3 +260,88 @@ Motifs principaux d'élimination : transposable à un concurrent (11 idées), d�
 F, B, puis rien. F : la seule visible sans explication, part de la fabrication, peut tenir toute la page (un lot, puis ce qu'il devient), mais reste copiable par un autre torréfacteur : « prometteuse, pas encore propre à Kola », se jugera à l'écran. B : vraie particularité et très bon usage, à condition de ne rien cacher à qui achète pour une autre ville. Non retenues comme idées : A (à garder dans la page, 3 Arabica = 19 500 FCFA à 500 du seuil, mais générique), E (voix, pas idée), G (juxtaposition sans dispositif), C/D (même événement, C répète).
 Vérification : donnees.md l.3 dit « petits lots de 12 kg » sans préciser avant ou après torréfaction. F ne doit donc afficher aucun nombre de sachets par lot.
 Écart avec l'avis interne (B > A, F risquée décorative) : le juge interne a surévalué un truc d'usage générique (A) et sous-évalué l'idée de fabrication déclinable (F). Leçon pour le chemin autonome : la déclinabilité sur toute la page et la transposabilité doivent peser plus que l'utilité.
+
+
+---
+
+## Transposition (01/01/2027 10:06)
+
+Travail sur papier : aucun run, aucune image, aucun dépôt git touché.
+
+### Pourquoi
+
+Note de Junior (`_carnet_hark/1-vivant/plafond/source-idee-junior.pdf`, lue avec pdftotext) : le premier bloc n'a croisé que des faits du brief ; L3 « rapprochement » a été réduit à une juxtaposition interne. Ses références tirent leur idée d'ailleurs. Son classement à l'aveugle des 7 idées : F, B, puis rien ; F est « prometteuse, pas encore propre à Kola ».
+
+Sources de la notion :
+- V1.8, CFT-00, `/tmp/v18x/design/savoir/qualite-creative.md` l.23 : la qualité attendue vise notamment une « **culture visuelle transformée** ». L.31, tableau : « **Culture visuelle** | Les références ont-elles été comprises et transformées ? | Une relation extraite d'un autre domaine devient un choix propre au produit. » Ce fichier n'est pas dans l'extrait `_carnet_hark/2-sources/v18-plafond/`, qui ne contient pas `qualite-creative.md` ; il est lu dans le zip dézippé `/tmp/v18x`. Dans l'extrait, le passage le plus proche est `images-et-sources.md` l.103 : « Cherche des calibrations dans les domaines qui peuvent changer cette relation — cinéma pour lumière et séquence, édition pour rythme et crop, affichage pour échelle et distance, architecture pour masse, photographie pour focalisation, packaging pour matière, signalétique pour orientation, arts vivants pour mouvement — sans transformer une référence culturelle en décor interchangeable. »
+- Leviers, L3 l.54 : « Le rapprochement fait naître une forme de deux registres qui ne vont pas ensemble, à condition qu'elle dise quelque chose du produit (qualite-creative l.100). »
+- Setter, `_carnet_hark/2-sources/references/LISEZMOI.md` l.7 : « Une idée porte tout : le chien d'arrêt qui trouve, s'arrête, pointe = l'outil d'astreinte ; trame de points = écran de bipeur ; voix drôle ; système qui tient sur tous les supports ». Ce qui se transpose : « Une idée tirée du sujet décline image, typo, voix et objets ». Les images des références ont été retirées du dépôt ; seule cette lecture écrite est disponible.
+
+### Méthode
+
+Une idée par transposition s'écrit : « comme [relation d'ailleurs], ici [fait du brief] devient [dispositif] ». La relation vient d'un autre domaine : métier, objet, rituel, outil, culture du lieu. Le fait vient de `donnees.md` (D). Au plus 2 idées partent de la culture de la kola.
+
+Fait culturel public utilisé : au Cameroun, on offre des noix de cola au visiteur en signe de bienvenue. Sources vérifiées par lecture :
+- https://burkinatourism.com/Le-cola-est-symbole-d-hospitalite-et-de-cohesion-sociale.html : « Au Bénin et au Cameroun, après avoir servi de l'eau à boire au visiteur, on lui offre des noix de cola en signe de bienvenue, d'acceptation, de respect. »
+- https://www.cameroun24.net/actualite-cameroun-Relations_sociales_au_Cameroun___La_kola__un_cimen-1-1-50947.html : « Au Cameroun, pour gagner l'estime et la confiance d'une personne on peut, entre autres amabilités, lui offrir simplement de la kola. »
+C'est une relation culturelle, pas un fait de la maison Kola.
+
+Tests appliqués, dans cet ordre : fait inventé ; visible sans explication ; **déclinable sur toute la page (éliminatoire, avant l'utilité)** ; pas transposable telle quelle à un concurrent ; pas un gadget qui gêne l'usage ; réalisable honnêtement sans photo ni génération d'image.
+
+### Idées écrites par transposition
+
+| N° | Idée | Domaine | Faits | Résultat |
+|---|---|---|---|---|
+| T1 | Comme la noix de kola offerte au visiteur en signe de bienvenue, ici la visite de l'atelier, le premier samedi du mois, devient un accueil daté, proposé dès l'entrée et repris près de la boutique de Bafoussam. | culture du lieu (nom) | D l.2, l.10 | **gardée** |
+| T2 | Comme la porte ouverte d'un atelier d'artiste, qui n'ouvre qu'un jour annoncé, ici la visite de l'atelier devient une porte dessinée, ouverte le premier samedi du mois et fermée les autres jours. | métier, rituel | D l.10 | **gardée** |
+| T3 | Comme le calendrier du mois accroché au mur, où l'on entoure un seul jour, ici la visite de l'atelier devient le premier samedi entouré, qui revient d'un bout à l'autre de la page. | objet | D l.10 | **gardée** |
+| T4 | Comme un horaire de boutique écrit sur la porte, qui dit quels jours on ouvre, ici les deux boutiques deviennent deux horaires dessinés, dont l'un commence le lundi et l'autre le mardi. | objet | D l.8 | éliminée : ne se décline pas au-delà des boutiques ; transposable à tout commerce à horaires. |
+| T5 | Comme un registre d'achat, qui nomme les fournisseurs sur une page et les produits sur une autre, ici les trois coopératives deviennent une liste à part, jamais reliée à un café précis. | métier | D l.3 | éliminée : non visible sans explication (la séparation ne se voit pas comme une idée) ; c'est surtout une précaution de vérité. |
+| T6 | Comme le plateau de bienvenue d'un hôtel, posé devant l'arrivant avec ce que la maison propose, ici les trois cafés deviennent trois propositions offertes ensemble au visiteur, chacune avec son nom et son prix. | rituel d'accueil | D l.5-7 | éliminée : transposable à tout vendeur de trois produits ; proche de trois cartes alignées. |
+| T7 | Comme le carton d'invitation, qui donne le jour, l'heure, le lieu et la réponse attendue, ici la visite de l'atelier devient une invitation à laquelle on répond par un message WhatsApp préparé. | objet imprimé | D l.9-10 | **gardée**, avec réserve : le carton peut rester un objet d'une seule section s'il n'est pas décliné. |
+| T8 | Comme la question du marchand de café au comptoir, « en grains ou moulu ? », ici le choix entre grains et moulu devient la question posée pour chaque café avant la commande. | métier | D l.4 | éliminée : transposable à presque tout torréfacteur en ligne. |
+| T9 | Comme la tasse de café au lait du matin, ici le Robusta du Noun devient le café montré avec du lait, tandis que les deux autres sont montrés par leurs notes de goût. | rituel quotidien | D l.7 | éliminée : ne tient pas au-delà des cafés ; un dessin de tasse peut passer pour une photo. |
+| T10 | Comme la kola partagée, qui rapproche des inconnus, ici les trois cafés deviennent ce que la maison partage avec le visiteur. | culture du lieu (nom) | D l.5-7 | éliminée : slogan plutôt qu'un dispositif ; non visible sans explication. Deuxième idée de kola, donc dans la limite de deux. |
+| T11 | Comme le bordereau d'un colis, qui porte un lieu de départ et des villes d'arrivée, ici la livraison devient un bordereau de Bafoussam vers Douala et Yaoundé. | métier | D l.2, l.8 | éliminée : fait inventé, le brief ne dit pas d'où part la livraison. |
+| T12 | Comme une partition à deux temps, ici la torréfaction deux fois par semaine devient un rythme de deux temps dans la page. | musique | D l.3 | éliminée : non visible sans explication ; décoratif. |
+| T13 | Comme les casiers d'un grainetier, chacun étiqueté d'un nom de lieu, ici les trois cafés deviennent trois casiers : Bamboutos, Foumbot et Noun. | métier | D l.5-7 | éliminée : transposable à tout café de spécialité qui nomme ses origines. |
+| T14 | Comme une carte de visite de la fondatrice, ici Mireille Kola devient le nom placé sous « Kola & Fils ». | objet imprimé | D l.2 | éliminée : slogan ; ne se décline pas. |
+
+**Compte.** 14 idées écrites par transposition ; 10 éliminées ; **4 gardées** (T1, T2, T3, T7). Moins de 10 ont passé : aucune n'a été gonflée pour atteindre 10. Avec F et B réécrites, le fichier pour Junior contient **6 idées**.
+
+Motifs des 10 éliminées : transposable à un concurrent (T4 en partie, T6, T8, T13), non visible sans explication (T5, T10, T12), ne se décline pas sur toute la page (T4, T9, T14), slogan (T10, T14), fait inventé (T11). Une idée peut avoir plusieurs motifs.
+
+Observation : les quatre gardées partent toutes de la visite de l'atelier, le seul rendez-vous daté du brief. La transposition a changé la forme des idées, pas leur matière : le brief donne peu de faits singuliers, ce qui rejoint le point « fait singulier absent » de la note de Junior.
+
+### F et B réécrites
+
+- **F** (ancienne lettre F, S4) : Comme une balance à deux plateaux, qui compare deux poids sans dire combien de fois l'un tient dans l'autre, ici le lot de 12 kg torréfié deux fois par semaine devient une forme dessinée posée face au sachet de 250 g. Aucun nombre de sachets par lot.
+- **B** (ancienne lettre B, S1) : Comme une gare routière, où le tableau des départs range chaque destination avec ce qui la dessert, ici les trois villes deviennent trois façons d'acheter, et le visiteur ne voit que ce qui existe pour lui.
+
+Les deux ont reçu la forme « comme…, ici… devient… » et trois phrases, comme les nouvelles.
+
+### Correspondance des lettres (pour le parent seulement)
+
+Fichier : `_carnet_hark/1-vivant/plafond/idees-kola-transposition-pour-junior.md`. Ordre tiré avec `random.Random(10062027)`, `shuffle` sur [F, B, T1, T2, T3, T7]. Un premier tirage avec la même graine avait été fait sur 11 idées, avant de retirer celles qui ne passaient pas les tests ; il n'est pas utilisé.
+
+| Lettre | Idée |
+|---|---|
+| A | T3, calendrier du mois |
+| B | ancienne B, trois villes (gare routière) |
+| C | T7, carton d'invitation |
+| D | T1, noix de kola offerte |
+| E | ancienne F, lot et sachet (balance) |
+| F | T2, porte ouverte de l'atelier |
+
+### Avis interne, à ne pas montrer avant le classement de Junior
+
+- La plus forte des nouvelles me semble D (T1, la kola offerte) : elle part du nom, comme Setter, et peut se décliner en accueil, en visite et en inscription. Mais elle reste proche d'une invitation écrite.
+- F (T2, la porte) et A (T3, le calendrier) sont les plus visibles sans explication ; elles risquent de devenir un dessin répété. C (T7) est la plus proche d'un simple objet.
+- Je ne suis pas sûr qu'une transposition passe devant l'ancienne F (ici E). Si aucune ne passe devant, la note de Junior prévoit de laisser cette source.
+
+### Limites
+
+- Junior reconnaîtra peut-être F et B, même réécrites : il les a déjà lues et classées, et leur contenu (lot et sachet, trois villes) reste reconnaissable.
+- Même auteur que le premier bloc, qui connaît les pages Kola et le classement précédent.
+- Quatre idées nouvelles seulement, toutes tirées de la visite : la comparaison demandée par Junior sera faible.
+- Les idées sont écrites, pas rendues.

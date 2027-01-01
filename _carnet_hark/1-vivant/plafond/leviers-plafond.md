@@ -37,6 +37,7 @@ Quatorze leviers. Pour chacun : ce qu'il fait, les critères de la grille visés
 - **Coût.** Faible (texte).
 - **Risque.** Un inventaire qui recopie le brief sans chercher ce qui est propre : les faits sont là, mais les idées s'accrochent aux plus évidents (sur Kola, les coopératives et les boutiques, pas les lots de 12 kg ni la torréfaction deux fois par semaine).
 - **Test le moins cher.** Sur papier : à partir du brief Kola (108 octets), écrire l'inventaire et marquer, pour chaque fait, s'il servirait à une idée ou seulement à une information. Comparer aux 11 faits de `Kola/B/sujet.md`. Aucun agent n'est nécessaire si c'est fait à la main ; sinon, un seul appel.
+- **Ajout (01/01/2027 10:06), sources de Junior.** Le nom et la culture du lieu : une relation connue, dite comme telle, sans rien inventer sur la maison (sur Kola, la noix de kola s'offre pour accueillir, et la maison ouvre son atelier une fois par mois). Le fait singulier absent : quand le brief n'a aucun fait que le voisin n'a pas, DG le dit ; avec un humain, il pose une seule question sur le geste ou l'histoire de la maison ; sans humain, il note « plafond limité par le brief », et la finition ne compense pas.
 
 ### Idée : produire, éliminer, juger, choisir
 
@@ -59,6 +60,8 @@ Quatorze leviers. Pour chacun : ce qu'il fait, les critères de la grille visés
 - **Coût.** Faible.
 - **Risque.** Variété sans désir ; idée tirée au sort sans lien au sujet (le test du lien, diriger.md l.218, est prévu pour ça) ; gadget pour le rapprochement (« clin d'œil gratuit », l.100).
 - **Test le moins cher.** Sur papier, dans le même exercice que L2 : ajouter aux 30 idées quelques idées issues d'un tirage de pistes et d'un rapprochement, puis voir si elles apportent des idées qui passent le test de P4 et qu'on ne trouvait pas dans les 30. Si non, ces deux moyens n'ajoutent rien à la production large.
+- **Ajout (01/01/2027 10:06), transposition.** Le rapprochement ne doit pas se réduire à une juxtaposition de deux faits du brief : une idée peut transposer une relation prise à un autre domaine (métier, objet, rituel, nature, outil, culture du lieu) sur un fait vérifié du brief, comme Setter (le chien d'arrêt devenu l'outil d'astreinte). Forme : « comme [relation d'ailleurs], ici [fait du brief] devient [dispositif] ». À éprouver : voir bloc-idee-kola.md, section « Transposition ».
+- **Résultat (01/01/2027 10:14, P8).** Sur Kola, aucune idée transposée ne passe devant l'idée lot et sachet : la transposition n'est pas démontrée comme source d'idées livrées (n = 1, brief fictif, 4 survivantes tirées d'un seul fait). Elle s'ajoute à la juxtaposition sans la remplacer, et sert surtout à faire apparaître des idées conditionnelles, donc des questions au client. Une même relation culturelle ne revient pas dans toutes les idées (risque de folklore).
 
 #### L4. Éliminer par des tests vérifiables
 - **Ce qu'il fait.** Il retire les idées qui ne citent pas un fait du brief, qui tiendraient chez un voisin, qui ne peuvent vivre qu'à un seul endroit, qui ne se font pas en code, ou qui ne sont qu'un slogan ou une disposition.
@@ -69,6 +72,8 @@ Quatorze leviers. Pour chacun : ce qu'il fait, les critères de la grille visés
 - **Coût.** Faible.
 - **Risque.** Un test de forme qui laisse passer une idée banale (comme sujet.py) ; éliminer une idée d'usage parce qu'elle n'a pas de métaphore.
 - **Test le moins cher.** Sur papier : appliquer les tests, un par un, aux 3 idées de Kola et à quelques idées écrites pour l'occasion, dont une idée d'usage (par exemple une commande qui devient un bon de lot). Vérifier que les 3 idées de Kola tombent, et que l'idée d'usage ne tombe pas. C'est aussi un test de la grille elle-même.
+- **Note (01/01/2027 10:06).** « Déclinable sur toute la page » devient un test éliminatoire, avant l'utilité.
+- **Note (01/01/2027 10:14, P8).** Une idée qui demande un fait absent du brief n'est plus éliminée en silence : elle sort en idée conditionnelle, avec une question fermée au client.
 
 #### L5. Juger et choisir l'idée sur texte, avant de construire
 - **Ce qu'il fait.** Parmi les idées qui restent, il fait choisir, sur le texte seul, sans rendu : par la personne si elle est là, sinon par plusieurs juges indépendants, dans les deux ordres. Il garde les deux idées suivantes et déclare « choisie sans humain, non vérifiée ».

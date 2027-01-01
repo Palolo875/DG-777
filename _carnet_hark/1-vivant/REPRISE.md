@@ -1,3 +1,8 @@
+## POINT 1/1/2027 11h15 — protections de l'idée et correction du harnais (D129-D132), branche locale protections, zéro run
+Fait : décisions P8 à P11 de Junior ; DG v4 et ses outils appliquent le choix de l'idée sur texte, les idées conditionnelles et le repli (D129, D130 ; P9 amende D82), le registre demandes.md et la portée à l'écran (D131), le coût toute-IA et la question finale à l'œil (D132). Défauts 1, 2, 3, 4, 6, 7, 8, 9 corrigés ; défaut 5 tranché sans code (3-preuves/bancs/test1-studio-autonome/run-1/defauts-harnais.md). Dossier 1-vivant/plafond/ mis à jour.
+Reste : le chemin autonome du banc garde aussi l'ancien choix entre les esquisses A, B, C (consigne-studio.md, phase 2) ; le choix sur texte et le repli ne sont pas automatisés de bout en bout dans sans-personne.py. Rien n'est poussé.
+Prochaine action : revue par Junior de la branche protections, puis direction (L6 à L11) et preuve sur un brief réel ; aucun lancement payant sans l'accord de Junior.
+
 ## POINT 1/1/2027 09h56 — chantier plafond publié (papier, zéro run)
 Dossier 1-vivant/plafond/ (LISEZMOI.md d'abord) : carte, recherche, grille validée (9 critères, trois choix), 14 leviers, essai de la grille sur Kola, bloc idée sur papier (Junior : F, B, puis rien ; même F « prometteuse, pas encore propre à Kola »). Décisions P1 à P7 dans chantier-plafond.md.
 Prochaine action : protections (L12, L13, L15) avec correction des 9 défauts du harnais, puis direction (L6 à L11), puis une preuve sur un brief réel ; aucun lancement payant sans l'accord de Junior.
