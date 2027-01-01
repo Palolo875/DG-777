@@ -10,6 +10,8 @@
 
 **Mise à jour D140.** Décision 7 : la livraison reste la trace écrite par l’agent ; note.py reste dehors. Les exemples de trace disent « verdict de verifier recopié » au lieu de « aucun bloquant » (+46 o, hors lectures plafonnées). parcours.py signale une trace qui nie un bloquant quand recette.json de verifier en contient, manque, ou est périmé. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
 
+**Mise à jour D141.** Décision 8 : tirage, chantier et leviers restent facultatifs. tirage écrit travail/tirage-<page>.md, daté et nommé par page ; chantier relit ce tirage au lieu d’en refaire un. --nouveau-tirage force un nouveau tirage. Un chantier sans --poles garde les leviers. diriger.md dit qu’un style imposé par le client prime sur le tirage, hors lectures plafonnées. SKILL.md : 32 702 / 33 000 o. Le détail est dans `_carnet_hark/1-vivant/decisions.md` et `_travail_v18/REPRISE-V18.md`.
+
 
 
 

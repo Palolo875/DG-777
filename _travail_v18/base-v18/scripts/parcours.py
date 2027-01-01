@@ -10,8 +10,8 @@ Usage :
   python3 scripts/parcours.py polices --catalogue
   python3 scripts/parcours.py finition page.html [--largeurs 1440,390]
   python3 scripts/parcours.py mouvement page.html [--largeur 1440] [--action SÉL] [--sortie DOSSIER]
-  python3 scripts/parcours.py tirage
-  python3 scripts/parcours.py chantier [--dossier .] [--poles "pôle[,pôle]"]
+  python3 scripts/parcours.py tirage [--dossier .] [--page PAGE] [--nouveau-tirage]
+  python3 scripts/parcours.py chantier [--dossier .] [--poles "pôle[,pôle]"] [--page PAGE] [--nouveau-tirage]
   python3 scripts/parcours.py leviers "pôle[,pôle]"
   python3 scripts/parcours.py recette [NOM]
   python3 scripts/parcours.py typo page.html [--corriger]
@@ -2682,28 +2682,92 @@ _NIE = re.compile(r"\b(?:non|pas|jamais)\s+(?:encore\s+)?(?:appliqu|recaptur)", 
 CHANTIER_MAX = 1500  # caractères affichés ; le détail va dans travail/chantier.md
 
 
-def chantier(dossier: Path, poles: str | None = None) -> tuple[str, Path]:
+
+def nom_page(page: str | None) -> str:
+    brut = (page or "page").strip() or "page"
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", brut).strip("-") or "page"
+
+
+def fichier_tirage(dossier: Path, page: str | None) -> Path:
+    return dossier / "travail" / f"tirage-{nom_page(page)}.md"
+
+
+def texte_tirage() -> str:
+    pistes, dim = tirage()
+    lignes = [f"Pistes tirées : {pistes[0]} ; {pistes[1]}. Dimension de registre tirée : {dim}."]
+    try:
+        (grille, g_def), (profil, p_def) = tirage_structure()
+        rec = recette_de_grille(grille)
+        lignes.append(
+            f"Grille tirée : {grille} ({g_def})"
+            + (f" ; squelette : parcours.py recette {rec}" if rec else "")
+            + f". Profil tiré : {profil} ({p_def})."
+        )
+    except Exception as exc:
+        lignes.append(f"Structure non tirée : {exc}.")
+    return "\n".join(lignes)
+
+
+def enregistrer_tirage(dossier: Path, page: str | None, texte: str) -> Path:
+    from datetime import datetime
+    cible = fichier_tirage(dossier, page)
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    cible.write_text(
+        "# Tirage\n\n"
+        f"date : {datetime.now().astimezone().isoformat(timespec='seconds')}\n"
+        f"page : {nom_page(page)}\n\n"
+        + texte.strip() + "\n",
+        encoding="utf-8",
+    )
+    return cible
+
+
+def lire_tirage(dossier: Path, page: str | None) -> str | None:
+    cible = fichier_tirage(dossier, page)
+    if not cible.is_file():
+        return None
+    texte = cible.read_text(encoding="utf-8")
+    if f"page : {nom_page(page)}" not in texte:
+        return None
+    corps = []
+    for ligne in texte.splitlines():
+        if ligne.startswith(("Pistes tirées", "Dimension de registre", "Grille tirée", "Structure non tirée")):
+            corps.append(ligne)
+    return "\n".join(corps) if corps else None
+
+
+def chantier(dossier: Path, poles: str | None = None, page: str | None = None, nouveau: bool = False) -> tuple[str, Path]:
     """Le démarrage en un appel : dossiers, tirage, leviers des pôles donnés, gabarit de trace légère.
     N'écrit aucune décision : la direction, le registre et les choix restent au run."""
     for d in ("travail", "livrable", "references"):
         (dossier / d).mkdir(parents=True, exist_ok=True)
     detail = [f"# Chantier — {dossier.resolve().name}", ""]
-    try:
-        pistes, dim = tirage()
-        tir = f"Pistes tirées : {pistes[0]} ; {pistes[1]}. Dimension de registre tirée : {dim}."
+    existant = None if nouveau else lire_tirage(dossier, page)
+    if existant:
+        tir = existant.replace("\n", " ")
+        tir += f" Tirage relu pour la page {nom_page(page)}."
+    else:
         try:
-            (grille, _), (profil, _) = tirage_structure()
-            rec = recette_de_grille(grille)
-            tir += f" Grille tirée : {grille}" + (f" (squelette : parcours.py recette {rec})" if rec else "") + f". Profil tiré : {profil}."
+            texte = texte_tirage()
+            enregistrer_tirage(dossier, page, texte)
+            tir = texte.replace("\n", " ")
         except Exception as exc:
-            tir += f" Structure non tirée ({exc})."
-    except Exception as exc:
-        tir = f"Tirage indisponible ({exc})."
+            tir = f"Tirage indisponible ({exc})."
     detail += ["## Tirage", tir, "Tirage facultatif : une source possible de directions, pas une étape imposée ; une direction qui en part passe le test du lien comme les autres.", "",
                "## Étapes de lecture (DIRECTION)",
                "- une fois les directions écrites : python3 scripts/read_route.py --etape ESQUISSES --fichier esquisses.txt",
                "- avant le premier build de la direction gardée : python3 scripts/read_route.py --etape CONSTRUCTION --fichier construction.txt", ""]
     lev = ""
+    ancien = fichier_chantier_existant = dossier / "travail" / "chantier.md"
+    leviers_gardes = []
+    if not poles and ancien.is_file():
+        lignes_anciennes = ancien.read_text(encoding="utf-8").splitlines()
+        if "## Leviers" in lignes_anciennes:
+            debut = lignes_anciennes.index("## Leviers")
+            fin = debut + 1
+            while fin < len(lignes_anciennes) and not lignes_anciennes[fin].startswith("## "):
+                fin += 1
+            leviers_gardes = lignes_anciennes[debut:fin]
     if poles:
         try:
             r = leviers(poles)
@@ -2727,6 +2791,8 @@ def chantier(dossier: Path, poles: str | None = None) -> tuple[str, Path]:
              "- polices hors des plus vues : python3 scripts/parcours.py polices --catalogue",
              "- pendant la boucle : python3 scripts/parcours.py captures PAGE --version v1 (une image par version)",
              "- avant de montrer : python3 scripts/parcours.py verifier PAGE --foyer SÉL --action SÉL"]
+    if leviers_gardes:
+        detail += leviers_gardes + [""]
     detail += ["## Gabarit de trace", f"`{gabarit}` : six lignes à remplir ; `parcours.py trace` en contrôle la forme.", "", *suite, ""]
     fichier = dossier / "travail" / "chantier.md"
     fichier.write_text("\n".join(detail), encoding="utf-8")
@@ -2909,10 +2975,15 @@ def main(argv=None) -> int:
     k.add_argument("--sortie", help="dossier (défaut : critique-NOM à côté de la page)")
     rc = sous.add_parser("recette", help="affiche une recette de procédé (sans nom : la liste)")
     rc.add_argument("nom", nargs="?")
-    sous.add_parser("tirage", help="tire au sort deux pistes du sujet et une dimension de registre, pour une esquisse")
+    ti = sous.add_parser("tirage", help="tire au sort deux pistes du sujet et une dimension de registre, pour une esquisse")
+    ti.add_argument("--dossier", default=".", help="dossier du projet (défaut : le dossier courant)")
+    ti.add_argument("--page", default="page", help="page ou surface (défaut : page)")
+    ti.add_argument("--nouveau-tirage", action="store_true", help="force un nouveau tirage")
     ch = sous.add_parser("chantier", help="le démarrage en un appel : dossiers, tirage, leviers des pôles donnés, gabarit de trace")
     ch.add_argument("--dossier", default=".", help="dossier du projet (défaut : le dossier courant)")
     ch.add_argument("--poles", help="un ou deux pôles de caractère, un par paire : « tension,précision »")
+    ch.add_argument("--page", default="page", help="page ou surface (défaut : page)")
+    ch.add_argument("--nouveau-tirage", action="store_true", help="force un nouveau tirage")
     lv = sous.add_parser("leviers", help="avant le build : leviers et piège des pôles de caractère choisis, ordre de composition")
     lv.add_argument("poles", help="un ou deux pôles, un par paire, séparés par une virgule : « tension,précision »")
     ty = sous.add_parser("typo", help="espaces insécables du français et points de suspension, dans le texte visible")
@@ -2951,23 +3022,24 @@ def main(argv=None) -> int:
             return 1
         return 0
     if a.commande == "tirage":
+        dossier = Path(a.dossier)
         try:
-            pistes, dim = tirage()
+            if not a.nouveau_tirage:
+                existant = lire_tirage(dossier, a.page)
+            else:
+                existant = None
+            if existant:
+                texte = existant
+            else:
+                texte = texte_tirage()
+                enregistrer_tirage(dossier, a.page, texte)
         except Exception as exc:
             print(f"tirage : {exc}", file=sys.stderr)
             return 2
-        try:
-            (grille, g_def), (profil, p_def) = tirage_structure()
-            rec = recette_de_grille(grille)
-            structure = (f"Grille tirée : {grille} ({g_def})" + (f" ; squelette : parcours.py recette {rec}" if rec else "")
-                         + f". Profil tiré : {profil} ({p_def}).\n")
-        except Exception as exc:
-            structure = f"Structure non tirée : {exc}.\n"
-        print(f"Pistes tirées : {pistes[0]} ; {pistes[1]}.\nDimension de registre tirée : {dim}.\n" + structure +
-              "Tirage facultatif : une source possible de directions, pas une étape imposée ; une direction qui en part passe le test du lien comme les autres.")
+        print(texte + "\nTirage facultatif : une source possible de directions, pas une étape imposée ; une direction qui en part passe le test du lien comme les autres.")
         return 0
     if a.commande == "chantier":
-        resume, _ = chantier(Path(a.dossier), a.poles)
+        resume, _ = chantier(Path(a.dossier), a.poles, page=a.page, nouveau=a.nouveau_tirage)
         print(resume)
         return 0
     if a.commande == "leviers":

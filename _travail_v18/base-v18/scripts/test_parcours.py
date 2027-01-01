@@ -804,6 +804,40 @@ def statiques_trace(parcours, attendre) -> None:
                  "trace : verifier la propose seulement quand une trace se trouve à côté de la page")
 
 
+
+def statiques_d141(parcours, attendre) -> None:
+    """D141 : un tirage par page, relu par le chantier."""
+    import subprocess, sys
+    with tempfile.TemporaryDirectory() as tmp:
+        projet = Path(tmp) / "projet"
+        projet.mkdir()
+        out = subprocess.run([sys.executable, str(Path(parcours.__file__)), "tirage", "--dossier", str(projet), "--page", "accueil"],
+                             capture_output=True, text=True)
+        attendre(out.returncode == 0 and "Pistes tirées" in out.stdout, "D141 : tirage garde sa sortie")
+        fichier = projet / "travail" / "tirage-accueil.md"
+        attendre(fichier.is_file() and "page : accueil" in fichier.read_text(encoding="utf-8") and "date :" in fichier.read_text(encoding="utf-8"),
+                 "D141 : tirage écrit travail/tirage-accueil.md avec date et page")
+        avant = fichier.read_text(encoding="utf-8")
+        resume, detail = parcours.chantier(projet, "tension,précision", page="accueil")
+        texte = detail.read_text(encoding="utf-8")
+        attendre(avant.split("Pistes tirées :", 1)[1].splitlines()[0] in texte and "Tension" in texte,
+                 "D141 : chantier relit le tirage de la page et sert les leviers")
+        parcours.chantier(projet, None, page="accueil")
+        texte2 = detail.read_text(encoding="utf-8")
+        attendre("## Leviers" in texte2 and "Tension" in texte2, "D141 : un chantier sans --poles garde les leviers")
+        attendre(fichier.read_text(encoding="utf-8") == avant, "D141 : chantier ne retire pas le tirage enregistré")
+        parcours.chantier(projet, None, page="accueil", nouveau=True)
+        apres = fichier.read_text(encoding="utf-8")
+        attendre(apres != avant or "nouveau tirage" in detail.read_text(encoding="utf-8"),
+                 "D141 : --nouveau-tirage écrit un nouveau tirage")
+        subprocess.run([sys.executable, str(Path(parcours.__file__)), "tirage", "--dossier", str(projet), "--page", "contact"],
+                       capture_output=True, text=True)
+        autre = projet / "travail" / "tirage-contact.md"
+        attendre(autre.is_file() and fichier.is_file(), "D141 : deux pages ont chacune leur tirage")
+        parcours.chantier(projet, None, page="contact")
+        attendre(fichier.is_file() and autre.is_file(), "D141 : le chantier d'une page ne supprime pas le tirage de l'autre")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Cas connus du parcours par défaut.")
     ap.add_argument("--require-browser", action="store_true")
@@ -829,6 +863,7 @@ def main(argv=None) -> int:
     statiques_identite(parcours, attendre)
     statiques_trace(parcours, attendre)
     statiques_poids(parcours, attendre)
+    statiques_d141(parcours, attendre)
     if a.skip_browser:
         print(f"PARCOURS TESTS {'FAILED' if echecs else 'NOT-VERIFIED'} — {n} cas statiques ; navigateur écarté (--skip-browser)")
         return 1 if echecs else 0

@@ -34,8 +34,8 @@ Chacune s’appelle avec `python3 scripts/parcours.py SOUS-COMMANDE` ; `--help` 
 | `icones` | Télécharge des icônes d’une seule famille ouverte, avec leur licence. |
 | `typo` | Espaces insécables du français et points de suspension dans le texte visible ; `--corriger` les écrit. |
 | `identite` | Planche d’épreuve d’un signe de marque, de 16 à 256 px, en noir, gris, inversé, sur photo, en avatar, onglet et en-tête ; signaux mesurés dans une fiche `identite.md` (`SAVOIR/IDENTITY`). |
-| `chantier` | Le démarrage en un appel : dossiers, tirage, leviers des pôles donnés (`--poles`), gabarit de trace légère ; aucune décision écrite. |
-| `tirage` | Tire au sort deux pistes du sujet et une dimension de registre, pour l’une des esquisses. |
+| `chantier` | Le démarrage en un appel : dossiers, tirage de la page (`--page`), leviers des pôles donnés (`--poles`), gabarit de trace légère ; aucune décision écrite. Il relit `travail/tirage-<page>.md` s’il existe, sinon il tire ; `--nouveau-tirage` force un nouveau tirage. Sans `--poles`, il garde la section Leviers déjà écrite. |
+| `tirage` | Tire au sort deux pistes du sujet et une dimension de registre, pour l’une des esquisses. Il l’enregistre par page dans `travail/tirage-<page>.md` (`--dossier`, `--page`), avec la date ; un second appel pour la même page le relit, sauf `--nouveau-tirage`. |
 | `leviers` | Avant le build : leviers de départ et piège réflexe des pôles de caractère choisis (`BIBLIOTHEQUE/READ`), avec l’ordre de composition et « Classique et expressif » (`SAVOIR/FRAME`), lus à leur lieu. |
 | `recette` | Affiche une recette de procédé (`references/recettes.md`). |
 | `trace` | Contrôle la forme de la trace légère écrite à côté de l’artefact (fichier de trace ou en-tête du fichier livré) : les six lignes nommées de l’exemple de `references/examples.md`, présentes, dans l’ordre, une fois chacune ; une ligne de plus de 600 caractères, un geste seulement envisagé et une ligne « modal, trame et parti » qui ne dit pas qui a choisi sont signalés. `verifier` la propose quand une trace se trouve à côté de la page. |

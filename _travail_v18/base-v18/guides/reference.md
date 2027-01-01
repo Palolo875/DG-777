@@ -246,21 +246,27 @@ options:
 #### `parcours.py tirage`
 
 ```text
-usage: parcours.py tirage [-h]
+usage: parcours.py tirage [-h] [--dossier DOSSIER] [--page PAGE] [--nouveau-tirage]
 
 options:
-  -h, --help  show this help message and exit
+  -h, --help         show this help message and exit
+  --dossier DOSSIER  dossier du projet (défaut : le dossier courant)
+  --page PAGE        page ou surface (défaut : page)
+  --nouveau-tirage   force un nouveau tirage
 ```
 
 #### `parcours.py chantier`
 
 ```text
-usage: parcours.py chantier [-h] [--dossier DOSSIER] [--poles POLES]
+usage: parcours.py chantier [-h] [--dossier DOSSIER] [--poles POLES] [--page PAGE]
+                            [--nouveau-tirage]
 
 options:
   -h, --help         show this help message and exit
   --dossier DOSSIER  dossier du projet (défaut : le dossier courant)
   --poles POLES      un ou deux pôles de caractère, un par paire : « tension,précision »
+  --page PAGE        page ou surface (défaut : page)
+  --nouveau-tirage   force un nouveau tirage
 ```
 
 #### `parcours.py leviers`
