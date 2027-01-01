@@ -14,4 +14,6 @@ Ordre de lecture :
 
 Reste à faire (P5) : la direction (L6 à L11), puis une preuve à l'écran sur un brief réel.
 
+Direction (1/1/2027) : `direction-plafond.md` (proposition sur papier, puis décisions P12 et P13 de Junior), appliquée en local sur la branche `direction` (D133 à D135) ; sources fraîches dans `sources-direction/` (textes seulement ; le kit D&AD est déjà dans `sources-grille/dad.txt`).
+
 Sources non publiées : les PDF d'origine (D&AD, ADC, Meincke, refcraft) et les doublons exacts ne sont pas versionnés. Leurs extraits texte et leurs URL figurent dans les fichiers.
