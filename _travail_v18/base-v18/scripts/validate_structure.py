@@ -46,7 +46,7 @@ Gardes :
      renvoi local (colonne « route à charger », « route approfondie », « savoir à approfondir ») doit être déclarée,
      avec sa raison, dans `RENVOIS_LOCAUX` (SIG-01).
  22. ACCORD — `DIRECTION/ASSET-ROUTE` dit que toute génération, ancre comprise, attend l'accord de la personne (ACC-01).
- 23. REGISTRE — chaque dimension du registre nommée au noyau a sa ligne dans la taxonomie de `SAVOIR/STYLE`, reliée à des
+ 23. REGISTRE — chaque dimension du registre nommée dans le détail DIR-DECLARATION a sa ligne dans la taxonomie de `SAVOIR/STYLE`, reliée à des
      axes existants de `SAVOIR/CRAFT/CFT-02` (REG-01).
  24. LISIBILITÉ — dans les textes pour les personnes, une cellule de table tient en 500 signes visibles et un paragraphe
      en 900, seuils `[À ADAPTER]` (LIS-01).
@@ -820,7 +820,6 @@ CORE_FLOOR = [("python3 scripts/read_route.py --mode MODE", "activation de la li
               ("où l’élément qui porte l’idée ne part pas", "le test de retrait protège l’élément qui porte l’idée"),
               ("`captures --version vN --contre ESQUISSE.html`", "chaque version jugée contre l’esquisse retenue"),
               ("test de retrait et d’intensification", "atelier symétrique : retrait et intensification, comparés"),
-              ("l’expression attendue : sobre, affirmée ou expressive", "niveau d’expression déclaré"),
               ("**Pousser le geste.**", "ambition au-delà du plancher : le geste porteur se pousse jusqu’au bout"),
               ("**Un vrai produit d’abord.**", "le niveau pro d'abord : la page passe pour celle d'un bon studio"),
               ("Une métaphore qui déguise tout l’objet (document simulé, objet imité) est un gadget", "la métaphore qui déguise tout l'objet est un gadget, sauf brief"),
@@ -846,6 +845,26 @@ def check_core_floor(errors: list[str]) -> None:
     for needle, label in CORE_FLOOR:
         if needle not in core:
             errors.append(f"[CORE-01] noyau : {label} absent de la section compilée")
+
+
+# D137 : l’expression attendue est sortie du cœur ; elle reste exigée dans le détail de la fiche.
+DETAIL_FLOOR = [("l’expression attendue : sobre, affirmée ou expressive", "niveau d’expression déclaré")]
+
+
+def bloc_differe(texte: str, ident: str) -> str:
+    debut = f"<!-- différé:début {ident} -->"
+    fin = f"<!-- différé:fin {ident} -->"
+    i = texte.find(debut)
+    j = texte.find(fin, i + 1)
+    return texte[i:j] if i >= 0 and j > i else ""
+
+
+def check_detail_floor(errors: list[str]) -> None:
+    texte = (SKILL_DIR / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+    detail = bloc_differe(texte, "DIR-DECLARATION")
+    for needle, label in DETAIL_FLOOR:
+        if needle not in detail:
+            errors.append(f"[CORE-01] détail DIR-DECLARATION : {label} absent de la fiche de direction")
 
 
 # 16. En-tête de la skill () : métadonnées YAML lisibles par un hôte, sans dépendance tierce.
@@ -1186,10 +1205,11 @@ def table_rows(lines: list[str], header: str) -> list[list[str]]:
 
 
 def check_register_axes(errors: list[str]) -> None:
-    skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-    m = REGISTRE_NOYAU.search(skill)
+    texte = (SKILL_DIR / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+    detail = bloc_differe(texte, "DIR-DECLARATION")
+    m = REGISTRE_NOYAU.search(detail)
     if not m:
-        errors.append("[REG-01] noyau : liste des dimensions du registre introuvable (« au moins deux dimensions du registre (…) »)")
+        errors.append("[REG-01] détail DIR-DECLARATION : liste des dimensions du registre introuvable (« au moins deux dimensions du registre (…) »)")
         return
     named = [d.strip() for d in m.group(1).split(",")]
     _, slines, sindex = rr.resolve("SAVOIR/STYLE")
@@ -1438,6 +1458,7 @@ def check() -> list[str]:
     check_noms_de_runs(errors)
     check_maps(errors)
     check_core_floor(errors)
+    check_detail_floor(errors)
     check_skill_header(errors)
     check_ui_trigger(errors)
     check_facades(errors)

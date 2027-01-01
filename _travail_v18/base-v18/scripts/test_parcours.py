@@ -313,9 +313,9 @@ def statiques(parcours, attendre) -> None:
         fiche = parcours.rediger(page, racine / "sortie", [1440], 0, 0, [], [], None, args)
         attendre(n == 1 and len(fichiers) == 1 and "Références sans jugement" in fiche and "1 ligne(s)" in fiche,
                  "références : une ligne de jugement restée au gabarit est signalée, une ligne remplie ne l'est pas, la skill est ignorée")
-    attendre("au niveau visé (ligne `NIVEAU`)" in noyau
+    attendre("au niveau visé (ligne `GESTE FORT`)" in noyau
              and "un site d’information du sujet calibre le contenu, pas le niveau" in parcours.lire_route("SAVOIR/TOOLS/MOYENS"),
-             "calibration : le niveau renvoie à la ligne NIVEAU ; une référence de niveau vient d'une source éditée")
+             "calibration : le niveau renvoie à la ligne GESTE FORT ; une référence de niveau vient d'une source éditée")
     fiche_a = "# P\n## 1. Défauts bloquants\n- **Contraste** : 2,1\n\n## 3. Signaux et questions\n- 1440 px · Rayons\n## 4. Images\n- img"
     fiche_b = "# P\n## 1. Défauts bloquants\n- Aucun.\n\n## 3. Signaux et questions\n- 1440 px · Rayons\n- 390 px · Accent\n## 4. Images\n- img"
     apparus, disparus, restants = parcours.ecart_fiche(parcours.lignes_signal(fiche_a), parcours.lignes_signal(fiche_b))

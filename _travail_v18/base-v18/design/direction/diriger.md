@@ -41,7 +41,7 @@ Avant le premier rendu, le boot doit conduire à un artefact complet, crédible 
 - Une technique qu’aucune mémoire sûre ne porte se cherche avant d’être codée (`SAVOIR/TECH`, « Chercher une méthode »).
 - Une génération d’image, ou un outil branché sur le compte de la personne (connecteur, MCP, clé), attend son accord, même pour une démonstration : il se demande à la prise de brief ; sans accord, la route n’est pas prise et la réponse dit ce qu’elle aurait apporté. Une image générée se marque.
 
-**Pas de figuratif de mémoire.** Ce qui est codable par nature (interface, données, typographie, géométrie, motif) se code. Au niveau haut, la planéité se choisit : une matière codée (grain, trame, papier, lumière, fond perdu) s’essaie contre l’aplat, et l’aplat n’est gardé que s’il gagne. Un marqueur de vague employé ainsi, une fois et sur l’idée, est un moyen (`SAVOIR/TOOLS/CONVERGENCE`). Un sujet figuratif (objet, lieu, personne, animal, plante) vient d’un asset fourni, d’une source ouverte, ou d’une génération dirigée marquée ; s’il reste absent, composer sans lui et le signaler dans `## Manque` ; il ne se dessine que si la direction choisit un registre dessiné et le dit. Sans photo, une atmosphère construite (flou, lumière, matière : `SAVOIR/SOURCE`, « Construire une atmosphère ») vaut mieux qu’un aplat ou qu’un dessin.
+**Pas de figuratif de mémoire.** Ce qui est codable par nature (interface, données, typographie, géométrie, motif) se code. Au niveau haut, la planéité se choisit : une matière codée (grain, trame, papier, lumière, fond perdu) s’essaie contre l’aplat, et l’aplat n’est gardé que s’il gagne. Un marqueur de vague employé ainsi, une fois et sur l’idée, est un moyen (`SAVOIR/TOOLS/CONVERGENCE`). Un sujet figuratif (objet, lieu, personne, animal, plante) vient d’un asset fourni, d’une source ouverte, ou d’une génération dirigée marquée ; s’il reste absent, composer sans lui et le signaler dans `## Manque` ; il ne se dessine qu’en dessin simplifié, déclaré dans `HONNÊTETÉ`, jamais présenté comme le vrai sujet. Sans photo utilisable, la matière peut être un dessin honnête en code, la typographie ou une forme liée à l’idée, jamais un dessin posé par défaut ni un dessin du produit réel (D134, ligne `HONNÊTETÉ`).
 <!-- différé:fin MOY-PLAFOND -->
 
 Sa valeur se juge à sa conséquence sur le premier objet, non à la complétude du formulaire ; il peut être omis pour un delta strictement local.
@@ -72,22 +72,22 @@ La déclaration, le Creative Boot, l’atelier, le cadrage du noyau, la trace l�
 
 | Notion | Cible | Déclaration | Cadrage du noyau | Creative Boot | Atelier | Trace légère | `RUN_CARD` |
 |---|---|---|---|---|---|---|---|
-| Promesse | Thèse ; conséquence observable | `VISION` | situation ; promesse | `PROMISE` | moment humain | thèse | `direction.thesis` |
-| Objet de preuve | Objet de preuve | `VISION` (« grâce à quoi ») | objet de preuve | `PROOF-OBJECT` | — | thèse (objet de preuve) | — |
-| Geste | Opération visuelle dominante | — | geste produit | `GESTURE` | geste produit | thèse (geste) | — |
+| Promesse | Thèse ; conséquence observable | vision en tête | situation ; promesse | `PROMISE` | moment humain | thèse | `direction.thesis` |
+| Objet de preuve | Objet de preuve | vision en tête (« grâce à quoi ») | objet de preuve | `PROOF-OBJECT` | — | thèse (objet de preuve) | — |
+| Geste | Opération visuelle dominante | `GESTE FORT` | geste produit | `GESTURE` | geste produit | thèse (geste) | — |
 | Tension | Compilation (tension) | — | tension | `STRUCTURAL-TENSION` (`BIBLIOTHEQUE/TENSION`) | tension | — | — |
 | Modal et parti | Modal / parti | — | position/exclusion | `MODAL`, `PARTI` | position et exclusion | modal, trame et parti | `direction.modal`, `direction.parti` |
 | Alternative écartée | — | — | contre-choix situé | — | contre-choix situé | proposition (alternative écartée) | — |
 | Trame modale | — (test de trame, `BIBLIOTHEQUE/SELECT`) | — | test de trame | — | — | modal, trame et parti | `direction.trame` (facultatif) |
-| Ancre et moyens | Ancre ; matière / asset | `ASSET` | ancre ; plafond | `FABRICATION` | — | plafond atteint, essais par couche et contenus marqués | `direction.calibration` |
-| Vérité | — | — | marquage de vérité | — | vérité de la scène | contenus marqués | — |
+| Ancre et moyens | Ancre ; matière / asset | `MATIÈRE` | ancre ; plafond | `FABRICATION` | — | plafond atteint, essais par couche et contenus marqués | `direction.calibration` |
+| Vérité | — | `HONNÊTETÉ` | marquage de vérité | — | vérité de la scène | contenus marqués | — |
 | Premier objet | Résolution initiale | — | premier objet | `FIRST-OBJECT` | — | — | `direction.first_object` |
 | Signature | Silhouette | — | — | `STRUCTURAL-SIGNATURE` | — | — | `creative_close.signature` |
 | Défaut dominant | — | — | — | `DOMINANT-DEFECT` | — | défaut dominant restant | `creative_close.dominant_defect` |
-| Registre | — | `REGISTRE` | — | — | — | — | — |
-| Niveau visé | — | `NIVEAU` | — | `CFT-TARGETS` | — | — | — |
-| Composants et finition | — | `COMPOSANT`, `FINITION` | — | — | — | — | — |
-| Mouvement | — | `MOUVEMENT` | — | — | — | — | — |
+| Registre | — | `SYSTÈME` | — | — | — | — | — |
+| Niveau visé | — | `GESTE FORT` | — | `CFT-TARGETS` | — | — | — |
+| Composants et finition | — | `SYSTÈME` | — | — | — | — | — |
+| Mouvement | — | `SYSTÈME` | — | — | — | — | — |
 | Mobile | — | `MOBILE` | — | — | — | — | — |
 
 Le boot et l’atelier n’ajoutent que ce que la cible ne porte pas : la décision du rendu (`DECISION`, la décision dominante de la ligne `RUN`), les qualités visées (`CFT-TARGETS`) et le défaut recherché pour le boot ; le moment humain et le contre-choix pour l’atelier.
@@ -218,11 +218,11 @@ En `DIRECTION`, considère une **alternative située** lorsque la décision est 
    - Chacune passe le test du lien : le procédé dit une idée du sujet, il ne décore pas.
    - **Une piste se traduit en marque, en contenu ou en détail**, jamais en costume de l’objet : l’objet imprimé du monde du sujet (ticket, étiquette, horaire, carte) nourrit un détail, il ne déguise pas le rendu en document (`DIRECTION/STANDARD`, « Un vrai produit d’abord »).
    - **Une source par piste.** Pour chaque direction gardée, cherche ensuite ses propres références à partir de son fait, pas de la catégorie (`parcours.py references` avec les mots du fait) ; au moins une recherche hors du domaine, dans le monde du fait (pour un boulanger : un carnet de fournées, un four, un ticket de pesée, plutôt qu’une autre boulangerie). Les références de calibration (`DIRECTION/STANDARD`, « Calibrer le niveau ») disent le niveau ; elles ne donnent pas l’idée.
-   - Chacune nomme aussi son registre (voir `REGISTRE` ci-dessous) ; les directions diffèrent de la modale et entre elles sur au moins deux dimensions du registre (composition, matière, représentation, époque et culture, densité, interaction, voix), pas seulement par l’idée.
+   - Chacune nomme aussi son registre (voir `SYSTÈME` ci-dessous) ; les directions diffèrent de la modale et entre elles sur au moins deux dimensions du registre (composition, matière, représentation, époque et culture, densité, interaction, voix), pas seulement par l’idée.
    - Un sujet ancré dans un lieu se calibre par ses références locales, pas par un registre « luxe » importé (`SAVOIR/SOURCE`, « Calibration culturelle »).
    - Une donnée calculée devenue image est une piste parmi d’autres, pas le défaut (inventaire : `SAVOIR/CRAFT/CFT-01`).
 2. **Choisir sur texte, puis rendre deux premiers écrans à armes égales.** L’idée se choisit sur la liste écrite, avant tout rendu (D130). Avec une personne : elle choisit ; pour une idée qui demande un fait absent du brief, pose au plus une ou deux questions fermées (D129). Sans personne : choisis parmi les idées sans condition et écris « choisie sans humain, non vérifiée » avec les deux idées suivantes ; si aucune idée ne part d’un fait propre à la maison, ajoute « plafond limité par le brief ». Les idées conditionnelles non retenues et leurs questions vont dans la réponse.
-   Puis lis l’étape ESQUISSES (`read_route.py --etape ESQUISSES --fichier esquisses.txt`) et rends seulement deux premiers écrans, à armes égales : l’idée retenue (I) et l’ordinaire bien fait (A, la modale défendue en une ligne : ce qu’elle ferait de mieux pour ce sujet). Chacun reçoit ce que reçoit l’autre : sa source, l’élément qui porte son idée poussé au niveau d’expression déclaré (ligne `NIVEAU`), sa voix typographique, sa matière si elle en a une ; `planche.py` signale une page nettement plus plate que l’autre. Premier écran complet, même contenu, à 1440 px, et aussi à 390 px pour un produit d’abord mobile ; corrige sur capture les défauts de mise en page avant de juger. Planche : `python3 scripts/planche.py planche.png ordinaire.html idee.html --bureau-seul` (sans `--bureau-seul` pour un produit d’abord mobile).
+   Puis lis l’étape ESQUISSES (`read_route.py --etape ESQUISSES --fichier esquisses.txt`) et rends seulement deux premiers écrans, à armes égales : l’idée retenue (I) et l’ordinaire bien fait (A, la modale défendue en une ligne : ce qu’elle ferait de mieux pour ce sujet). Chacun reçoit ce que reçoit l’autre : sa source, l’élément qui porte son idée poussé au niveau d’expression déclaré (ligne `GESTE FORT`), sa voix typographique, sa matière si elle en a une ; `planche.py` signale une page nettement plus plate que l’autre. Premier écran complet, même contenu, à 1440 px, et aussi à 390 px pour un produit d’abord mobile ; corrige sur capture les défauts de mise en page avant de juger. Planche : `python3 scripts/planche.py planche.png ordinaire.html idee.html --bureau-seul` (sans `--bureau-seul` pour un produit d’abord mobile).
    À l’écran, on ne rechoisit pas au goût : vérifie seulement que l’idée tient, c’est-à-dire qu’elle est visible et sans défaut du plancher (D130, D135). Si elle échoue, repli sur l’idée suivante de la liste, rendue à la place de I ; l’ordinaire seulement si ce repli échoue aussi. Une idée visible et sans défaut du plancher n’est pas écartée parce que l’ordinaire plaît davantage. Les deux écrans sont joints à la réponse. Pour un produit d’abord au bureau, la recomposition à 390 px se construit ensuite sur la direction gardée ; si son idée ne tient pas en mobile, repli comme ci-dessus.
 3. **Éprouver sur capture.** L’atelier (`ACTION/ATELIER-EDITION`) sur la retenue : lecture sans le texte, test de retrait et d’intensification, défaut dominant.
 4. **Mesurer avant de montrer.** Le parcours par défaut, `python3 scripts/parcours.py verifier page.html --foyer SÉLECTEUR --action SÉLECTEUR` sur la version gardée : recette à toutes ses largeurs, regard (attention, foyer, contraste sur le fond réel, marqueurs de vague), captures @2x, signaux de finition et planche de mouvement, en une fiche ; `--refs DOSSIER` la met à côté des références. Pendant la boucle : `parcours.py captures page.html --version v2` ; `verifier` revient sur la version à livrer.
@@ -235,25 +235,25 @@ La suite de la page se construit comme une séquence, dans la direction gardée 
 <!-- différé:fin DIR-LEVIERS -->
 
 <!-- noyau:début DIR-DECLARATION-LIGNE -->
-[REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] **Déclarer la direction** avant de construire la suite : `DIRECTION`, `VISION`, `REGISTRE` (une base et un modificateur pris dans au moins deux dimensions du registre (composition, matière, représentation, époque et culture, densité, interaction, voix)), `NIVEAU` (avec l’expression attendue : sobre, affirmée ou expressive), `ASSET`, `COMPOSANT`, `FINITION`, `MOUVEMENT`, `MOBILE`, en mots qui se vérifient sur capture. Après la capture, chaque ligne est vue ou se corrige. Détail : `DIRECTION/DIVERGENCE`. *(Neuf ou sept lignes : en attente de décision.)*
+[REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] **Déclarer la direction** après le choix de l’idée et avant le premier rendu, avec son nom et sa vision : `MATIÈRE`, `HONNÊTETÉ`, `GESTE FORT`, `SYSTÈME`, `VOIX`, `DÉCLINAISON`, `MOBILE`, en mots qui se vérifient sur capture. Après la capture, chaque ligne est vue ou se corrige. Détail : `DIRECTION/DIVERGENCE`.
 <!-- noyau:fin DIR-DECLARATION-LIGNE -->
 
 <!-- différé:début DIR-DECLARATION -->
-**Déclarer la direction.** [REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] Avant de construire la suite (après le choix de l’idée ; sans divergence, avant le premier build), nomme ce que tu vas faire :
+**Déclarer la direction.** [REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] Après le choix de l’idée et avant le premier rendu (sans divergence, avant le premier build), nomme ce que tu vas faire :
 
 ```text
 DIRECTION — un nom court tiré du sujet (« Piste de relais »), pas un adjectif.
 VISION — la thèse en une phrase : ce que la personne doit voir, comprendre ou ressentir, et grâce à quoi.
-REGISTRE — la manière d’exprimer, en forme composée : une base et un modificateur pris dans deux dimensions du registre, listées à « Échantillonner » (« éditorial industriel » : composition éditoriale, matière de fiche technique), et deux marqueurs qui se verront sur la capture ; jamais un adjectif seul.
-NIVEAU — le niveau visé, en un test vérifiable sur capture (« qu’on la prenne pour la capture réelle d’une marque soignée »), et l’expression attendue : sobre, affirmée ou expressive, déduite du sujet, du public et de la destination (une invitation de galerie n’appelle pas ce qu’appelle un outil de marées).
-ASSET — l’image principale et son traitement ; si elle manque, comment la construire.
-COMPOSANT — les composants ordinaires et leurs conventions exactes, celles que l’œil attend.
-FINITION — ce qui ne doit rien laisser par défaut : rayons, filets, icônes, gris, espacements.
-MOUVEMENT — le moment orchestré (une entrée, une révélation) et ce qui répond au geste, ou « aucun » avec sa raison ; jamais un fondu sur chaque section ni un survol sur chaque carte.
-MOBILE — ce que devient l’idée à 390 px.
+MATIÈRE — ce que l’on voit hors du texte, d’où cela vient, réel ou dessiné, et en quoi cela montre l’idée ; l’image principale et son traitement ; si elle manque, comment la construire ; toujours déclarée, même plate ou absente.
+HONNÊTETÉ — dans un dessin : trait simple, aplats, aucune imitation d’un emballage ou d’un objet réel ; mention visible « dessin » seulement si, au zoom, il peut encore passer pour le réel ; jamais un dessin du produit réel ; photo absente dans `## Manque`.
+GESTE FORT — l’élément qui porte l’idée, ce qui est retiré ou calmé autour ; niveau visé, en un test vérifiable sur capture (« qu’on la prenne pour la capture réelle d’une marque soignée »), et l’expression attendue : sobre, affirmée ou expressive, déduite du sujet, du public et de la destination.
+SYSTÈME — typographie, couleur, grille et échelle, avec leur rôle ; registre : une base et un modificateur pris dans au moins deux dimensions du registre (composition, matière, représentation, époque et culture, densité, interaction, voix), et deux marqueurs visibles sur la capture ; composants ordinaires et leurs conventions ; finition : rayons, filets, icônes, gris, espacements ; mouvement, ou « aucun » avec sa raison.
+VOIX — ton, titre et phrases tirés des faits de l’idée, au niveau d’expression choisi ; un titre qu’une autre maison pourrait imprimer se reprend.
+DÉCLINAISON — en une phrase, ce que l’idée devient d’une section à l’autre ; le détail par section reste dans la séquence existante (`BIBLIOTHEQUE/SEQUENCE`).
+MOBILE — ce que deviennent le geste et la matière à 390 px, et comment l’image se recadre.
 ```
 
-Les six dernières lignes forment la cible concrète : écris-les comme pour un autre designer, avec des mots qui se vérifient sur la capture, jamais un adjectif seul. Après la capture, marque chaque ligne vue ou non vue : une ligne non vue se corrige ou se retire, jamais ne se garde par une phrase. Avant de construire, `python3 scripts/parcours.py leviers tension,précision` traduit le caractère visé (un pôle par paire, deux au plus) en leviers et pièges, avec l’ordre de composition.
+Les sept lignes forment la cible concrète : écris-les comme pour un autre designer, avec des mots qui se vérifient sur la capture, jamais un adjectif seul. Après la capture, marque chaque ligne vue ou non vue : une ligne non vue se corrige ou se retire, jamais ne se garde par une phrase. Avant de construire, `python3 scripts/parcours.py leviers tension,précision` traduit le caractère visé (un pôle par paire, deux au plus) en leviers et pièges, avec l’ordre de composition.
 
 Quand le run reprend un rendu précédent, l’antécédent se compare dans `REUSE-CHALLENGE` (`DIRECTION/REUSE`, « Où lire l’antécédent ») ; quand un profil de `SAVOIR/STYLE` est retenu, il se décide dans `PROFILE-DECISION`. Ni l’un ni l’autre ne s’annonce.
 

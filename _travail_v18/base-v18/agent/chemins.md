@@ -142,7 +142,7 @@ Chaque code du noyau sert une seule section, où qu’elle soit rangée : une se
 | Profil de style à retenir, famille de design, technique ou médium | `SAVOIR/STYLE` (profils et mélanges), `SAVOIR/DESIGN-ATLAS`, `DIRECTION/CAPACITY`, `SAVOIR/TECH` |
 | Token, composant partagé, theming ou blast radius | `SAVOIR/SYSTEM` si une décision partagée change, `BIBLIOTHEQUE/COMPONENTS` si un composant change, `ACTION/RUN-SYSTEM` si partagé |
 | Ressource à choisir (bibliothèque, police, icônes, texture, données, 3D) ; asset, provenance, calibration | `SAVOIR/TOOLS/MOYENS`, licence relue à l’intégration ; `SAVOIR/SOURCE` ; `DIRECTION/ASSET-ROUTE` si l’asset porte une décision |
-| Mouvement à déclarer ou à juger ; habillage de gabarit relevé | Ligne `MOUVEMENT` de la direction déclarée ; `parcours.py mouvement` (entrée image par image, défilement, survol, mouvement réduit) ; `SAVOIR/STATE` « Mouvement » et « Habillage de gabarit » |
+| Mouvement à déclarer ou à juger ; habillage de gabarit relevé | Ligne `SYSTÈME` (mouvement) de la direction déclarée ; `parcours.py mouvement` (entrée image par image, défilement, survol, mouvement réduit) ; `SAVOIR/STATE` « Mouvement » et « Habillage de gabarit » |
 | Asset, motion, scène ou type spécifique à construire | Le contrat correspondant d’ACTION et la route SAVOIR utile ; pour une scène, `BIBLIOTHEQUE/SELECT` puis la route `BIBLIOTHEQUE/SCENE` retenue |
 | Direction identitaire à accepter ; ancre | `DIRECTION/STANDARD` ; `DIRECTION/ANCHOR-RESERVE` si l’ancre est seulement générée et l’enjeu identitaire élevé |
 | Fait, claim, terme métier, droit ou capacité réelle qui peut modifier la scène | `DIRECTION/GROUNDING` |

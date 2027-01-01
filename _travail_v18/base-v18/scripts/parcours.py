@@ -2772,7 +2772,7 @@ def controle_trace(texte: str) -> tuple[list[str], list[str]]:
                            "la trace nomme le fait propre au sujet (`DIRECTION/DIVERGENCE`) ; sans objet en décision étroite.")
         if n == "DIRECTION DÉCLARÉE ET THÈSE" and not _EXPRESSION.search(contenu):
             signaux.append(f"{n}: (ligne {i}) ne dit pas l'expression attendue (« sobre », « affirmée » ou « expressive ») : "
-                           "elle borne l'intensification de l'atelier (ligne `NIVEAU` de la déclaration, `DIRECTION/DIVERGENCE`).")
+                           "elle borne l'intensification de l'atelier (ligne `GESTE FORT` de la déclaration, `DIRECTION/DIVERGENCE`).")
         if n == "DÉFAUT DOMINANT RESTANT" and _ENVISAGE.search(contenu) and (_NIE.search(contenu) or not _APPLIQUE.search(contenu)):
             signaux.append(f"{n}: (ligne {i}) décrit un geste envisagé, pas appliqué. S'il touche la décision dominante, "
                            "l'action principale ou ce qui reste générique au premier écran, appliquez-le et recapturez, "

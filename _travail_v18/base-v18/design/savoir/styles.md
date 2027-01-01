@@ -12,7 +12,7 @@ Le parcours est : `DIRECTION/START → SAVOIR/FRAME si le cadrage est à éclair
 
 Un profil est retenu seulement s’il modifie une décision que le run doit réellement prendre et soutient le public, la tâche, le positionnement ou le contexte. Aucun profil n’est choisi par défaut.
 
-Le registre, lui, se nomme toujours en `DIRECTION` : la ligne `REGISTRE` de la déclaration (`DIRECTION/DIVERGENCE`, « Déclarer la direction ») le compose avec les dimensions de la taxonomie ci-dessous, une base et un modificateur pris dans deux dimensions différentes, sans retenir forcément un profil du catalogue. Un mélange (« éditorial industriel », « produit soigné tactile », « illustré plat sportif ») est valide s’il forme une thèse ; le test de style ci-dessous dit s’il change la surface ou s’il n’est qu’une étiquette.
+Le registre, lui, se nomme toujours en `DIRECTION` : le registre de la ligne `SYSTÈME` de la déclaration (`DIRECTION/DIVERGENCE`, « Déclarer la direction ») le compose avec les dimensions de la taxonomie ci-dessous, une base et un modificateur pris dans deux dimensions différentes, sans retenir forcément un profil du catalogue. Un mélange (« éditorial industriel », « produit soigné tactile », « illustré plat sportif ») est valide s’il forme une thèse ; le test de style ci-dessous dit s’il change la surface ou s’il n’est qu’une étiquette.
 
 La `RUN_CARD` ou la trace locale note, sans créer de nouveau schéma :
 

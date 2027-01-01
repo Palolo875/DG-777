@@ -236,6 +236,89 @@ class D136AlignementTests(unittest.TestCase):
 
 
 
+# D137 : fiche de direction en sept lignes (D133) et dessin honnête sans photo (D134).
+D137_INTERDITS = [
+    ("vaut mieux qu’un aplat ou qu’un dessin", "D137, décision 6"),
+    ("Neuf ou sept lignes : en attente de décision", "D137, décision 3"),
+    ("six dernières lignes", "D137, décision 3"),
+    ("ligne " + chr(96) + "NIVEAU" + chr(96), "D137, décision 3"),
+    ("ligne " + chr(96) + "REGISTRE" + chr(96), "D137, décision 3"),
+    ("Ligne " + chr(96) + "MOUVEMENT" + chr(96) + " de la direction déclarée", "D137, décision 3"),
+]
+D137_LIGNES = ["MATIÈRE", "HONNÊTETÉ", "GESTE FORT", "SYSTÈME", "VOIX", "DÉCLINAISON", "MOBILE"]
+D137_PHRASE_D6 = "Sans photo utilisable, la matière peut être un dessin honnête en code, la typographie ou une forme liée à l’idée, jamais un dessin posé par défaut ni un dessin du produit réel (D134, ligne " + chr(96) + "HONNÊTETÉ" + chr(96) + ")."
+
+
+def _bloc(texte, debut, fin):
+    i = texte.find(debut)
+    j = texte.find(fin, i + 1)
+    return texte[i:j] if i >= 0 and j > i else ""
+
+
+class D137DirectionTests(unittest.TestCase):
+    """D137 : sept lignes dans le cœur et le détail, dessin honnête sans photo."""
+
+    racine = Path(__file__).resolve().parents[1]
+
+    def noyau(self):
+        skill = (self.racine / "SKILL.md").read_text(encoding="utf-8")
+        return skill[skill.find("<!-- noyau:compilé début -->"):skill.find("<!-- noyau:compilé fin -->")]
+
+    def detail(self):
+        d = (self.racine / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+        return _bloc(d, "<!-- différé:début DIR-DECLARATION -->", "<!-- différé:fin DIR-DECLARATION -->")
+
+    def test_sept_lignes_dans_le_noyau(self):
+        noyau = self.noyau()
+        self.assertEqual(noyau.count("**Déclarer la direction**"), 1)
+        ligne = next(l for l in noyau.splitlines() if "**Déclarer la direction**" in l)
+        positions = [ligne.find(chr(96) + nom + chr(96)) for nom in D137_LIGNES]
+        self.assertTrue(all(p >= 0 for p in positions), ligne)
+        self.assertEqual(positions, sorted(positions), ligne)
+        self.assertIn("après le choix de l’idée et avant le premier rendu", ligne)
+        self.assertNotIn("l’expression attendue : sobre, affirmée ou expressive", noyau)
+
+    def test_detail_garde_les_definitions_et_les_sept_lignes(self):
+        detail = self.detail()
+        self.assertIn("DIRECTION — un nom court tiré du sujet", detail)
+        self.assertIn("VISION — la thèse en une phrase", detail)
+        self.assertIn("et grâce à quoi", detail)
+        code = detail[detail.find(chr(96) * 3 + "text"):]
+        rubriques = [l.split(" — ")[0] for l in code.splitlines() if " — " in l and l.split(" — ")[0].isupper()]
+        self.assertEqual(rubriques, ["DIRECTION", "VISION"] + D137_LIGNES)
+        for attendu in ["au moins deux dimensions du registre", "deux marqueurs visibles sur la capture",
+                        "qu’on la prenne pour la capture réelle d’une marque soignée",
+                        "l’expression attendue : sobre, affirmée ou expressive",
+                        "son traitement", "comment la construire",
+                        "rayons, filets, icônes, gris, espacements", "390 px", "sans divergence, avant le premier build"]:
+            self.assertIn(attendu, detail)
+
+    def test_dessin_honnete_sans_photo(self):
+        d = (self.racine / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+        plafond = _bloc(d, "<!-- différé:début MOY-PLAFOND -->", "<!-- différé:fin MOY-PLAFOND -->")
+        self.assertIn(D137_PHRASE_D6, plafond)
+        self.assertIn("seulement si, au zoom", self.detail())
+        images = (self.racine / "design" / "savoir" / "images-et-sources.md").read_text(encoding="utf-8")
+        self.assertIn("### Construire une atmosphère", images)
+        self.assertIn("fond secondaire", images)
+
+    def test_anciennes_formulations_d137_absentes(self):
+        restes = []
+        racine = self.racine
+        for chemin in sorted(racine.rglob("*")):
+            if not chemin.is_file() or chemin.suffix not in {".md", ".py", ".json", ".html", ".svg", ".txt"}:
+                continue
+            relatif = chemin.relative_to(racine)
+            if relatif.parts[0] in D136_HORS_CONTROLE or "__pycache__" in relatif.parts:
+                continue
+            if chemin.resolve() == Path(__file__).resolve():
+                continue
+            bas = chemin.read_text(encoding="utf-8", errors="replace").lower()
+            for formule, decision in D137_INTERDITS:
+                if formule.lower() in bas:
+                    restes.append(f"{relatif} : « {formule} » (remplacée par {decision})")
+        self.assertEqual(restes, [], "\n".join(restes))
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")

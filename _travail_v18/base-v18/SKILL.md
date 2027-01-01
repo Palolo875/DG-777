@@ -71,7 +71,7 @@ Les données d’exemple restent cohérentes entre elles : totaux, pourcentages,
 
 [REQUIS PAR LE MODULE — premier écran, identité ou scène d’une surface `DIRECTION` dont la décision visuelle est ouverte ; pas pour un correctif local] **Diverger, puis choisir sur texte**, avant tout rendu : inventaire du sujet ; cinq directions d’une ligne, modale comprise, chacune d’un fait propre au sujet ; tirage facultatif. La personne choisit (1-2 questions fermées si une idée est conditionnelle) ; sans personne, choisis une idée sans condition, « choisie sans humain, non vérifiée », avec les deux suivantes ; « plafond limité par le brief » si aucune ne part d’un fait propre à la maison. Puis lis l’étape ESQUISSES ; deux premiers écrans à armes égales, idée retenue et ordinaire bien fait (modale défendue). À l’écran, vérifie que l’idée tient (visible, sans défaut du plancher) ; sinon l’idée suivante, puis l’ordinaire. Lis l’étape CONSTRUCTION ; atelier, `verifier`. Détail : `DIRECTION/DIVERGENCE`.
 
-[REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] **Déclarer la direction** avant de construire la suite : `DIRECTION`, `VISION`, `REGISTRE` (une base et un modificateur pris dans au moins deux dimensions du registre (composition, matière, représentation, époque et culture, densité, interaction, voix)), `NIVEAU` (avec l’expression attendue : sobre, affirmée ou expressive), `ASSET`, `COMPOSANT`, `FINITION`, `MOUVEMENT`, `MOBILE`, en mots qui se vérifient sur capture. Après la capture, chaque ligne est vue ou se corrige. Détail : `DIRECTION/DIVERGENCE`. *(Neuf ou sept lignes : en attente de décision.)*
+[REQUIS PAR LE MODULE — surface `DIRECTION`, ou surface `STANDARD` ou `ITER` dont la décision visuelle est ouverte] **Déclarer la direction** après le choix de l’idée et avant le premier rendu, avec son nom et sa vision : `MATIÈRE`, `HONNÊTETÉ`, `GESTE FORT`, `SYSTÈME`, `VOIX`, `DÉCLINAISON`, `MOBILE`, en mots qui se vérifient sur capture. Après la capture, chaque ligne est vue ou se corrige. Détail : `DIRECTION/DIVERGENCE`.
 
 ### 5. Avant de construire — le test de trame
 
@@ -95,7 +95,7 @@ Les contrôles principaux sont : alignements nets, compensation optique, proximi
 
 ### 7. En construisant — moyens et vérité
 
-[REQUIS PAR LE MODULE — surface `DIRECTION`] **Ancre et calibration.** Accepter une direction identitaire exige une ancre ; sans elle, la direction reste `EXPLORATORY`. Avant le premier build d’une décision visuelle ouverte, regarde en image deux ou trois références réelles au niveau visé (ligne `NIVEAU`), avec leur provenance et une ligne de jugement chacune ; elles calibrent le niveau, pas l’idée ; sans accès, dis-le. Détail : `DIRECTION/STANDARD`, `SAVOIR/SOURCE`.
+[REQUIS PAR LE MODULE — surface `DIRECTION`] **Ancre et calibration.** Accepter une direction identitaire exige une ancre ; sans elle, la direction reste `EXPLORATORY`. Avant le premier build d’une décision visuelle ouverte, regarde en image deux ou trois références réelles au niveau visé (ligne `GESTE FORT`), avec leur provenance et une ligne de jugement chacune ; elles calibrent le niveau, pas l’idée ; sans accès, dis-le. Détail : `DIRECTION/STANDARD`, `SAVOIR/SOURCE`.
 
 Ne fais jamais passer abstraction CSS, SVG, image générée ou placeholder pour photo, illustration, logomark, son ou asset authentique. Une abstraction assumée est autorisée si son rôle est honnête, son contenu non trompeur et son effet approprié. Un faux asset de marque ne l’est pas. Proposer un signe neuf, marqué comme proposition, n’est pas un faux asset ; le présenter comme le logo existant du client en est un.
 
@@ -169,7 +169,7 @@ Une capacité disponible modifie le type de preuve possible ; elle ne permet jam
 | Profil de style à retenir, famille de design, technique ou médium | `SAVOIR/STYLE` (profils et mélanges), `SAVOIR/DESIGN-ATLAS`, `DIRECTION/CAPACITY`, `SAVOIR/TECH` |
 | Token, composant partagé, theming ou blast radius | `SAVOIR/SYSTEM` si une décision partagée change, `BIBLIOTHEQUE/COMPONENTS` si un composant change, `ACTION/RUN-SYSTEM` si partagé |
 | Ressource à choisir (bibliothèque, police, icônes, texture, données, 3D) ; asset, provenance, calibration | `SAVOIR/TOOLS/MOYENS`, licence relue à l’intégration ; `SAVOIR/SOURCE` ; `DIRECTION/ASSET-ROUTE` si l’asset porte une décision |
-| Mouvement à déclarer ou à juger ; habillage de gabarit relevé | Ligne `MOUVEMENT` de la direction déclarée ; `parcours.py mouvement` (entrée image par image, défilement, survol, mouvement réduit) ; `SAVOIR/STATE` « Mouvement » et « Habillage de gabarit » |
+| Mouvement à déclarer ou à juger ; habillage de gabarit relevé | Ligne `SYSTÈME` (mouvement) de la direction déclarée ; `parcours.py mouvement` (entrée image par image, défilement, survol, mouvement réduit) ; `SAVOIR/STATE` « Mouvement » et « Habillage de gabarit » |
 | Asset, motion, scène ou type spécifique à construire | Le contrat correspondant d’ACTION et la route SAVOIR utile ; pour une scène, `BIBLIOTHEQUE/SELECT` puis la route `BIBLIOTHEQUE/SCENE` retenue |
 | Direction identitaire à accepter ; ancre | `DIRECTION/STANDARD` ; `DIRECTION/ANCHOR-RESERVE` si l’ancre est seulement générée et l’enjeu identitaire élevé |
 | Fait, claim, terme métier, droit ou capacité réelle qui peut modifier la scène | `DIRECTION/GROUNDING` |
