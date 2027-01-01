@@ -43,6 +43,7 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 5. **Lot 5 — savoir restant**.
    - D143 : corriger la tension entre design/direction/standard.md:105 et D111 : retirer « , sans plafond » (−14 o) et adapter scripts/test_audit_regressions.py:1161.
 6. **Lot 6 — sortir 123 fichiers du paquet agent**, après avoir sauvé les pépites.
+   - D144 : au lot 6, sortir les 12 fichiers de gouvernance (cloture, integrite, pipeline, principes, statuts, structure, travail, verification, canonical_minimum, flow, machine_projection, journal_mobilisation), y compris integrite.md, pipeline.md, principes.md et structure.md, déjà réduits à un renvoi. Les sortir avec les validateurs et tests qui en dépendent : scripts/validate_reading_map.py, gouvernance/outils/validate_run_card.py, gouvernance/outils/validate_contracts.py, scripts/test_journal_mobilisation.py et scripts/validate_all.py. Avant de sortir cloture.md, travail.md, verification.md, statuts.md et machine_projection.md, déplacer les routes de la trace complète qui doivent rester lisibles ; elles n’ont pas été déplacées par D144, pour que ces fichiers continuent de servir la trace complète. agent/regles-conservees.md reste dans le paquet.
    - D143 : les 6 planches de principes (163 235 o, 5,26 % des 158 fichiers du paquet agent ; aucune ouverte à Kola) peuvent sortir du paquet avec leurs renvois : design/savoir/typographie.md:36, design/savoir/qualite-creative.md:293 et :297, design/savoir/composition.md:76, guides/2-comprendre.md:19, scripts/README.md:20, PLA-01 (scripts/validate_design_governance.py:478-493), scripts/test_audit_regressions.py:1124-1133, scripts/package_manifest.json:41-46 et :205-210. Avant de les sortir, mesurer au prochain run autorisé (phase 8) si elles sont ouvertes. Les fichiers restent conservés hors du paquet agent. Le lot 6 précède la phase 8 dans ce plan : la sortie éventuelle des planches attend donc la mesure de la phase 8.
 7. **Phase 7 — vérifier** la nouvelle base.
 8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle. Mesurer aussi si les 6 planches de principes sont ouvertes, avant toute sortie de ces planches (D143).
@@ -67,6 +68,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 - D141 (décision 8) appliquée le 2/1/2027 : un seul tirage par page, relu par le chantier ; les leviers restent si --poles manque ; un style imposé par le client prime sur le tirage. SKILL.md : 32 702 / 33 000 o.
 - D142 (décision 9) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Défaut de Kola inscrit au lot 3. SKILL.md : 32 702 / 33 000 o.
 - D143 (décision 10) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. standard.md et les 6 planches de principes restent pour l’instant ; corrections inscrites aux lots 5 et 6. SKILL.md : 32 702 / 33 000 o.
+- D144 (décision 11) appliquée : commit 1 seulement. Règles de integrite.md, pipeline.md, principes.md et structure.md déplacées dans agent/regles-conservees.md. Les 12 fichiers restent jusqu’au lot 6. Trace complète conservée. SKILL.md : 32 702 / 33 000 o.
 - `build_core.py --check` : conforme.
 - `validate_structure.py` (venv avec scipy) : passe.
 - `validate_reading_map.py` : passe.
@@ -87,9 +89,9 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 8. `tirage`, `chantier` et leviers : tranchée par D141, outils gardés, un seul tirage par page.
 9. L3 : tranchée par D142, décision de journal, sans effet sur le paquet ; la transposition s’ajoute à la juxtaposition, elle ne la remplace pas.
 10. `standard.md` et les 6 planches de principes : tranchée par D143, décision de journal, sans effet sur le paquet ; gardés pour l’instant.
-11. Sortir les 12 fichiers de gouvernance du paquet agent. Proposition : oui, après sauvetage des pépites.
+11. Sortir les 12 fichiers de gouvernance du paquet agent : tranchée par D144, commit 1 seulement. Les routes de integrite.md, pipeline.md, principes.md et structure.md sont dans agent/regles-conservees.md. Les 12 fichiers restent jusqu’au lot 6. La trace complète reste dans le paquet.
 
-**Prochaine étape : trancher la décision 11**, la dernière du lot 1 (sortir les 12 fichiers de gouvernance du paquet agent).
+**Prochaine étape : les tests longs de fin du lot 1.** La décision 11 est tranchée par D144.
 
 ## Restes à aligner
 

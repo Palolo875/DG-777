@@ -17,6 +17,6 @@ Le savoir de design, par sujet. Chaque fichier se lit seul ; le lecteur sert aus
 | [`gout-et-tendances.md`](gout-et-tendances.md) | Goût, références, tendances datées, ressources |
 | [`connexions.md`](connexions.md) | Quand plusieurs domaines se croisent |
 
-La façon de lire ce savoir est dans [comment utiliser cette bibliothèque](../../agent/chemins.md#savoirread--comment-utiliser-cette-bibliothèque) ; le routage des questions de jugement, dans [routes stables](../../agent/chemins.md#savoirrouting--routes-stables) ; les règles d’or et l’intégrité, dans [limites, délégation et critique](../../gouvernance/integrite.md#savoirintegrity--limites-délégation-et-critique).
+La façon de lire ce savoir est dans [comment utiliser cette bibliothèque](../../agent/chemins.md#savoirread--comment-utiliser-cette-bibliothèque) ; le routage des questions de jugement, dans [routes stables](../../agent/chemins.md#savoirrouting--routes-stables) ; les règles d’or et l’intégrité, dans [limites, délégation et critique](../../agent/regles-conservees.md#savoirintegrity--limites-délégation-et-critique).
 
 Suite : les [formes](../formes/README.md). Retour au [design](../README.md).

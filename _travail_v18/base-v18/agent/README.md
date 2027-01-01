@@ -6,5 +6,6 @@ Ce que l’agent fait à chaque demande, au-delà du noyau de la [skill](../SKIL
 |---|---|
 | [`chemins.md`](chemins.md) | Classer une demande, choisir le mode, savoir quoi lire et quand |
 | [`repondre.md`](repondre.md) | La réponse visible, la trace légère ou complète et la transmission pour reprise |
+| [`regles-conservees.md`](regles-conservees.md) | Règles déplacées depuis la gouvernance, lues à la demande sous les mêmes codes |
 
 Les références de la skill (exemples, flux, projection machine, aide-mémoire) sont dans [`references/`](../references/README.md).

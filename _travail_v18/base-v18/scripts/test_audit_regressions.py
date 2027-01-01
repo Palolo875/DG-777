@@ -1182,7 +1182,7 @@ class DeliveryPassTests(unittest.TestCase):
 
     def test_direction_pipeline_has_its_own_file(self):
         out = subprocess_text(["python3", "scripts/read_route.py", "ACTION/PIPELINE-DIRECTION"])
-        self.assertIn("OWNER: gouvernance/pipeline.md", out)
+        self.assertIn("OWNER: agent/regles-conservees.md", out)
         self.assertNotIn("ACTION/PIPELINE-DIRECTION", (ROOT / "gouvernance" / "travail.md").read_text(encoding="utf-8"))
 
     def test_resume_keeps_its_rules_without_the_dead_template(self):
