@@ -1,0 +1,2 @@
+# Essais locaux des protections (1/1/2027)
+Preuves gratuites derrière protections-plafond.md. Les captures h1-*.png montrent la cause du défaut n°6 : Noto Serif Display en 700 perd ses traits fins, alors que la même police en 400 ou Noto Serif en 700 reste lisible (rendu.py les produit). portee-rejoue.json est le rejeu de portee.py sur la réparation annulée de Kola : on y retrouve les 11 bloquants.

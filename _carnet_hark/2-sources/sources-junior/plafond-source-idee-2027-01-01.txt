@@ -1,0 +1,36 @@
+Plafond : ce que montre le bloc idée Kola
+1. Le test « fait → dispositif » produit surtout de l'usage
+
+Sur 34 idées, plus de dix sont des dispositifs d'usage : seuil, villes, horaires, commande. Les tirages
+et les juxtapositions n'ont fait que croiser deux faits du brief. Aucune idée n'importe une relation
+prise à un autre domaine.
+
+Or c'est exactement ce qui fait Setter : le chien d'arrêt qui trouve, s'arrête et pointe, devenu l'outil
+d'astreinte. La V1.8 appelle ça « culture visuelle transformée ». Dans le bloc, L3 « rapprochement » a
+été réduit à une juxtaposition interne.
+
+2. Ton choix de F le confirme
+
+F est la seule idée qui se voit sans explication. C'est aussi la seule qui soit une image (une échelle,
+un lot qui devient des sachets), et pas une fonction. Elle reste copiable, parce que le fait dont elle
+part (torréfier par lots) est commun à tous les torréfacteurs.
+
+3. Deux sources à ajouter
+
+   Le nom et la culture du lieu. Setter part du nom. Sur Kola, le tirage « attribut + nom » n'a donné
+   qu'une signature. Pourtant, la noix de kola s'offre pour accueillir, et la maison ouvre son atelier une
+   fois par mois. Ce n'est pas un fait de la maison, c'est une relation. Il faudrait donc la dire comme
+   telle, sans rien inventer sur Kola.
+   Le fait singulier absent. Quand le brief n'a aucun fait que le voisin n'a pas, DG devrait le dire. Avec
+   une personne, il pose une seule question (le geste ou l'histoire de la maison). Sans personne, il
+   note « plafond limité par le brief ». Ce n'est pas la finition qui compense.
+
+4. Ce que je testerais, à zéro run
+
+Sur Kola : 10 idées écrites par transposition (une relation prise à un autre domaine, appliquée à un fait
+du brief). Tu les classes à l'aveugle avec F et B. Si aucune ne passe devant F, la source n'apporte rien
+et on la laisse.
+
+En plus, j'ajouterais à L4 la leçon déjà écrite : déclinable sur toute la page devient un test
+éliminatoire, avant l'utilité.
+
