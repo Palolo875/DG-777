@@ -259,9 +259,18 @@ def lot(D, a):
     if r.returncode != 0:
         remettre(D, Vp); L.update(issue="proposition", raisons=L["raisons"] + ["duel non posé (panne) : avant gardé"])
         e["lots"].append(L); ecrire(D, e); print("FINITION : duel non posé, avant gardé."); return 2
-    L["issue"] = "duel en attente"; e["attente"] = {"lot": n, "duel": str(Dd), "proposition": str(P)}
+    L["issue"] = "duel en attente"; e["attente"] = {"lot": n, "duel": str(Dd.relative_to(D)), "proposition": str(P.relative_to(D))}
     e["lots"].append(L); ecrire(D, e)
     print(f"FINITION lot {n} : amélioration, duel posé dans {Dd} (deux agents neufs, deux ordres) ; puis « trancher »."); return 0
+
+
+def _resoudre(D, p, secours=None):
+    P = Path(p)
+    if not P.is_absolute():
+        return D / P
+    if P.exists():
+        return P
+    return (D / secours) if secours else P
 
 
 def trancher(D, a):
@@ -270,20 +279,22 @@ def trancher(D, a):
         print("FINITION : aucun duel en attente."); return 2
     sys.path.insert(0, str(O)); import duel
     w = e["attente"]; L = e["lots"][-1]; F = D / "rendus" / "finition"
+    duel_dir = _resoudre(D, w["duel"], f"rendus/finition/duel-{w['lot']}")
+    prop_dir = _resoudre(D, w["proposition"], f"rendus/finition/propositions/lot-{w['lot']}")
     try:
-        _, rep = duel.lire(w["duel"])
+        _, rep = duel.lire(duel_dir)
     except Exception:
         rep = [None, None]
     jf = D / "juge-statut.json"
     statut = json.loads(jf.read_text(encoding="utf-8")).get("statut", "non eprouve") if jf.exists() else "non eprouve"
     palier = (D / "juge.txt").read_text(encoding="utf-8").strip() if (D / "juge.txt").is_file() else ""
     gagne = len(rep) == 2 and all(r and r.get("meilleure") == "nouvelle" for r in rep)
-    t = json.loads((Path(w["proposition"]) / "tribunal.json").read_text(encoding="utf-8"))
+    t = json.loads((prop_dir / "tribunal.json").read_text(encoding="utf-8"))
     if statut == "recale" or palier == "sans-juge":
         remettre(D, F / f"v{e['courante']}"); L["issue"] = "proposition"; L["raisons"].append("palier sans juge (design non jugé)")
         code = 1
     elif gagne:
-        remettre(D, Path(w["proposition"])); n = L["n"]
+        remettre(D, prop_dir); n = L["n"]
         V, _ = garder(D, n, t); e["courante"] = n
         e["versions"].append({"n": n, "type": "amélioration", "empreinte": empreinte(V / "livrable")})
         L["issue"] = "gardé"; L["raisons"].append(f"gagne dans les deux ordres ; {duel.etiquette_gout(statut, palier)}"); code = 0

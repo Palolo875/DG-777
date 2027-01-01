@@ -88,15 +88,15 @@ verif("réparation qui touche aussi hors de sa zone (bouton recoloré) : requali
 # 4. Dossier C : point pour l'œil cité (requalifié → duel non éprouvé), puis D105/D115 (gagne deux fois / ordre / recalé)
 C = dossier("c"); (C / "brief.md").write_text("Brief Kola Studio D124.\n", encoding="utf-8"); (C / "brief.txt").unlink(missing_ok=True); page(C); f(C, "debut", "--mode", "simple")
 def repondre(D, prefere):
-    w = etat(D)["attente"]; cle = json.loads(Path(w["duel"] + ".cle.json").read_text())
+    w = etat(D)["attente"]; cle = json.loads(Path(str(D / w["duel"]) + ".cle.json").read_text())
     for i, (n, m) in enumerate(sorted(cle["agents"].items())):
         l = next(k for k, v in m.items() if v == prefere[i])
-        (Path(w["duel"]) / f"agent-{n}" / "reponse.json").write_text(json.dumps({"meilleure": l, "raison": "test"}))
+        ((D / w["duel"]) / f"agent-{n}" / "reponse.json").write_text(json.dumps({"meilleure": l, "raison": "test"}))
 page(C, vide=False); c, o = lot(C, "reparation", "oeil|regard|390|h1")
 verif("D105 : réparation qui cite l'œil → requalifiée en amélioration, duel posé même sans juge éprouvé",
       c == 0 and etat(C)["lots"][-1]["type"] == "amelioration" and etat(C)["attente"], o)
 verif("D124 : finition.py lit brief.md et le transmet au duel",
-      "Brief Kola Studio D124." in (Path(etat(C)["attente"]["duel"]) / "agent-1" / "consigne.md").read_text(encoding="utf-8"))
+      "Brief Kola Studio D124." in ((C / etat(C)["attente"]["duel"]) / "agent-1" / "consigne.md").read_text(encoding="utf-8"))
 repondre(C, ["nouvelle", "nouvelle"]); c, o = f(C, "trancher")
 verif("D105 : juge non éprouvé, gagne dans les deux ordres → gardée (étiquette NON VÉRIFIÉ)",
       c == 0 and etat(C)["courante"] == 1 and any("NON VÉRIFIÉ" in r for r in etat(C)["lots"][-1]["raisons"]), o)
@@ -109,6 +109,33 @@ verif("D105 : avis qui change avec l'ordre → l'avant reste, amélioration en p
 page(C, vide=False, bouton="#1F4E7A"); c, o = lot(C, "amelioration")
 verif("D115 : juge recalé → aucun duel, amélioration en proposition (design non jugé)",
       c == 1 and not etat(C)["attente"] and "#1F4E7A" not in livre(C) and any("design non jugé" in r for r in etat(C)["lots"][-1]["raisons"]), o)
+
+
+# Défaut 2 : finition.json stocke des chemins relatifs → trancher fonctionne après déplacement du dossier
+M1 = T / "depl-orig"; M2 = T / "depl-final"
+(M1 / "livrable").mkdir(parents=True)
+(M1 / "livrable/index.html").write_text("<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>T</title></head><body><main><h1>Titre</h1><p>Texte.</p></main></body></html>", encoding="utf-8")
+(M1 / "rendus/finition/v0/livrable").mkdir(parents=True)
+shutil.copy2(M1 / "livrable/index.html", M1 / "rendus/finition/v0/livrable/index.html")
+(M1 / "rendus/finition/v0/tribunal.json").write_text(json.dumps({"constats": []}), encoding="utf-8")
+Pm = M1 / "rendus/finition/propositions/lot-1"; (Pm / "livrable").mkdir(parents=True)
+shutil.copy2(M1 / "livrable/index.html", Pm / "livrable/index.html")
+(Pm / "tribunal.json").write_text(json.dumps({"constats": []}), encoding="utf-8")
+Dm = M1 / "rendus/finition/duel-1"; (Dm / "agent-1").mkdir(parents=True); (Dm / "agent-2").mkdir(parents=True)
+Path(str(Dm) + ".cle.json").write_text(json.dumps({"question": "duel", "agents": {"1": {"B": "ancienne", "C": "nouvelle"}, "2": {"D": "nouvelle", "E": "ancienne"}}}), encoding="utf-8")
+(Dm / "agent-1/reponse.json").write_text(json.dumps({"meilleure": "C"}), encoding="utf-8")
+(Dm / "agent-2/reponse.json").write_text(json.dumps({"meilleure": "D"}), encoding="utf-8")
+(M1 / "rendus/finition/finition.json").write_text(json.dumps({
+    "mode": "studio", "courante": 0, "bruit": {"390": 0.01, "1440": 0.01},
+    "versions": [{"n": 0, "type": "initiale"}],
+    "lots": [{"n": 1, "declare": "amelioration", "cite": [], "type": "amelioration", "issue": "duel en attente", "raisons": []}],
+    "attente": {"lot": 1, "duel": "rendus/finition/duel-1", "proposition": "rendus/finition/propositions/lot-1"},
+    "arret": None
+}), encoding="utf-8")
+shutil.move(str(M1), str(M2))
+c_m, o_m = f(M2, "trancher")
+verif("défaut 2 : trancher après déplacement du dossier (chemins relatifs dans finition.json)",
+      c_m == 0 and "gardé" in o_m and not etat(M2)["attente"], o_m)
 
 shutil.rmtree(T, ignore_errors=True)
 print("Recette finition.py + note.py", "RÉUSSIE" if ok else "ÉCHOUÉE"); sys.exit(0 if ok else 1)
