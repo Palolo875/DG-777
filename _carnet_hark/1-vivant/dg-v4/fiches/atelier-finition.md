@@ -37,3 +37,8 @@ Source : design/produit/finition.md · Passe de finition (l. 57) ; design/savoir
 Écriture (D62) : un bouton nomme l'action et le canal (« Commander sur WhatsApp », pas « En savoir plus ») ; sur mobile, le prix ou le montant qui décide est visible au premier écran ou à un défilement près ; le registre choisi, tu ou vous, est tenu partout, boutons, erreurs et pied compris (D62).
 **Condition.** Test : logo et titre masqués, la navigation, le bouton et le pied appartiennent-ils encore à cette page ? Non : emprunte une propriété (D44). Le contrôle ne devient jamais une tache plus forte que l'objet de preuve (D44).
 Source : design/formes/catalogue.md · Parties ordinaires (l. 515).
+
+## demandes
+**Signal.** Toute remarque de l'œil ou de la personne en critique ou finition (P10, L15).
+**Geste.** Inscris chaque demande dans `demandes.md` avec sa nature (`défaut`, `idée`, `matière`) et son état (`ouverte`, `faite`, `refusée` avec raison écrite). Aucune demande ne reste ouverte à la livraison (`note.py` refuse en code 1). Les demandes `idée` et `matière` passent dans les lots de finition existants, sans tour de critique supplémentaire. La portée d'une réparation est jugée sur les éléments atteints à l'écran (`portee.py --ecran`).
+À la fin, l'œil dit en aveugle quelle idée il voit sur la page (`oeil.py`, champ `idee_vue`) sans lire `idee.md`, puis `note.py` rapproche les deux (L15).

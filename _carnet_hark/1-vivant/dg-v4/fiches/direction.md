@@ -48,3 +48,8 @@ Source : design/direction/diriger.md · DIVERGENCE (l. 254, 258) ; DIRECTION-ATE
 Signaux de réouverture (D44) : promesse non perceptible au premier écran ; attention dispersée ; titre ou page qui marcherait pour un autre produit ; objet de preuve (ce qui rend la promesse visible) absent, décoratif ou trompeur ; un état critique ou le mobile casse ce que le premier écran doit montrer ; une source ou un claim devient non vérifiable.
 **Condition.** La modification change ce qu'on voit à l'écran, une tâche, une preuve ou la robustesse ; une variante décorative ou une reformulation n'est pas une correction (D44). Une réouverture par run, hors des 3 tours de la porte (bloquants) ; ensuite la limite est dite au checkpoint (D5, D10, D44).
 Source : design/direction/boucle.md · BOUCLE, Boucle d'édition, Signaux de réouverture.
+
+## choix-idee
+**Signal.** Avant de coder plusieurs esquisses en DIRECTION (P8, P9, amende D82).
+**Geste.** Choisis l'idée sur texte dans `idee.md` (une idée retenue, deux autres pistes, et les idées conditionnelles si un fait manque au brief). Avec humain : pose au plus 1-2 questions fermées pour les idées conditionnelles, puis fais choisir. En autonome : les juges choisissent parmi les idées inconditionnelles ; le bulletin porte « choisie sans humain, non vérifiée », les 2 autres pistes, les conditionnelles + questions, et « plafond limité par le brief » si aucune idée ne part d'un fait propre à la maison.
+Ne rends ensuite que l'idée choisie (I) et l'ordinaire (A) à armes égales. Le duel (`duel.py poser --question idee`) ne choisit plus l'idée : il vérifie qu'I est visible et sans défaut de plancher ; sinon repli sur l'idée suivante de `idee.md` (A seulement si le repli échoue aussi).
