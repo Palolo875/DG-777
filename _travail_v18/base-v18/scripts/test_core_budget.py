@@ -251,9 +251,12 @@ D137_INTERDITS = [
     ("ligne " + chr(96) + "NIVEAU" + chr(96), "D137, décision 3"),
     ("ligne " + chr(96) + "REGISTRE" + chr(96), "D137, décision 3"),
     ("Ligne " + chr(96) + "MOUVEMENT" + chr(96) + " de la direction déclarée", "D137, décision 3"),
+    ("ni un dessin du produit réel", "D161"),
+    ("jamais un dessin du produit réel", "D161"),
+    ("imitation d’un emballage", "D161"),
 ]
 D137_LIGNES = ["MATIÈRE", "HONNÊTETÉ", "GESTE FORT", "SYSTÈME", "VOIX", "DÉCLINAISON", "MOBILE"]
-D137_PHRASE_D6 = "Sans photo utilisable, la matière peut être un dessin honnête en code, la typographie ou une forme liée à l’idée, jamais un dessin posé par défaut ni un dessin du produit réel (D134, ligne " + chr(96) + "HONNÊTETÉ" + chr(96) + ")."
+D137_PHRASE_D6 = "Sans photo utilisable, la matière peut être un dessin honnête en code, la typographie ou une forme liée à l’idée, jamais un dessin posé par défaut (D134, ligne " + chr(96) + "HONNÊTETÉ" + chr(96) + ")."
 
 
 def _bloc(texte, debut, fin):
@@ -308,6 +311,29 @@ class D137DirectionTests(unittest.TestCase):
         images = (self.racine / "design" / "savoir" / "images-et-sources.md").read_text(encoding="utf-8")
         self.assertIn("### Construire une atmosphère", images)
         self.assertIn("fond secondaire", images)
+
+
+    def test_d161_dessin_honnete_garde_les_protections(self):
+        d = (self.racine / "design" / "direction" / "diriger.md").read_text(encoding="utf-8")
+        plafond = _bloc(d, "<!-- différé:début MOY-PLAFOND -->", "<!-- différé:fin MOY-PLAFOND -->")
+        honnetete = [l for l in self.detail().splitlines() if l.startswith("HONNÊTETÉ — ")]
+        self.assertEqual(honnetete, [
+            "HONNÊTETÉ — dans un dessin : trait simple, aplats, aucune imitation de l’emballage réel ou d’un objet réel ; "
+            "mention visible « dessin » seulement si, au zoom, il peut encore passer pour le réel ; "
+            "photo absente dans " + chr(96) + "## Manque" + chr(96) + ".",
+        ])
+        for attendu in ["jamais un dessin posé par défaut (D134, ligne " + chr(96) + "HONNÊTETÉ" + chr(96) + ").",
+                        "il ne se dessine qu’en dessin simplifié, déclaré dans " + chr(96) + "HONNÊTETÉ" + chr(96)
+                        + ", jamais présenté comme le vrai sujet.",
+                        "s’il reste absent, composer sans lui et le signaler dans " + chr(96) + "## Manque" + chr(96)]:
+            with self.subTest(plafond=attendu):
+                self.assertIn(attendu, plafond)
+        for attendu in ["trait simple, aplats",
+                        "aucune imitation de l’emballage réel ou d’un objet réel",
+                        "mention visible « dessin » seulement si, au zoom, il peut encore passer pour le réel",
+                        "photo absente dans " + chr(96) + "## Manque" + chr(96) + "."]:
+            with self.subTest(detail=attendu):
+                self.assertIn(attendu, honnetete[0])
 
 
     def test_anciennes_formulations_d137_absentes(self):
