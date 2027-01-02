@@ -1199,7 +1199,7 @@ class DeliveryPassTests(unittest.TestCase):
         self.assertNotIn("ACTION/PIPELINE-DIRECTION", (ROOT / "gouvernance" / "travail.md").read_text(encoding="utf-8"))
 
     def test_resume_keeps_its_rules_without_the_dead_template(self):
-        text = (ROOT / "gouvernance" / "travail.md").read_text(encoding="utf-8")
+        text = (ROOT / "agent" / "regles-conservees.md").read_text(encoding="utf-8")
         self.assertIn("### Reprendre un run", text)
         self.assertNotIn("EXECUTION-SNAPSHOT", text)
         self.assertNotIn("Règles d’or", (ROOT / "gouvernance" / "integrite.md").read_text(encoding="utf-8"))

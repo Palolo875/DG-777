@@ -11,7 +11,7 @@ Ce module aide à vérifier une affirmation, protéger un risque, permettre une 
 
 Le niveau de trace suit [la règle propriétaire](../agent/repondre.md). Alléger la formalité ne supprime aucune preuve applicable. Montrer une proposition ne vaut pas accepter un produit.
 
-Chaque section porte un code stable en tête de son titre (`ACTION/…`, `DIRECTION/…`, `BIBLIOTHEQUE/…`) : [états, issues et verdicts](statuts.md#actionstatus--états-issues-et-verdicts) se lit aussi avec `python3 scripts/read_route.py ACTION/STATUS`.
+Chaque section porte un code stable en tête de son titre (`ACTION/…`, `DIRECTION/…`, `BIBLIOTHEQUE/…`) : [états, issues et verdicts](../agent/regles-conservees.md#actionstatus--états-issues-et-verdicts) se lit aussi avec `python3 scripts/read_route.py ACTION/STATUS`.
 
 | Fichier | Contenu |
 |---|---|

@@ -124,7 +124,7 @@ DÉFAUT DOMINANT RESTANT: sur mobile, le bouton secondaire concurrençait le pre
 PROCHAINE PREUVE: lecteur d’écran sur le premier geste
 ```
 
-Pour un run conservé ou partagé, la trace complète et la fiche `RUN_CARD` suivent le schéma réel ([carte de run minimale](../gouvernance/travail.md#actionrun_card--carte-de-run-minimale)) ; d’autres exemples sont dans [les exemples de la skill](../references/examples.md). Une validation confirme la structure, jamais l’usage ni la qualité visuelle.
+Pour un run conservé ou partagé, la trace complète et la fiche `RUN_CARD` suivent le schéma réel ([carte de run minimale](../agent/regles-conservees.md#actionrun_card--carte-de-run-minimale)) ; d’autres exemples sont dans [les exemples de la skill](../references/examples.md). Une validation confirme la structure, jamais l’usage ni la qualité visuelle.
 
 ## 10. Observer, interpréter et améliorer
 
@@ -147,7 +147,7 @@ La finition est l’aboutissement cohérent de la structure, du contenu, de la t
 
 ## 11. Conserver et fermer honnêtement
 
-Pour un run conservé, suivez [sortie minimale commune](../agent/repondre.md#actionhandoff--sortie-minimale-commune) et gardez un emplacement de trace (`TRACE-LOCATOR`) : la forme courte LITE sans RUN_CARD est admise selon [paquet de clôture](../gouvernance/cloture.md#actionclose-package--paquet-de-clôture) ; les autres traces structurées utilisent la fiche de travail et son validateur. Ces fichiers transportent les contrats ; ils ne remplacent ni les sections qui font foi, ni l’observation, ni le jugement humain.
+Pour un run conservé, suivez [sortie minimale commune](../agent/repondre.md#actionhandoff--sortie-minimale-commune) et gardez un emplacement de trace (`TRACE-LOCATOR`) : la forme courte LITE sans RUN_CARD est admise selon [paquet de clôture](../agent/regles-conservees.md#actionclose-package--paquet-de-clôture) ; les autres traces structurées utilisent la fiche de travail et son validateur. Ces fichiers transportent les contrats ; ils ne remplacent ni les sections qui font foi, ni l’observation, ni le jugement humain.
 
 Avant de fermer, vérifiez que :
 
@@ -157,7 +157,7 @@ Avant de fermer, vérifiez que :
 4. la trace, les rendus, les limites et le responsable sont retrouvables ;
 5. une nouvelle passe ne promet plus de changement visible ou utile, ou bien la prochaine action est nommée.
 
-`STATE: CLOSED` veut dire que la trace et les rendus sont conservés. Cela ne veut pas dire que le run a réussi, que l’usage est validé ou que toutes les limites ont disparu. Un run peut être fermé sans être accepté ; les conditions dépendent de l’issue (voir [paquet de clôture](../gouvernance/cloture.md#actionclose-package--paquet-de-clôture) et [FAIL-ASSUMED et péremption](../gouvernance/verification.md#actionoverride--fail-assumed-et-péremption)) : simple archive pour `BLOCKED`, `RETURNED` ou `EXPLORATORY` (responsable, limite et prochaine preuve) ; réserve structurée pour une acceptation avec réserve ; exception pour `FAIL-ASSUMED` (voir [FAIL-ASSUMED et péremption](../gouvernance/verification.md#actionoverride--fail-assumed-et-péremption)). Archiver un blocage n’exige aucune approbation.
+`STATE: CLOSED` veut dire que la trace et les rendus sont conservés. Cela ne veut pas dire que le run a réussi, que l’usage est validé ou que toutes les limites ont disparu. Un run peut être fermé sans être accepté ; les conditions dépendent de l’issue (voir [paquet de clôture](../agent/regles-conservees.md#actionclose-package--paquet-de-clôture) et [FAIL-ASSUMED et péremption](../agent/regles-conservees.md#actionoverride--fail-assumed-et-péremption)) : simple archive pour `BLOCKED`, `RETURNED` ou `EXPLORATORY` (responsable, limite et prochaine preuve) ; réserve structurée pour une acceptation avec réserve ; exception pour `FAIL-ASSUMED` (voir [FAIL-ASSUMED et péremption](../agent/regles-conservees.md#actionoverride--fail-assumed-et-péremption)). Archiver un blocage n’exige aucune approbation.
 
 Si une étape, une variante, une référence ou une étiquette ne change aucune décision, observation, preuve, limite ou prochaine action, retirez-la ou justifiez `N/A-JUSTIFIED`. Une trace complète sans conséquence est du slop procédural.
 
