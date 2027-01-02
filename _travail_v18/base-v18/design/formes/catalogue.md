@@ -161,7 +161,7 @@ La preuve de grille distingue ce qui est établi des méthodes et statuts ACTION
 
 ## BIBLIOTHEQUE/SCENE — comment la promesse devient une surface
 
-Une scène règle la relation entre promesse, contenu, média, preuve et action. Une scène durable déclare sa responsabilité distinctive : ce qu’elle rend possible qu’une autre scène ne rend pas.
+Une scène règle la relation entre promesse, contenu, média, preuve et action. Une scène durable déclare sa responsabilité distinctive : ce qu’elle rend possible qu’une autre scène ne rend pas. Accueil, lancement ou événement qui vend : le h1 nomme l’offre par un fait propre au sujet.
 
 Le support reste la condition spatiale ; la scène est le scénario de lecture et de preuve.
 
@@ -336,6 +336,8 @@ Sur petit écran, la séquence se recompose au lieu de se comprimer (`SAVOIR/CON
   - une fin qui reprend la thèse de l’entrée (`BIBLIOTHEQUE/SEQUENCE`, « Fin »).
 - **Honnêteté :** refuser reste aussi visible qu’accepter, et aucun consentement n’est précoché.
 - **Sur capture :** une erreur s’affiche à côté de son champ.
+
+**Commande préparée.** Si le canal et les produits à commander sont fournis, prépare la commande : plusieurs produits ensemble, options fournies et quantités, message prérempli vers ce canal ; total si les prix sont fournis, sinon aucun total et manque signalé dans `## Manque`. Un lien du premier écran mène à cette section.
 
 **Pied de page.**
 

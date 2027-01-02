@@ -1,9 +1,9 @@
 # Comment reprendre
 
-Sauvegarde du 2/1/2027 : propositions argumentées D136–D167, plans de lots, audit de couverture et rapport de phase 7. **Hors du paquet agent** (`../base-v18/`) : jamais chargé par l'agent. Ces documents conservent parfois le statut qu'ils avaient au moment de leur rédaction ; pour les décisions appliquées, voir [decisions.md](../../_carnet_hark/1-vivant/decisions.md) et [REPRISE-V18.md](../REPRISE-V18.md). Les chemins absolus cités désignent la machine de travail d'origine. Autres documents existants : `../tri/`, `../phase8/`, `../A-FAIRE-lot2.md`.
+Sauvegarde du 2/1/2027 : propositions argumentées D136–D168, plans de lots, audit de couverture et rapport de phase 7. **Hors du paquet agent** (`../base-v18/`) : jamais chargé par l'agent. Ces documents conservent parfois le statut qu'ils avaient au moment de leur rédaction ; pour les décisions appliquées, voir [decisions.md](../../_carnet_hark/1-vivant/decisions.md) et [REPRISE-V18.md](../REPRISE-V18.md). Les chemins absolus cités désignent la machine de travail d'origine. Autres documents existants : `../tri/`, `../phase8/`, `../A-FAIRE-lot2.md`.
 
 ## État
-Lots 1–6 clos et publiés (D136–D166). Phase 7 terminée : base saine. **D167 appliquée** ([réalignement](D167.md)) ; prochaine décision : **D168**. Ensuite : phase 8, qui exige l'accord de Junior pour les runs payants ; partir de `../base-v18/` ou d'un zip Local. Test de l'agent neuf : sauté par choix de Junior ; build GitHub reporté à une livraison GitHub (D167).
+Lots 1–6 clos et publiés (D136–D166). Phase 7 terminée : base saine. D167 appliquée ([réalignement](D167.md)). **D168 appliquée** ([titre qui nomme l'offre et commande préparée](D168.md)) ; prochaine décision : **D169**. Ensuite : phase 8, qui exige l'accord de Junior pour les runs payants ; partir de `../base-v18/` ou d'un zip Local. Test de l'agent neuf : sauté par choix de Junior ; build GitHub reporté à une livraison GitHub (D167).
 
 ## Méthode (workflow v2)
 a. Partir du dépôt et combler les manques par des recherches datées.
@@ -22,7 +22,7 @@ Depuis `_travail_v18/base-v18/scripts/`, avec `python -B`, un par un : `build_co
 
 Tests longs, seulement en fin de lot : read_route, parcours, audit, check_render, regard, via [outils/run-tests-longs.py](outils/run-tests-longs.py) (adapter ses chemins fixes, décrits en tête). À `81a086f`, tous verts : 107 / 233 / 198 (dont 1 sauté) / 265 / 42.
 
-Tailles et plafonds après D167 (octets) : SKILL 32 231/33 000 ; DIRECTION tronc 37 764/39 000 ; ESQUISSES 20 793/27 000 ; CONSTRUCTION 27 342/29 000 ; STANDARD 7 796/7 800 ; ITER 6 200/6 300 ; LITE 8 835/8 900 ; SYSTÈME 8 555/8 600. 153 fichiers (manifeste 153/159).
+Tailles et plafonds après D168 (octets) : SKILL 32 231/33 000 ; DIRECTION tronc 37 764/39 000 ; ESQUISSES 20 889/27 000 ; CONSTRUCTION 27 679/29 000 ; STANDARD 7 796/7 800 ; ITER 6 200/6 300 ; LITE 8 835/8 900 ; SYSTÈME 8 555/8 600. 153 fichiers (manifeste 153/159).
 
 ## Index
 | Fichier | Sujet |
@@ -54,6 +54,7 @@ Tailles et plafonds après D167 (octets) : SKILL 32 231/33 000 ; DIRECTION tronc
 | [D162](D162.md) | Palette de moyens sans photo, à la demande |
 | [D163](D163.md) | Lot 6 : sauver les pépites avant toute sortie du paquet |
 | [D167](D167.md) | Réaligner les mentions périmées après le lot 6 (appliquée) |
+| [D168](D168.md) | Titre qui nomme l'offre et commande préparée (appliquée) |
 | [lot2-plan.md](lot2-plan.md) | Lot 2 : vérité et finition |
 | [lot3-plan.md](lot3-plan.md) | Lot 3 : idée et divergence |
 | [lot4-plan.md](lot4-plan.md) | Lot 4 : outils |

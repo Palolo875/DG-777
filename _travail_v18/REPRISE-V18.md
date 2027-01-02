@@ -69,12 +69,13 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 
 ## État actuel
 
-2/1/2027, après D167. Pour la méthode, les contrôles et les travaux sauvegardés, voir [propositions/README.md](propositions/README.md).
+2/1/2027, après D168. Pour la méthode, les contrôles et les travaux sauvegardés, voir [propositions/README.md](propositions/README.md).
 
 - Les lots 1 à 6 sont clos (D136–D166).
 - La phase 7 est terminée ([rapport](propositions/phase7-verification.md)) : la base est saine. À `81a086f`, tous les tests longs de fin de lot 6 sont passés.
 - D167 est appliquée : mentions périmées réalignées et plafond du noyau corrigé à 33 000 o sur la carte de lecture. Journal D167 : le build GitHub attend une livraison GitHub ; le test de l’agent neuf est sauté (run payant, valeur faible), et reste possible avant la phase 8 si besoin, avec l’accord de Junior.
-- `base-v18/` : 153 fichiers (manifeste 153/159) ; `SKILL.md` : 32 231 / 33 000 o. Lectures plafonnées : DIRECTION tronc 37 764 o, ESQUISSES 20 793 o, CONSTRUCTION 27 342 o, STANDARD 7 796 o, ITER 6 200 o, LITE 8 835 o, SYSTÈME 8 555 o.
+- D168 est appliquée ([proposition](propositions/D168.md)), après le run Kola 2 : le h1 nomme l’offre par un fait propre au sujet, et la page prépare la commande de plusieurs produits (+433 o sur le paquet). Ces deux règles ne sont lues d’office qu’en mode DIRECTION ; à observer en phase 8. Prochaine décision : D169.
+- `base-v18/` : 153 fichiers (manifeste 153/159) ; `SKILL.md` : 32 231 / 33 000 o. Lectures plafonnées : DIRECTION tronc 37 764 o, ESQUISSES 20 889 o, CONSTRUCTION 27 679 o, STANDARD 7 796 o, ITER 6 200 o, LITE 8 835 o, SYSTÈME 8 555 o.
 - Les règles déplacées sont dans `base-v18/agent/regles-conservees.md` ; les copies des fichiers sortis du paquet sont conservées dans `hors-agent/`. L’historique de chaque décision est dans [`decisions.md`](../_carnet_hark/1-vivant/decisions.md) et dans le journal ci-dessous.
 - `base-v18.bundle` reste l’historique jusqu’à `c68501b` ; la copie de travail à jour est `base-v18/` sur `travail-v18`.
 
@@ -143,7 +144,9 @@ Lot 5 clos avec D159 et D160 ; D161 et D162 appliquées. Prochain lot : lot 6, s
 
 - D167 appliquée le 2/1/2027 : mentions périmées réalignées et plafond du noyau corrigé sur la carte de lecture (+109 o sur le paquet). 153 fichiers ; SKILL.md 32 231 o ; lectures plafonnées inchangées.
 
-**Prochaine étape : phase 8 — prouver, avec l'accord de Junior.** Partir de `base-v18/` ou d'un zip Local ; prochaine décision : D168.
+- D168 appliquée le 2/1/2027 : titre qui nomme l’offre et commande préparée, dans design/formes/catalogue.md (+433 o sur le paquet). 153 fichiers ; SKILL.md 32 231 o ; ESQUISSES 20 889 o, CONSTRUCTION 27 679 o ; autres lectures plafonnées inchangées.
+
+**Prochaine étape : phase 8 — prouver, avec l'accord de Junior.** Partir de `base-v18/` ou d'un zip Local ; prochaine décision : D169.
 
 ## Restes à aligner
 
