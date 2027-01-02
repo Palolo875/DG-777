@@ -145,7 +145,9 @@ Lot 5 clos avec D159 et D160 ; D161 et D162 appliquées. Prochain lot : lot 6, s
 
 - D163 (lot 6, décision 1) appliquée le 2/1/2027 : les 17 routes de la trace complète, les blocs REGISTRES et les concepts HON-04/05/06/08 et VAL-01 sont déplacés mot pour mot dans agent/regles-conservees.md ; statuts, travail, verification et cloture deviennent des renvois courts ; copies sauvegardées dans _travail_v18/hors-agent/gouvernance/. 164 fichiers ; SKILL.md 32 702 o ; lectures plafonnées inchangées.
 
-**Prochaine étape : lot 6 (D164, sortie des 6 fichiers sans route).**
+- D164 (lot 6, décision 2) appliquée le 2/1/2027 : sortie des 6 fichiers sans route (integrite, pipeline, principes, structure, canonical_minimum, flow), conservés dans _travail_v18/hors-agent/. 164 → 158 fichiers (manifeste 158/164) ; SKILL.md 32 702 → 32 401 o (−301 o) ; lectures plafonnées inchangées.
+
+**Prochaine étape : lot 6 (D165, sortie des 5 fichiers de trace complète).**
 
 ## Restes à aligner
 

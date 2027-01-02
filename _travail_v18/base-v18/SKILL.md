@@ -6,7 +6,7 @@ compatibility: "Le dossier de la skill est le paquet Design Governance complet ;
 
 # Design Governance V1 — pratique
 
-Cette skill active Design Governance V1, une expérimentation maintenue. Son dossier est le paquet complet : les commandes (`python3 scripts/read_route.py …`) et les fichiers cités s’entendent depuis ce dossier, celui qui contient ce fichier. Son **noyau commun** est compilé depuis les sections propriétaires et lu à chaque run ; la ligne du mode et les détails de fabrication se chargent ensuite au moment utile. Le savoir complet reste dans ses sources : réduire le noyau ne retire aucune règle. Les modes, gates, statuts et preuves appartiennent aux sections propriétaires, qui font foi. Si les sources sont indisponibles, le dire et s’appuyer sur [references/canonical_minimum.md](references/canonical_minimum.md) ; une proposition reste alors une hypothèse, pas un run conforme.
+Cette skill active Design Governance V1, une expérimentation maintenue. Son dossier est le paquet complet : les commandes (`python3 scripts/read_route.py …`) et les fichiers cités s’entendent depuis ce dossier, celui qui contient ce fichier. Son **noyau commun** est compilé depuis les sections propriétaires et lu à chaque run ; la ligne du mode et les détails de fabrication se chargent ensuite au moment utile. Le savoir complet reste dans ses sources : réduire le noyau ne retire aucune règle. Les modes, gates, statuts et preuves appartiennent aux sections propriétaires, qui font foi. Si les sources sont indisponibles, le dire ; une proposition reste alors une hypothèse, pas un run conforme.
 
 ## Noyau de fabrication
 
@@ -195,7 +195,5 @@ Aucun détail n’est considéré lu parce qu’il porte un marqueur « noyau »
 ## Références conditionnelles
 
 - **Exemples :** [references/examples.md](references/examples.md) : une fabrication depuis un brief flou, puis des parcours `LITE`, `DIRECTION` et `SYSTÈME`.
-- **Flux :** [references/flow.md](references/flow.md) : la vue courte du chemin.
 - **Projection machine :** [references/machine_projection.md](references/machine_projection.md) : sérialiser une `RUN_CARD` pour un run persistant, partagé ou audité.
-- **Aide-mémoire :** [references/canonical_minimum.md](references/canonical_minimum.md) : seulement si les sources V1 sont absentes.
 - **Lecture humaine :** `README.md`, `guides/3-maitriser.md` et `guides/2-comprendre.md` orientent les personnes ; l’agent les ouvre seulement si une personne le demande, et n’interroge READING_MAP que par `--connexions`.

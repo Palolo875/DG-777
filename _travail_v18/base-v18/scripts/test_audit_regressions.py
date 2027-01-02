@@ -1202,7 +1202,7 @@ class DeliveryPassTests(unittest.TestCase):
         text = (ROOT / "agent" / "regles-conservees.md").read_text(encoding="utf-8")
         self.assertIn("### Reprendre un run", text)
         self.assertNotIn("EXECUTION-SNAPSHOT", text)
-        self.assertNotIn("Règles d’or", (ROOT / "gouvernance" / "integrite.md").read_text(encoding="utf-8"))
+        self.assertNotIn("Règles d’or", (ROOT / "agent" / "regles-conservees.md").read_text(encoding="utf-8"))
 
     def test_most_examples_show_the_light_trace(self):
         text = (ROOT / "references" / "examples.md").read_text(encoding="utf-8")
