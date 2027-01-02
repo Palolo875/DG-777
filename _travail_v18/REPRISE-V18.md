@@ -1,4 +1,5 @@
 # Reprise — travaux DG base V1.8
+Pour reprendre facilement : [propositions/README.md](propositions/README.md) (méthode, état, contrôles et index des travaux sauvegardés).
 
 Sauvegarde du 1er janvier 2027 (16h30, heure de Douala), sur la branche `travail-v18`, créée depuis `carnet-hark` au commit `f7e2d43`. C'est une copie de sauvegarde : les branches existantes ne sont pas modifiées.
 
