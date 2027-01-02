@@ -6,7 +6,7 @@ Appelle check_render.py de V1.8 sans le modifier, puis trie :
               débordements horizontaux tous listés (V1.8 n'en isole qu'un par tour) ;
               focus masqué au clavier (WCAG 2.4.11, D62 étape 2) : Tab sur 40 éléments, l'élément focalisé recouvert même en partie par un fixe ou collant étranger.
   ALERTES   = style face aux plafonds, à chaque largeur du mode, PREMIER ÉCRAN, instrument partagé mesure.py :
-              > 5 tailles de texte, > 4 couleurs de texte (ou seuils --seuils de medianes.py, axes compris),
+              > 5 tailles de texte, > 4 couleurs de texte (ou seuils --seuils donnés à la main, axes compris),
               accents sans rôle déclaré, rayons emboîtés faux (enfant arrondi à ≤ 24 px du bord d'un conteneur arrondi :
               rayon intérieur ≈ rayon extérieur − écart, tolérance max(4 px, 25 %) ; champs, boutons, badges < 32 px et pilules exclus). Un élément coloré porte, lui ou un parent,
               data-accent-role="personne|statut|donnee|marque" (liste fermée ; une autre valeur = rôle inconnu ;
@@ -21,13 +21,13 @@ Sortie courte ; code 0 sans bloquant, 1 avec bloquant, 2 si check_render n'a pas
 Compteur de tours par page (3 max) : au 3e tour avec bloquant, NON RÉSOLU en tête du checkpoint ; un 4e appel est refusé (code 3), jamais exécuté.
 
 Usage : porte.py PAGE.html --mode app|site [--seuils T,C] [--assert EXPR ...] [--v18 CHEMIN_SCRIPTS] [--etape E] [--sortie FICHIER.json]
-Médiane des références (D16) : medianes.py, seuils passés par --seuils. Marqueurs dans les références (D35) : refs.py.
+--seuils T,C[,A] fixe à la main les seuils de tailles, de couleurs et d'axes ; défaut 5,4.
 """
 import argparse, colorsys, json, os, re, subprocess, sys, tempfile, time
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import horloge  # noqa: F401  D93 : heure figée pour tout rendu
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import mesure  # instrument partagé avec medianes.py (premier écran, px entiers, couleurs converties)
+import mesure  # instrument partagé de mesure du premier écran (premier écran, px entiers, couleurs converties)
 
 PLAFOND_TAILLES, PLAFOND_COULEURS, PLAFOND_AXES = 5, 4, None
 ROLES = ("personne", "statut", "donnee", "marque")  # marque : D48, une seule teinte par page
@@ -448,7 +448,7 @@ def main():
                          "--assert \"document.body.innerText.includes('312 500')\" ; transmise à check_render.py ; fausse = bloquant")
     ici = Path(__file__).resolve().parent  # installé dans scripts/ d'un paquet V1.8 : check_render.py est à côté
     ap.add_argument("--v18", default=None, help="dossier de check_render.py, seulement si ce fichier manque à côté de porte.py")
-    ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés par medianes.py (D16) ; défaut 5,4 sans références")
+    ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés à la main ; défaut 5,4")
     ap.add_argument("--sortie", help="écrit aussi le verdict en JSON (bloquants, alertes, non vérifié, états) pour controle.py (D85)")
     ap.add_argument("--etape", help="étape du travail (ex. construction, remarques-1) : 3 tours par page ET par étape ; un nouveau tour de remarques est une nouvelle étape, jamais un --reset")
     a = ap.parse_args()
@@ -719,9 +719,11 @@ def main():
     except Exception as x:
         print(f"ÉTATS NON VÉRIFIÉ : etats.py n'a pas tourné ({type(x).__name__})")
         non_verifie.append(f"états : etats.py n'a pas tourné ({type(x).__name__})")
+    verdict = {"page": page.name, "tour": tour, "largeurs": largeurs, "bloquants": bloquants, "alertes": alertes,
+               "non_verifie": non_verifie, "etats": les_etats}
+    (page.parent / f"porte-verdict-{page.stem}.json").write_text(json.dumps(verdict, ensure_ascii=False), encoding="utf-8")
     if a.sortie:
-        Path(a.sortie).write_text(json.dumps({"tour": tour, "largeurs": largeurs, "bloquants": bloquants, "alertes": alertes,
-                                              "non_verifie": non_verifie, "etats": les_etats}, ensure_ascii=False), encoding="utf-8")
+        Path(a.sortie).write_text(json.dumps(verdict, ensure_ascii=False), encoding="utf-8")
     print("PORTÉE (HON-07) : la porte prouve un rendu mesuré à ces largeurs dans Chromium, pas l'indépendance du jugement ni qu'une tâche réussit.")
     print("ŒIL SÉPARÉ : " + ("à déclencher en STANDARD (≥2 alertes)" if len(alertes) >= 2 else "non déclenché (0-1 alerte)")
           + " ; toujours en DIRECTION et sur flux sensible")

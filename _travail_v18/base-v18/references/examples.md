@@ -40,11 +40,11 @@ Les crochets marquent ce que chaque run tire de son propre brief : l’exemple n
 **Trace (trace légère, écrite à côté de l’artefact) :**
 
 ```text
-RUN: DIRECTION · décision : la première scène de l’atelier · risque : page de services interchangeable · preuve : planche, atelier, `parcours.py verifier` (recette à 1440, 768 et 390 px) · arrêt : verdict de verifier recopié, action au premier écran
+RUN: DIRECTION · décision : la première scène de l’atelier · risque : page de services interchangeable · preuve : planche, atelier, `parcours.py verifier` (recette à 1440, 768 et 390 px) · arrêt : verdict machine recopié, action au premier écran
 DIRECTION DÉCLARÉE ET THÈSE: « [nom tiré du sujet] » : [vision en une phrase] ; registre : [base et modificateur, deux marqueurs] ; expression : [sobre, affirmée ou expressive] ; mouvement : [le moment orchestré, ou « aucun » et sa raison] ; lignes non vues : [aucune, ou celles qui restent] ; [ce que le client veut savoir] → [objet de preuve, composant codé, contenus fournis seulement] → [le geste attendu]
 MODAL, TRAME ET PARTI: photo pleine largeur, titre centré, trois cartes « nos services » ; trame héros → services → avis → contact, rompue : l’objet de preuve ouvre la page ; s’écarter pour la première scène seulement, garder la navigation et le contact attendus ; marqueur relevé : [nom], gardé par l’atelier contre une variante sans lui ; directions écrites : [les cinq, une ligne chacune] ; idée : un fait de l’inventaire, contre la modale défendue ; structure `GRID/HIERARCHICAL`, profil `STYLE/EDITORIAL_PRECISION` ; choisi par : la personne, sur texte ; à l’écran : l’idée tient
 PLAFOND, ESSAIS ET CONTENUS MARQUÉS: typographie et couleur au plafond (polices libres atteintes et vues sur capture, palette choisie pour la thèse) ; références : [deux ateliers réels ouverts, ce que chacun change dans le build] ; photos : vrai commerce, génération non autorisée, donc route SANS-ASSET assumée, l’objet codé porte la scène, aucune fausse photo ni vélo dessiné de mémoire ; tarifs, horaires et numéro absents, listés dans `## Manque`
-DÉFAUT DOMINANT RESTANT: verdict de verifier recopié ; ce qui retient : [l’objet de preuve] ; ce qui reste générique : [une partie ordinaire] ; geste de `SAVOIR/STATE` appliqué et recapturé : [son nom], ou l’atelier qui a conservé
+DÉFAUT DOMINANT RESTANT: verdict machine recopié ; ce qui retient : [l’objet de preuve] ; ce qui reste générique : [une partie ordinaire] ; geste de `SAVOIR/STATE` appliqué et recapturé : [son nom], ou l’atelier qui a conservé
 PROCHAINE PREUVE: vrais tarifs, horaires et numéro intégrés, puis capture mobile
 ```
 
@@ -59,11 +59,11 @@ Comme plus haut, les crochets marquent ce que chaque run tire de son propre brie
 **Trace (trace légère) :**
 
 ```text
-RUN: DIRECTION · décision : la première scène de [ce service] · risque : page générique · preuve : planche, atelier, `parcours.py verifier` · arrêt : premier objet lu en premier, verdict de verifier recopié
+RUN: DIRECTION · décision : la première scène de [ce service] · risque : page générique · preuve : planche, atelier, `parcours.py verifier` · arrêt : premier objet lu en premier, verdict machine recopié
 DIRECTION DÉCLARÉE ET THÈSE: « [nom tiré du sujet] » : [vision en une phrase] ; registre : [base et modificateur] ; expression : [sobre, affirmée ou expressive] ; mouvement : [le moment orchestré, ou « aucun » et sa raison] ; lignes non vues : [aucune, ou celles qui restent] ; [ce que la personne veut savoir] → [premier objet tiré du produit] → [premier geste]
 MODAL, TRAME ET PARTI: [ce que n’importe quelle IA produirait : structure, palette, typographie, assets] ; trame [l’ordre attendu], rompue : [le premier objet] ouvre la page ; s’écarter pour [ce qui sert la thèse], garder [ce qui sert l’usage] ; idée : [le fait de l’inventaire qui la porte] ; modale défendue : [ce qu’elle ferait de mieux pour ce sujet] ; structure [`GRID/…`, `SCENE/…` ou `SUPPORT/…`] et profil [`STYLE/…` ou mélange] ; choisi par : [la personne, sur texte, ou « choisie sans humain, non vérifiée » avec les deux idées suivantes] ; à l’écran : [l’idée tient, ou repli et sa raison]
 PLAFOND, ESSAIS ET CONTENUS MARQUÉS: [couches au plafond, et l’essai fait pour chacune] ; données fictives marquées « exemple »
-DÉFAUT DOMINANT RESTANT: verdict de verifier recopié ; [le premier objet] remplace [l’élément attendu du modal] (paire v1/v1b : le premier geste est lu en premier) ; ce qui reste générique : [les états secondaires] ; geste de `SAVOIR/STATE` appliqué et recapturé : [son nom]
+DÉFAUT DOMINANT RESTANT: verdict machine recopié ; [le premier objet] remplace [l’élément attendu du modal] (paire v1/v1b : le premier geste est lu en premier) ; ce qui reste générique : [les états secondaires] ; geste de `SAVOIR/STATE` appliqué et recapturé : [son nom]
 PROCHAINE PREUVE: parcours clavier et lecteur d’écran du premier objet
 ```
 

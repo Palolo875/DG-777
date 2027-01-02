@@ -426,14 +426,14 @@ class D137DirectionTests(unittest.TestCase):
             texte = (racine / rel).read_text(encoding="utf-8")
             self.assertNotIn("aucun défaut bloquant", texte, rel)
             self.assertNotIn("aucun bloquant", texte, rel)
-            self.assertIn("verdict de verifier recopié", texte, rel)
+            self.assertIn("verdict machine recopié", texte, rel)
 
     def test_d140_signal_de_verdict(self):
         import json
         import os
         import parcours
         trace = (
-            "RUN: DIRECTION · décision : x · risque : y · preuve : z · arrêt : verdict de verifier recopié\n"
+            "RUN: DIRECTION · décision : x · risque : y · preuve : z · arrêt : verdict machine recopié\n"
             "DIRECTION DÉCLARÉE ET THÈSE: a\n"
             "MODAL, TRAME ET PARTI: b\n"
             "PLAFOND, ESSAIS ET CONTENUS MARQUÉS: c\n"
@@ -445,17 +445,19 @@ class D137DirectionTests(unittest.TestCase):
             fichier = dossier / "trace.md"
             fichier.write_text(trace, encoding="utf-8")
             _, signaux = parcours.controle_trace(trace, fichier)
-            self.assertTrue(any("verdict non trouvé" in s and "non vérifié" in s for s in signaux), signaux)
-            rec = dossier / "parcours-page"
-            rec.mkdir()
-            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "RETURN"}]}), encoding="utf-8")
-            _, signaux = parcours.controle_trace(trace, fichier)
-            self.assertTrue(any("RETURN" in s for s in signaux), signaux)
-            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "WARN"}]}), encoding="utf-8")
-            _, signaux = parcours.controle_trace(trace, fichier)
-            self.assertFalse(any("RETURN" in s or "verdict non trouvé" in s for s in signaux), signaux)
+            self.assertTrue(any("non vérifié" in s for s in signaux), signaux)
             page = dossier / "index.html"
             page.write_text("<html></html>", encoding="utf-8")
+            rec = dossier / "parcours-index"
+            rec.mkdir()
+            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "RETURN"}]}), encoding="utf-8")
+            (dossier / "porte-verdict-index.json").write_text(json.dumps({"page": "index.html", "bloquants": [], "alertes": [], "non_verifie": []}), encoding="utf-8")
+            (dossier / "fini-verdict-index.json").write_text(json.dumps({"page": "index.html", "BLOQUANT": [], "ALERTE": []}), encoding="utf-8")
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertTrue(any("verifier" in s and "bloquant" in s for s in signaux), signaux)
+            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "WARN"}]}), encoding="utf-8")
+            _, signaux = parcours.controle_trace(trace, fichier)
+            self.assertFalse(any("bloquant" in s and "verifier" in s for s in signaux), signaux)
             vieux = page.stat().st_mtime - 100
             os.utime(rec / "recette.json", (vieux, vieux))
             _, signaux = parcours.controle_trace(trace, fichier)
@@ -668,6 +670,172 @@ class D146SeuilsPorte(unittest.TestCase):
                     Path(f).unlink()
             self.assertEqual(self.restes(dossier), [])
         self.assertEqual(self.restes(racine), [])
+
+
+class D147VerdictMachine(unittest.TestCase):
+    """D147 : ligne de verdict machine, lue pour la page de la trace."""
+
+    TRACE = (
+        "RUN: DIRECTION · décision : x · risque : y · preuve : z · arrêt : verdict machine recopié\n"
+        "DIRECTION DÉCLARÉE ET THÈSE: a\n"
+        "MODAL, TRAME ET PARTI: b\n"
+        "PLAFOND, ESSAIS ET CONTENUS MARQUÉS: c\n"
+        "DÉFAUT DOMINANT RESTANT: aucun bloquant ; reste\n"
+        "PROCHAINE PREUVE: d\n"
+    )
+
+    def racine(self):
+        return Path(__file__).resolve().parents[1]
+
+    def page(self, dossier, nom="index.html"):
+        p = dossier / nom
+        p.write_text("<!doctype html><html><body><p>x</p></body></html>\n" + self.TRACE, encoding="utf-8")
+        return p
+
+    def ecrire(self, chemin, data):
+        import json
+        chemin.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    def propres(self, dossier, stem="index"):
+        rec = dossier / f"parcours-{stem}"
+        rec.mkdir(exist_ok=True)
+        self.ecrire(rec / "recette.json", {"checks": [{"check": "x", "status": "PASS"}]})
+        self.ecrire(dossier / f"porte-verdict-{stem}.json", {"page": f"{stem}.html", "bloquants": [], "alertes": [], "non_verifie": []})
+        self.ecrire(dossier / f"fini-verdict-{stem}.json", {"page": f"{stem}.html", "BLOQUANT": [], "ALERTE": [], "QUESTION": []})
+
+    def lancer(self, fichier):
+        import subprocess
+        return subprocess.run(
+            [sys.executable, "-B", str(self.racine() / "scripts/parcours.py"), "trace", str(fichier)],
+            capture_output=True, text=True,
+        )
+
+    def sortie(self, fichier):
+        r = self.lancer(fichier)
+        return r, r.stdout + r.stderr
+
+    def test_bloquant_porte_ou_fini_signale(self):
+        import tempfile
+        import parcours
+        for outil in ("porte", "fini"):
+            with tempfile.TemporaryDirectory() as tmp:
+                dossier = Path(tmp)
+                page = self.page(dossier)
+                self.propres(dossier)
+                if outil == "porte":
+                    self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "bloquants": [{"check": "x"}], "alertes": [], "non_verifie": []})
+                else:
+                    self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "BLOQUANT": [{"regle": "inachevé"}], "ALERTE": [], "QUESTION": []})
+                _, signaux = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
+                self.assertTrue(any(outil in s and "bloquant" in s for s in signaux), (outil, signaux))
+                r, texte = self.sortie(page)
+                self.assertEqual(r.returncode, 0, texte)
+
+    def test_alertes_seulement_sans_signal_bloquant(self):
+        import tempfile
+        import parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "bloquants": [], "alertes": ["6 tailles"], "non_verifie": []})
+            self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "BLOQUANT": [], "ALERTE": [{"regle": "bloc vide"}], "QUESTION": []})
+            _, signaux = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
+            self.assertFalse(any("bloquant" in s and ("porte" in s or "fini" in s) for s in signaux), signaux)
+            r, texte = self.sortie(page)
+            self.assertEqual(r.returncode, 0, texte)
+            self.assertIn("Verdict machine", texte)
+            self.assertNotIn("non vérifié", texte.split("Verdict machine", 1)[1].splitlines()[0])
+
+    def test_porte_sans_numpy_non_verifie(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            self.ecrire(dossier / "porte-verdict-index.json", {
+                "page": "index.html", "bloquants": [], "alertes": [],
+                "non_verifie": ["habillage de gabarit et typographie fine (parcours.py finition : ImportError)"],
+            })
+            r, texte = self.sortie(page)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+            self.assertIn("non vérifié", ligne)
+
+    def test_etats_seuls_ne_rendent_pas_non_verifie(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            self.ecrire(dossier / "porte-verdict-index.json", {
+                "page": "index.html", "bloquants": [], "alertes": [],
+                "non_verifie": ["états : etats.py n'a pas tourné (ModuleNotFoundError)"],
+            })
+            r, texte = self.sortie(page)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+            self.assertNotIn("non vérifié", ligne)
+
+    def test_verdict_absent_ou_perime_non_verifie(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            (dossier / "fini-verdict-index.json").unlink()
+            r, texte = self.sortie(page)
+            ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+            self.assertIn("non vérifié", ligne)
+            self.propres(dossier)
+            vieux = page.stat().st_mtime - 100
+            os.utime(dossier / "porte-verdict-index.json", (vieux, vieux))
+            r, texte = self.sortie(page)
+            ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+            self.assertIn("non vérifié", ligne)
+
+    def test_autre_page_plus_recente_ne_perime_pas(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            autre = dossier / "autre.html"
+            autre.write_text("<html></html>", encoding="utf-8")
+            futur = page.stat().st_mtime + 100
+            os.utime(autre, (futur, futur))
+            r, texte = self.sortie(page)
+            ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+            self.assertNotIn("non vérifié", ligne)
+            self.assertNotIn("périmé", texte)
+
+    def test_code_0_et_six_lignes(self):
+        import tempfile
+        import parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            page = self.page(dossier)
+            self.propres(dossier)
+            r, texte = self.sortie(page)
+            self.assertEqual(r.returncode, 0, texte)
+            echecs, _ = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
+            self.assertEqual(echecs, [])
+            self.assertEqual(len(parcours.LIGNES_TRACE), 6)
+
+    def test_formule_verdict_machine(self):
+        racine = self.racine()
+        for rel in ("references/examples.md", "guides/3-maitriser.md"):
+            texte = (racine / rel).read_text(encoding="utf-8")
+            self.assertIn("verdict machine recopié", texte, rel)
+            self.assertNotIn("verdict de verifier recopié", texte, rel)
+
+    def test_aide_seuils_sans_medianes(self):
+        texte = (self.racine() / "scripts/porte.py").read_text(encoding="utf-8")
+        aide = next(l for l in texte.splitlines() if '"--seuils"' in l)
+        self.assertNotIn("medianes.py", aide)
+        doc = texte.splitlines()[23]
+        self.assertNotIn("medianes.py", doc)
+        self.assertNotIn("refs.py", doc)
 
 
 if __name__ == "__main__":

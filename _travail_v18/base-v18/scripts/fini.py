@@ -160,6 +160,9 @@ def main():
         r = mesurer(pages[0])
     except Exception as e:
         print(f"FINI : PANNE ({type(e).__name__}) : NON VÉRIFIÉ", file=sys.stderr); return 2
+    page = Path(pages[0]).resolve()
+    verdict = {"page": page.name, **r}
+    (page.parent / f"fini-verdict-{page.stem}.json").write_text(json.dumps(verdict, ensure_ascii=False, indent=1), encoding="utf-8")
     if "--json" in sys.argv:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     else:

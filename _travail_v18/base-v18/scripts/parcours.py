@@ -2802,43 +2802,115 @@ def chantier(dossier: Path, poles: str | None = None, page: str | None = None, n
 
 
 
-# D140 : signal seulement. Il compare une trace qui dit « aucun bloquant » au recette.json
-# écrit par verifier. Il ne couvre pas porte.py ni fini.py : la ligne de verdict machine
-# du lot 2 reste la vraie correction. Un signal ne change pas le code de sortie.
+# D140, étendu par D147 : signal seulement. Il compare une trace qui dit « aucun bloquant »
+# au recette.json de verifier, au verdict de porte.py et au verdict de fini.py, pour la page
+# de la trace. Un signal ne change pas le code de sortie. contrat.py reste hors du compte.
 _SANS_BLOQUANT = re.compile(
     r"(aucun|0|zéro|pas de|rien de|sans)\s+(défauts?\s+)?bloquants?",
     re.I,
 )
+_ETATS_IGNORES = "états : etats.py n'a pas tourné (ModuleNotFoundError)"
+
+
+def page_de_trace(fichier: Path) -> Path | None:
+    """Page contrôlée : le fichier lui-même s'il est une page, sinon l'unique page HTML du dossier."""
+    if fichier.suffix.lower() in (".html", ".htm"):
+        return fichier
+    pages = [p for p in fichier.parent.glob("*.htm*") if p.is_file() and p.suffix.lower() in (".html", ".htm")]
+    if len(pages) == 1:
+        return pages[0]
+    return None
+
+
+def _lire_json(chemin: Path):
+    import json
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
+    """Ligne de verdict et motifs de bloquant, pour la page de la trace."""
+    page = page_de_trace(fichier)
+    if page is None:
+        return "Verdict machine : non vérifié — page de la trace introuvable ou ambiguë.", []
+    dossier = page.parent
+    sources = {
+        "verifier": dossier / f"parcours-{page.stem}" / "recette.json",
+        "porte": dossier / f"porte-verdict-{page.stem}.json",
+        "fini": dossier / f"fini-verdict-{page.stem}.json",
+    }
+    raisons = []
+    bloquants = {"verifier": 0, "porte": 0, "fini": 0}
+    alertes = 0
+    for nom, chemin in sources.items():
+        if not chemin.is_file():
+            raisons.append(f"{nom} : sortie absente")
+            continue
+        if chemin.stat().st_mtime + 1 < page.stat().st_mtime:
+            raisons.append(f"{nom} : sortie périmée")
+            continue
+        data = _lire_json(chemin)
+        if not isinstance(data, dict):
+            raisons.append(f"{nom} : sortie illisible")
+            continue
+        if nom != "verifier" and data.get("page") not in (None, page.name):
+            raisons.append(f"{nom} : sortie d'une autre page")
+            continue
+        if nom == "verifier":
+            checks = data.get("checks", [])
+            if not isinstance(checks, list):
+                raisons.append("verifier : sortie illisible")
+                continue
+            bloquants[nom] = sum(1 for c in checks if isinstance(c, dict) and c.get("status") == "RETURN")
+        elif nom == "porte":
+            b = data.get("bloquants", [])
+            a = data.get("alertes", [])
+            nv = data.get("non_verifie", [])
+            if not isinstance(b, list) or not isinstance(a, list) or not isinstance(nv, list):
+                raisons.append("porte : sortie illisible")
+                continue
+            bloquants[nom] = len(b)
+            alertes += len(a)
+            restes = [x for x in nv if x != _ETATS_IGNORES]
+            if restes:
+                raisons.append("porte : non vérifié")
+        else:
+            b = data.get("BLOQUANT", [])
+            a = data.get("ALERTE", [])
+            if not isinstance(b, list) or not isinstance(a, list):
+                raisons.append("fini : sortie illisible")
+                continue
+            bloquants[nom] = len(b)
+            alertes += len(a)
+    if raisons:
+        return "Verdict machine : non vérifié — " + " ; ".join(raisons) + ".", []
+    total = sum(bloquants.values())
+    ligne = (
+        f"Verdict machine : {total} bloquant(s) — verifier {bloquants['verifier']}, "
+        f"porte {bloquants['porte']}, fini {bloquants['fini']}. Alertes : {alertes}, non bloquantes."
+    )
+    motifs = []
+    for nom in ("verifier", "porte", "fini"):
+        if bloquants[nom]:
+            motifs.append(f"{nom} en compte {bloquants[nom]}")
+    return ligne, motifs
 
 
 def signal_verdict_trace(texte: str, fichier: Path) -> list[str]:
-    """Signaux si la trace affirme l'absence de bloquant et que verifier dit autre chose."""
+    """Signaux si la trace affirme l'absence de bloquant et qu'un outil dit autre chose."""
     if not _SANS_BLOQUANT.search(texte):
         return []
-    recettes = [p for p in fichier.parent.glob("parcours-*/recette.json") if p.is_file()]
-    if not recettes:
-        return ["verdict non trouvé : écris « non vérifié »"]
-    recette = max(recettes, key=lambda p: p.stat().st_mtime)
-    try:
-        import json
-        checks = json.loads(recette.read_text(encoding="utf-8")).get("checks", [])
-    except (OSError, ValueError):
-        return ["verdict non trouvé : écris « non vérifié »"]
-    signaux = []
-    bloquants = [c for c in checks if isinstance(c, dict) and c.get("status") == "RETURN"]
-    if bloquants:
-        signaux.append(
-            f"la trace dit qu'il n'y a pas de bloquant, mais {recette.parent.name}/recette.json "
-            f"en compte {len(bloquants)} (RETURN) : recopie le verdict de verifier"
-        )
-    pages = [p for p in fichier.parent.glob("*.html") if p.is_file()]
-    if pages:
-        page = max(pages, key=lambda p: p.stat().st_mtime)
-        if recette.stat().st_mtime + 1 < page.stat().st_mtime:
-            signaux.append(
-                "le verdict de verifier peut être périmé : recette.json est plus ancien que la page"
-            )
-    return signaux
+    ligne, motifs = verdict_machine(fichier)
+    if "non vérifié" in ligne:
+        return [ligne.replace("Verdict machine : ", "") + " : écris « non vérifié »"]
+    if motifs:
+        return [
+            "la trace dit qu'il n'y a pas de bloquant, mais " + ", ".join(motifs)
+            + " : recopie le verdict machine"
+        ]
+    return []
 
 
 def controle_trace(texte: str, fichier: Path | None = None) -> tuple[list[str], list[str]]:
@@ -2918,6 +2990,7 @@ def trace(fichier: Path) -> int:
     if signaux:
         print("Signaux (des questions, pas des verdicts) :")
         print("\n".join(f"- {s}" for s in signaux))
+    print(verdict_machine(fichier)[0])
     print("Ce contrôle lit la forme ; il ne juge ni la thèse, ni le rendu, ni la vérité de ce qui est écrit.")
     return 1 if echecs else 0
 
