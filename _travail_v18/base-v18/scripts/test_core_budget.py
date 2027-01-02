@@ -450,16 +450,16 @@ class D137DirectionTests(unittest.TestCase):
             page.write_text("<html></html>", encoding="utf-8")
             rec = dossier / "parcours-index"
             rec.mkdir()
-            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "RETURN"}]}), encoding="utf-8")
-            (dossier / "porte-verdict-index.json").write_text(json.dumps({"page": "index.html", "bloquants": [], "alertes": [], "non_verifie": []}), encoding="utf-8")
-            (dossier / "fini-verdict-index.json").write_text(json.dumps({"page": "index.html", "BLOQUANT": [], "ALERTE": []}), encoding="utf-8")
+            emp = parcours.empreinte_page(page)
+            (rec / "recette.json").write_text(json.dumps({"empreinte": emp, "checks": [{"check": "x", "status": "RETURN"}]}), encoding="utf-8")
+            (dossier / "porte-verdict-index.json").write_text(json.dumps({"page": "index.html", "empreinte": emp, "bloquants": [], "alertes": [], "non_verifie": []}), encoding="utf-8")
+            (dossier / "fini-verdict-index.json").write_text(json.dumps({"page": "index.html", "empreinte": emp, "BLOQUANT": [], "ALERTE": []}), encoding="utf-8")
             _, signaux = parcours.controle_trace(trace, fichier)
             self.assertTrue(any("verifier" in s and "bloquant" in s for s in signaux), signaux)
-            (rec / "recette.json").write_text(json.dumps({"checks": [{"check": "x", "status": "WARN"}]}), encoding="utf-8")
+            (rec / "recette.json").write_text(json.dumps({"empreinte": emp, "checks": [{"check": "x", "status": "WARN"}]}), encoding="utf-8")
             _, signaux = parcours.controle_trace(trace, fichier)
             self.assertFalse(any("bloquant" in s and "verifier" in s for s in signaux), signaux)
-            vieux = page.stat().st_mtime - 100
-            os.utime(rec / "recette.json", (vieux, vieux))
+            page.write_text("<html><body>modif</body></html>", encoding="utf-8")
             _, signaux = parcours.controle_trace(trace, fichier)
             self.assertTrue(any("périmé" in s for s in signaux), signaux)
 
@@ -560,13 +560,17 @@ class D145OutilsControleFinal(unittest.TestCase):
             self.assertIn("PANNE", r.stdout + r.stderr)
 
     def test_alertes_mobiles_restent_code_0(self):
-        import subprocess
+        import json, shutil, subprocess, tempfile
         fini = self.racine() / "scripts/fini.py"
         fixture = self.racine().parent / "lot2-fixtures" / "fini-mobile-piege.html"
-        r = subprocess.run([sys.executable, str(fini), str(fixture), "--json"], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        import json
-        d = json.loads(r.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            copie = Path(tmp) / fixture.name
+            shutil.copy2(fixture, copie)
+            r = subprocess.run([sys.executable, str(fini), str(copie), "--json"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            d = json.loads(r.stdout)
+            v = json.loads((Path(tmp) / f"fini-verdict-{copie.stem}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(v.get("empreinte", "")), 64)
         regles = {x["regle"] for x in d["ALERTE"]}
         self.assertTrue({"image réduite en bande à 390 px", "action d'en-tête masquée à 390 px", "lien d'évitement qui dépasse"} <= regles, regles)
         self.assertEqual(d["BLOQUANT"], [])
@@ -697,11 +701,15 @@ class D147VerdictMachine(unittest.TestCase):
         chemin.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
     def propres(self, dossier, stem="index"):
+        import parcours
+        page = dossier / f"{stem}.html"
+        emp = parcours.empreinte_page(page)
         rec = dossier / f"parcours-{stem}"
         rec.mkdir(exist_ok=True)
-        self.ecrire(rec / "recette.json", {"checks": [{"check": "x", "status": "PASS"}]})
-        self.ecrire(dossier / f"porte-verdict-{stem}.json", {"page": f"{stem}.html", "bloquants": [], "alertes": [], "non_verifie": []})
-        self.ecrire(dossier / f"fini-verdict-{stem}.json", {"page": f"{stem}.html", "BLOQUANT": [], "ALERTE": [], "QUESTION": []})
+        self.ecrire(rec / "recette.json", {"empreinte": emp, "checks": [{"check": "x", "status": "PASS"}]})
+        self.ecrire(dossier / f"porte-verdict-{stem}.json", {"page": f"{stem}.html", "empreinte": emp, "bloquants": [], "alertes": [], "non_verifie": []})
+        self.ecrire(dossier / f"fini-verdict-{stem}.json", {"page": f"{stem}.html", "empreinte": emp, "BLOQUANT": [], "ALERTE": [], "QUESTION": []})
+        return emp
 
     def lancer(self, fichier):
         import subprocess
@@ -721,11 +729,11 @@ class D147VerdictMachine(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 dossier = Path(tmp)
                 page = self.page(dossier)
-                self.propres(dossier)
+                emp = self.propres(dossier)
                 if outil == "porte":
-                    self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "bloquants": [{"check": "x"}], "alertes": [], "non_verifie": []})
+                    self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "empreinte": emp, "bloquants": [{"check": "x"}], "alertes": [], "non_verifie": []})
                 else:
-                    self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "BLOQUANT": [{"regle": "inachevé"}], "ALERTE": [], "QUESTION": []})
+                    self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "empreinte": emp, "BLOQUANT": [{"regle": "inachevé"}], "ALERTE": [], "QUESTION": []})
                 _, signaux = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
                 self.assertTrue(any(outil in s and "bloquant" in s for s in signaux), (outil, signaux))
                 r, texte = self.sortie(page)
@@ -737,9 +745,9 @@ class D147VerdictMachine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dossier = Path(tmp)
             page = self.page(dossier)
-            self.propres(dossier)
-            self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "bloquants": [], "alertes": ["6 tailles"], "non_verifie": []})
-            self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "BLOQUANT": [], "ALERTE": [{"regle": "bloc vide"}], "QUESTION": []})
+            emp = self.propres(dossier)
+            self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "empreinte": emp, "bloquants": [], "alertes": ["6 tailles"], "non_verifie": []})
+            self.ecrire(dossier / "fini-verdict-index.json", {"page": "index.html", "empreinte": emp, "BLOQUANT": [], "ALERTE": [{"regle": "bloc vide"}], "QUESTION": []})
             _, signaux = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
             self.assertFalse(any("bloquant" in s and ("porte" in s or "fini" in s) for s in signaux), signaux)
             r, texte = self.sortie(page)
@@ -752,9 +760,9 @@ class D147VerdictMachine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dossier = Path(tmp)
             page = self.page(dossier)
-            self.propres(dossier)
+            emp = self.propres(dossier)
             self.ecrire(dossier / "porte-verdict-index.json", {
-                "page": "index.html", "bloquants": [], "alertes": [],
+                "page": "index.html", "empreinte": emp, "bloquants": [], "alertes": [],
                 "non_verifie": ["habillage de gabarit et typographie fine (parcours.py finition : ImportError)"],
             })
             r, texte = self.sortie(page)
@@ -767,9 +775,9 @@ class D147VerdictMachine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dossier = Path(tmp)
             page = self.page(dossier)
-            self.propres(dossier)
+            emp = self.propres(dossier)
             self.ecrire(dossier / "porte-verdict-index.json", {
-                "page": "index.html", "bloquants": [], "alertes": [],
+                "page": "index.html", "empreinte": emp, "bloquants": [], "alertes": [],
                 "non_verifie": ["états : etats.py n'a pas tourné (ModuleNotFoundError)"],
             })
             r, texte = self.sortie(page)
@@ -788,8 +796,7 @@ class D147VerdictMachine(unittest.TestCase):
             ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
             self.assertIn("non vérifié", ligne)
             self.propres(dossier)
-            vieux = page.stat().st_mtime - 100
-            os.utime(dossier / "porte-verdict-index.json", (vieux, vieux))
+            self.ecrire(dossier / "porte-verdict-index.json", {"page": "index.html", "empreinte": "0" * 64, "bloquants": [], "alertes": [], "non_verifie": []})
             r, texte = self.sortie(page)
             ligne = next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
             self.assertIn("non vérifié", ligne)
@@ -837,6 +844,501 @@ class D147VerdictMachine(unittest.TestCase):
         self.assertNotIn("medianes.py", doc)
         self.assertNotIn("refs.py", doc)
 
+
+
+class D150EmpreinteEtBloquants(unittest.TestCase):
+    """D150 : empreinte de la page et de ses fichiers liés ; bloquants gardés si une sortie manque."""
+
+    TRACE = (
+        "RUN: DIRECTION · décision : x · risque : y · preuve : z · arrêt : verdict machine recopié\n"
+        "DIRECTION DÉCLARÉE ET THÈSE: a\n"
+        "MODAL, TRAME ET PARTI: b\n"
+        "PLAFOND, ESSAIS ET CONTENUS MARQUÉS: c\n"
+        "DÉFAUT DOMINANT RESTANT: aucun bloquant ; reste\n"
+        "PROCHAINE PREUVE: d\n"
+    )
+
+    def racine(self):
+        return Path(__file__).resolve().parents[1]
+
+    def ecrire(self, chemin, data):
+        import json
+        chemin.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    def preparer_verdicts(self, dossier, page, stem="index"):
+        import parcours
+        emp = parcours.empreinte_page(page)
+        rec = dossier / f"parcours-{stem}"
+        rec.mkdir(exist_ok=True)
+        self.ecrire(rec / "recette.json", {"empreinte": emp, "checks": [{"check": "x", "status": "PASS"}]})
+        self.ecrire(dossier / f"porte-verdict-{stem}.json", {"page": page.name, "empreinte": emp, "bloquants": [], "alertes": [], "non_verifie": []})
+        self.ecrire(dossier / f"fini-verdict-{stem}.json", {"page": page.name, "empreinte": emp, "BLOQUANT": [], "ALERTE": [], "QUESTION": []})
+        return emp
+
+    def lancer_trace(self, fichier):
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, "-B", str(self.racine() / "scripts/parcours.py"), "trace", str(fichier)],
+            capture_output=True, text=True,
+        )
+        return r, r.stdout + r.stderr
+
+    def ligne_verdict(self, texte):
+        return next(l for l in texte.splitlines() if l.startswith("Verdict machine"))
+
+    def test_edition_css_seul_meme_date_perime(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            css = d / "style.css"
+            css.write_text("body { color: #111; }\n", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text('<!doctype html><link rel="stylesheet" href="style.css?v=1"><body><p>ok</p></body>\n' + self.TRACE, encoding="utf-8")
+            self.preparer_verdicts(d, page)
+            st = css.stat()
+            css.write_text("body { color: #222; }\n", encoding="utf-8")
+            os.utime(css, (st.st_atime, st.st_mtime))
+            r, texte = self.lancer_trace(page)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = self.ligne_verdict(texte)
+            self.assertIn("non vérifié (page modifiée depuis le contrôle)", ligne)
+
+    def test_edition_js_seul_meme_date_perime(self):
+        import os, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            js = d / "app.js"
+            js.write_text("console.log(1);\n", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text('<!doctype html><script src="app.js"></script><body></body>\n' + self.TRACE, encoding="utf-8")
+            self.preparer_verdicts(d, page)
+            st = js.stat()
+            js.write_text("console.log(2);\n", encoding="utf-8")
+            os.utime(js, (st.st_atime, st.st_mtime))
+            r, texte = self.lancer_trace(page)
+            self.assertEqual(r.returncode, 0, texte)
+            self.assertIn("non vérifié (page modifiée depuis le contrôle)", self.ligne_verdict(texte))
+
+    def test_image_import_css_et_module_js(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "pic.png").write_bytes(b"PNG1")
+            (d / "pic2.png").write_bytes(b"PNG2")
+            (d / "sub.css").write_text("body { background: url('pic2.png'); }\n", encoding="utf-8")
+            (d / "main.css").write_text('@import "sub.css";\n', encoding="utf-8")
+            (d / "mod.js").write_text("export const x = 1;\n", encoding="utf-8")
+            (d / "app.js").write_text("import { x } from './mod.js'; console.log(x);\n", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><link rel="stylesheet" href="main.css">'
+                '<script type="module" src="app.js"></script>'
+                '<img src="pic.png" srcset="pic.png 1x, pic2.png 2x">',
+                encoding="utf-8",
+            )
+            e0 = parcours.empreinte_page(page)
+            (d / "pic.png").write_bytes(b"PNG1-mod")
+            e1 = parcours.empreinte_page(page)
+            self.assertNotEqual(e0, e1)
+            (d / "sub.css").write_text("body { background: url('pic2.png'); color: red; }\n", encoding="utf-8")
+            e2 = parcours.empreinte_page(page)
+            self.assertNotEqual(e1, e2)
+            (d / "mod.js").write_text("export const x = 2;\n", encoding="utf-8")
+            e3 = parcours.empreinte_page(page)
+            self.assertNotEqual(e2, e3)
+            # pic2.png n'est atteint que par url() dans sub.css et par le srcset de <img>
+            (d / "pic2.png").write_bytes(b"PNG2-mod")
+            e4 = parcours.empreinte_page(page)
+            self.assertNotEqual(e3, e4)
+
+            # url() seul, sans autre référence vers fond.png
+            (d / "fond.png").write_bytes(b"F1")
+            (d / "fond.css").write_text("body { background: url(fond.png); }\n", encoding="utf-8")
+            p_url = d / "url.html"
+            p_url.write_text('<!doctype html><link rel="stylesheet" href="fond.css">', encoding="utf-8")
+            u0 = parcours.empreinte_page(p_url)
+            (d / "fond.png").write_bytes(b"F2")
+            self.assertNotEqual(u0, parcours.empreinte_page(p_url), "url() CSS non suivi")
+
+            # srcset de <img> seul : src2.png n'est cité nulle part ailleurs
+            (d / "src1.png").write_bytes(b"S1")
+            (d / "src2.png").write_bytes(b"S2")
+            p_set = d / "srcset.html"
+            p_set.write_text('<!doctype html><img src="src1.png" srcset="src1.png 1x, src2.png 2x">', encoding="utf-8")
+            s0 = parcours.empreinte_page(p_set)
+            (d / "src2.png").write_bytes(b"S2-mod")
+            self.assertNotEqual(s0, parcours.empreinte_page(p_set), "srcset de <img> non suivi")
+
+            # import() dynamique seul
+            (d / "dyn.js").write_text("export const y = 1;\n", encoding="utf-8")
+            (d / "charge.js").write_text("import('./dyn.js').then((m) => m);\n", encoding="utf-8")
+            p_dyn = d / "dyn.html"
+            p_dyn.write_text('<!doctype html><script type="module" src="charge.js"></script>', encoding="utf-8")
+            y0 = parcours.empreinte_page(p_dyn)
+            (d / "dyn.js").write_text("export const y = 2;\n", encoding="utf-8")
+            self.assertNotEqual(y0, parcours.empreinte_page(p_dyn), "import() dynamique non suivi")
+
+    def test_source_object_embed_et_base_href(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            assets = d / "assets"
+            assets.mkdir()
+            (assets / "clip.mp4").write_bytes(b"V1")
+            (assets / "img-2x.png").write_bytes(b"P1")
+            (assets / "doc.svg").write_text("<svg/>", encoding="utf-8")
+            (assets / "emb.svg").write_text("<svg>1</svg>", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><base href="assets/">'
+                '<video><source src="clip.mp4"></video>'
+                '<picture><source srcset="img-2x.png 2x"></picture>'
+                '<object data="doc.svg"></object>'
+                '<embed src="emb.svg">',
+                encoding="utf-8",
+            )
+            e0 = parcours.empreinte_page(page)
+            (assets / "clip.mp4").write_bytes(b"V2")
+            e1 = parcours.empreinte_page(page)
+            self.assertNotEqual(e0, e1)
+            (assets / "img-2x.png").write_bytes(b"P2")
+            e2 = parcours.empreinte_page(page)
+            self.assertNotEqual(e1, e2)
+            (assets / "doc.svg").write_text("<svg>x</svg>", encoding="utf-8")
+            e3 = parcours.empreinte_page(page)
+            self.assertNotEqual(e2, e3)
+            (assets / "emb.svg").write_text("<svg>2</svg>", encoding="utf-8")
+            e4 = parcours.empreinte_page(page)
+            self.assertNotEqual(e3, e4)
+            # Base externe : rien n'est résolu localement, une retouche de local.css ne compte pas
+            (d / "local.css").write_text("a{}", encoding="utf-8")
+            page2 = d / "ext.html"
+            page2.write_text('<!doctype html><base href="https://example.com/x/"><link rel="stylesheet" href="local.css">', encoding="utf-8")
+            ea = parcours.empreinte_page(page2)
+            (d / "local.css").write_text("a{color:red}", encoding="utf-8")
+            self.assertEqual(ea, parcours.empreinte_page(page2))
+            # La page elle-même reste hachée
+            page2.write_text('<!doctype html><base href="https://example.com/x/"><link rel="stylesheet" href="local.css"><p>x</p>', encoding="utf-8")
+            self.assertNotEqual(ea, parcours.empreinte_page(page2))
+
+    def test_symlink_lien_casse_cycle_et_casse_absente(self):
+        import os, tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            cible = d / "reel.css"
+            cible.write_text("p { margin: 0; }", encoding="utf-8")
+            os.symlink(cible, d / "lien.css")
+            os.symlink(d / "manquant.css", d / "casse.css")
+            # Cycle CSS
+            (d / "a.css").write_text('@import "b.css";', encoding="utf-8")
+            (d / "b.css").write_text('@import "a.css";', encoding="utf-8")
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><link rel="stylesheet" href="lien.css">'
+                '<link rel="stylesheet" href="casse.css">'
+                '<link rel="stylesheet" href="a.css">',
+                encoding="utf-8",
+            )
+            e0 = parcours.empreinte_page(page)
+            cible.write_text("p { margin: 4px; }", encoding="utf-8")
+            e1 = parcours.empreinte_page(page)
+            self.assertNotEqual(e0, e1)
+            # Réparer le lien cassé change l'empreinte
+            (d / "manquant.css").write_text("", encoding="utf-8")
+            e2 = parcours.empreinte_page(page)
+            self.assertNotEqual(e1, e2)
+            # Casse des noms pour fichier absent + CRLF/LF brut
+            p_min = d / "c1.html"
+            p_maj = d / "c2.html"
+            p_min.write_text('<link rel="stylesheet" href="absent.css">', encoding="utf-8")
+            p_maj.write_text('<link rel="stylesheet" href="Absent.css">', encoding="utf-8")
+            self.assertNotEqual(parcours.empreinte_page(p_min), parcours.empreinte_page(p_maj))
+            p_lf = d / "lf.html"
+            p_lf.write_bytes(b"<!doctype html>\n<p>a</p>\n")
+            e_lf = parcours.empreinte_page(p_lf)
+            p_lf.write_bytes(b"<!doctype html>\r\n<p>a</p>\r\n")
+            self.assertNotEqual(e_lf, parcours.empreinte_page(p_lf))
+
+    def test_verdicts_et_parcours_jamais_haches_ni_liens_a(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            pdir = d / "parcours-index"
+            pdir.mkdir()
+            (pdir / "recette.json").write_text('{"checks":[]}', encoding="utf-8")
+            (pdir / "extra.css").write_text("a{}", encoding="utf-8")
+            (d / "autre.html").write_text("<p>1</p>", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><a href="autre.html">autre</a>'
+                '<link rel="stylesheet" href="parcours-index/extra.css">'
+                '<script src="porte-verdict-index.json"></script>'
+                '<script src="fini-verdict-index.json"></script>'
+                '<script src="parcours-index/recette.json"></script>'
+                '<script src=".porte-index.json"></script>\n' + self.TRACE,
+                encoding="utf-8",
+            )
+            e0 = parcours.empreinte_page(page)
+            self.preparer_verdicts(d, page)
+            (d / ".porte-index.json").write_text('{"tour": 2}', encoding="utf-8")
+            (pdir / "extra.css").write_text("a{color:blue}", encoding="utf-8")
+            (d / "autre.html").write_text("<p>2</p>", encoding="utf-8")
+            self.assertEqual(e0, parcours.empreinte_page(page))
+            r, texte = self.lancer_trace(page)
+            self.assertEqual(r.returncode, 0, texte)
+            self.assertNotIn("non vérifié", self.ligne_verdict(texte))
+
+    def test_ancien_json_sans_empreinte_non_verifie(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            page = d / "index.html"
+            page.write_text("<!doctype html><p>ok</p>\n" + self.TRACE, encoding="utf-8")
+            rec = d / "parcours-index"
+            rec.mkdir()
+            self.ecrire(rec / "recette.json", {"checks": [{"check": "x", "status": "PASS"}]})
+            self.ecrire(d / "porte-verdict-index.json", {"page": "index.html", "bloquants": [], "alertes": [], "non_verifie": []})
+            self.ecrire(d / "fini-verdict-index.json", {"page": "index.html", "BLOQUANT": [], "ALERTE": []})
+            r, texte = self.lancer_trace(page)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = self.ligne_verdict(texte)
+            self.assertIn("non vérifié", ligne)
+            for nom in ("verifier", "porte", "fini"):
+                self.assertIn(f"{nom} : empreinte absente", ligne)
+            # Chaque sortie est contrôlée séparément : une seule sans empreinte suffit
+            for nom in ("verifier", "porte", "fini"):
+                self.preparer_verdicts(d, page)
+                cible = {
+                    "verifier": rec / "recette.json",
+                    "porte": d / "porte-verdict-index.json",
+                    "fini": d / "fini-verdict-index.json",
+                }[nom]
+                import json
+                data = json.loads(cible.read_text(encoding="utf-8"))
+                del data["empreinte"]
+                self.ecrire(cible, data)
+                r, texte = self.lancer_trace(page)
+                self.assertEqual(r.returncode, 0, texte)
+                ligne = self.ligne_verdict(texte)
+                self.assertIn(f"{nom} : empreinte absente", ligne)
+                for autre in {"verifier", "porte", "fini"} - {nom}:
+                    self.assertNotIn(f"{autre} : empreinte absente", ligne)
+
+    def test_porte_absente_et_cinq_bloquants_fini(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            page = d / "index.html"
+            page.write_text("<!doctype html><p>ok</p>\n" + self.TRACE, encoding="utf-8")
+            emp = self.preparer_verdicts(d, page)
+            (d / "porte-verdict-index.json").unlink()
+            self.ecrire(d / "fini-verdict-index.json", {
+                "page": "index.html", "empreinte": emp,
+                "BLOQUANT": [{"regle": f"b{i}"} for i in range(5)],
+                "ALERTE": [], "QUESTION": [],
+            })
+            r, texte = self.lancer_trace(page)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = self.ligne_verdict(texte)
+            self.assertIn("non vérifié — porte : sortie absente ; fini : 5 bloquants", ligne)
+            echecs, signaux = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
+            self.assertEqual(echecs, [])
+            self.assertEqual(len(parcours.LIGNES_TRACE), 6)
+            self.assertTrue(any("fini en compte 5" in s and "recopie le verdict machine" in s for s in signaux), signaux)
+            self.assertFalse(any("écris « non vérifié »" in s for s in signaux), signaux)
+
+    def test_alertes_seules_sans_signal_bloquant(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            page = d / "index.html"
+            page.write_text("<!doctype html><p>ok</p>\n" + self.TRACE, encoding="utf-8")
+            emp = self.preparer_verdicts(d, page)
+            self.ecrire(d / "porte-verdict-index.json", {"page": "index.html", "empreinte": emp, "bloquants": [], "alertes": ["6 tailles"], "non_verifie": []})
+            self.ecrire(d / "fini-verdict-index.json", {"page": "index.html", "empreinte": emp, "BLOQUANT": [], "ALERTE": [{"regle": "bloc vide"}]})
+            signaux = parcours.signal_verdict_trace(page.read_text(encoding="utf-8"), page)
+            self.assertEqual(signaux, [])
+            # Avec porte absente et seulement des alertes dans fini : signal non vérifié, pas bloquant
+            (d / "porte-verdict-index.json").unlink()
+            _, signaux2 = parcours.controle_trace(page.read_text(encoding="utf-8"), page)
+            self.assertTrue(any("non vérifié" in s for s in signaux2), signaux2)
+            self.assertFalse(any("en compte" in s for s in signaux2), signaux2)
+
+    def test_recette_return_recoit_empreinte_et_exit2_preserve_ancienne(self):
+        import json, tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            rec = d / "recette.json"
+            rec.write_text(json.dumps({"empreinte": "ancien", "checks": []}), encoding="utf-8")
+            # Exit 1 (RETURN) écrit une nouvelle recette qui reçoit la nouvelle empreinte
+            stub_ret = [sys.executable, "-c", f"import json; open({str(rec)!r}, 'w').write(json.dumps({{'checks': [{{'status': 'RETURN'}}]}})); raise SystemExit(1)"]
+            code = parcours._executer_recette(stub_ret, rec, "nouveau1")
+            self.assertEqual(code, 1)
+            data = json.loads(rec.read_text(encoding="utf-8"))
+            self.assertEqual(data.get("empreinte"), "nouveau1")
+            # Exit 2 laisse l'ancienne recette intacte sans nouvelle empreinte
+            stub_err = [sys.executable, "-c", "raise SystemExit(2)"]
+            code2 = parcours._executer_recette(stub_err, rec, "nouveau2")
+            self.assertEqual(code2, 2)
+            data2 = json.loads(rec.read_text(encoding="utf-8"))
+            self.assertEqual(data2.get("empreinte"), "nouveau1")
+
+    def test_import_empreinte_depuis_autre_cwd(self):
+        import json, os, subprocess, tempfile
+        scripts = self.racine() / "scripts"
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "style.css").write_text("p{}", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text('<!doctype html><link rel="stylesheet" href="style.css"><p>ok</p>', encoding="utf-8")
+            # Faux parcours.py piégé, désigné par DG_V18_SCRIPTS et par PYTHONPATH
+            piege = d / "piege"
+            piege.mkdir()
+            (piege / "parcours.py").write_text("def empreinte_page(page):\n    return 'f' * 64\n", encoding="utf-8")
+            env = dict(os.environ, DG_V18_SCRIPTS=str(piege), PYTHONPATH=str(piege))
+            for outil in ("porte", "fini"):
+                r = subprocess.run(
+                    [sys.executable, "-B", str(scripts / f"{outil}.py"), str(page)] + (["--mode", "app"] if outil == "porte" else []),
+                    cwd=tmp, env=env, capture_output=True, text=True,
+                )
+                self.assertNotIn("Traceback", r.stderr, r.stderr)
+            attendu_code = (
+                "import importlib.util\n"
+                "from pathlib import Path\n"
+                f"s = importlib.util.spec_from_file_location('parcours', Path({str(scripts)!r}) / 'parcours.py')\n"
+                "m = importlib.util.module_from_spec(s); s.loader.exec_module(m)\n"
+                f"print(m.empreinte_page(Path({str(page)!r})))\n"
+            )
+            attendu = subprocess.run([sys.executable, "-B", "-c", attendu_code], cwd="/", env=env, capture_output=True, text=True)
+            self.assertEqual(attendu.returncode, 0, attendu.stderr)
+            attendu = attendu.stdout.strip()
+            self.assertEqual(len(attendu), 64)
+            self.assertNotEqual(attendu, "f" * 64)
+            for nom in ("porte-verdict-index.json", "fini-verdict-index.json"):
+                f = d / nom
+                self.assertTrue(f.is_file(), f"{nom} absent (code {r.returncode})")
+                self.assertEqual(json.loads(f.read_text(encoding="utf-8")).get("empreinte"), attendu, nom)
+
+    def test_recette_exception_preserve_ancienne(self):
+        import json, tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            rec = Path(tmp) / "recette.json"
+            avant = json.dumps({"empreinte": "ancien", "checks": []})
+            rec.write_text(avant, encoding="utf-8")
+            with self.assertRaises(FileNotFoundError):
+                parcours._executer_recette(["/nonexistent/dg-commande-absente"], rec, "nouveau")
+            self.assertTrue(rec.is_file(), "recette.json effacée par une commande qui lève une exception")
+            self.assertEqual(rec.read_text(encoding="utf-8"), avant)
+
+    def test_page_lien_symbolique_meme_empreinte_partout(self):
+        import json, os, subprocess, tempfile, parcours
+        scripts = self.racine() / "scripts"
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "real").mkdir()
+            (d / "site").mkdir()
+            (d / "real" / "index.html").write_text("<!doctype html><p>ok</p>\n" + self.TRACE, encoding="utf-8")
+            alias = d / "site" / "alias.html"
+            os.symlink(Path("..") / "real" / "index.html", alias)
+            for outil in ("porte", "fini"):
+                r = subprocess.run(
+                    [sys.executable, "-B", str(scripts / f"{outil}.py"), str(alias)] + (["--mode", "app"] if outil == "porte" else []),
+                    capture_output=True, text=True,
+                )
+                self.assertNotIn("Traceback", r.stderr, r.stderr)
+            attendu = parcours.empreinte_page(alias)
+            for nom in ("porte-verdict-alias.json", "fini-verdict-alias.json"):
+                f = alias.parent / nom
+                self.assertTrue(f.is_file(), f"{nom} absent à côté de l'alias")
+                self.assertEqual(json.loads(f.read_text(encoding="utf-8")).get("empreinte"), attendu, nom)
+            self.preparer_verdicts(alias.parent, alias, stem="alias")
+            r, texte = self.lancer_trace(alias)
+            self.assertEqual(r.returncode, 0, texte)
+            ligne = self.ligne_verdict(texte)
+            self.assertNotIn("périmée", ligne)
+            self.assertNotIn("autre page", ligne)
+            self.assertIn("0 bloquant(s)", ligne)
+
+    def test_chemins_absolus_ignores(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "a" / "b"
+            d.mkdir(parents=True)
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><base href="/assets/"><link rel="stylesheet" href="/etc/hostname">'
+                '<script src="/etc/hostname"></script><img src="/etc/hostname">',
+                encoding="utf-8",
+            )
+            e0 = parcours.empreinte_page(page)
+            autre = Path(tmp) / "index.html"
+            autre.write_bytes(page.read_bytes())
+            self.assertEqual(e0, parcours.empreinte_page(autre), "l'empreinte dépend de la profondeur du dossier")
+            self.assertIsNone(parcours._nettoyer_ref_locale("/etc/hostname"))
+            self.assertEqual(parcours._nettoyer_ref_locale("css\\a.css"), "css/a.css")
+
+    def test_imports_minifies_et_commentaires_js(self):
+        import tempfile, parcours
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            for n in ("m1.js", "m2.js", "m3.js", "mc.css", "dead.js", "dead2.js", "vif.js"):
+                (d / n).write_text("x", encoding="utf-8")
+            page = d / "index.html"
+            page.write_text(
+                '<!doctype html><script type="module">import{a}from"./m1.js";import"./m2.js";export{b}from"./m3.js";</script>'
+                '<style>@import"mc.css";</style>',
+                encoding="utf-8",
+            )
+            for n in ("m1.js", "m2.js", "m3.js", "mc.css"):
+                avant = parcours.empreinte_page(page)
+                (d / n).write_text("y", encoding="utf-8")
+                self.assertNotEqual(avant, parcours.empreinte_page(page), f"{n} non suivi (code minifié)")
+            page.write_text(
+                '<!doctype html><script type="module">// import "./dead.js"\n/* import "./dead2.js" */\n'
+                'const u = "http://exemple//x";\nimport "./vif.js";</script>',
+                encoding="utf-8",
+            )
+            for n, suivi in (("dead.js", False), ("dead2.js", False), ("vif.js", True)):
+                avant = parcours.empreinte_page(page)
+                (d / n).write_text("z", encoding="utf-8")
+                apres = parcours.empreinte_page(page)
+                if suivi:
+                    self.assertNotEqual(avant, apres, n)
+                else:
+                    self.assertEqual(avant, apres, f"{n} en commentaire haché")
+
+    def test_srcset_data_uri(self):
+        import tempfile, parcours
+        self.assertEqual(
+            parcours._extraire_srcset("data:image/png;base64,iVBORw0KGgo= 1x, pic.png 2x"),
+            ["data:image/png;base64,iVBORw0KGgo=", "pic.png"],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "pic.png").write_bytes(b"P")
+            page = d / "index.html"
+            page.write_text('<!doctype html><img srcset="data:image/png;base64,iVBORw0KGgo= 1x, pic.png 2x">', encoding="utf-8")
+            e0 = parcours.empreinte_page(page)
+            (d / "pic.png").write_bytes(b"Q")
+            e1 = parcours.empreinte_page(page)
+            self.assertNotEqual(e0, e1)
+            # Aucun fichier local « iVBORw0KGgo= » n'est enregistré : le créer ne change rien
+            (d / "iVBORw0KGgo=").write_bytes(b"x")
+            self.assertEqual(e1, parcours.empreinte_page(page))
+
+    def test_page_absente_code_2_sans_traceback(self):
+        import subprocess, tempfile
+        scripts = self.racine() / "scripts"
+        with tempfile.TemporaryDirectory() as tmp:
+            for outil in ("porte", "fini"):
+                r = subprocess.run(
+                    [sys.executable, "-B", str(scripts / f"{outil}.py"), str(Path(tmp) / "absente.html")] + (["--mode", "app"] if outil == "porte" else []),
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(r.returncode, 2, r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+                self.assertIn("page introuvable", r.stderr)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))

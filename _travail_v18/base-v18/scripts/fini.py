@@ -153,15 +153,33 @@ def mesurer(page):
     return res
 
 
+def _empreinte_page(page):
+    """Charge la fonction unique empreinte_page depuis le parcours.py voisin (D150)."""
+    import importlib.util
+    voisin = Path(__file__).resolve().parent / "parcours.py"
+    existant = sys.modules.get("parcours")
+    if existant is not None and getattr(existant, "__file__", None) and Path(existant.__file__).resolve() == voisin:
+        return existant.empreinte_page(page)
+    spec = importlib.util.spec_from_file_location("_dg_parcours_empreinte", voisin)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.empreinte_page(page)
+
+
 def main():
     pages = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not pages: print(__doc__); return 2
+    # Chemin absolu sans suivre les liens symboliques, comme empreinte_page et trace (D150).
+    page = Path(_os.path.abspath(pages[0]))
+    if not page.is_file():
+        print(f"FINI {pages[0]} : page introuvable. NON VÉRIFIÉ.", file=sys.stderr)
+        return 2
     try:
+        emp = _empreinte_page(page)
         r = mesurer(pages[0])
     except Exception as e:
         print(f"FINI : PANNE ({type(e).__name__}) : NON VÉRIFIÉ", file=sys.stderr); return 2
-    page = Path(pages[0]).resolve()
-    verdict = {"page": page.name, **r}
+    verdict = {"page": page.name, "empreinte": emp, **r}
     (page.parent / f"fini-verdict-{page.stem}.json").write_text(json.dumps(verdict, ensure_ascii=False, indent=1), encoding="utf-8")
     if "--json" in sys.argv:
         print(json.dumps(r, ensure_ascii=False, indent=1))

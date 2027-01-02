@@ -1808,11 +1808,43 @@ def ecart_fiche(ancien: list[str], nouveau: list[str]) -> tuple[list[str], list[
     return ([l for l in nouveau if l not in ancien], [l for l in ancien if l not in nouveau], [l for l in nouveau if l in ancien])
 
 
+def _executer_recette(cmd: list[str], recette_path: Path, empreinte: str) -> int:
+    """Lance check_render.py et inscrit l'empreinte seulement si une nouvelle recette est écrite (codes 0 ou 1)."""
+    ancienne = None
+    if recette_path.is_file():
+        try:
+            ancienne = recette_path.read_bytes()
+            recette_path.unlink()
+        except OSError:
+            ancienne = None
+    nouvelle = False
+    try:
+        code, _ = lancer(cmd)
+        if code in (0, 1) and recette_path.is_file():
+            nouvelle = True  # nouvelle recette écrite (codes 0 ou 1) : elle remplace l'ancienne
+            try:
+                data = json.loads(recette_path.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    data["empreinte"] = empreinte
+                    recette_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            except (OSError, ValueError):
+                pass
+        return code
+    finally:
+        # Commande en échec (code 2) ou exception (commande introuvable, interruption) : l'ancienne recette revient.
+        if not nouvelle and ancienne is not None:
+            try:
+                recette_path.write_bytes(ancienne)
+            except OSError:
+                pass
+
+
 def verifier(a) -> int:
     page = Path(a.page)
     if not page.exists():
         print(f"page introuvable : {page}", file=sys.stderr)
         return 2
+    emp = empreinte_page(page)
     sortie = sortie_par_defaut(page, a.sortie)
     largeurs = [390] if a.mobile else [int(x) for x in a.largeurs.split(",")]
     py = sys.executable
@@ -1824,15 +1856,16 @@ def verifier(a) -> int:
     compteur.write_text(str(appels))
     # La recette voit aussi la largeur intermédiaire : un débordement à 768 px n'apparaît ni à 1440 ni à 390.
     a.recette_largeurs = largeurs if a.mobile else sorted(set(largeurs) | {768}, reverse=True)
+    recette_path = sortie / "recette.json"
     recette = [py, str(HERE / "check_render.py"), str(page), "--widths", ",".join(map(str, a.recette_largeurs)),
-               "--json", str(sortie / "recette.json")]
+               "--json", str(recette_path)]
     if a.action:
         recette += ["--in-frame", a.action]
     if a.foyer:
         recette += ["--proof", a.foyer]
     for e in a.assert_ or []:
         recette += ["--assert", e]
-    code_recette, _ = lancer(recette)
+    code_recette = _executer_recette(recette, recette_path, emp)
     regard = [py, str(HERE / "regard.py"), str(page), "--largeurs", ",".join(map(str, largeurs)), "--sortie", str(sortie / "regard")]
     if a.foyer:
         regard += ["--foyer", a.foyer]
@@ -2802,14 +2835,312 @@ def chantier(dossier: Path, poles: str | None = None, page: str | None = None, n
 
 
 
-# D140, étendu par D147 : signal seulement. Il compare une trace qui dit « aucun bloquant »
-# au recette.json de verifier, au verdict de porte.py et au verdict de fini.py, pour la page
-# de la trace. Un signal ne change pas le code de sortie. contrat.py reste hors du compte.
+# D140, étendu par D147 et corrigé par D150 : signal seulement. Il compare une trace qui dit
+# « aucun bloquant » au recette.json de verifier, au verdict de porte.py et au verdict de fini.py,
+# pour la page de la trace, avec empreinte SHA-256 de la page et de ses fichiers locaux liés.
+# Un signal ne change pas le code de sortie. contrat.py reste hors du compte.
 _SANS_BLOQUANT = re.compile(
     r"(aucun|0|zéro|pas de|rien de|sans)\s+(défauts?\s+)?bloquants?",
     re.I,
 )
 _ETATS_IGNORES = "états : etats.py n'a pas tourné (ModuleNotFoundError)"
+_LIENS_RESSOURCE = {
+    "stylesheet", "icon", "shortcut", "apple-touch-icon", "mask-icon",
+    "manifest", "preload", "modulepreload", "prefetch",
+}
+_CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+_CSS_IMPORT = re.compile(r"""@import\s*(?:url\(\s*)?(?:["']([^"']+)["']|([^\s"');]+))\s*\)?""", re.I)
+_CSS_URL = re.compile(r"""url\(\s*(?:["']([^"']+)["']|([^)"'\s]+))\s*\)""", re.I)
+_JS_STATIC = re.compile(
+    r"""(?:^|[;\n\r{}])\s*(?:import|export)(?![\w$])\s*(?:[^"'\x60;]*?\bfrom\s*)?(["'])([^"']+)\1""",
+    re.M,
+)
+_JS_DYNAMIC = re.compile(r"""\bimport\s*\(\s*(["'])([^"']+)\1\s*\)""")
+
+
+def _est_exclu_empreinte(chemin: Path, page: Path) -> bool:
+    """Ne jamais hacher les verdicts, .porte-* ni parcours-<page>/, même référencés (D150)."""
+    parcours_dir = Path(os.path.normpath(str(page.parent / f"parcours-{page.stem}")))
+    parcours_real = Path(os.path.realpath(str(parcours_dir)))
+    candidats = [Path(os.path.normpath(str(chemin))), Path(os.path.realpath(str(chemin)))]
+    for c in candidats:
+        nom = c.name
+        if (nom.startswith("porte-verdict-") and nom.endswith(".json")) or (
+            nom.startswith("fini-verdict-") and nom.endswith(".json")
+        ) or nom == "recette.json" or nom.startswith(".porte-"):
+            return True
+        for pdir in (parcours_dir, parcours_real):
+            if c == pdir or pdir in c.parents:
+                return True
+    return False
+
+
+def _nettoyer_ref_locale(ref: str) -> str | None:
+    """Retire ?query/#fragment, décode %xx et ignore les URL externes ou schémas non locaux."""
+    from urllib.parse import unquote, urlsplit
+    r = (ref or "").strip().replace("\\", "/")  # antislashs de chemins Windows normalisés
+    if not r or r.startswith("#"):
+        return None
+    sp = urlsplit(r)
+    if sp.scheme or sp.netloc:
+        return None
+    chemin = unquote(sp.path).strip()
+    if chemin.startswith("/"):
+        return None  # chemin absolu : dépend d'une racine HTTP, jamais résolu depuis la racine du disque
+    return chemin or None
+
+
+def _resoudre_ref(ref: str, base_dir: Path) -> Path | None:
+    propre = _nettoyer_ref_locale(ref)
+    if not propre:
+        return None
+    return Path(os.path.normpath(os.path.join(str(base_dir), propre)))
+
+
+def _extraire_srcset(val: str) -> list[str]:
+    """Découpe un srcset en URL ; une URL data:…,… garde sa virgule interne, puis est ignorée (schéma non local)."""
+    refs = []
+    reste = (val or "").replace("\\", "/")
+    while True:
+        reste = reste.lstrip(" \t\n\r\f,")
+        if not reste:
+            return refs
+        i = 0
+        while i < len(reste) and not reste[i].isspace():
+            i += 1
+        url = reste[:i]
+        reste = reste[i:]
+        if url.endswith(","):
+            refs.append(url.rstrip(","))
+            continue
+        refs.append(url)
+        j = reste.find(",")
+        if j < 0:
+            return refs
+        reste = reste[j + 1:]
+
+
+def _extraire_refs_css(texte: str) -> list[str]:
+    propre = _CSS_COMMENT.sub("", texte)
+    refs = []
+    for m in _CSS_IMPORT.finditer(propre):
+        refs.append(m.group(1) or m.group(2))
+    for m in _CSS_URL.finditer(propre):
+        refs.append(m.group(1) or m.group(2))
+    return refs
+
+
+def _sans_commentaires_js(texte: str) -> str:
+    """Retire les commentaires JS // et /* */, sans toucher aux chaînes ni aux URL contenant //."""
+    out = []
+    i, n = 0, len(texte)
+    while i < n:
+        c = texte[i]
+        if c in "'\"\x60":
+            j = i + 1
+            while j < n:
+                if texte[j] == "\\":
+                    j += 2
+                    continue
+                if texte[j] == c:
+                    break
+                if c != "\x60" and texte[j] in "\n\r":
+                    break
+                j += 1
+            out.append(texte[i:j + 1])
+            i = j + 1
+        elif texte.startswith("//", i):
+            j = texte.find("\n", i)
+            i = n if j < 0 else j
+        elif texte.startswith("/*", i):
+            j = texte.find("*/", i + 2)
+            out.append(" ")
+            i = n if j < 0 else j + 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def _extraire_refs_js(texte: str) -> list[str]:
+    texte = _sans_commentaires_js(texte)
+    refs = []
+    for pat in (_JS_STATIC, _JS_DYNAMIC):
+        for m in pat.finditer(texte):
+            r = m.group(2).strip()
+            propre = _nettoyer_ref_locale(r)
+            if not propre:
+                continue
+            if r.startswith(("./", "../", "/")) or Path(propre).suffix.lower() in (".js", ".mjs", ".cjs", ".css", ".json"):
+                refs.append(r)
+    return refs
+
+
+def _extraire_refs_html(texte: str, page_dir: Path) -> tuple[Path, list[str], list[str], list[str]]:
+    """Renvoie (base_dir, refs_html, blocs_css, blocs_js) pour une page HTML."""
+    from html.parser import HTMLParser
+
+    class _Parseur(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.base_href: str | None = None
+            self.refs: list[str] = []
+            self.css: list[str] = []
+            self.js: list[str] = []
+            self._dans: str | None = None
+            self._buf: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            t = tag.lower()
+            a = {k.lower(): (v or "") for k, v in attrs}
+            if t == "base" and self.base_href is None and "href" in a:
+                self.base_href = a["href"]
+            if "style" in a and a["style"]:
+                self.css.append(a["style"])
+            if t == "link":
+                rel = a.get("rel", "").lower().split()
+                if (not rel or any(r in _LIENS_RESSOURCE for r in rel)) and a.get("href"):
+                    self.refs.append(a["href"])
+            elif t == "script":
+                if a.get("src"):
+                    self.refs.append(a["src"])
+                else:
+                    self._dans, self._buf = "script", []
+            elif t == "style":
+                self._dans, self._buf = "style", []
+            elif t == "img":
+                if a.get("src"):
+                    self.refs.append(a["src"])
+                if a.get("srcset"):
+                    self.refs.extend(_extraire_srcset(a["srcset"]))
+            elif t == "source":
+                if a.get("src"):
+                    self.refs.append(a["src"])
+                if a.get("srcset"):
+                    self.refs.extend(_extraire_srcset(a["srcset"]))
+            elif t == "video":
+                if a.get("src"):
+                    self.refs.append(a["src"])
+                if a.get("poster"):
+                    self.refs.append(a["poster"])
+            elif t in ("audio", "iframe", "embed"):
+                if a.get("src"):
+                    self.refs.append(a["src"])
+            elif t == "object":
+                if a.get("data"):
+                    self.refs.append(a["data"])
+            elif t in ("image", "use"):
+                for k in ("href", "xlink:href"):
+                    if a.get(k):
+                        self.refs.append(a[k])
+
+        def handle_data(self, data):
+            if self._dans:
+                self._buf.append(data)
+
+        def handle_endtag(self, tag):
+            t = tag.lower()
+            if self._dans == t:
+                contenu = "".join(self._buf)
+                if t == "style":
+                    self.css.append(contenu)
+                elif t == "script":
+                    self.js.append(contenu)
+                self._dans, self._buf = None, []
+
+    p = _Parseur()
+    p.feed(texte)
+    base_dir = page_dir
+    if p.base_href:
+        propre_base = _nettoyer_ref_locale(p.base_href)
+        if propre_base:
+            cible = Path(os.path.normpath(os.path.join(str(page_dir), propre_base)))
+            base_dir = cible if propre_base.endswith("/") else cible.parent
+    if p.base_href:
+        from urllib.parse import urlsplit
+        b = p.base_href.strip().replace("\\", "/")
+        sb = urlsplit(b)
+        if sb.scheme or sb.netloc:
+            return None, p.refs, p.css, p.js  # base externe : rien n'est résolu localement
+    return base_dir, p.refs, p.css, p.js
+
+
+def empreinte_page(page: Path) -> str:
+    """Empreinte SHA-256 de la page HTML et des fichiers locaux liés (D150)."""
+    import hashlib
+    page_abs = Path(os.path.abspath(str(page)))
+    page_dir = page_abs.parent
+    entries: dict[str, bytes | None] = {}
+    vus_parse: set[str] = set()
+
+    def enregistrer(chemin: Path) -> tuple[bool, bytes | None]:
+        if _est_exclu_empreinte(chemin, page_abs):
+            return False, None
+        rel = os.path.relpath(str(chemin), str(page_dir)).replace(os.sep, "/")
+        if rel in entries:
+            return False, entries[rel]
+        try:
+            if chemin.is_file():
+                contenu = chemin.read_bytes()
+                entries[rel] = contenu
+                return True, contenu
+        except OSError:
+            pass
+        entries[rel] = None
+        return False, None
+
+    page_bytes = page_abs.read_bytes()
+    entries[page_abs.name] = page_bytes
+    page_texte = page_bytes.decode("utf-8", errors="replace")
+    base_dir, refs_html, blocs_css, blocs_js = _extraire_refs_html(page_texte, page_dir)
+
+    file_attente: list[Path] = []
+    if base_dir is not None:
+        for r in refs_html:
+            c = _resoudre_ref(r, base_dir)
+            if c is not None:
+                file_attente.append(c)
+        for bloc in blocs_css:
+            for r in _extraire_refs_css(bloc):
+                c = _resoudre_ref(r, base_dir)
+                if c is not None:
+                    file_attente.append(c)
+        for bloc in blocs_js:
+            for r in _extraire_refs_js(bloc):
+                c = _resoudre_ref(r, base_dir)
+                if c is not None:
+                    file_attente.append(c)
+
+    while file_attente:
+        courant = file_attente.pop(0)
+        nouveau, contenu = enregistrer(courant)
+        if not nouveau or contenu is None:
+            continue
+        reel = os.path.realpath(str(courant))
+        if reel in vus_parse:
+            continue
+        vus_parse.add(reel)
+        ext = courant.suffix.lower()
+        if ext == ".css":
+            for r in _extraire_refs_css(contenu.decode("utf-8", errors="replace")):
+                c = _resoudre_ref(r, courant.parent)
+                if c is not None:
+                    file_attente.append(c)
+        elif ext in (".js", ".mjs", ".cjs"):
+            for r in _extraire_refs_js(contenu.decode("utf-8", errors="replace")):
+                c = _resoudre_ref(r, courant.parent)
+                if c is not None:
+                    file_attente.append(c)
+
+    h = hashlib.sha256()
+    for rel, contenu in sorted(entries.items()):
+        rel_b = rel.encode("utf-8")
+        h.update(f"{len(rel_b)}:".encode("ascii") + rel_b + b"\0")
+        if contenu is None:
+            h.update(b"A\0")
+        else:
+            h.update(f"F{len(contenu)}:".encode("ascii") + contenu + b"\0")
+    return h.hexdigest()
 
 
 def page_de_trace(fichier: Path) -> Path | None:
@@ -2833,8 +3164,9 @@ def _lire_json(chemin: Path):
 def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
     """Ligne de verdict et motifs de bloquant, pour la page de la trace."""
     page = page_de_trace(fichier)
-    if page is None:
+    if page is None or not page.is_file():
         return "Verdict machine : non vérifié — page de la trace introuvable ou ambiguë.", []
+    emp_actuelle = empreinte_page(page)
     dossier = page.parent
     sources = {
         "verifier": dossier / f"parcours-{page.stem}" / "recette.json",
@@ -2842,14 +3174,12 @@ def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
         "fini": dossier / f"fini-verdict-{page.stem}.json",
     }
     raisons = []
+    modifiee = False
     bloquants = {"verifier": 0, "porte": 0, "fini": 0}
     alertes = 0
     for nom, chemin in sources.items():
         if not chemin.is_file():
             raisons.append(f"{nom} : sortie absente")
-            continue
-        if chemin.stat().st_mtime + 1 < page.stat().st_mtime:
-            raisons.append(f"{nom} : sortie périmée")
             continue
         data = _lire_json(chemin)
         if not isinstance(data, dict):
@@ -2857,6 +3187,14 @@ def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
             continue
         if nom != "verifier" and data.get("page") not in (None, page.name):
             raisons.append(f"{nom} : sortie d'une autre page")
+            continue
+        emp = data.get("empreinte")
+        if not isinstance(emp, str) or not emp:
+            raisons.append(f"{nom} : empreinte absente")
+            continue
+        if emp != emp_actuelle:
+            modifiee = True
+            raisons.append(f"{nom} : sortie périmée")
             continue
         if nom == "verifier":
             checks = data.get("checks", [])
@@ -2884,17 +3222,27 @@ def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
                 continue
             bloquants[nom] = len(b)
             alertes += len(a)
+    motifs = []
+    for nom in ("verifier", "porte", "fini"):
+        if bloquants[nom]:
+            motifs.append(f"{nom} en compte {bloquants[nom]}")
     if raisons:
-        return "Verdict machine : non vérifié — " + " ; ".join(raisons) + ".", []
+        prefixe = (
+            "Verdict machine : non vérifié (page modifiée depuis le contrôle) — "
+            if modifiee
+            else "Verdict machine : non vérifié — "
+        )
+        elements = list(raisons)
+        for nom in ("verifier", "porte", "fini"):
+            if bloquants[nom]:
+                n = bloquants[nom]
+                elements.append(f"{nom} : {n} bloquant{'s' if n > 1 else ''}")
+        return prefixe + " ; ".join(elements) + ".", motifs
     total = sum(bloquants.values())
     ligne = (
         f"Verdict machine : {total} bloquant(s) — verifier {bloquants['verifier']}, "
         f"porte {bloquants['porte']}, fini {bloquants['fini']}. Alertes : {alertes}, non bloquantes."
     )
-    motifs = []
-    for nom in ("verifier", "porte", "fini"):
-        if bloquants[nom]:
-            motifs.append(f"{nom} en compte {bloquants[nom]}")
     return ligne, motifs
 
 
@@ -2903,13 +3251,13 @@ def signal_verdict_trace(texte: str, fichier: Path) -> list[str]:
     if not _SANS_BLOQUANT.search(texte):
         return []
     ligne, motifs = verdict_machine(fichier)
-    if "non vérifié" in ligne:
-        return [ligne.replace("Verdict machine : ", "") + " : écris « non vérifié »"]
     if motifs:
         return [
             "la trace dit qu'il n'y a pas de bloquant, mais " + ", ".join(motifs)
             + " : recopie le verdict machine"
         ]
+    if "non vérifié" in ligne:
+        return [ligne.replace("Verdict machine : ", "") + " : écris « non vérifié »"]
     return []
 
 

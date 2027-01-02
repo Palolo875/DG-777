@@ -439,6 +439,19 @@ def sans_js(page):
     return n[False], n[True]
 
 
+def _empreinte_page(page):
+    """Charge la fonction unique empreinte_page depuis le parcours.py voisin (D150)."""
+    import importlib.util
+    voisin = Path(__file__).resolve().parent / "parcours.py"
+    existant = sys.modules.get("parcours")
+    if existant is not None and getattr(existant, "__file__", None) and Path(existant.__file__).resolve() == voisin:
+        return existant.empreinte_page(page)
+    spec = importlib.util.spec_from_file_location("_dg_parcours_empreinte", voisin)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.empreinte_page(page)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("page")
@@ -467,7 +480,12 @@ def main():
         v = [int(float(x)) for x in a.seuils.split(",")]
         PLAFOND_TAILLES, PLAFOND_COULEURS = v[0], v[1]
         PLAFOND_AXES = v[2] if len(v) > 2 else None
-    page = Path(a.page).resolve()
+    # Chemin absolu sans suivre les liens symboliques, comme empreinte_page et trace (D150).
+    page = Path(os.path.abspath(a.page))
+    if not page.is_file():
+        print(f"PORTE {a.page} : page introuvable. NON VÉRIFIÉ.", file=sys.stderr)
+        return 2
+    emp = _empreinte_page(page)
     etiq = "".join(c for c in (a.etape or "") if c.isalnum() or c in "-_")[:40]
     compteur = page.parent / (f".porte-{page.stem}-{etiq}.json" if etiq else f".porte-{page.stem}.json")
     deja = json.loads(compteur.read_text())["tour"] if compteur.exists() else 0
@@ -719,7 +737,7 @@ def main():
     except Exception as x:
         print(f"ÉTATS NON VÉRIFIÉ : etats.py n'a pas tourné ({type(x).__name__})")
         non_verifie.append(f"états : etats.py n'a pas tourné ({type(x).__name__})")
-    verdict = {"page": page.name, "tour": tour, "largeurs": largeurs, "bloquants": bloquants, "alertes": alertes,
+    verdict = {"page": page.name, "empreinte": emp, "tour": tour, "largeurs": largeurs, "bloquants": bloquants, "alertes": alertes,
                "non_verifie": non_verifie, "etats": les_etats}
     (page.parent / f"porte-verdict-{page.stem}.json").write_text(json.dumps(verdict, ensure_ascii=False), encoding="utf-8")
     if a.sortie:
