@@ -110,7 +110,9 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 
 - D153, décision 9 du lot 2, approuvée avec les limites notées par Bot Review : décision de journal, 0 o dans le paquet. Garder les trois alertes mobiles de `fini.py` (`scripts/fini.py:13-14`) : image principale réduite en bande à 390 px, action d’en-tête visible à 1440 px et masquée à 390 px, lien d’évitement qui dépasse hors focus. Ne pas ajouter le seuil de D80, bloquant de `sujet.py` : 120 px à 390 px, et il exige un dossier `matiere/`. Le défaut de Kola (`images/bafoussam.webp`, 390×112 px) est déjà signalé par l’alerte de bande de `fini.py`. D80 ne l’aurait pas vu : pas de dossier `matiere/`, et la photo est une image CC0 de Wikimedia Commons. Les « 120 » de `scripts/fini.py:11`, :34 et :39 concernent les blocs vides. Essayer D80 seulement si un run laisse passer une petite photo qui n’est pas une bande, avec l’accord de Junior.
 
-**Prochaine étape : D154, marquage des faits.** D153 est tranchée.
+- D154, décision 10 du lot 2, approuvée avec les limites notées par Bot Review : décision de journal, 0 o dans le paquet. D76 est portée par `SKILL.md:60`, `design/direction/cadrer.md:39` et `design/savoir/connexions.md:25` : « seuls le fourni et le sourcé s’affichent comme vrais ». Limite : les quatre étiquettes exactes de D76 (fourni / sourcé avec lien / connu du modèle / supposé) ne sont exigées fait par fait nulle part dans le paquet. `TRUTH/*` (`design/direction/diriger.md:187-189`) est un autre vocabulaire. Aucune ligne ajoutée. Le registre D131 reste hors du paquet (D148).
+
+**Prochaine étape : tests longs de fin du lot 2, exécutés l’un après l’autre.** Les décisions du lot 2 sont terminées avec D154. Lancer d’abord `test_read_route.py`, puis les suites navigateur `test_parcours.py`, `test_audit_regressions.py`, `test_check_render.py` et `test_regard.py`.
 
 ## Restes à aligner
 
