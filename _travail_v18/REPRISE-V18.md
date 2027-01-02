@@ -47,7 +47,7 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
    - D151 : corriger references/recettes.md:379, qui renvoie à fini.py pour vérifier que la page ne contient aucune image donnée pour une vraie photo du client ; l’en-tête de fini.py (:3-16) ne décrit pas ce contrôle, qui reste visuel. **Fait : D159.**
    - D143 : corriger la tension entre design/direction/standard.md:105 et D111 : retirer « , sans plafond » (−14 o) et adapter scripts/test_audit_regressions.py:1161. **Fait : D159.**
    - D160 (journal regroupé des propositions D160 et D161 du plan du lot 5) : échéance CONVERGENCE gardée à 2027-01 ; autres savoirs gardés ; aucune fiche v4 copiée.
-6. **Lot 6 — sortir 123 fichiers du paquet agent**, après avoir sauvé les pépites.
+6. **Lot 6 — sortir des fichiers du paquet agent** (clos : D163–D166 ; 164 → 153 fichiers, −11 ; SKILL.md 32 702 → 32 231 o ; D144 révisée pour les validateurs).
    - D161 (avant le lot 6) : dans design/direction/diriger.md:44 et :248, retrait des deux formules ambiguës interdisant « un dessin du produit réel » ; l’imitation de l’emballage réel et celle d’un objet réel restent interdites ; gardes d’honnêteté conservées.
    - D162 (avant le lot 6) : dans design/savoir/images-et-sources.md:135, retrait du grain automatique de l’atmosphère (−32 o) ; palette de moyens sans photo gardée hors du paquet jusqu’à la phase 8.
    - D144 : au lot 6, sortir les 12 fichiers de gouvernance (cloture, integrite, pipeline, principes, statuts, structure, travail, verification, canonical_minimum, flow, machine_projection, journal_mobilisation), y compris integrite.md, pipeline.md, principes.md et structure.md, déjà réduits à un renvoi. Les sortir avec les validateurs et tests qui en dépendent : scripts/validate_reading_map.py, gouvernance/outils/validate_run_card.py, gouvernance/outils/validate_contracts.py, scripts/test_journal_mobilisation.py et scripts/validate_all.py. Avant de sortir cloture.md, travail.md, verification.md, statuts.md et machine_projection.md, déplacer les routes de la trace complète qui doivent rester lisibles ; elles n’ont pas été déplacées par D144, pour que ces fichiers continuent de servir la trace complète. agent/regles-conservees.md reste dans le paquet.
@@ -149,7 +149,9 @@ Lot 5 clos avec D159 et D160 ; D161 et D162 appliquées. Prochain lot : lot 6, s
 
 - D165 (lot 6, décision 3) appliquée le 2/1/2027 : sortie des 5 fichiers de trace complète (cloture, statuts, travail, verification, machine_projection), projection machine déplacée dans references/examples.md, supports régénérés par supports/generer.py. 158 → 153 fichiers (manifeste 153/159) ; SKILL.md 32 401 → 32 231 o (−170 o) ; lectures plafonnées inchangées.
 
-**Prochaine étape : lot 6 (D166, journal de clôture du lot 6).**
+- D166 (lot 6, décision 4 et clôture) tranchée le 2/1/2027 : journal à 0 o. journal_mobilisation.py et son test, les 6 planches (D143), les guides et sommaires (guides/2-comprendre.md lu par read_route.py:59), les validateurs (validate_reading_map, validate_run_card, validate_contracts, validate_all — **D144 révisée**) et le reste des « 123 fichiers » restent dans le paquet. 153 fichiers ; SKILL.md 32 231 o.
+
+**Prochaine étape : phase 7 — vérifier la nouvelle base.** Le lot 6 est clos (D163–D166) ; prochaine décision : D167.
 
 ## Restes à aligner
 
