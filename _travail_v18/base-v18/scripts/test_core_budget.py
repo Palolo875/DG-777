@@ -1490,6 +1490,50 @@ class D151CommandesTrace(unittest.TestCase):
         self.assertNotIn("D85", aide)
 
 
+
+class D155DispositifTests(unittest.TestCase):
+    """D155 : le dispositif n’est pas seulement une disposition du premier écran."""
+
+    PHRASE = "Le dispositif n’est pas seulement une disposition du premier écran."
+    ANCIEN = "cinq directions de premier écran"
+    NOUVEAU = "cinq directions"
+
+    def servi(self, route):
+        import subprocess
+        out = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve().parent / "read_route.py"), route],
+                             capture_output=True)
+        self.assertEqual(out.returncode, 0, out.stderr.decode("utf-8", "replace"))
+        return out.stdout.decode("utf-8")
+
+    def verifier(self, cft, divergence):
+        lignes = [l for l in cft.splitlines() if l.startswith("**Phrase d’idée.**")]
+        self.assertEqual(len(lignes), 1)
+        self.assertIn(self.PHRASE, lignes[0])
+        self.assertIn("Test du concurrent", cft)
+        self.assertNotIn("directions de premier écran", divergence)
+        self.assertIn("Écris ensuite " + self.NOUVEAU + ", une ligne chacune, dont la modale, chacune avec le fait de l’inventaire qui la porte.", divergence)
+
+    def test_dispositif_et_directions_servis(self):
+        self.verifier(self.servi("SAVOIR/CRAFT/CFT-01"), self.servi("DIRECTION/DIVERGENCE"))
+
+    def test_mutations_sans_le_changement_echouent(self):
+        cft = self.servi("SAVOIR/CRAFT/CFT-01")
+        divergence = self.servi("DIRECTION/DIVERGENCE")
+        self.verifier(cft, divergence)
+        mutations = {
+            "sans la phrase de CFT-01": (cft.replace(" " + self.PHRASE, "", 1), divergence),
+            "ancienne formulation de DIVERGENCE": (
+                cft, divergence.replace("Écris ensuite " + self.NOUVEAU, "Écris ensuite " + self.ANCIEN, 1)),
+            "formulation redondante de DIVERGENCE": (
+                cft, divergence.replace("Écris ensuite " + self.NOUVEAU, "Écris ensuite cinq directions d’une ligne", 1)),
+        }
+        for nom, (c, d) in mutations.items():
+            with self.subTest(mutation=nom):
+                self.assertNotEqual((c, d), (cft, divergence))
+                with self.assertRaises(AssertionError):
+                    self.verifier(c, d)
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")
