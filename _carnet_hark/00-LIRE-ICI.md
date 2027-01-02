@@ -10,7 +10,7 @@ Pour reprendre, dans cet ordre :
 Base actuelle : **constitution v1.13** (D105-D115, branche revue/v1-13 ; annexe-constitution-v1.13.md ; annexe-constitution-v1.6.md (table des preuves de v1.6, toujours citée) ; couts.md fourni à l'agent) et **architecture v3.2** (D71), dans 1-vivant/propositions/. Mode sans personne câblé (`sans-personne.py`, `preparer.sh --presence`, `verifier-phase.sh`, `duel.py`, `finition.py`, `note.py`).
 
 **Prochaine étape (31/12)** : protocole pré-enregistré du test 1, `3-preuves/bancs/test1-studio-autonome/PROTOCOLE.md` (D116-D122). Lecture à sec de la consigne Studio, puis le test, avec feu vert et quota.
-**Reprendre vite (31/12)** : premier POINT de 1-vivant/REPRISE.md ; fiche 1-vivant/travaux-hark/fiche-reprise-sandbox-2026-12-30.md (bas de page) ; revue de trouvailles close (D95-D104, travaux-hark/discussion-trouvailles-2026-12-31.md) ; audit du dépôt : 1-vivant/travaux-hark/audit-2026-12-28/AUDIT.md ; correctifs du run 1 : D89-D94.
+**Reprendre vite (2/1/2027)** : premier POINT de 1-vivant/REPRISE.md (1/1 15h00) ; chantier en cours : 1-vivant/plafond/ (LISEZMOI.md d'abord, décisions P1 à P13 dans chantier-plafond.md, D129 à D135) ; dernier test : 3-preuves/bancs/test1-studio-autonome/run-1/ ; travaux de Hark : 1-vivant/travaux-hark/LISEZ-MOI.md ; bac à sable neuf : bash 1-vivant/MISE-EN-ROUTE.sh. Point de sauvegarde : tag sauvegarde-2027-01-02.
 Dépôt public : aucune photo, référence ni donnée réelle de tiers ici. Elles restent hors dépôt, dans l'espace de travail Hark (/workspace/work/e11/).
 
 ## 1-vivant/ : ce qu'on lit pour avancer
