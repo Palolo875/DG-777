@@ -35,7 +35,7 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 ## Plan de travail en 8 phases
 
 1. **Lot 1 — cœur** (en cours) : ce que l'agent lit à chaque run. §3, §4 et §8 sont réécrits ; reste à trancher la fiche de direction et à réduire le reste du cœur.
-2. **Lot 2 — vérité et finition** : copier et adapter les outils du contrôle final (voir [`base-v18/A-FAIRE-lot2.md`](base-v18/A-FAIRE-lot2.md)).
+2. **Lot 2 — vérité et finition** : copier et adapter les outils du contrôle final (voir [`A-FAIRE-lot2.md`](A-FAIRE-lot2.md)).
 3. **Lot 3 — idée et divergence**.
    - Défaut de Kola, non traité par D142 (D127 decisions.md:195 ; D128 ; idées restées des dispositions du premier écran, _carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola/B/esquisses/carte.md:4, :9, :14) : ajouter dans design/savoir/qualite-creative.md:108 que le dispositif n’est pas seulement une disposition du premier écran ; coût en octets à mesurer au lot 3 ; aucune obligation de trace.
    - D142 : ajouter, à la demande dans CFT-01 (design/savoir/qualite-creative.md, près de « Idée par rapprochement », l. 100), la phrase facultative sur la transposition (195/196 o) : « Une idée peut aussi transposer une relation prise à un autre domaine sur un fait vérifié du brief ; elle s’ajoute aux faits croisés du brief, sans les remplacer, et passe les mêmes tests. »
@@ -76,7 +76,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 - `test_core_budget.py` : 22 cas, passe.
 - Contrôles rapides des tests modifiés : le cas mobile de `test_audit_regressions` passe ; les contrôles statiques de `test_parcours` passent.
 - À relancer en fin de lot : `test_parcours.py` et `test_audit_regressions.py` en entier (navigateur), et `test_read_route.py`.
-- `validate_all.py` signale encore `A-FAIRE-lot2.md` (fichier inattendu) et le renvoi à `fini.py`, pas encore copié (lot 2).
+- D145 : `porte.py`, `fini.py`, `contrat.py`, `mesure.py` et `horloge.py` sont dans `base-v18/scripts/`. `A-FAIRE-lot2.md` est déplacé sous `_travail_v18/`, hors du paquet, et conservé. Les deux signalements de `validate_design_governance.py` doivent disparaître.
 - `base-v18.bundle` reste l’historique jusqu’à `c68501b` ; la copie de travail à jour est `base-v18/`.
 
 ## Décisions en attente, dans l'ordre
@@ -91,7 +91,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 10. `standard.md` et les 6 planches de principes : tranchée par D143, décision de journal, sans effet sur le paquet ; gardés pour l’instant.
 11. Sortir les 12 fichiers de gouvernance du paquet agent : tranchée par D144, commit 1 seulement. Les routes de integrite.md, pipeline.md, principes.md et structure.md sont dans agent/regles-conservees.md. Les 12 fichiers restent jusqu’au lot 6. La trace complète reste dans le paquet.
 
-**Prochaine étape : les tests longs de fin du lot 1.** La décision 11 est tranchée par D144.
+**Prochaine étape : D146, seuils de `porte.py`.** D145 est appliquée. Le comportement de `porte.py` sans numpy (« NON VÉRIFIÉ », code 0) reste pour D147.
 
 ## Restes à aligner
 

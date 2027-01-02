@@ -474,6 +474,101 @@ class D137DirectionTests(unittest.TestCase):
         self.assertEqual(restes, [], " | ".join(restes))
 
 
+
+class D145OutilsControleFinal(unittest.TestCase):
+    """D145 : outils du contrôle final copiés, repli fermé, contrat en panne, alertes non bloquantes."""
+
+    OUTILS = ("porte.py", "fini.py", "contrat.py", "mesure.py", "horloge.py")
+
+    def racine(self):
+        return Path(__file__).resolve().parents[1]
+
+    def test_cinq_outils_presents_et_dans_les_deux_manifestes(self):
+        import json
+        racine = self.racine()
+        manifeste = json.loads((racine / "scripts/package_manifest.json").read_text(encoding="utf-8"))
+        for nom in self.OUTILS:
+            self.assertTrue((racine / "scripts" / nom).is_file(), nom)
+            self.assertIn(f"scripts/{nom}", manifeste["local"], nom)
+            self.assertIn(f"scripts/{nom}", manifeste["github"], nom)
+        self.assertEqual(len(manifeste["local"]), 164)
+        self.assertEqual(len(manifeste["github"]), 170)
+        autres = [p for p in racine.rglob("fini.py") if "__pycache__" not in p.parts]
+        self.assertEqual(autres, [racine / "scripts" / "fini.py"])
+
+    def test_a_faire_lot2_deplace_et_conserve(self):
+        racine = self.racine()
+        self.assertFalse((racine / "A-FAIRE-lot2.md").exists())
+        garde = racine.parent / "A-FAIRE-lot2.md"
+        self.assertTrue(garde.is_file(), garde)
+        self.assertIn("porte.py", garde.read_text(encoding="utf-8"))
+
+    def test_pas_de_repli_tmp_v18(self):
+        texte = (self.racine() / "scripts/porte.py").read_text(encoding="utf-8")
+        self.assertNotIn("/tmp/v18/scripts", texte)
+
+    def _copie_porte(self, dossier, avec_voisin):
+        import shutil
+        scripts = self.racine() / "scripts"
+        for nom in ("porte.py", "mesure.py", "horloge.py", "parcours.py"):
+            shutil.copy2(scripts / nom, dossier / nom)
+        if avec_voisin:
+            shutil.copy2(scripts / "check_render.py", dossier / "check_render.py")
+
+    def test_sans_voisin_ni_option_sortie_2(self):
+        import os, subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            self._copie_porte(dossier, False)
+            page = dossier / "page.html"
+            page.write_text("<!doctype html><html><body><p>x</p></body></html>", encoding="utf-8")
+            env = os.environ.copy()
+            env.pop("DG_V18_SCRIPTS", None)
+            r = subprocess.run([sys.executable, str(dossier / "porte.py"), str(page), "--mode", "app"], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("NON VÉRIFIÉ", r.stdout + r.stderr)
+
+    def test_variable_ignoree_si_voisin_present(self):
+        import os, subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            etranger = Path(tmp) / "etranger"
+            etranger.mkdir()
+            (etranger / "check_render.py").write_text("from pathlib import Path\nPath(__file__).with_name('appele').write_text('oui')\nraise SystemExit(2)\n", encoding="utf-8")
+            page = Path(tmp) / "page.html"
+            page.write_text("<!doctype html><html><body><p>x</p></body></html>", encoding="utf-8")
+            env = os.environ.copy()
+            env["DG_V18_SCRIPTS"] = str(etranger)
+            porte = self.racine() / "scripts/porte.py"
+            r = subprocess.run([sys.executable, str(porte), str(page), "--mode", "app", "--v18", str(etranger)], capture_output=True, text=True, env=env)
+            self.assertFalse((etranger / "appele").exists(), r.stdout + r.stderr)
+            self.assertNotEqual(r.returncode, 2, r.stdout + r.stderr)
+
+    def test_contrat_import_casse_sortie_2(self):
+        import os, subprocess, tempfile
+        contrat = self.racine() / "scripts/contrat.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            faux = Path(tmp)
+            (faux / "numpy.py").write_text("raise ImportError('numpy absent')\n", encoding="utf-8")
+            page = faux / "page.html"
+            page.write_text("<!doctype html><html><head><style>:root{--a:#111}</style></head><body><h1>Titre</h1></body></html>", encoding="utf-8")
+            env = os.environ.copy()
+            env["PYTHONPATH"] = str(faux)
+            r = subprocess.run([sys.executable, str(contrat), str(page)], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("PANNE", r.stdout + r.stderr)
+
+    def test_alertes_mobiles_restent_code_0(self):
+        import subprocess
+        fini = self.racine() / "scripts/fini.py"
+        fixture = self.racine().parent / "lot2-fixtures" / "fini-mobile-piege.html"
+        r = subprocess.run([sys.executable, str(fini), str(fixture), "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        import json
+        d = json.loads(r.stdout)
+        regles = {x["regle"] for x in d["ALERTE"]}
+        self.assertTrue({"image réduite en bande à 390 px", "action d'en-tête masquée à 390 px", "lien d'évitement qui dépasse"} <= regles, regles)
+        self.assertEqual(d["BLOQUANT"], [])
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")
