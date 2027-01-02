@@ -376,7 +376,7 @@ tabs.forEach(t => t.addEventListener('click', () => tabs.forEach(x => {
 
 **La direction décide.** Ce qui occupe la place de l’image absente, et comment la page accueillera la vraie photo quand elle arrivera ; cette intention reste dans la note.
 
-**Vérifier.** À 1440 et 390 px, aucun cadre vide, aucune mention « à fournir », aucune consigne de prise de vue ; la page ne contient aucune image qui se donne pour une vraie photo du client (`fini.py`).
+**Vérifier.** À 1440 et 390 px, aucun cadre vide, aucune mention « à fournir » (`fini.py`), aucune consigne de prise de vue ; la page ne contient aucune image qui se donne pour une vraie photo du client (sur capture).
 
 ## grille-modulaire
 

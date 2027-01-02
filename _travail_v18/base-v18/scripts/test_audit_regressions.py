@@ -1155,10 +1155,23 @@ class WeightTests(unittest.TestCase):
         self.assertIn("TOTAL DU TRONC", out)
         self.assertNotIn("MARGE FAIBLE", out)
 
-    def test_cost_is_made_visible_without_a_ceiling(self):
+    def test_cost_is_made_visible(self):
         core = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Coût : en une ligne, ce que le run a coûté", core)
-        self.assertIn("la réponse en dit le coût réel, sans plafond", (ROOT / "design" / "direction" / "standard.md").read_text(encoding="utf-8"))
+        standard = (ROOT / "design" / "direction" / "standard.md").read_text(encoding="utf-8")
+        self.assertIn("la réponse en dit le coût réel (rubrique « Coût »)", standard)
+        self.assertNotIn("sans plafond", standard)
+
+    def test_photo_recipe_limits_fini_to_missing_photo_mentions(self):
+        # D159 : fini.py bloque « à fournir » ; l'agent vérifie les fausses photos sur capture.
+        recettes = (ROOT / "references" / "recettes.md").read_text(encoding="utf-8")
+        recette = recettes.split("\n## emplacement-photo\n", 1)[1].split("\n## ", 1)[0]
+        lignes = [l for l in recette.splitlines() if l.startswith("**Vérifier.**")]
+        attendu = (
+            "**Vérifier.** À 1440 et 390 px, aucun cadre vide, aucune mention « à fournir » (`fini.py`), "
+            "aucune consigne de prise de vue ; la page ne contient aucune image qui se donne pour une vraie photo du client (sur capture)."
+        )
+        self.assertEqual(lignes, [attendu])
 
     def test_generated_image_cost_is_stated_with_consent(self):
         served = subprocess_text(["python3", "scripts/read_route.py", "DIRECTION/ASSET-ROUTE"])

@@ -102,7 +102,7 @@ Le seul override est le `FAIL-ASSUMED` journalisé dans `ACTION`. Il ne devient 
 
 ### [ABSOLU 4 — MODE, PREUVE ET BUDGET] Déclare la route et la prochaine preuve avant d’exécuter.
 
-Avant toute action qui engage un artefact, une preuve, un état, une diffusion ou une persistance, déclare le mode, la décision dominante, le risque principal, la prochaine preuve et la condition d’arrêt. Le budget est une suite de jalons, pas un nombre d’appels d’outil ; la réponse en dit le coût réel, sans plafond (rubrique « Coût »). L’intake nécessaire au classement reste possible avant cette déclaration. Lorsque le coût de production est déterminant, déclare aussi la contrainte de temps, de dépendance, de maintenance, de performance ou de capacité.
+Avant toute action qui engage un artefact, une preuve, un état, une diffusion ou une persistance, déclare le mode, la décision dominante, le risque principal, la prochaine preuve et la condition d’arrêt. Le budget est une suite de jalons, pas un nombre d’appels d’outil ; la réponse en dit le coût réel (rubrique « Coût »). L’intake nécessaire au classement reste possible avant cette déclaration. Lorsque le coût de production est déterminant, déclare aussi la contrainte de temps, de dépendance, de maintenance, de performance ou de capacité.
 
 | Jalon | Question d’arrêt |
 |---|---|
