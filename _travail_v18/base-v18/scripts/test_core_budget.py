@@ -1560,6 +1560,23 @@ class D155DispositifTests(unittest.TestCase):
                     self.verifier(c, d)
 
 
+class D162AtmosphereTests(unittest.TestCase):
+    racine = Path(__file__).resolve().parents[1]
+
+    def test_d162_pas_de_grain_automatique(self):
+        images = (self.racine / "design/savoir/images-et-sources.md").read_text(encoding="utf-8")
+        self.assertFalse("pose un grain fin par-dessus" in images, "D162 : grain automatique rétabli")
+        atmosphere = images.split("### Construire une atmosphère\n", 1)[1].split("\n#", 1)[0]
+        lignes = [l for l in atmosphere.splitlines() if l.strip()]
+        self.assertEqual(len(lignes), 1)
+        for attendu in [
+            '[MÉTHODE] Seulement si la direction choisit une atmosphère comme fond secondaire, sans remplacer le sujet. Une image d’atmosphère se code de façon crédible, parce que le flou, la lumière et la matière cachent l’absence de détail ; un sujet figuratif, non (`DIRECTION/CREATIVE-BOOT`, « Pas de figuratif de mémoire »). Construis-la en plans : un lointain clair, un plan moyen, un premier plan plus sombre et plus flou. Varie la taille, l’opacité et le flou des formes ; jamais une grille, jamais des cercles réguliers de même taille. Oriente la lumière (un côté plus clair que l’autre), garde la couleur d’accent en petite quantité',
+            ' ; préfère un flou réel (`filter: blur`) à des cercles nets en dégradé. Vérifie sur la capture @2x : une forme qui se répète à l’identique trahit le code ; casse-la. Pour une matière du sujet (émail, papier, verre, métal) : regarde-la d’abord en photo, puis suis la recette `matiere` ; pour une lumière ou un verre concentrés sur une zone, la recette `lumiere-verre`.',
+            "garde la couleur d’accent en petite quantité ; préfère un flou réel",
+        ]:
+            self.assertTrue(attendu in lignes[0], "D162 : reste de la ligne modifié : " + attendu[:80])
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")
