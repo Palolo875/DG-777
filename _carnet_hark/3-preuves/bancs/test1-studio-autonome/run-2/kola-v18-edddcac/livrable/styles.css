@@ -1,0 +1,351 @@
+:root {
+  --paper: #eef0ea;
+  --paper-2: #e3e7df;
+  --ink: #1a1d18;
+  --muted: #4a5248;
+  --line: #c5cdc2;
+  --band: #1a1d18;
+  --band-text: #eef0ea;
+  --band-muted: #c5cdc2;
+  --focus: #1a1d18;
+  --measure: 40rem;
+  --pad: 40px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+p a,
+figcaption a,
+.pied a {
+  margin-inline: 0.28em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.entete .cta:focus-visible,
+.section-sombre .cta:focus-visible,
+.cta-clair:focus-visible {
+  outline-color: var(--paper);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+}
+
+.skip:focus {
+  left: 12px;
+  background: var(--paper);
+  padding: 8px 12px;
+  z-index: 8;
+}
+
+.enveloppe {
+  width: min(1180px, calc(100% - 2 * var(--pad)));
+  margin-inline: auto;
+}
+
+.entete {
+  background: var(--band);
+  color: var(--band-text);
+}
+
+.entete a:focus-visible { outline-color: var(--band-text); }
+
+.entete-barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  gap: 24px;
+}
+
+.marque {
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  font-size: 16px;
+}
+
+.nav a { text-decoration: none; }
+
+.ouverture {
+  padding: 36px 0 28px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 32px;
+  align-items: end;
+}
+
+.origine {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+h1, h2, h3 {
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: clamp(52px, 7.4vw, 92px);
+  line-height: 0.88;
+}
+
+h1 span { display: block; }
+
+h2 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 0.95;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.appui {
+  margin: 0 0 18px;
+  max-width: 28rem;
+  text-wrap: pretty;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cta-clair {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lieux {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ink);
+}
+
+.lieu {
+  padding: 22px 24px 26px 0;
+}
+
+.lieu + .lieu {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.lieu p {
+  margin: 0;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.lieu span {
+  display: block;
+  margin-top: 8px;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.vue-ville {
+  margin: 8px 0 0;
+}
+
+.vue-ville img {
+  display: block;
+  width: 100%;
+  height: min(42vw, 380px);
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.vue-ville figcaption {
+  width: min(1180px, calc(100% - 2 * var(--pad)));
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-sombre {
+  background: var(--band);
+  color: var(--band-text);
+}
+
+.section-sombre .origine,
+.section-sombre .note { color: var(--band-muted); }
+
+.section-teinte { background: var(--paper-2); }
+
+.cafe {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr 1fr 8.5rem;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cafe:last-child { border-bottom: 1px solid var(--line); }
+
+.cafe h3 { margin: 0; }
+
+.cafe p { margin: 0; }
+
+.prix {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.note { color: var(--muted); }
+
+.faits {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.chiffre {
+  margin: 0;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-size: 92px;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.achat-ligne {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 16px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.achat-ligne:last-child { border-bottom: 1px solid var(--line); }
+
+.achat-ligne h3,
+.achat-ligne p { margin: 0; }
+
+.achat-ligne div p + p { margin-top: 8px; }
+
+.achat-ligne a { display: inline-block; padding: 4px 0; }
+
+.bloc p { margin: 0 0 8px; text-wrap: pretty; }
+
+.fin {
+  padding: 64px 0 48px;
+}
+
+.pied {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 36px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.pied p { margin: 0 0 8px; }
+
+.pied a { color: var(--ink); }
+
+@media (max-width: 800px) {
+  html { --pad: 20px; }
+
+  .nav { gap: 14px; font-size: 16px; }
+
+  .ouverture {
+    grid-template-columns: 1fr;
+    padding-top: 28px;
+    gap: 18px;
+  }
+
+  h1 { font-size: 56px; }
+
+  .cafe {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+  }
+
+  .cafe .note:nth-child(2),
+  .cafe .note:nth-child(3) { grid-column: 1; }
+
+  .prix { grid-column: 2; grid-row: 1; }
+
+  .faits,
+  .achat-ligne { grid-template-columns: 1fr; }
+
+  .chiffre { font-size: 64px; }
+
+  .nav { font-size: 16px; }
+
+  .section { padding: 40px 0; }
+
+  .vue-ville img { height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

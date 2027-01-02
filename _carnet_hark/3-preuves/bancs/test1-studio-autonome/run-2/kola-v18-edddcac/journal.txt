@@ -1,0 +1,9 @@
+debut: Sat Jan  2 01:03:27 PM UTC 2027
+run: kola, Design Governance V1.8, mode DIRECTION, niveau Studio, trace légère
+paquet: Design_Governance_V1_LOCAL_edddcac.zip dézippé dans /tmp/v18
+isolement: aucun fichier du dépôt DG-777 utilisé
+fin: Sat Jan  2 01:22:47 PM UTC 2027
+tours_approx: 48
+livrable: /opt/cursor/artifacts/livrable/
+archive: /opt/cursor/artifacts/livrable.tgz
+trace: /opt/cursor/artifacts/trace.md

@@ -1,0 +1,20 @@
+# Tribunal · étape garde · tour 1/3 · 2027-01-02 14:25 WAT
+Bloquants 0 · alertes 1 · questions pour l'œil 0 · non vérifié 4 · disparus 0
+
+## ALERTE
+- [sans référence] detecteur · meta · 390 px · 390 px : meta description absente ; 390 px : og:image absente ; 390 px : favicon absent
+  → brief#contenu-exemple : Un site livré a son titre, sa description, son image de partage et son icône.
+
+## NON VÉRIFIÉ
+- [sans référence] verite · nom propre absent des sources · - px · Wikimedia Commons «  »
+  → brief#contenu-exemple : N'affiche comme vrai que ce que les sources disent : reprends la valeur des sources, ou compose sans elle et signale-le dans la note.
+- [sans référence] verite · nom propre absent des sources · - px · Familjen Grotesk «  »
+  → brief#contenu-exemple : N'affiche comme vrai que ce que les sources disent : reprends la valeur des sources, ou compose sans elle et signale-le dans la note.
+- [sans référence] verite · nom propre absent des sources · - px · Source Sans «  »
+  → brief#contenu-exemple : N'affiche comme vrai que ce que les sources disent : reprends la valeur des sources, ou compose sans elle et signale-le dans la note.
+- [sans référence] verite · nom propre absent des sources · - px · Open Font License «  »
+  → brief#contenu-exemple : N'affiche comme vrai que ce que les sources disent : reprends la valeur des sources, ou compose sans elle et signale-le dans la note.
+
+Œil neuf (règle 6) : oeil.py, hors de ce tribunal ; juge non éprouvé tant que l'épreuve n'est pas jouée. Sain = zéro bloquant. Ce rendu est gardé comme sain.
+
+code 0

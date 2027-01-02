@@ -56,6 +56,7 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
    - D160 : étudier la sortie du paquet agent des guides et des sommaires humains, en les conservant hors du paquet ; reprendre les renvois de SKILL.md:201 avant toute sortie.
 7. **Phase 7 — vérifier** la nouvelle base (terminée : base saine ; D167 appliquée).
 8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle. Mesurer aussi si les 6 planches de principes sont ouvertes, avant toute sortie de ces planches (D143).
+   - Run Kola du 2/1/2027 sur la base `edddcac` : 0 bloquant (2 au run 1 V1.8) ; les deux juges machines préfèrent le modèle seul, Junior partirait de la nouvelle page avec deux idées de A ; la nouvelle base ne gagne pas ([résultat](../_carnet_hark/3-preuves/bancs/test1-studio-autonome/run-2/kola-v18-edddcac/RESULTAT.md)).
    - D162 : avec l’accord de Junior, comparer sur des copies d’essai le paquet sans la palette de moyens sans photo et la variante avec cette palette et son renvoi, sur des briefs variés (site, application, tableau de bord, marque, éditorial, sujet austère) ; DG ne se limite pas à Kola. Texte de la variante et protocole : _travail_v18/phase8/palette-sans-photo-D162.md, hors du paquet agent. Ne publier que les moyens qui gagnent ; en cas de publication, ajouter le rappel de references/recettes.md:377 (la vraie photo remplacera ensuite le dessin).
 
 ## Décisions prises (lot 1)
