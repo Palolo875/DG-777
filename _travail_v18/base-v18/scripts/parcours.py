@@ -3161,7 +3161,7 @@ def _lire_json(chemin: Path):
         return None
 
 
-def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
+def verdict_machine(fichier: Path, a_relancer: list[str] | None = None) -> tuple[str, list[str]]:
     """Ligne de verdict et motifs de bloquant, pour la page de la trace."""
     page = page_de_trace(fichier)
     if page is None or not page.is_file():
@@ -3222,6 +3222,14 @@ def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
                 continue
             bloquants[nom] = len(b)
             alertes += len(a)
+    if a_relancer is not None:
+        # D151 : une sortie absente, inutilisable ou périmée se corrige en relançant l'outil.
+        for nom in ("verifier", "porte", "fini"):
+            for motif in ("sortie absente", "sortie illisible", "sortie d'une autre page",
+                          "empreinte absente", "sortie périmée"):
+                if f"{nom} : {motif}" in raisons:
+                    a_relancer.append(nom)
+                    break
     motifs = []
     for nom in ("verifier", "porte", "fini"):
         if bloquants[nom]:
@@ -3244,6 +3252,32 @@ def verdict_machine(fichier: Path) -> tuple[str, list[str]]:
         f"porte {bloquants['porte']}, fini {bloquants['fini']}. Alertes : {alertes}, non bloquantes."
     )
     return ligne, motifs
+
+
+def commandes_verdict_trace(fichier: Path, a_relancer: list[str]) -> list[str]:
+    """Commandes des outils à lancer pour la page de la trace (D151)."""
+    page = page_de_trace(fichier)
+    if not a_relancer or page is None:
+        return []
+    import shlex
+    page_abs = Path(os.path.abspath(str(page)))
+    q = shlex.quote(str(page_abs))
+    commandes = []
+    for nom in a_relancer:
+        if nom == "verifier":
+            cmd = f"python3 {shlex.quote(str(HERE / 'parcours.py'))} verifier {q}"
+        elif nom == "fini":
+            cmd = f"python3 {shlex.quote(str(HERE / 'fini.py'))} {q}"
+        else:
+            compteur = _lire_json(page_abs.parent / f".porte-{page_abs.stem}.json")
+            tour = compteur.get("tour") if isinstance(compteur, dict) else None
+            if isinstance(tour, int) and tour >= 3:
+                commandes.append("Commande porte : limite de 3 tours atteinte pour cette page ; ne pas relancer porte.py (code 3 au 4e appel).")
+                continue
+            cmd = (f"python3 {shlex.quote(str(HERE / 'porte.py'))} {q} --mode MODE"
+                   " — remplacer MODE par un seul mode, app ou site")
+        commandes.append(f"Commande {nom} : {cmd}")
+    return commandes
 
 
 def signal_verdict_trace(texte: str, fichier: Path) -> list[str]:
@@ -3338,8 +3372,11 @@ def trace(fichier: Path) -> int:
     if signaux:
         print("Signaux (des questions, pas des verdicts) :")
         print("\n".join(f"- {s}" for s in signaux))
-    print(verdict_machine(fichier)[0])
+    a_relancer: list[str] = []
+    print(verdict_machine(fichier, a_relancer)[0])
     print("Ce contrôle lit la forme ; il ne juge ni la thèse, ni le rendu, ni la vérité de ce qui est écrit.")
+    for commande in commandes_verdict_trace(fichier, a_relancer):
+        print(commande)
     return 1 if echecs else 0
 
 

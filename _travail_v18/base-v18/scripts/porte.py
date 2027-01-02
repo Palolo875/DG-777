@@ -462,7 +462,7 @@ def main():
     ici = Path(__file__).resolve().parent  # installé dans scripts/ d'un paquet V1.8 : check_render.py est à côté
     ap.add_argument("--v18", default=None, help="dossier de check_render.py, seulement si ce fichier manque à côté de porte.py")
     ap.add_argument("--seuils", help="T,C[,A] : seuils tailles,couleurs[,axes] donnés à la main ; défaut 5,4")
-    ap.add_argument("--sortie", help="écrit aussi le verdict en JSON (bloquants, alertes, non vérifié, états) pour controle.py (D85)")
+    ap.add_argument("--sortie", help="écrit une copie supplémentaire du verdict en JSON (bloquants, alertes, non vérifié, états) ; facultatif, porte.py écrit déjà porte-verdict-<page>.json à côté de la page")
     ap.add_argument("--etape", help="étape du travail (ex. construction, remarques-1) : 3 tours par page ET par étape ; un nouveau tour de remarques est une nouvelle étape, jamais un --reset")
     a = ap.parse_args()
     voisin = ici / "check_render.py"

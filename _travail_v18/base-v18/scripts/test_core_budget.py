@@ -1340,6 +1340,156 @@ class D150EmpreinteEtBloquants(unittest.TestCase):
                 self.assertIn("page introuvable", r.stderr)
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
+class D151CommandesTrace(unittest.TestCase):
+    """D151 : trace imprime, après son contrôle, la commande de chaque outil sans verdict utilisable."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dossier = Path(self.tmp.name)
+        self.base = D147VerdictMachine()
+        self.page = self.base.page(self.dossier, "accueil.html")
+        self.scripts = Path(__file__).resolve().parent
+        self.base.propres(self.dossier, "accueil")
+        self.fichiers = {
+            "verifier": self.dossier / "parcours-accueil" / "recette.json",
+            "porte": self.dossier / "porte-verdict-accueil.json",
+            "fini": self.dossier / "fini-verdict-accueil.json",
+        }
+
+    def lancer(self, fichier=None):
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, "-B", str(self.scripts / "parcours.py"), "trace", str(fichier or self.page)],
+            capture_output=True, text=True, cwd=str(self.dossier),
+        )
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        commandes = [l for l in r.stdout.splitlines() if l.startswith("Commande ")]
+        return r, commandes
+
+    def verifier_commande(self, nom):
+        self.fichiers[nom].unlink()
+        r, commandes = self.lancer()
+        self.assertEqual(len(commandes), 1, r.stdout)
+        self.assertTrue(commandes[0].startswith(f"Commande {nom} : "), r.stdout)
+        self.assertIn(str(self.page.resolve()), commandes[0])
+        return r, commandes[0]
+
+    def test_porte_absente_imprime_commande(self):
+        import shlex
+        _, c = self.verifier_commande("porte")
+        self.assertIn(str(self.scripts / "porte.py"), c)
+        self.assertIn("--mode", c)
+        self.assertIn("app", c)
+        self.assertIn("site", c)
+        self.assertNotIn("tours", c)
+        args = shlex.split(c.split(" : ", 1)[1])
+        self.assertEqual(args[:3], ["python3", str(self.scripts / "porte.py"), str(self.page.resolve())])
+
+    def test_fini_absente_imprime_commande(self):
+        _, c = self.verifier_commande("fini")
+        self.assertEqual(c, f"Commande fini : python3 {self.scripts / 'fini.py'} {self.page.resolve()}")
+
+    def test_verifier_absente_imprime_commande(self):
+        _, c = self.verifier_commande("verifier")
+        self.assertEqual(c, f"Commande verifier : python3 {self.scripts / 'parcours.py'} verifier {self.page.resolve()}")
+
+    def test_verdicts_frais_aucune_commande(self):
+        import json
+        r, commandes = self.lancer()
+        self.assertEqual(commandes, [], r.stdout)
+        p = self.fichiers["porte"]
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["alertes"] = ["alerte"]
+        data["bloquants"] = ["bloquant"]
+        self.base.ecrire(p, data)
+        r, commandes = self.lancer()
+        self.assertEqual(commandes, [], r.stdout)
+
+    def test_verdict_perime_imprime_aussi_la_commande(self):
+        import json
+        for nom in ("verifier", "porte", "fini"):
+            with self.subTest(outil=nom):
+                self.base.propres(self.dossier, "accueil")
+                p = self.fichiers[nom]
+                data = json.loads(p.read_text(encoding="utf-8"))
+                data["empreinte"] = "ancienne"
+                self.base.ecrire(p, data)
+                r, commandes = self.lancer()
+                self.assertEqual(len(commandes), 1, r.stdout)
+                self.assertTrue(commandes[0].startswith(f"Commande {nom} : "), r.stdout)
+                self.assertIn("sortie périmée", r.stdout)
+
+    def test_six_lignes_et_code_0_conserves(self):
+        import json
+        for p in self.fichiers.values():
+            p.unlink()
+        avant = self.page.read_bytes()
+        r, commandes = self.lancer()
+        self.assertEqual([c.split(" : ", 1)[0] for c in commandes],
+                         ["Commande verifier", "Commande porte", "Commande fini"], r.stdout)
+        self.assertIn("Conforme : six lignes nommées", r.stdout)
+        self.assertEqual(self.page.read_bytes(), avant)
+        lignes = r.stdout.splitlines()
+        verdict = next(i for i, l in enumerate(lignes) if l.startswith("Verdict machine : "))
+        for c in commandes:
+            self.assertGreater(lignes.index(c), verdict)
+        self.assertNotIn("python3", lignes[verdict])
+
+        self.base.propres(self.dossier, "accueil")
+        p = self.fichiers["fini"]
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["ALERTE"] = ["alerte"]
+        self.base.ecrire(p, data)
+        self.fichiers["porte"].unlink()
+        r, commandes = self.lancer()
+        self.assertEqual(len(commandes), 1, r.stdout)
+
+    def test_trace_separee_et_chemin_avec_espace(self):
+        import shlex
+        d = self.dossier / "mon site"
+        d.mkdir()
+        page = self.base.page(d, "autre page.html")
+        t = d / "trace.md"
+        t.write_text(self.base.TRACE, encoding="utf-8")
+        r, commandes = self.lancer(t)
+        self.assertEqual(len(commandes), 3, r.stdout)
+        for c in commandes:
+            args = shlex.split(c.split(" : ", 1)[1], comments=False)
+            self.assertIn(str(page.resolve()), args)
+        (d / "seconde.html").write_text("<p>y</p>", encoding="utf-8")
+        r, commandes = self.lancer(t)
+        self.assertEqual(commandes, [], r.stdout)
+
+    def test_limite_porte_seulement_si_atteinte(self):
+        self.fichiers["porte"].unlink()
+        compteur = self.dossier / ".porte-accueil.json"
+        self.base.ecrire(compteur, {"tour": 2})
+        r, commandes = self.lancer()
+        self.assertIn("--mode", commandes[0])
+        self.assertNotIn("limite", r.stdout)
+        self.base.ecrire(compteur, {"tour": 3})
+        r, commandes = self.lancer()
+        self.assertEqual(len(commandes), 1, r.stdout)
+        self.assertIn("3 tours", commandes[0])
+        self.assertIn("code 3", commandes[0])
+        self.assertNotIn("--mode", commandes[0])
+        self.base.propres(self.dossier, "accueil")
+        r, commandes = self.lancer()
+        self.assertEqual(commandes, [], r.stdout)
+        compteur.write_text("cassé", encoding="utf-8")
+        self.fichiers["porte"].unlink()
+        r, commandes = self.lancer()
+        self.assertEqual(len(commandes), 1, r.stdout)
+
+    def test_aide_sortie_porte_sans_controle(self):
+        texte = (self.scripts / "porte.py").read_text(encoding="utf-8")
+        aide = next(l for l in texte.splitlines() if '"--sortie"' in l)
+        self.assertNotIn("controle.py", aide)
+        self.assertNotIn("D85", aide)
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")
