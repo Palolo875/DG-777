@@ -733,6 +733,109 @@ def statiques_poids(parcours, attendre) -> None:
              "poids : page de 3 Mo et image de 3 Mo signalées, chacune avec sa question et son repère à adapter")
 
 
+def statiques_poids_polices(parcours, attendre) -> None:
+    """D157 : polices déclarées dans les feuilles CSS locales, sans réseau ni double compte."""
+    import socket
+    import urllib.request
+    from unittest.mock import patch
+
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp).resolve()
+        (d / "fonts" / "sous").mkdir(parents=True)
+        (d / "autre").mkdir()
+        (d / "fonts" / "a.woff2").write_bytes(b"a" * 1200)
+        (d / "fonts" / "a.woff").write_bytes(b"b" * 3000)
+        (d / "b.woff2").write_bytes(b"c" * 800)
+        (d / "inutilisee.woff2").write_bytes(b"d" * 4000)
+        (d / "autre" / "polices.css").write_text("@font-face{font-family:B;src:url('../b.woff2')}", encoding="utf-8")
+        (d / "fonts" / "polices.css").write_text(
+            "@font-face{font-family:A;src:url(a.woff2?v=1) format('woff2'), url(a.woff) format('woff')}\n"
+            "/* @font-face{font-family:X;src:url(a.woff)} @import '../absent.css'; */", encoding="utf-8")
+        (d / "fonts" / "sous" / "import.css").write_text(
+            '@import "../polices.css";\n@import url(../../autre/polices.css);\n'
+            "@font-face{font-family:A2;src:url(../a.woff2)}", encoding="utf-8")
+        (d / "fonts" / "cycle.css").write_text('@import "../fonts/cycle.css";\n@import url(sous/import.css);', encoding="utf-8")
+        (d / "fonts" / "data.css").write_text(
+            "@import url(data:text/css,%40font-face%7Bfont-family:Z%7D);\n"
+            "@font-face{font-family:D;src:url(data:font/woff2;base64,AAAAAAA=) format('woff2'), url(a.woff) format('woff'), "
+            "url(data:font/woff;base64,AAAA) }", encoding="utf-8")
+        page = d / "index.html"
+
+        def mesurer(html: str) -> dict:
+            page.write_text("<!doctype html><html><head>" + html + "</head><body><p>Texte.</p></body></html>", encoding="utf-8")
+            return parcours.poids(page)
+
+        lien = '<link rel="stylesheet" href="fonts/polices.css">'
+        w = mesurer(lien)
+        attendre((w["faces"], w["polices"]) == (1, 1200) and w["total"] == page.stat().st_size,
+                 "D157 poids : CSS locale liée comptée, chemins relatifs au CSS, un seul format de repli")
+
+        w = mesurer('<link href="fonts/cycle.css" rel="stylesheet">')
+        attendre((w["faces"], w["polices"]) == (3, 2000),
+                 "D157 poids : @import locaux et chemins ../ comptés, cycle et même police sans double compte")
+
+        appels = []
+
+        def interdit(*args, **kwargs):
+            appels.append(args)
+            raise AssertionError("accès réseau interdit")
+
+        (d / "fonts" / "distant.css").write_text(
+            '@import "https://fonts.googleapis.com/css2?family=Inter";\n'
+            "@import url('https://fonts.googleapis.com/css?family=Lato');\n"
+            "@import url(//fonts.googleapis.com/css?family=Roboto);\n"
+            "@font-face{font-family:R;src:url(https://fonts.gstatic.com/s/inter.woff2)}", encoding="utf-8")
+        with patch.object(urllib.request, "urlopen", interdit), patch.object(socket.socket, "connect", interdit), \
+                patch.object(socket, "create_connection", interdit):
+            distant = mesurer('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&display=swap">'
+                              '<link rel="stylesheet" href="absent.css">')
+            importe = mesurer('<link rel="stylesheet" href="fonts/distant.css">')
+        attendre((distant["faces"], distant["polices"]) == (0, 0) and (importe["faces"], importe["polices"]) == (1, 0) and not appels,
+                 "D157 poids : Google Fonts en https, par lien ou @import, ne charge rien ; CSS absente ignorée")
+
+        double = mesurer(lien + lien + '<link rel="stylesheet" href="./fonts/polices.css?v=2">'
+                         '<!-- <link rel="stylesheet" href="autre/polices.css"> -->')
+        attendre((double["faces"], double["polices"]) == (1, 1200),
+                 "D157 poids : même feuille liée plusieurs fois comptée une fois ; lien commenté ignoré")
+
+        integre_html = mesurer('<style>@font-face{font-family:H;src:url(data:font/woff2;base64,AAAAAAA=)}</style>')
+        integre_css = mesurer('<link rel="stylesheet" href="fonts/data.css"><link rel="stylesheet" href="fonts/data.css">'
+                              '<link rel="stylesheet" href="data:text/css,%40font-face%7Bfont-family:Z%7D">')
+        mixte = mesurer('<style>@font-face{font-family:H;src:url(data:font/woff2;base64,AAAAAAA=)}</style>'
+                        '<link rel="stylesheet" href="fonts/data.css">')
+        attendre((integre_html["faces"], integre_html["polices"]) == (1, 6)
+                 and (integre_css["faces"], integre_css["polices"]) == (1, 9)
+                 and (mixte["faces"], mixte["polices"]) == (2, 15),
+                 "D157 poids : polices data: du HTML et du CSS comptées une seule fois")
+
+        systeme = mesurer("<style>body{font-family:Arial,system-ui,sans-serif}</style>")
+        attendre((systeme["faces"], systeme["polices"]) == (0, 0),
+                 "D157 poids : polices système et fichiers non cités donnent 0")
+
+        style = mesurer("<style>@import url(fonts/polices.css); @import 'autre/polices.css';</style>")
+        base = mesurer('<base href="fonts/">' + '<link rel="stylesheet" href="a.css">')
+        base_racine = mesurer('<base href="autre/"><link rel="stylesheet" href="fonts/polices.css">')
+        base_externe = mesurer('<base href="https://example.com/">' + lien)
+        attendre((style["faces"], style["polices"]) == (0, 0) and (base["faces"], base["polices"]) == (0, 0)
+                 and (base_racine["faces"], base_racine["polices"]) == (1, 1200)
+                 and (base_externe["faces"], base_externe["polices"]) == (1, 1200),
+                 "D157 poids : @import dans <style> et <base href> non suivis")
+
+        (d / "lourde.woff2").write_bytes(b"0" * 310_000)
+        w = mesurer("<style>@font-face{font-family:L;src:url(lourde.woff2)}</style>")
+        signaux = parcours.poids_signaux(w, 1440)
+        attendre(w["polices"] == 310_000 and len(signaux) == 1 and signaux[0]["mesure"].startswith("polices :")
+                 and "[À ADAPTER]" in signaux[0]["mesure"] and bool(signaux[0]["question"])
+                 and "300 Ko de polices," in (HERE.parent / "design" / "savoir" / "contexte.md").read_text(encoding="utf-8"),
+                 "D157 poids : police locale de plus de 300 Ko signalée par une question ; libellés alignés")
+
+    racine = HERE.parents[2] if len(HERE.parents) > 2 else HERE
+    kola = racine / "_carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola-v18/livrable/index.html"
+    if kola.is_file():  # preuve présente dans le dépôt, absente du paquet distribué
+        w = parcours.poids(kola)
+        attendre((w["faces"], w["polices"]) == (3, 58_952), "D157 poids : Kola, 3 déclarations et 58 952 o de polices")
+
+
 def statiques_trace(parcours, attendre) -> None:
     """Forme de la trace légère (`trace`) : l'exemple de la skill passe ; chaque défaut de forme est nommé."""
     import re as _re
@@ -863,6 +966,7 @@ def main(argv=None) -> int:
     statiques_identite(parcours, attendre)
     statiques_trace(parcours, attendre)
     statiques_poids(parcours, attendre)
+    statiques_poids_polices(parcours, attendre)
     statiques_d141(parcours, attendre)
     if a.skip_browser:
         print(f"PARCOURS TESTS {'FAILED' if echecs else 'NOT-VERIFIED'} — {n} cas statiques ; navigateur écarté (--skip-browser)")

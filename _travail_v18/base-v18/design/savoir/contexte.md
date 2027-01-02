@@ -52,7 +52,7 @@ Ce qui se décide en concevant :
 - **La stabilité.** L’espace de chaque média se réserve (dimensions ou `aspect-ratio`) : rien ne bouge pendant le chargement.
 - **Le mouvement et la 3D** au premier écran se justifient par la thèse, et leur coût se mesure.
 
-`[À ADAPTER]` Le poids se lit avec `parcours.py verifier`. Au-delà d’environ 2 Mo pour la page, 500 Ko pour une image ou 300 Ko de polices intégrées, l’écart se décide et se dit.
+`[À ADAPTER]` Le poids se lit avec `parcours.py verifier`. Au-delà d’environ 2 Mo pour la page, 500 Ko pour une image ou 300 Ko de polices, l’écart se décide et se dit.
 
 ### Motion et espace
 

@@ -2040,9 +2040,41 @@ def poids(page: Path) -> dict:
         if f.is_file():
             images.append(f.stat().st_size)
             externes += f.stat().st_size
-    polices = [integre(m) for m in re.findall(r"data:(?:font|application)/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)", texte)]
+    data = r"data:(?:font|application)/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)"
+    polices = [integre(m) for m in re.findall(data, texte)]
+    faces = len(re.findall(r"@font-face", texte))
+    face = r"@font-face\s*\{([^}]*)\}"
+    # Feuilles CSS locales et leurs @import ; ni <base>, ni @import écrit dans un <style> du HTML.
+    file = [(r, page.parent) for r in _extraire_refs_html(texte, page.parent)[1]]
+    feuilles, vues = set(), set()
+    blocs = [(b, page.parent) for b in re.findall(face, texte, re.I)]
+    while file:
+        ref, base = file.pop(0)
+        f = _resoudre_ref(ref, base)
+        if f is None or f.suffix.lower() != ".css" or f in feuilles or not f.is_file():
+            continue
+        feuilles.add(f)
+        try:
+            css = _CSS_COMMENT.sub("", f.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+        fb = re.findall(face, css, re.I)
+        faces += len(fb)
+        blocs += [(b, f.parent) for b in fb]
+        for b in fb:
+            polices += [integre(m) for m in re.findall(data, b)]
+        file += [(m.group(1) or m.group(2), f.parent) for m in _CSS_IMPORT.finditer(css)]
+    for b, base in blocs:
+        src = re.search(r"\bsrc\s*:(.*?)(?:;|$)", b, re.I | re.S)
+        for ref in _extraire_refs_css(src.group(1)) if src else []:
+            f = _resoudre_ref(ref, base)
+            if f is not None and f.is_file():
+                if f not in vues:
+                    vues.add(f)
+                    polices.append(f.stat().st_size)
+                break  # les autres formats du même src sont des replis
     return {"fichier": page.stat().st_size, "images": sum(images), "n_images": len(images), "image_max": max(images, default=0),
-            "faces": len(re.findall(r"@font-face", texte)), "polices": sum(polices), "total": page.stat().st_size + externes}
+            "faces": faces, "polices": sum(polices), "total": page.stat().st_size + externes}
 
 
 # [À ADAPTER] Repères de poids (`SAVOIR/CONTEXT`, « Performance ») : au-delà, l'écart se décide et se dit.
@@ -2057,7 +2089,7 @@ def poids_signaux(w: dict, L: int) -> list[dict]:
     for cle, seuil, quoi, question in (
             ("total", POIDS_PAGE, "page (fichier et images à côté)", "Qu'est-ce qui pèse, et le premier écran en a-t-il besoin ?"),
             ("image_max", POIDS_IMAGE, "plus lourde image", "Cette image est-elle à 2 fois sa taille d'affichage, dans un format compressé ?"),
-            ("polices", POIDS_POLICES, "polices intégrées", "Faut-il toutes ces graisses, et en sous-ensemble ?")):
+            ("polices", POIDS_POLICES, "polices", "Faut-il toutes ces graisses, et en sous-ensemble ?")):
         if w.get(cle, 0) > seuil:
             s.append({"largeur": L, "geste": "Poids de la page", "source": "SAVOIR/CONTEXT", "geste_texte": geste,
                       "mesure": f"{quoi} : {ko(w[cle])}, au-delà de {ko(seuil)} [À ADAPTER]", "question": question})
@@ -2167,7 +2199,7 @@ def rediger(page, sortie, largeurs, code_recette, code_regard, caps, sig, planch
           + (f", action dans le premier écran vérifiée (`{a.action}`)" if a.action else "") + ".",
           f"- Marqueurs relevés : {', '.join(m['nom'] for m in presents) or 'aucun'}.",
           (lambda w: f"- Poids : fichier {w['fichier'] // 1024} Ko ; images {w['images'] // 1024} Ko ({w['n_images']}) ; "
-                     f"polices {w['faces']} déclaration(s) @font-face, {w['polices'] // 1024} Ko intégrés ; au-delà de {POIDS_PAGE // 1_000_000} Mo pour la page, "
+                     f"polices {w['faces']} déclaration(s) @font-face, {w['polices'] // 1024} Ko de fichiers locaux ; au-delà de {POIDS_PAGE // 1_000_000} Mo pour la page, "
                      f"{POIDS_IMAGE // 1000} Ko pour une image ou {POIDS_POLICES // 1000} Ko de polices, un signal [À ADAPTER].")(poids(page)),
           f"- Signaux de finition : {len(sig)} ; captures : {len(caps)} fichiers dans `{sortie}`.",
           (f"- Mouvement : {len(mvt['entree'])} animation(s) à l'entrée sur {mvt['duree']} ms, {len(mvt['revelations'])} au défilement, "
