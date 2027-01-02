@@ -200,7 +200,7 @@ def load_texts() -> dict[str, str]:
     files = {
         "README": ROOT / "README.md", "NOTES": ROOT / "RELEASE_NOTES.md",
         "SK": SKILL_DIR / "SKILL.md", "EX": SKILL_DIR / "references" / "examples.md",
-        "MP": SKILL_DIR / "references" / "machine_projection.md",
+        "MP": SKILL_DIR / "references" / "examples.md",
     }
     out.update({key: lire(path) for key, path in files.items()})
     return out
@@ -364,7 +364,7 @@ def retour_si(text: str, start: str) -> dict[str, str]:
 
 def lcf_31(t: dict[str, str]) -> bool:
     head = t["EX"][:t["EX"].find("\n## ")]
-    return all(k in head for k in ("schemas/run_card.example.json", "machine_projection.md", "validate_run_card.py"))
+    return all(k in head for k in ("schemas/run_card.example.json", "ACTION/RUN_CARD", "validate_run_card.py"))
 
 
 def lcf_32(t: dict[str, str]) -> bool:

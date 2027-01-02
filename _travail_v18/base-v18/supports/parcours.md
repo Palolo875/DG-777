@@ -37,14 +37,14 @@ Vue de lecture : les retours et protections adaptent le parcours.
 **Établir ce qui est prouvé**. Exécuter les contrôles qui s’appliquent. Une preuve absente reste non vérifiée.
 
 
-[Section propriétaire](../gouvernance/verification.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## 06 · Présenter ou clore
 
 **Transmettre avec ses limites**. Proposition : retour pour la suite. Trace complète : décider, livrer et reprendre.
 
 
-[Section propriétaire](../gouvernance/cloture.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## Protéger dès que nécessaire
 
@@ -58,14 +58,14 @@ Vue de lecture : les retours et protections adaptent le parcours.
 **Adapter la trace**. Légère pour une proposition exploratoire. Complète pour un travail persistant, partagé, audité ou soumis à acceptation. Les preuves applicables restent dues.
 
 
-[Section propriétaire](../gouvernance/travail.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## Distinguer les sorties
 
 **Distinguer les sorties**. Valider une proposition oriente la suite. Cela ne vaut pas acceptation. La clôture conserve la preuve, les limites et les besoins de reprise.
 
 
-[Section propriétaire](../gouvernance/cloture.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## Un parcours peut revenir en arrière.
 

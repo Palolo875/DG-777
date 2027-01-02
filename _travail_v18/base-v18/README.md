@@ -89,7 +89,7 @@ La carte [Comment l’agent lit](supports/lecture.md) en donne une vue d’ensem
 |---|---|---|
 | **Guides** | [`guides/`](guides/README.md) | Trois niveaux de maîtrise (utiliser, comprendre, maîtriser) et un glossaire. |
 | **Design** | [`design/`](design/README.md) | Le cœur : direction, savoir, formes, qualité du produit. |
-| **Skill** | [`SKILL.md`](SKILL.md), [`references/`](references/README.md) | Le point d’entrée de l’agent (noyau commun) et ses références : [exemples de runs](references/examples.md), [projection machine](references/machine_projection.md). |
+| **Skill** | [`SKILL.md`](SKILL.md), [`references/`](references/README.md) | Le point d’entrée de l’agent (noyau commun) et ses références : [exemples de runs](references/examples.md). |
 | **Agent** | [`agent/`](agent/README.md) | Le chemin de l’agent par mode et la forme de sa réponse. |
 | **Gouvernance** (selon le besoin) | [`gouvernance/`](gouvernance/README.md) | Contrôles et trace adaptés au risque, à la décision et aux besoins de reprise ; schémas et outils de validation. |
 | **Supports** | [`supports/`](supports/README.md) | Quatre cartes du système, en HTML, SVG clair et sombre, et texte. |

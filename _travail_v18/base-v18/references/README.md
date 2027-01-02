@@ -5,7 +5,6 @@ Les aides que la skill (`SKILL.md`) ouvre au moment utile. Elles illustrent ou r
 | Fichier | Contenu |
 |---|---|
 | [`examples.md`](examples.md) | Exemples de runs, à reprendre pour leur séquence, jamais pour leur style ou leurs valeurs |
-| [`machine_projection.md`](machine_projection.md) | La projection machine de la trace (`RUN_CARD`), pour le transport entre agents et scripts |
 | [`recettes.md`](recettes.md) | Des procédés de code déjà résolus (graphique, grand chiffre, moment orchestré, focus, contrôles ordinaires), servis par `parcours.py recette` ; jamais une apparence |
 
 Pour l’ensemble du paquet, revenir au [README](../README.md).

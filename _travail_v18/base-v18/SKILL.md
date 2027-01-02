@@ -195,5 +195,4 @@ Aucun détail n’est considéré lu parce qu’il porte un marqueur « noyau »
 ## Références conditionnelles
 
 - **Exemples :** [references/examples.md](references/examples.md) : une fabrication depuis un brief flou, puis des parcours `LITE`, `DIRECTION` et `SYSTÈME`.
-- **Projection machine :** [references/machine_projection.md](references/machine_projection.md) : sérialiser une `RUN_CARD` pour un run persistant, partagé ou audité.
 - **Lecture humaine :** `README.md`, `guides/3-maitriser.md` et `guides/2-comprendre.md` orientent les personnes ; l’agent les ouvre seulement si une personne le demande, et n’interroge READING_MAP que par `--connexions`.

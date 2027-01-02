@@ -44,7 +44,7 @@ Boucle d’édition : aucun quota de retouches, aucune acceptation automatique.
 **Relier le geste au résultat**. Dire ce qui a réellement changé. La preuve garde sa méthode et son périmètre.
 
 
-[Section propriétaire](../gouvernance/verification.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## 06 · Décider
 
@@ -72,7 +72,7 @@ Boucle d’édition : aucun quota de retouches, aucune acceptation automatique.
 **Preuve ou décision**. Preuve insuffisante : limite et suite utile. Décision établie : proposer ; en trace complète, décider et persister la trace.
 
 
-[Section propriétaire](../gouvernance/cloture.md).
+[Section propriétaire](../agent/regles-conservees.md).
 
 ## Créer et prouver restent deux responsabilités.
 

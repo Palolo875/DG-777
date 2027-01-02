@@ -147,7 +147,9 @@ Lot 5 clos avec D159 et D160 ; D161 et D162 appliquées. Prochain lot : lot 6, s
 
 - D164 (lot 6, décision 2) appliquée le 2/1/2027 : sortie des 6 fichiers sans route (integrite, pipeline, principes, structure, canonical_minimum, flow), conservés dans _travail_v18/hors-agent/. 164 → 158 fichiers (manifeste 158/164) ; SKILL.md 32 702 → 32 401 o (−301 o) ; lectures plafonnées inchangées.
 
-**Prochaine étape : lot 6 (D165, sortie des 5 fichiers de trace complète).**
+- D165 (lot 6, décision 3) appliquée le 2/1/2027 : sortie des 5 fichiers de trace complète (cloture, statuts, travail, verification, machine_projection), projection machine déplacée dans references/examples.md, supports régénérés par supports/generer.py. 158 → 153 fichiers (manifeste 153/159) ; SKILL.md 32 401 → 32 231 o (−170 o) ; lectures plafonnées inchangées.
+
+**Prochaine étape : lot 6 (D166, journal de clôture du lot 6).**
 
 ## Restes à aligner
 

@@ -54,7 +54,7 @@
       "id": "verifier",
       "role": "05 · Vérifier",
       "title": "Établir ce qui est prouvé",
-      "target": "gouvernance/verification.md",
+      "target": "agent/regles-conservees.md",
       "lines": [
         "Exécuter les contrôles qui s’appliquent.",
         "Une preuve absente reste non vérifiée."
@@ -65,7 +65,7 @@
       "id": "sortir",
       "role": "06 · Présenter ou clore",
       "title": "Transmettre avec ses limites",
-      "target": "gouvernance/cloture.md",
+      "target": "agent/regles-conservees.md",
       "lines": [
         "Proposition : retour pour la suite.",
         "Trace complète : décider, livrer et reprendre."
@@ -92,7 +92,7 @@
         "partagé, audité ou soumis à acceptation.",
         "Les preuves applicables restent dues."
       ],
-      "target": "gouvernance/travail.md",
+      "target": "agent/regles-conservees.md",
       "color": "gouvernance"
     },
     {
@@ -103,7 +103,7 @@
         "La clôture conserve la preuve, les limites",
         "et les besoins de reprise."
       ],
-      "target": "gouvernance/cloture.md",
+      "target": "agent/regles-conservees.md",
       "color": "agent"
     }
   ],
@@ -173,7 +173,7 @@
       "label": "05 · Vérifier",
       "title": "Établir ce qui est prouvé",
       "description": "Exécuter les contrôles qui s’appliquent. Une preuve absente reste non vérifiée.",
-      "target": "gouvernance/verification.md",
+      "target": "agent/regles-conservees.md",
       "link": "Lire la section propriétaire",
       "focus": [
         "verifier"
@@ -184,7 +184,7 @@
       "label": "06 · Présenter ou clore",
       "title": "Transmettre avec ses limites",
       "description": "Proposition : retour pour la suite. Trace complète : décider, livrer et reprendre.",
-      "target": "gouvernance/cloture.md",
+      "target": "agent/regles-conservees.md",
       "link": "Lire la section propriétaire",
       "focus": [
         "sortir"

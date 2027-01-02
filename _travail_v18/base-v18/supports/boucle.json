@@ -62,7 +62,7 @@
       "id": "comparer",
       "role": "05 · Comparer",
       "title": "Relier le geste au résultat",
-      "target": "gouvernance/verification.md",
+      "target": "agent/regles-conservees.md",
       "lines": [
         "Dire ce qui a réellement changé.",
         "La preuve garde sa méthode et son périmètre."
@@ -107,7 +107,7 @@
         "Décision établie : proposer ; en trace",
         "complète, décider et persister la trace."
       ],
-      "target": "gouvernance/cloture.md",
+      "target": "agent/regles-conservees.md",
       "color": "gouvernance"
     }
   ],
@@ -177,7 +177,7 @@
       "label": "05 · Comparer",
       "title": "Relier le geste au résultat",
       "description": "Dire ce qui a réellement changé. La preuve garde sa méthode et son périmètre.",
-      "target": "gouvernance/verification.md",
+      "target": "agent/regles-conservees.md",
       "link": "Lire la section propriétaire",
       "focus": [
         "comparer"

@@ -363,7 +363,7 @@ class D137DirectionTests(unittest.TestCase):
 
     def test_d138_plafonds_en_octets(self):
         skill = (Path(__file__).resolve().parents[1] / "SKILL.md").read_bytes()
-        self.assertEqual(len(skill), 32401)
+        self.assertEqual(len(skill), 32231)
         self.assertLessEqual(len(skill), 33000)
         plafonds = {
             ("--tronc", "DIRECTION"): 39000,
@@ -519,8 +519,8 @@ class D145OutilsControleFinal(unittest.TestCase):
             self.assertTrue((racine / "scripts" / nom).is_file(), nom)
             self.assertIn(f"scripts/{nom}", manifeste["local"], nom)
             self.assertIn(f"scripts/{nom}", manifeste["github"], nom)
-        self.assertEqual(len(manifeste["local"]), 158)
-        self.assertEqual(len(manifeste["github"]), 164)
+        self.assertEqual(len(manifeste["local"]), 153)
+        self.assertEqual(len(manifeste["github"]), 159)
         autres = [p for p in racine.rglob("fini.py") if "__pycache__" not in p.parts]
         self.assertEqual(autres, [racine / "scripts" / "fini.py"])
 
