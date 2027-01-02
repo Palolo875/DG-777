@@ -153,7 +153,7 @@ RETIRED: list[tuple[str, str, set[str]]] = [
     (r"pour une démonstration, elle est permise et marquée", "accord de la personne avant toute génération ou outil branché sur son compte, même en démonstration (MOY-PLAFOND)", set()),
     (r"collection qui refuse (?:se remplace|remplacée) par une autre|ne se relance pas sous une autre adresse",
      "une source qui refuse se remplace par un canal officiel ou une autre source (SAVOIR/SOURCE)", set()),
-    (r"[Rr]egistres? fermés?|registres canoniques", "listes closes (gouvernance/statuts)", set()),
+    (r"[Rr]egistres? fermés?|registres canoniques", "listes closes (ACTION/STATUS)", set()),
     (r"MODE — DECISION — CHANGE — PROOF", "réponse visible en langage produit (ACTION/HANDOFF)", set()),
     (r"déclenche un (?:nouveau )?checkpoint", "la première proposition vaut checkpoint (ACTION/PIPELINE-DIRECTION)", set()),
     (r"checkpoint humain intervient avant le build|demande une validation avant le build",

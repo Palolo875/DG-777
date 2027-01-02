@@ -170,7 +170,7 @@ Si une étape, une variante, une référence ou une étiquette ne change aucune 
 | Craft, contenu, contexte, sources | [`design/savoir/`](../design/savoir/README.md) |
 | Structures, grilles, scènes, composants | [`design/formes/`](../design/formes/README.md) |
 | Qualité du rendu, plancher, finition | [`design/produit/`](../design/produit/README.md) |
-| Trace, statuts, vérification, clôture | [`gouvernance/`](../gouvernance/README.md) |
+| Trace, statuts, vérification, clôture | [`agent/regles-conservees.md`](../agent/regles-conservees.md) |
 | Version et évolution du système | [`maintenance/`](../maintenance/README.md) |
 
 Ne lisez une section détaillée que si elle peut changer une décision, un rendu, une preuve, une limite ou la prochaine action. Pour des exemples, le déroulé et le format des fiches, voir les références de la skill quand c’est utile : `references/examples.md`.

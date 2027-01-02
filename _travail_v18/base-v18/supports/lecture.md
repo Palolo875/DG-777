@@ -48,7 +48,7 @@ Vue de lecture : les sections propriétaires font foi.
 
 ## Un budget pour chaque lecture
 
-**Un budget pour chaque lecture**. Le noyau tient en 31 500 octets au plus, le tronc d’un mode en 40 000 caractères. Un ajout se compense, il ne s’empile pas.
+**Un budget pour chaque lecture**. Le noyau tient en 33 000 octets au plus, le tronc d’un mode en 40 000 caractères. Un ajout se compense, il ne s’empile pas.
 
 
 [Section propriétaire](../agent/chemins.md).

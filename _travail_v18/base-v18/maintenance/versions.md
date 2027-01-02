@@ -30,7 +30,7 @@ L’état de cette hypothèse est décrit dans [ce qui est vérifié](#ce-qui-es
 | `design/` | Direction (cadrer, diriger, boucle d’édition, cinq règles), savoir (composition, typographie, couleur, styles, images et sources, contexte, techniques, qualité créative, écriture et contenu, identité de marque), formes (supports, grilles, scènes, sections ordinaires, composants), six planches de principes en image (`design/principes/`) et qualité du produit (premier rendu, plancher, finition, preuve visuelle, interface). |
 | `SKILL.md`, `references/` | La skill : point d’entrée de l’agent (noyau commun) et ses références. Le paquet entier est le dossier de la skill. |
 | `agent/` | Les chemins de l’agent par mode et la forme de sa réponse. |
-| `gouvernance/` | Trace, statuts, vérification, clôture et structure ; schémas `RUN_CARD` et contrats de production, exemples, fixtures et validateurs. |
+| `gouvernance/` | Schémas `RUN_CARD` et contrats de production, exemples, fixtures et validateurs ; trace, statuts, vérification et clôture sont dans `agent/regles-conservees.md`. |
 | `guides/` | Trois niveaux de maîtrise (utiliser, comprendre, maîtriser) et un glossaire. |
 | `supports/` | Quatre cartes du système (responsabilités, parcours d’un travail, boucle créer/apprendre, lecture de l’agent) en HTML, SVG clair et sombre, et texte. |
 | `scripts/` | Lecteur de routes, recette de rendu, planche de comparaison, commande de regard, parcours par défaut, journal de mobilisation, compilation du noyau, contrôles du paquet et construction des distributions. |

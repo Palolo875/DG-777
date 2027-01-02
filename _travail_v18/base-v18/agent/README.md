@@ -8,4 +8,4 @@ Ce que l’agent fait à chaque demande, au-delà du noyau de la [skill](../SKIL
 | [`repondre.md`](repondre.md) | La réponse visible, la trace légère ou complète et la transmission pour reprise |
 | [`regles-conservees.md`](regles-conservees.md) | Règles déplacées depuis la gouvernance, lues à la demande sous les mêmes codes |
 
-Les références de la skill (exemples, flux, projection machine, aide-mémoire) sont dans [`references/`](../references/README.md).
+Les références de la skill (exemples et recettes) sont dans [`references/`](../references/README.md) ; projection machine : `references/examples.md`, section « Projection machine de la RUN_CARD ».

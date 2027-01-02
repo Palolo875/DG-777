@@ -35,8 +35,8 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 
 ## Plan de travail en 8 phases
 
-1. **Lot 1 — cœur** (en cours) : ce que l'agent lit à chaque run. §3, §4 et §8 sont réécrits ; reste à trancher la fiche de direction et à réduire le reste du cœur.
-2. **Lot 2 — vérité et finition** : copier et adapter les outils du contrôle final (voir [`A-FAIRE-lot2.md`](A-FAIRE-lot2.md)).
+1. **Lot 1 — cœur** (clos : D136–D144) : ce que l'agent lit à chaque run.
+2. **Lot 2 — vérité et finition** (clos : D145–D154) : copier et adapter les outils du contrôle final (voir [`A-FAIRE-lot2.md`](A-FAIRE-lot2.md)).
 3. **Lot 3 — idée et divergence** (clos : D155 et D156).
    - Défaut de Kola, non traité par D142, traité par D155 (D127 decisions.md:195 ; D128 ; idées restées des dispositions du premier écran, _carnet_hark/3-preuves/bancs/test1-studio-autonome/run-1/kola/B/esquisses/carte.md:4, :9, :14) : ajouter dans design/savoir/qualite-creative.md:108 que le dispositif n’est pas seulement une disposition du premier écran ; coût en octets à mesurer au lot 3 ; aucune obligation de trace.
    - D142 (D156 : décision de journal, phrase non ajoutée) : ajouter, à la demande dans CFT-01 (design/savoir/qualite-creative.md, près de « Idée par rapprochement », l. 100), la phrase facultative sur la transposition (195/196 o) : « Une idée peut aussi transposer une relation prise à un autre domaine sur un fait vérifié du brief ; elle s’ajoute aux faits croisés du brief, sans les remplacer, et passe les mêmes tests. »
@@ -54,7 +54,7 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
    - D144 : au lot 6, sortir les 12 fichiers de gouvernance (cloture, integrite, pipeline, principes, statuts, structure, travail, verification, canonical_minimum, flow, machine_projection, journal_mobilisation), y compris integrite.md, pipeline.md, principes.md et structure.md, déjà réduits à un renvoi. Les sortir avec les validateurs et tests qui en dépendent : scripts/validate_reading_map.py, gouvernance/outils/validate_run_card.py, gouvernance/outils/validate_contracts.py, scripts/test_journal_mobilisation.py et scripts/validate_all.py. Avant de sortir cloture.md, travail.md, verification.md, statuts.md et machine_projection.md, déplacer les routes de la trace complète qui doivent rester lisibles ; elles n’ont pas été déplacées par D144, pour que ces fichiers continuent de servir la trace complète. agent/regles-conservees.md reste dans le paquet.
    - D143 : les 6 planches de principes (163 235 o, 5,26 % des 158 fichiers du paquet agent ; aucune ouverte à Kola) peuvent sortir du paquet avec leurs renvois : design/savoir/typographie.md:36, design/savoir/qualite-creative.md:293 et :297, design/savoir/composition.md:76, guides/2-comprendre.md:19, scripts/README.md:20, PLA-01 (scripts/validate_design_governance.py:478-493), scripts/test_audit_regressions.py:1124-1133, scripts/package_manifest.json:41-46 et :205-210. Avant de les sortir, mesurer au prochain run autorisé (phase 8) si elles sont ouvertes. Les fichiers restent conservés hors du paquet agent. Le lot 6 précède la phase 8 dans ce plan : la sortie éventuelle des planches attend donc la mesure de la phase 8.
    - D160 : étudier la sortie du paquet agent des guides et des sommaires humains, en les conservant hors du paquet ; reprendre les renvois de SKILL.md:201 avant toute sortie.
-7. **Phase 7 — vérifier** la nouvelle base.
+7. **Phase 7 — vérifier** la nouvelle base (terminée : base saine ; D167 appliquée).
 8. **Phase 8 — prouver**, avec l'accord de Junior : un run contre le modèle seul, jugé à l'aveugle. Mesurer aussi si les 6 planches de principes sont ouvertes, avant toute sortie de ces planches (D143).
    - D162 : avec l’accord de Junior, comparer sur des copies d’essai le paquet sans la palette de moyens sans photo et la variante avec cette palette et son renvoi, sur des briefs variés (site, application, tableau de bord, marque, éditorial, sujet austère) ; DG ne se limite pas à Kola. Texte de la variante et protocole : _travail_v18/phase8/palette-sans-photo-D162.md, hors du paquet agent. Ne publier que les moyens qui gagnent ; en cas de publication, ajouter le rappel de references/recettes.md:377 (la vraie photo remplacera ensuite le dessin).
 
@@ -64,30 +64,18 @@ La transcription complète du run Kola V1.8 vit hors du dépôt. `tri/` en conti
 - **§3, contenu absent** (règle 1, D72 ; choix délégué) : rien d'inventé pour une vraie destination ; composer sans et lister dans `## Manque`. Contenus d'exemple permis seulement pour un produit fictif déclaré.
 - **§4, sans rangs** : divergence sans rangs ni probabilités.
 - **§4, divergence combinée** (1/1, 16h16) : inventaire du sujet, puis cinq directions d'une ligne, chacune tirée d'un fait du sujet. Choix de l'idée sur texte par la personne ; sans personne, l'agent note « choisie sans humain, non vérifiée » et garde les deux suivantes. Rendu de l'idée contre l'ordinaire, à armes égales. Si l'idée ne tient pas à l'écran, repli sur l'idée suivante, puis sur l'ordinaire. Tirage facultatif.
-- **§8, contrôle final** : après `verifier`, lancer `porte.py`, `fini.py` et `contrat.py` ; retour à la dernière version saine si un tour empire. Ces trois outils restent à copier au lot 2.
+- **§8, contrôle final** : après `verifier`, lancer `porte.py`, `fini.py` et `contrat.py` ; retour à la dernière version saine si un tour empire. Ces trois outils ont été copiés au lot 2 (D145).
 
 ## État actuel
 
-D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
+2/1/2027, après D167. Pour la méthode, les contrôles et les travaux sauvegardés, voir [propositions/README.md](propositions/README.md).
 
-- `SKILL.md` : 32 931 / 33 000 o, après restauration de « Observe à taille réelle et au zoom, pas seulement en vignette. » dans le §8.
-- D137 (décisions 3 et 6) appliquée le 1/1/2027 : fiche de direction en sept lignes, dessin honnête sans photo utilisable. `SKILL.md` : 32 702 / 33 000 o.
-- D138 (décision 4) appliquée le 1/1/2027 : plafonds de lecture en octets, vocabulaire et catalogues à la demande. Somme DIRECTION 123 362 o. `SKILL.md` : 32 702 / 33 000 o.
-- D139 (décision 5) appliquée le 1/1/2027 : profils STYLE à la demande, CFT-02 et TENSION gardés. ESQUISSES 20 793 o. Somme DIRECTION 118 631 o. `SKILL.md` : 32 702 / 33 000 o.
-- D140 (décision 7) appliquée le 2/1/2027 : livraison par la trace de l’agent, exemples alignés, signal de verdict. SKILL.md : 32 702 / 33 000 o.
-- D141 (décision 8) appliquée le 2/1/2027 : un seul tirage par page, relu par le chantier ; les leviers restent si --poles manque ; un style imposé par le client prime sur le tirage. SKILL.md : 32 702 / 33 000 o.
-- D142 (décision 9) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. La transposition s’ajoute à la juxtaposition ; elle ne la remplace pas. Défaut de Kola inscrit au lot 3. SKILL.md : 32 702 / 33 000 o.
-- D143 (décision 10) tranchée le 2/1/2027 : décision de journal, sans effet sur le paquet. standard.md et les 6 planches de principes restent pour l’instant ; corrections inscrites aux lots 5 et 6. SKILL.md : 32 702 / 33 000 o.
-- D144 (décision 11) appliquée : commit 1 seulement. Règles de integrite.md, pipeline.md, principes.md et structure.md déplacées dans agent/regles-conservees.md. Les 12 fichiers restent jusqu’au lot 6. Trace complète conservée. SKILL.md : 32 702 / 33 000 o.
-- `build_core.py --check` : conforme.
-- `validate_structure.py` (venv avec scipy) : passe.
-- `validate_reading_map.py` : passe.
-- `validate_supports.py` : passe.
-- `test_core_budget.py` : 22 cas, passe.
-- Contrôles rapides des tests modifiés : le cas mobile de `test_audit_regressions` passe ; les contrôles statiques de `test_parcours` passent.
-- À relancer en fin de lot : `test_parcours.py` et `test_audit_regressions.py` en entier (navigateur), et `test_read_route.py`.
-- D145 : `porte.py`, `fini.py`, `contrat.py`, `mesure.py` et `horloge.py` sont dans `base-v18/scripts/`. `A-FAIRE-lot2.md` est déplacé sous `_travail_v18/`, hors du paquet, et conservé. Les deux signalements de `validate_design_governance.py` doivent disparaître.
-- `base-v18.bundle` reste l’historique jusqu’à `c68501b` ; la copie de travail à jour est `base-v18/`.
+- Les lots 1 à 6 sont clos (D136–D166).
+- La phase 7 est terminée ([rapport](propositions/phase7-verification.md)) : la base est saine. À `81a086f`, tous les tests longs de fin de lot 6 sont passés.
+- D167 est appliquée : mentions périmées réalignées et plafond du noyau corrigé à 33 000 o sur la carte de lecture. Journal D167 : le build GitHub attend une livraison GitHub ; le test de l’agent neuf est sauté (run payant, valeur faible), et reste possible avant la phase 8 si besoin, avec l’accord de Junior.
+- `base-v18/` : 153 fichiers (manifeste 153/159) ; `SKILL.md` : 32 231 / 33 000 o. Lectures plafonnées : DIRECTION tronc 37 764 o, ESQUISSES 20 793 o, CONSTRUCTION 27 342 o, STANDARD 7 796 o, ITER 6 200 o, LITE 8 835 o, SYSTÈME 8 555 o.
+- Les règles déplacées sont dans `base-v18/agent/regles-conservees.md` ; les copies des fichiers sortis du paquet sont conservées dans `hors-agent/`. L’historique de chaque décision est dans [`decisions.md`](../_carnet_hark/1-vivant/decisions.md) et dans le journal ci-dessous.
+- `base-v18.bundle` reste l’historique jusqu’à `c68501b` ; la copie de travail à jour est `base-v18/` sur `travail-v18`.
 
 ## Décisions en attente, dans l'ordre
 
@@ -99,7 +87,7 @@ D136 (remise en ordre du lot 1) est appliquée le 1/1/2027.
 8. `tirage`, `chantier` et leviers : tranchée par D141, outils gardés, un seul tirage par page.
 9. L3 : tranchée par D142, décision de journal, sans effet sur le paquet ; la transposition s’ajoute à la juxtaposition, elle ne la remplace pas.
 10. `standard.md` et les 6 planches de principes : tranchée par D143, décision de journal, sans effet sur le paquet ; gardés pour l’instant.
-11. Sortir les 12 fichiers de gouvernance du paquet agent : tranchée par D144, commit 1 seulement. Les routes de integrite.md, pipeline.md, principes.md et structure.md sont dans agent/regles-conservees.md. Les 12 fichiers restent jusqu’au lot 6. La trace complète reste dans le paquet.
+11. Sortir les 12 fichiers de gouvernance du paquet agent : 11 fichiers sortis au lot 6 (D163–D165) ; leurs règles sont conservées dans agent/regles-conservees.md. journal_mobilisation reste dans le paquet (D166, qui révise D144 pour les validateurs).
 
 - D146, décision 2 du lot 2, approuvée avec les corrections de Bot Review et le test : décision de journal, plus un test dans scripts/test_core_budget.py. porte.py garde ses seuils par défaut, 5 tailles de texte et 4 couleurs de texte (porte.py:32). medianes.py, refs.py et convergence.md ne sont pas copiés : leurs 30 795 o restent dans le carnet (_carnet_hark/1-vivant/dg-v4/), rien n’est supprimé. Aucun run ne prouve qu’une page a été perdue à cause de ces seuils, mais ce compte signale aussi des pages préférées : Kola A recevait 4 alertes (10 tailles et 6 couleurs à 390 px, 12 tailles et 6 couleurs à 1440 px) et a pourtant été préférée (D127) ; selon D95, B7, dernière dans les deux lots, était la plus sobre (5 puis 6 tailles, 4 couleurs). Écart à D16 (decisions.md:22) : D16 fixe les seuils sur la médiane des références quand il y en a, et seulement sans références sur 5 / 4 ; D146 applique 5 / 4 par défaut dans tous les cas. porte.py ne compte que le premier écran, tandis que parcours finition (parcours.py:531) compte la page entière et regroupe les couleurs par pas de 8 : les chiffres ne sont donc pas à aligner. verifier --refs ne remplace pas medianes.py. --seuils T,C[,A] est une option manuelle de porte.py et ne doit pas être présentée comme une commande de medianes.py. Note pour D147 : les alertes restent des alertes, ni bloquantes ni retirées ; elles déclenchent l’œil séparé en STANDARD à partir de 2 alertes (porte.py:726). SKILL.md et les lectures plafonnées inchangés. Prochaine décision : D147.
 
@@ -152,7 +140,9 @@ Lot 5 clos avec D159 et D160 ; D161 et D162 appliquées. Prochain lot : lot 6, s
 
 - D166 (lot 6, décision 4 et clôture) tranchée le 2/1/2027 : journal à 0 o. journal_mobilisation.py et son test, les 6 planches (D143), les guides et sommaires (guides/2-comprendre.md lu par read_route.py:59), les validateurs (validate_reading_map, validate_run_card, validate_contracts, validate_all — **D144 révisée**) et le reste des « 123 fichiers » restent dans le paquet. 153 fichiers ; SKILL.md 32 231 o.
 
-**Prochaine étape : phase 7 — vérifier la nouvelle base.** Le lot 6 est clos (D163–D166) ; prochaine décision : D167.
+- D167 appliquée le 2/1/2027 : mentions périmées réalignées et plafond du noyau corrigé sur la carte de lecture (+109 o sur le paquet). 153 fichiers ; SKILL.md 32 231 o ; lectures plafonnées inchangées.
+
+**Prochaine étape : phase 8 — prouver, avec l'accord de Junior.** Partir de `base-v18/` ou d'un zip Local ; prochaine décision : D168.
 
 ## Restes à aligner
 
