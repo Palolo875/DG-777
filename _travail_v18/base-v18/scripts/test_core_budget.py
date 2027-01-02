@@ -569,6 +569,107 @@ class D145OutilsControleFinal(unittest.TestCase):
         self.assertTrue({"image réduite en bande à 390 px", "action d'en-tête masquée à 390 px", "lien d'évitement qui dépasse"} <= regles, regles)
         self.assertEqual(d["BLOQUANT"], [])
 
+class D146SeuilsPorte(unittest.TestCase):
+    """D146 : défauts de porte.py, 5 tailles et 4 couleurs, sans medianes.py ni refs.py."""
+
+    def racine(self):
+        return Path(__file__).resolve().parents[1]
+
+    def restes(self, dossier):
+        import os
+        trouves = []
+        for racine, _, fichiers in os.walk(dossier):
+            for nom in fichiers:
+                if nom.startswith(".porte-") and nom.endswith(".json"):
+                    trouves.append(str(Path(racine) / nom))
+        return trouves
+
+    def test_defauts_cinq_tailles_quatre_couleurs(self):
+        import ast, json
+        racine = self.racine()
+        arbre = ast.parse((racine / "scripts/porte.py").read_text(encoding="utf-8"))
+        valeurs = []
+        for n in arbre.body:
+            if isinstance(n, ast.Assign) and any(
+                isinstance(t, ast.Tuple) and [getattr(e, "id", None) for e in t.elts]
+                == ["PLAFOND_TAILLES", "PLAFOND_COULEURS", "PLAFOND_AXES"]
+                for t in n.targets
+            ):
+                valeurs.append(ast.literal_eval(n.value))
+        self.assertEqual(valeurs, [(5, 4, None)])
+        manifeste = json.loads((racine / "scripts/package_manifest.json").read_text(encoding="utf-8"))
+        for nom in ("medianes.py", "refs.py", "convergence.md"):
+            self.assertFalse((racine / "scripts" / nom).exists(), nom)
+            for cle in ("local", "github"):
+                self.assertFalse(any(Path(x).name == nom and (nom != "convergence.md" or x.startswith("scripts/")) for x in manifeste[cle]), (cle, nom))
+
+    def test_rendu_sans_medianes_ni_refs_alertes_code_0(self):
+        import json, os, subprocess, tempfile
+        racine = self.racine()
+        try:
+            import playwright.sync_api  # noqa: F401
+        except Exception:
+            self.assertEqual(self.restes(racine), [])
+            self.skipTest("Playwright indisponible : rendu de porte.py écarté")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp)
+            self.assertFalse(dossier.resolve().is_relative_to(racine.resolve()))
+            blocage = dossier / "blocage"
+            blocage.mkdir()
+            journal = dossier / "imports.txt"
+            (blocage / "sitecustomize.py").write_text(
+                "import sys\n"
+                "class Bloque:\n"
+                "    def find_spec(self, nom, chemin=None, cible=None):\n"
+                "        if nom.split('.')[0] in ('medianes', 'refs'):\n"
+                "            with open(" + repr(str(journal)) + ", 'a', encoding='utf-8') as f:\n"
+                "                f.write(nom + chr(10))\n"
+                "            raise ImportError('D146 : ' + nom + ' indisponible')\n"
+                "        return None\n"
+                "sys.meta_path.insert(0, Bloque())\n",
+                encoding="utf-8",
+            )
+            page = dossier / "index.html"
+            lignes = [
+                (32, "#111111"), (14, "#222222"), (16, "#333333"),
+                (18, "#442200"), (22, "#003333"), (26, "#111111"),
+            ]
+            texte = "".join(
+                f'<p style="font-size:{taille}px;color:{couleur}">Note de la maison numero {i}.</p>'
+                for i, (taille, couleur) in enumerate(lignes)
+            )
+            page.write_text(
+                '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Essai</title></head>'
+                '<body style="margin:0;padding:16px;background:#fff;color:#111;font-family:sans-serif"><main>'
+                '<h1 style="font-size:32px">Le café du jour</h1>' + texte + "</main></body></html>",
+                encoding="utf-8",
+            )
+            sortie = dossier / "verdict.json"
+            env = os.environ.copy()
+            env.pop("DG_V18_SCRIPTS", None)
+            env["PYTHONDONTWRITEBYTECODE"] = "1"
+            env["PYTHONPATH"] = str(blocage) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+            try:
+                r = subprocess.run(
+                    [sys.executable, "-B", str(racine / "scripts/porte.py"), str(page), "--mode", "app", "--sortie", str(sortie)],
+                    capture_output=True, text=True, env=env, cwd=dossier, timeout=90,
+                )
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                d = json.loads(sortie.read_text(encoding="utf-8"))
+                self.assertEqual(d["bloquants"], [], r.stdout)
+                self.assertIn("390 px, premier écran : 6 tailles de texte (plafond 5)", d["alertes"])
+                self.assertIn("390 px, premier écran : 5 couleurs de texte (plafond 4)", d["alertes"])
+                self.assertFalse(journal.exists(), journal.read_text(encoding="utf-8") if journal.exists() else "")
+                self.assertTrue((dossier / ".porte-index.json").is_file())
+            finally:
+                for f in self.restes(dossier):
+                    Path(f).unlink()
+            self.assertEqual(self.restes(dossier), [])
+        self.assertEqual(self.restes(racine), [])
+
+
 if __name__ == "__main__":
     result = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
     print(f"CORE BUDGET TESTS {'PASSED' if result.wasSuccessful() else 'FAILED'} — {result.testsRun} cas")
